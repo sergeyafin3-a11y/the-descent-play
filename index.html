@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Descent — Нисхождение</title>
+  <meta name="claude:search" content="Браузерный прототип 3D-рогалика от третьего лица: маленький рыцарь бегает по парящему острову, делает банни-хоп, рывки, подкаты и удары о землю и рубит орды гоблинов. Управление WASD и мышью. Низкополигональное фэнтези с ярким небом и бездной под островом. Выбор из трёх видов оружия, способности, артефакты и цепные реакции эффектов, режим безумия. Похоже на экшен-рогалики и bullet heaven.">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0e0a16; color: #f3f0ea;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; user-select: none; }
+    #game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: none; }
+    #ui { position: fixed; inset: 0; pointer-events: none; }
+    .hidden { display: none !important; }
+
+    /* fatal error box, hurt flash, pointer-lock note, F1 debug (menus and HUD live in src/ui) */
+    .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      pointer-events: auto; text-align: center; }
+    .overlay.error { cursor: default; background: #140c1e; }
+    .ptitle { font-size: 44px; font-weight: 900; letter-spacing: 0.06em; margin-bottom: 18px; }
+    .small { margin-top: 16px; font-size: 14px; opacity: 0.75; max-width: 640px; line-height: 1.4; }
+    .vignette { position: absolute; inset: 0; opacity: 0; pointer-events: none; box-shadow: inset 0 0 160px 40px rgba(220,20,20,0.85); }
+    .locknote { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 14px; padding: 6px 12px;
+      background: rgba(0,0,0,0.55); border-radius: 6px; z-index: 30; }
+    .hud-details { position: absolute; top: 120px; left: 16px; font-size: 12px; background: rgba(0,0,0,0.6); padding: 8px 10px; border-radius: 4px; margin: 0;
+      font-family: ui-monospace, Menlo, Consolas, monospace; color: #e8f0ff; white-space: pre; }
+
+    /* damage numbers */
+    .dmg-layer { position: absolute; inset: 0; overflow: hidden; }
+    .dmg { position: absolute; left: 0; top: 0; font-size: 17px; font-weight: 900; color: #fff; will-change: transform, opacity;
+      text-shadow: 0 0 3px #000, 0 2px 0 #000; }
+    .dmg.crit { font-size: 28px; color: #ffd23f; text-shadow: 0 0 6px #7a3a00, 0 2px 0 #000; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-DxlJXmby.js"></script>
+</head>
+<body>
+  <canvas id="game" tabindex="0"></canvas>
+  <div id="ui"></div>
+</body>
+</html>
