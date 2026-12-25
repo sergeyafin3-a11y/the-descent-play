@@ -151,6 +151,8 @@ const NO_GROUND = -1e4;
 const STEP_UP = 0.45;
 const STAIR_RISE = 0.4;
 const STAIR_RUN = 0.75;
+const RAMP_ID = -2;
+const RAMP_EXTRA_STEP = 0.5;
 const EDGE_TABLE = 512;
 const BOX_CELL = 16;
 class Terrain {
@@ -174,6 +176,8 @@ class Terrain {
     __publicField(this, "pit", { x: 0, z: 0, r: 0 });
     /** Stage 2 (C2): during the free fall between floors the whole floor is gone (no ground, no boxes). */
     __publicField(this, "voidAll", false);
+    /** Polish round 3: the king's planted blade as a walkable ramp (inactive by default). */
+    __publicField(this, "ramp", { active: false, x0: 0, y0: 0, z0: 0, x1: 0, y1: 0, z1: 0, halfW: 1.2, topLen: 3.5 });
     /** Stage 2 (C2): flat-ish free spots for chests/altars, generated with the floor. */
     __publicField(this, "objectSpots", []);
     // box broad-phase grid
@@ -225,10 +229,10 @@ class Terrain {
     const ix = Math.floor(gx), iz = Math.floor(gz);
     const fx = gx - ix, fz = gz - iz;
     const r0 = cr(this.hAt(ix - 1, iz - 1), this.hAt(ix, iz - 1), this.hAt(ix + 1, iz - 1), this.hAt(ix + 2, iz - 1), fx);
-    const r1 = cr(this.hAt(ix - 1, iz), this.hAt(ix, iz), this.hAt(ix + 1, iz), this.hAt(ix + 2, iz), fx);
+    const r12 = cr(this.hAt(ix - 1, iz), this.hAt(ix, iz), this.hAt(ix + 1, iz), this.hAt(ix + 2, iz), fx);
     const r2 = cr(this.hAt(ix - 1, iz + 1), this.hAt(ix, iz + 1), this.hAt(ix + 1, iz + 1), this.hAt(ix + 2, iz + 1), fx);
     const r3 = cr(this.hAt(ix - 1, iz + 2), this.hAt(ix, iz + 2), this.hAt(ix + 1, iz + 2), this.hAt(ix + 2, iz + 2), fx);
-    return cr(r0, r1, r2, r3, fz);
+    return cr(r0, r12, r2, r3, fz);
   }
   /** Terrain height, or NO_GROUND outside the island (over the abyss). */
   height(x, z) {
@@ -295,8 +299,69 @@ class Terrain {
       g = b.maxY;
       boxId = scratch[k];
     }
+    if (this.ramp.active && !this.voidAll) {
+      const h = this.rampHeight(x, z, r);
+      if (h !== NO_GROUND && h <= maxY + RAMP_EXTRA_STEP && h > g) {
+        g = h;
+        boxId = RAMP_ID;
+      }
+    }
     if (outBox) outBox.id = boxId;
     return g;
+  }
+  /** Height of the ramp surface under (x,z) (circle radius r counts half), or NO_GROUND. */
+  rampHeight(x, z, r = 0) {
+    const R = this.ramp;
+    if (!R.active) return NO_GROUND;
+    const dx = R.x1 - R.x0, dz = R.z1 - R.z0;
+    const L = Math.sqrt(dx * dx + dz * dz);
+    if (!(L > 0.01)) return NO_GROUND;
+    const ux = dx / L, uz = dz / L;
+    const rx = x - R.x0, rz = z - R.z0;
+    const along = rx * ux + rz * uz;
+    const side = Math.abs(rx * -uz + rz * ux);
+    if (side > R.halfW + r * 0.5 || along < 0 || along > L + R.topLen) return NO_GROUND;
+    const u = along >= L ? 1 : along / L;
+    return R.y0 + (R.y1 - R.y0) * u;
+  }
+  /** 0..1 progress along the ramp's slope (>= 1 on the flat top), or -1 when off the ramp. */
+  rampProgress(x, z) {
+    const R = this.ramp;
+    if (!R.active || this.rampHeight(x, z, 0.45) === NO_GROUND) return -1;
+    const dx = R.x1 - R.x0, dz = R.z1 - R.z0;
+    const L = Math.sqrt(dx * dx + dz * dz) || 1;
+    return ((x - R.x0) * dx + (z - R.z0) * dz) / (L * L);
+  }
+  /** Ground normal for what groundAt() reported: box tops are flat, the ramp slopes, else terrain. */
+  surfaceNormal(id, x, z, out) {
+    if (id >= 0) {
+      out.x = 0;
+      out.y = 1;
+      out.z = 0;
+      return;
+    }
+    if (id === RAMP_ID) {
+      const R = this.ramp;
+      const dx = R.x1 - R.x0, dz = R.z1 - R.z0;
+      const L = Math.sqrt(dx * dx + dz * dz) || 1;
+      if (this.rampProgress(x, z) >= 1) {
+        out.x = 0;
+        out.y = 1;
+        out.z = 0;
+        return;
+      }
+      const s = (R.y1 - R.y0) / L;
+      let nx = -s * dx / L, ny = 1, nz = -s * dz / L;
+      const l = Math.sqrt(nx * nx + ny * ny + nz * nz);
+      nx /= l;
+      ny /= l;
+      nz /= l;
+      out.x = nx;
+      out.y = ny;
+      out.z = nz;
+      return;
+    }
+    this.normal(x, z, out);
   }
   // ------------------------------------------------------------ building
   addBox(minX, minY, minZ, maxX, maxY, maxZ, kind, variant) {
@@ -2015,7 +2080,7 @@ const FLOOR_TIMELINE = {
   bossWarning: 10
 };
 const MINIBOSS_HP_BY_FLOOR = [1, 20, 60];
-const BOSS_HP_BY_FLOOR = [1, 10, 30];
+const BOSS_HP_BY_FLOOR = [1, 13, 39];
 const byFloor = (table, floor, growth) => {
   const i = Math.max(0, floor - 1);
   return i < table.length ? table[i] : table[table.length - 1] * Math.pow(growth, i - table.length + 1);
@@ -2790,6 +2855,65 @@ const WEAPONS = [
     color: 8378623
   }
 ];
+const BOSS_POWERS = [
+  {
+    id: "kingsDominion",
+    name: "Власть короля",
+    icon: "♛",
+    color: 16761402,
+    description: "Павшие элитные враги встают из праха рыцарями-союзниками и сражаются за вас 15 с.",
+    hud: "Элиты → рыцари-союзники"
+  },
+  {
+    id: "bladeLegacy",
+    name: "Наследие клинка",
+    icon: "⚔",
+    color: 10475775,
+    description: "Каждая 10-я атака обрушивает с неба гигантский меч: огромный урон по области.",
+    hud: "Каждая 10-я атака — небесный меч"
+  },
+  {
+    id: "unbreakable",
+    name: "Несокрушимый",
+    icon: "⛨",
+    color: 8382719,
+    description: "Раз в 15 с вас окружает королевский оберег: он полностью поглощает следующий удар.",
+    hud: "Оберег раз в 15 с"
+  }
+];
+const BOSS_POWER_BY_ID = Object.fromEntries(BOSS_POWERS.map((p) => [p.id, p]));
+const BOSS_POWER_TUNING = {
+  kingsDominion: {
+    /** A slain elite rises as a friendly knight for this long (s). */
+    allyLife: 15,
+    /** At most this many knights at once (the oldest one fades for a new one). */
+    maxAllies: 6,
+    speed: 7.5,
+    /** Knight cleave: radius (m), cooldown (s), base damage (scaled like weapon damage: player
+     *  damage stat, tag bonuses, crits) x floor. */
+    hitRadius: 2.6,
+    hitCooldown: 0.75,
+    hitDamage: 30,
+    /** On death the knight bursts for this much (x hitDamage) in hitRadius * 1.6. */
+    deathBurst: 2
+  },
+  bladeLegacy: {
+    /** Every Nth weapon attack. */
+    every: 10,
+    /** Telegraph: the sword falls this long (s) before the impact. */
+    fallTime: 0.45,
+    radius: 6.5,
+    /** Base damage = weapon base damage x this (then scaled like any hit). */
+    weaponMult: 9,
+    /** Bosses (miniboss / king / crown) take this fraction of it (a sword every 10 hits would
+     *  otherwise melt the floor-2 king). */
+    bossMult: 0.5
+  },
+  unbreakable: {
+    /** The ward returns this long (s) after it absorbed a hit. */
+    recharge: 15
+  }
+};
 const RARITY_NAME = {
   common: "Обычное",
   uncommon: "Необычное",
@@ -3309,6 +3433,15 @@ const ET = {
   crown: idx("kingCrown")
 };
 const AI_CHASER = 0, AI_TANK = 1, AI_RANGED = 2, AI_BOMBER = 3, AI_FLYER = 4, AI_SPECIAL = 5;
+const KING_BODY_H = 10;
+function enemyDy(E, e, y) {
+  const ey = E.y[e];
+  if (E.ai[e] === AI_SPECIAL && E.type[e] === ET.king) {
+    const top = ey + KING_BODY_H;
+    return y < ey ? ey - y : y > top ? y - top : 0;
+  }
+  return Math.abs(ey - y);
+}
 function aiCode(d) {
   switch (d.ai) {
     case "chaser":
@@ -4295,7 +4428,7 @@ function zoneTick(w, k) {
     if (!E.isAlive(e)) continue;
     const dx = E.x[e] - x, dz = E.z[e] - z;
     const rr = r + E.radius[e];
-    if (dx * dx + dz * dz > rr * rr || Math.abs(E.y[e] - y) > 3) continue;
+    if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, y) > 3) continue;
     const rd = rollDamage(w, base, tags, depth, S.zscaled[k] === 1, false);
     damageEnemy(w, e, rd.amount, false, tags, "proc", 0, 0, 0, depth);
     if (S.zignite[k] > 0 && E.isAlive(e)) applyIgnite(w, e, S.zdps[k] * 0.5 * (S.zscaled[k] ? w.player.stats.damage : 1), S.zignite[k], depth);
@@ -4334,6 +4467,7 @@ function copyMeteor(S, from, to) {
   S.msource[to] = S.msource[from];
 }
 const LIFESTEAL_CAP_PER_S = 0.04;
+const LIFESTEAL_CAP_BOSS_PER_S = 0.02;
 const ITEM_BY_ID = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
 const UPGRADE_BY_ID = Object.fromEntries(UPGRADES.map((u) => [u.id, u]));
 const WEAPON_BY_ID = Object.fromEntries(WEAPONS.map((w) => [w.id, w]));
@@ -4565,7 +4699,7 @@ function updateBuildRuntime(w, dt) {
       }
     }
   }
-  const lsCap = st.maxHp * LIFESTEAL_CAP_PER_S;
+  const lsCap = st.maxHp * (w.bosses && w.bosses.kingActive && !w.bosses.kingDefeated ? LIFESTEAL_CAP_BOSS_PER_S : LIFESTEAL_CAP_PER_S);
   fx.lifestealBudget = Math.min(lsCap, fx.lifestealBudget + lsCap * dt);
   if (p.shield > st.maxHp * 0.5) p.shield = Math.max(st.maxHp * 0.5, p.shield - dt * 2);
 }
@@ -4794,7 +4928,7 @@ function nearestUnhit(w, k, x, y, z, maxD) {
     if (!E.isAlive(e)) continue;
     const dx = E.x[e] - x, dz = E.z[e] - z;
     const d2 = dx * dx + dz * dz;
-    if (d2 >= bestD || Math.abs(E.y[e] - y) > 5) continue;
+    if (d2 >= bestD || enemyDy(E, e, y) > 5) continue;
     let seen = false;
     for (let h = 0; h < hc; h++) if (P.hits[base + h] === e) {
       seen = true;
@@ -4853,7 +4987,7 @@ function updateProjectiles(w, dt) {
         if (!E.isAlive(e)) continue;
         const dx = E.x[e] - nx, dz = E.z[e] - nz;
         const rr = r + E.radius[e];
-        if (dx * dx + dz * dz > rr * rr || Math.abs(E.y[e] + 0.6 - P.y[k]) > 2.4) continue;
+        if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, P.y[k] - 0.6) > 2.4) continue;
         const base = k * HIT_MEMORY, hc = P.hitCount[k];
         let seen = false;
         const lim = Math.min(hc, HIT_MEMORY);
@@ -5416,7 +5550,7 @@ function runAction(w, pi, k, depth) {
       break;
     }
     case "shield":
-      p.shield = Math.min(st.maxHp, p.shield + a.amount * mult);
+      p.shield = Math.min(st.maxHp, p.shield + a.amount * mult * healMult(w));
       w.vfx.push("heal", p.pos.x, p.pos.y + 1, p.pos.z, a.amount, 1, 0, 0, 10478591);
       break;
     case "buff":
@@ -5480,7 +5614,7 @@ function chainStrike(w, x, y, z, exclude, jumps, range, damage, tags, source, de
         if (!E.isAlive(e) || fx.chainStamp[e] === id) continue;
         const dx2 = E.x[e] - cx, dz2 = E.z[e] - cz;
         const d2 = dx2 * dx2 + dz2 * dz2;
-        if (d2 < bestD && Math.abs(E.y[e] - cy) < 6) {
+        if (d2 < bestD && enemyDy(E, e, cy) < 6) {
           bestD = d2;
           best = e;
         }
@@ -5592,7 +5726,7 @@ function nearestEnemy(w, x, y, z, maxD, maxDy = 4, preferBoss = false, addD = BO
     if (!E.isAlive(e)) continue;
     const dx = E.x[e] - x, dz = E.z[e] - z;
     const d = Math.sqrt(dx * dx + dz * dz) - E.radius[e];
-    if (Math.abs(E.y[e] - y) >= maxDy + (E.radius[e] > 2 ? E.radius[e] : 0)) continue;
+    if (enemyDy(E, e, y) >= maxDy + (E.radius[e] > 2 ? E.radius[e] : 0)) continue;
     if (d < bestD) {
       bestD = d;
       best = e;
@@ -5704,7 +5838,7 @@ function fireMeleeArc(w, wi) {
     const dx = E.x[e] - px2, dz = E.z[e] - pz2;
     const d2 = dx * dx + dz * dz;
     const rr = reach + E.radius[e];
-    if (d2 > rr * rr || Math.abs(E.y[e] - py2) > 2.5 * p.sizeScale) continue;
+    if (d2 > rr * rr || enemyDy(E, e, py2) > 2.5 * p.sizeScale) continue;
     const d = Math.sqrt(d2) || 1e-3;
     if (d > 1.3 && (dx * dirX + dz * dirZ) / d < cosHalf) continue;
     if (hn < arcHits.length) arcHits[hn++] = e;
@@ -5907,7 +6041,7 @@ function updateSpecial(w, wi, dt) {
       if (!E.isAlive(e) || thunderStamp[e] === wi.thunderId) continue;
       const dx = E.x[e] - p.pos.x, dz = E.z[e] - p.pos.z;
       const rr = r + E.radius[e];
-      if (dx * dx + dz * dz > rr * rr || Math.abs(E.y[e] - p.pos.y) > 3) continue;
+      if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, p.pos.y) > 3) continue;
       thunderStamp[e] = wi.thunderId;
       const d = Math.sqrt(dx * dx + dz * dz) || 1;
       const def2 = E.types[E.type[e]];
@@ -6146,7 +6280,7 @@ function frostNova(w, r, prm, tags) {
     if (!E.isAlive(e)) continue;
     const dx = E.x[e] - p.pos.x, dz = E.z[e] - p.pos.z;
     const d2 = dx * dx + dz * dz, rr = r + E.radius[e];
-    if (d2 > rr * rr || Math.abs(E.y[e] - p.pos.y) > 4) continue;
+    if (d2 > rr * rr || enemyDy(E, e, p.pos.y) > 4) continue;
     const d = Math.sqrt(d2) || 1;
     const wasFrozen = S.isFrozen(e);
     const ex = E.x[e], ey = E.y[e], ez = E.z[e];
@@ -6175,7 +6309,7 @@ function persistent(w, a, prm, dt) {
     for (let m = 0; m < n; m++) {
       const e = orbIds[m];
       if (!E.isAlive(e) || w.time - A.orbitHitAt[e] < interval) continue;
-      if (Math.abs(E.y[e] - p.pos.y) > 2.5) continue;
+      if (enemyDy(E, e, p.pos.y) > 2.5) continue;
       const ex = E.x[e] - p.pos.x, ez = E.z[e] - p.pos.z;
       const er = E.radius[e] + bladeR;
       let hit = false;
@@ -6228,13 +6362,13 @@ function persistent(w, a, prm, dt) {
         });
       }
     }
-    const burst = prm.extra.dashBurst ?? 0;
-    if (burst > 0 && A.wasDashing && p.dashTime <= 0 && nearGround) {
+    const burst2 = prm.extra.dashBurst ?? 0;
+    if (burst2 > 0 && A.wasDashing && p.dashTime <= 0 && nearGround) {
       addZone(w, {
         x: p.pos.x,
         y: groundY,
         z: p.pos.z,
-        radius: burst * st.area,
+        radius: burst2 * st.area,
         dps: prm.damage * 1.3,
         seconds: prm.duration * st.duration,
         tags: a.def.tags,
@@ -6243,7 +6377,7 @@ function persistent(w, a, prm, dt) {
         scaled: true,
         igniteSeconds: ignite
       });
-      w.vfx.push("fireExplosion", p.pos.x, p.pos.y + 0.3, p.pos.z, burst * st.area, 0, 0, 0, ELEMENT_COLOR.fire);
+      w.vfx.push("fireExplosion", p.pos.x, p.pos.y + 0.3, p.pos.z, burst2 * st.area, 0, 0, 0, ELEMENT_COLOR.fire);
     }
   }
 }
@@ -6269,7 +6403,7 @@ function updatePocketSun(w, dt) {
     if (!E.isAlive(e) || w.time - A.sunHitAt[e] < 0.4) continue;
     const dx = E.x[e] - A.sunX, dz = E.z[e] - A.sunZ;
     const rr = hitR + E.radius[e];
-    if (dx * dx + dz * dz > rr * rr || Math.abs(E.y[e] - p.pos.y) > 3.5) continue;
+    if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, p.pos.y) > 3.5) continue;
     A.sunHitAt[e] = w.time;
     const r = rollDamage(w, dmg, SUN_TAGS, 0, true, true);
     const d = Math.sqrt(dx * dx + dz * dz) || 1;
@@ -6525,6 +6659,507 @@ function updateGems(w, dt) {
     }
   }
 }
+const MAX_ALLIES = BOSS_POWER_TUNING.kingsDominion.maxAllies;
+const MAX_SKY_SWORDS = 8;
+const ALLY_TAGS = ["physical", "melee", "area", "summon"];
+const SWORD_TAGS = ["physical", "area", "fall"];
+class KingPowersState {
+  constructor() {
+    __publicField(this, "owned", []);
+    /** A choice is waiting (main.ts shows «Сила короля»). */
+    __publicField(this, "pending", false);
+    __publicField(this, "offers", []);
+    /** Headless: resolve the choice at once with a random card. */
+    __publicField(this, "autoPick", false);
+    // ---- Наследие клинка
+    __publicField(this, "attackCount", 0);
+    __publicField(this, "swords", []);
+    // ---- Несокрушимый
+    __publicField(this, "wardReady", false);
+    /** Seconds until the ward returns (when not ready). */
+    __publicField(this, "wardT", 0);
+    // ---- Власть короля
+    __publicField(this, "allies", []);
+    /** Elite deaths waiting to rise this tick (x, y, z triples). */
+    __publicField(this, "riseQueue", []);
+    // ---- run counters (bot report / tests)
+    __publicField(this, "rampUses", 0);
+    __publicField(this, "rampsOffered", 0);
+    __publicField(this, "headStrikes", 0);
+    __publicField(this, "headBonusDamage", 0);
+    __publicField(this, "skySwordsCast", 0);
+    __publicField(this, "alliesRaised", 0);
+    __publicField(this, "wardBlocks", 0);
+    /** Floor on which each power was picked (parallel to `owned`). */
+    __publicField(this, "pickedOnFloor", []);
+    /** First-ramp hint shown this run. */
+    __publicField(this, "rampHintShown", false);
+    for (let i = 0; i < MAX_ALLIES; i++) this.allies.push({ active: false, x: 0, y: 0, z: 0, yaw: 0, life: 0, age: 0, atkCd: 0, swingT: 9, phase: 0, moving: false });
+    for (let i = 0; i < MAX_SKY_SWORDS; i++) this.swords.push({ active: false, x: 0, y: 0, z: 0, t: 0, struck: false });
+  }
+  has(id) {
+    return this.owned.includes(id);
+  }
+  /** Clears the per-floor bodies (allies, falling swords); the powers themselves persist. */
+  clearFloor() {
+    for (const a of this.allies) a.active = false;
+    for (const s of this.swords) s.active = false;
+    this.riseQueue.length = 0;
+  }
+  queueRise(x, y, z) {
+    if (this.riseQueue.length < 30) this.riseQueue.push(x, y, z);
+  }
+  takeRiseQueue() {
+    const q = this.riseQueue;
+    this.riseQueue = [];
+    return q;
+  }
+}
+const subscribed$1 = /* @__PURE__ */ new WeakSet();
+function resetPowers(w) {
+  w.powers = new KingPowersState();
+  if (!subscribed$1.has(w)) {
+    subscribed$1.add(w);
+    w.events.on(onPowerEvent);
+  }
+}
+function offerBossPower(w) {
+  const P = w.powers;
+  const offers = BOSS_POWERS.map((p) => p.id).filter((id) => !P.has(id));
+  if (offers.length === 0) return false;
+  P.offers = offers;
+  P.pending = true;
+  if (P.autoPick || w.levelUp.autoPick) chooseBossPower(w, Math.floor(w.rng.next() * offers.length));
+  return true;
+}
+function chooseBossPower(w, i) {
+  const P = w.powers;
+  if (!P.pending) return false;
+  const id = P.offers[i];
+  if (!id) return false;
+  P.owned.push(id);
+  P.pickedOnFloor.push(w.floor);
+  P.pending = false;
+  P.offers = [];
+  if (id === "unbreakable") {
+    P.wardReady = true;
+    P.wardT = 0;
+  }
+  if (id === "bladeLegacy") P.attackCount = 0;
+  const def = BOSS_POWER_BY_ID[id];
+  w.ui.push({ kind: "toast", text: `Сила короля: ${def.name}`, tone: "legendary" });
+  w.ui.push({ kind: "sfx", name: "altar", volume: 1, pitch: 0.8 });
+  const p = w.player;
+  w.vfx.push("levelUp", p.pos.x, p.pos.y, p.pos.z, 0, 0, 0, 0, def.color);
+  return true;
+}
+function consumeWard(w) {
+  const P = w.powers;
+  if (!P || !P.wardReady) return false;
+  P.wardReady = false;
+  P.wardT = BOSS_POWER_TUNING.unbreakable.recharge;
+  P.wardBlocks++;
+  const p = w.player;
+  p.hurtCd = Math.max(p.hurtCd, 0.35);
+  w.vfx.push("hit", p.pos.x, p.pos.y + 1.2, p.pos.z, 0, 1, 0, 0, 8382719);
+  w.vfx.push("shake", p.pos.x, p.pos.y, p.pos.z, 0.15);
+  w.ui.push({ kind: "sfx", name: "frost", volume: 0.9, pitch: 1.5 });
+  return true;
+}
+function onPowerEvent(w, ev, ctx) {
+  const P = w.powers;
+  if (!P || P.owned.length === 0) return;
+  if (ev === "attack" && ctx.sourceKind === "weapon" && P.has("bladeLegacy")) {
+    P.attackCount++;
+    if (P.attackCount >= BOSS_POWER_TUNING.bladeLegacy.every) {
+      P.attackCount = 0;
+      queueSkySword(w);
+    }
+  } else if (ev === "kill" && P.has("kingsDominion")) {
+    const E = w.enemies;
+    if (ctx.target !== E.lastRemovedSlot || ctx.target < 0 || !E.lastRemovedElite) return;
+    const def = E.types[E.lastRemovedType];
+    if (!def || def.ai === "boss" || def.ai === "miniboss") return;
+    P.queueRise(E.lastRemovedX, E.lastRemovedY, E.lastRemovedZ);
+  }
+}
+function queueSkySword(w) {
+  const P = w.powers, E = w.enemies, p = w.player;
+  let tx = 0, tz = 0, found = false, bestD = 26 * 26;
+  for (let k = 0; k < E.count; k++) {
+    const i = E.active[k];
+    const dx = E.x[i] - p.pos.x, dz = E.z[i] - p.pos.z;
+    let d2 = dx * dx + dz * dz;
+    if (E.ai[i] === AI_SPECIAL) d2 *= 0.3;
+    if (d2 < bestD) {
+      bestD = d2;
+      tx = E.x[i];
+      tz = E.z[i];
+      found = true;
+    }
+  }
+  if (!found) return;
+  const s = P.swords.find((x) => !x.active);
+  if (!s) return;
+  s.active = true;
+  s.x = tx;
+  s.z = tz;
+  s.y = w.terrain.rawHeight(tx, tz);
+  s.t = 0;
+  s.struck = false;
+  P.skySwordsCast++;
+}
+function updatePowers(w, dt) {
+  const P = w.powers;
+  if (!P || P.owned.length === 0) return;
+  if (w.descent && w.descent.phase === "falling") {
+    P.clearFloor();
+    return;
+  }
+  if (P.has("unbreakable") && !P.wardReady) {
+    P.wardT -= dt;
+    if (P.wardT <= 0) {
+      P.wardReady = true;
+      P.wardT = 0;
+      const p = w.player;
+      w.vfx.push("heal", p.pos.x, p.pos.y + 1, p.pos.z, 0, 1, 0, 0, 8382719);
+    }
+  }
+  updateSwords(w, dt);
+  updateAllies(w, dt);
+}
+function updateSwords(w, dt) {
+  const P = w.powers, E = w.enemies, T = BOSS_POWER_TUNING.bladeLegacy;
+  const wd = w.weapons[0] ? w.weapons[0].def : null;
+  for (const s of P.swords) {
+    if (!s.active) continue;
+    s.t += dt;
+    if (!s.struck && s.t >= T.fallTime) {
+      s.struck = true;
+      const base = (wd ? wd.damage : 15) * T.weaponMult;
+      const ids = w.scratchC;
+      const n = E.grid.query(s.x, s.z, T.radius + 4.5, ids);
+      for (let k = 0; k < n; k++) {
+        const e = ids[k];
+        if (!E.isAlive(e)) continue;
+        const dx = E.x[e] - s.x, dz = E.z[e] - s.z;
+        const rr = T.radius + E.radius[e];
+        if (dx * dx + dz * dz > rr * rr) continue;
+        const d = Math.sqrt(dx * dx + dz * dz) || 1;
+        const boss = E.ai[e] === AI_SPECIAL;
+        hitEnemy(w, e, base * (boss ? T.bossMult : 1), SWORD_TAGS, "proc", dx / d, dz / d, 14, 1);
+      }
+      w.vfx.push("slam", s.x, s.y, s.z, T.radius, 12, 0, 0, 10475775);
+      w.vfx.push("shake", s.x, s.y, s.z, 0.3);
+      w.ui.push({ kind: "sfx", name: "slam", volume: 0.9, intensity: 0.8 });
+    }
+    if (s.t > T.fallTime + 1.4) s.active = false;
+  }
+}
+function updateAllies(w, dt) {
+  const P = w.powers, E = w.enemies, p = w.player, T = BOSS_POWER_TUNING.kingsDominion, terr = w.terrain;
+  const q = P.takeRiseQueue();
+  for (let k = 0; k < q.length; k += 3) {
+    let a = P.allies.find((x) => !x.active);
+    if (!a) {
+      a = P.allies.reduce((m, x) => x.life < m.life ? x : m, P.allies[0]);
+    }
+    a.active = true;
+    a.x = q[k];
+    a.y = q[k + 1];
+    a.z = q[k + 2];
+    a.life = T.allyLife;
+    a.age = 0;
+    a.atkCd = 0.6;
+    a.swingT = 9;
+    a.phase = 0;
+    a.moving = false;
+    a.yaw = Math.atan2(-(p.pos.x - a.x), -(p.pos.z - a.z));
+    P.alliesRaised++;
+    w.vfx.push("enemySpawn", a.x, a.y, a.z);
+  }
+  const ids = w.scratchC;
+  const base = T.hitDamage * (1 + (w.floor - 1));
+  for (const a of P.allies) {
+    if (!a.active) continue;
+    a.life -= dt;
+    a.age += dt;
+    a.swingT += dt;
+    a.atkCd -= dt;
+    if (a.life <= 0) {
+      a.active = false;
+      burst(w, a.x, a.y, a.z, T.hitRadius * 1.6, base * T.deathBurst);
+      w.vfx.push("death", a.x, a.y + 1, a.z, 1.4, 0, 0, 0, 16761402);
+      continue;
+    }
+    if (a.age < 0.6) continue;
+    let best = -1, bd = 22 * 22;
+    const n = E.grid.query(a.x, a.z, 22, ids);
+    for (let k = 0; k < n; k++) {
+      const e = ids[k];
+      if (!E.isAlive(e)) continue;
+      const dx2 = E.x[e] - a.x, dz2 = E.z[e] - a.z;
+      const d2 = dx2 * dx2 + dz2 * dz2;
+      if (d2 < bd) {
+        bd = d2;
+        best = e;
+      }
+    }
+    let tx, tz, stopAt;
+    if (best >= 0) {
+      tx = E.x[best];
+      tz = E.z[best];
+      stopAt = E.radius[best] + 1.4;
+    } else {
+      tx = p.pos.x;
+      tz = p.pos.z;
+      stopAt = 3.5;
+    }
+    const dx = tx - a.x, dz = tz - a.z;
+    const d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
+    a.moving = d > stopAt;
+    if (a.moving) {
+      const step = Math.min(d - stopAt, T.speed * dt);
+      const nx = a.x + dx / d * step, nz = a.z + dz / d * step;
+      if (terr.isOnIsland(nx, nz, 1)) {
+        a.x = nx;
+        a.z = nz;
+      }
+      a.phase += dt * 9;
+    }
+    a.yaw = Math.atan2(-dx, -dz);
+    a.y = terr.rawHeight(a.x, a.z);
+    if (best >= 0 && d <= stopAt + 0.9 && a.atkCd <= 0) {
+      a.atkCd = T.hitCooldown;
+      a.swingT = 0;
+      const cx = a.x + dx / d * 1.2, cz = a.z + dz / d * 1.2;
+      burst(w, cx, a.y, cz, T.hitRadius, base);
+    }
+  }
+}
+function burst(w, x, y, z, r, base) {
+  const E = w.enemies, ids = w.scratchC;
+  const n = E.grid.query(x, z, r + 4.5, ids);
+  let hits = 0;
+  for (let k = 0; k < n; k++) {
+    const e = ids[k];
+    if (!E.isAlive(e)) continue;
+    const dx = E.x[e] - x, dz = E.z[e] - z;
+    const rr = r + E.radius[e];
+    if (dx * dx + dz * dz > rr * rr || Math.abs(E.y[e] - y) > 3 + E.radius[e]) continue;
+    const d = Math.sqrt(dx * dx + dz * dz) || 1;
+    hitEnemy(w, e, base, ALLY_TAGS, "proc", dx / d, dz / d, 5, 1);
+    if (++hits >= 12) break;
+  }
+  if (hits > 0) w.vfx.push("hit", x, y + 1, z, 1, 0, 0, 0, 16761402);
+}
+function powersHud(w) {
+  const P = w.powers;
+  if (!P) return [];
+  return P.owned.map((id) => {
+    const d = BOSS_POWER_BY_ID[id];
+    let text = d.hud, ready01 = 1;
+    if (id === "unbreakable") {
+      ready01 = P.wardReady ? 1 : 1 - P.wardT / BOSS_POWER_TUNING.unbreakable.recharge;
+      text = P.wardReady ? "Оберег готов" : `Оберег через ${Math.ceil(P.wardT)} с`;
+    } else if (id === "bladeLegacy") {
+      ready01 = P.attackCount / BOSS_POWER_TUNING.bladeLegacy.every;
+      text = `Небесный меч: ${P.attackCount}/${BOSS_POWER_TUNING.bladeLegacy.every}`;
+    } else if (id === "kingsDominion") {
+      const n = P.allies.filter((a) => a.active).length;
+      text = n > 0 ? `Рыцарей-союзников: ${n}` : d.hud;
+    }
+    return { id, name: d.name, icon: d.icon, color: d.color, text, ready01 };
+  });
+}
+const SPAWN_R_MIN = 25;
+const SPAWN_R_MAX = 45;
+const NORMAL_ENEMY_CAP = 420;
+const SPAWNS_PER_TICK_MAX = 12;
+const TOPUP_PER_TICK = 3;
+const FIRST_WAVE_T = 10;
+function onboardFactor(w) {
+  if (w.floor > 1) return 1;
+  const t = w.director.floorT;
+  if (t < 30) return 0.5;
+  if (t < 90) return 0.5 + 0.15 * (t - 30) / 60;
+  if (t < 180) return 0.65 + 0.35 * (t - 90) / 90;
+  return 1;
+}
+function onboardDamage(w) {
+  if (w.floor > 1) return 1;
+  return 0.65 + 0.35 * Math.min(1, w.director.floorT / 120);
+}
+function onboardSpeed(w) {
+  if (w.floor > 1) return 1;
+  return 0.88 + 0.12 * Math.min(1, w.director.floorT / 100);
+}
+function onboardXp(w) {
+  const f = onboardFactor(w);
+  return f >= 1 ? 1 : Math.min(2, Math.pow(f, -0.8));
+}
+class Director {
+  constructor() {
+    /** Next clustered wave (floor time). > 1e8 = spawning disabled (tests). */
+    __publicField(this, "nextWaveT", FIRST_WAVE_T);
+    __publicField(this, "waveIndex", 0);
+    __publicField(this, "trickleAcc", 0);
+    /** Seconds on the current floor (resets on landing). */
+    __publicField(this, "floorT", 0);
+    /** Greed altar: seconds left of double spawns / rewards. */
+    __publicField(this, "greedT", 0);
+    /** Current stage table entry (read by objects/bosses for reward multipliers). */
+    __publicField(this, "stage", pressureStageAt(0, 1));
+  }
+  reset() {
+    this.nextWaveT = FIRST_WAVE_T;
+    this.waveIndex = 0;
+    this.trickleAcc = 0;
+    this.floorT = 0;
+    this.greedT = 0;
+    this.stage = pressureStageAt(0, 1);
+  }
+}
+function rewardMult(w) {
+  const D = w.director;
+  return D.stage.rewardMult * (D.greedT > 0 ? 2 : 1);
+}
+function enemyHpMul(w) {
+  return w.director.stage.enemyHp * FLOOR_SCALING.hp(w.floor);
+}
+function enemyDmgMul(w) {
+  return w.director.stage.enemyDamage * FLOOR_SCALING.damage(w.floor) * onboardDamage(w);
+}
+function updateDirector(w, dt) {
+  const D = w.director;
+  const dphase = w.descent ? w.descent.phase : "none";
+  if (dphase === "falling") return;
+  D.floorT += dt;
+  if (D.greedT > 0) {
+    D.greedT -= dt;
+    if (D.greedT <= 0) w.ui.push({ kind: "toast", text: "Жадность Бездны утихла.", tone: "info" });
+  }
+  const st = pressureStageAt(D.floorT, w.floor);
+  D.stage = st;
+  if (st.stage !== w.pressureStage) {
+    const rose = st.stage > w.pressureStage;
+    w.pressureStage = st.stage;
+    w.pressureName = st.name;
+    if (rose) {
+      w.ui.push({ kind: "toast", text: `Давление Бездны ${st.roman}: ${st.name}. ${st.description}`, tone: st.stage >= 6 ? "legendary" : "bad" });
+      w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.25, pitch: 1.6 });
+    }
+  }
+  if (D.nextWaveT > 1e8) return;
+  if (dphase !== "none") return;
+  const B2 = w.bosses;
+  if (B2 && B2.kingDefeated) return;
+  const greed = D.greedT > 0;
+  const bossFight = !!(B2 && B2.kingActive);
+  const minibossFight = !!(B2 && B2.minibossActive);
+  let cap = Math.min(NORMAL_ENEMY_CAP, st.maxAlive * (greed ? 1.5 : 1));
+  if (bossFight) cap *= 0.38;
+  const alive = w.enemies.count;
+  let rate = BASE_SPAWNS_PER_SECOND * st.spawnRate * FLOOR_SCALING.spawnRate(w.floor) * (greed ? 2 : 1);
+  if (bossFight) rate *= 0.28;
+  else if (minibossFight) rate *= 0.3;
+  const onb = onboardFactor(w);
+  rate *= w.floor > 1 ? Math.min(1, 0.35 + D.floorT / 30) : onb;
+  if (alive < cap) {
+    D.trickleAcc += rate * dt;
+    let budget = SPAWNS_PER_TICK_MAX;
+    while (D.trickleAcc >= 1 && budget-- > 0 && w.enemies.count < cap) {
+      D.trickleAcc -= 1;
+      spawnMixed(w, 1, false);
+    }
+    if (D.trickleAcc > 6) D.trickleAcc = 6;
+  } else D.trickleAcc = 0;
+  let minAlive = Math.min(cap, st.minAlive * (bossFight ? 0.25 : minibossFight ? 0.25 : 1) * Math.min(1, D.floorT / 20) * onb);
+  if (greed) minAlive *= 1.3;
+  if (w.enemies.count < minAlive) {
+    const need = Math.min(TOPUP_PER_TICK, Math.ceil(minAlive - w.enemies.count));
+    spawnMixed(w, need, false);
+  }
+  if (D.floorT >= D.nextWaveT) {
+    D.waveIndex++;
+    const n = Math.min(40, Math.max(4, Math.round((6 + D.waveIndex * 2 + st.stage * 2) * (greed ? 1.5 : 1) * (bossFight ? 0.4 : 1) * onb)));
+    const room = Math.max(0, cap - w.enemies.count);
+    spawnMixed(w, Math.min(n, room), true);
+    D.nextWaveT = D.floorT + Math.max(14, 24 - D.waveIndex * 0.5);
+  }
+}
+function pickEnemyType(w) {
+  const types = w.enemies.types;
+  const minutes = (w.director.floorT + (w.floor - 1) * 120) / 60;
+  let total = 0;
+  for (let t = 0; t < types.length; t++) {
+    const d = types[t];
+    if (d.spawnWeight > 0 && d.spawnFrom <= minutes && (d.ai === "chaser" || d.ai === "tank" || d.ai === "ranged" || d.ai === "bomber" || d.ai === "flyer")) total += d.spawnWeight;
+  }
+  if (total <= 0) return 0;
+  let r = w.rng.next() * total;
+  for (let t = 0; t < types.length; t++) {
+    const d = types[t];
+    if (d.spawnWeight > 0 && d.spawnFrom <= minutes && (d.ai === "chaser" || d.ai === "tank" || d.ai === "ranged" || d.ai === "bomber" || d.ai === "flyer")) {
+      r -= d.spawnWeight;
+      if (r <= 0) return t;
+    }
+  }
+  return 0;
+}
+function spawnScaled(w, typeIdx, x, z, eliteRoll = true) {
+  const T = w.terrain, D = w.director;
+  const y = T.rawHeight(x, z);
+  const e = w.enemies.spawn(typeIdx, x, y, z, enemyHpMul(w), enemyDmgMul(w), w.rng.next() * 10);
+  if (e < 0) return -1;
+  w.enemies.speed[e] *= D.stage.enemySpeed * onboardSpeed(w);
+  if (eliteRoll && D.stage.eliteChance > 0 && w.rng.next() < D.stage.eliteChance) {
+    const r = w.rng.next();
+    makeElite(w, e, r < 0.4 ? ELITE_FAST : r < 0.7 ? ELITE_TELEPORT : ELITE_VOLATILE);
+  }
+  return e;
+}
+function spawnMixed(w, n, clustered) {
+  return spawnAround(w, n, clustered, -1);
+}
+function spawnGroup(w, n, clustered) {
+  return spawnAround(w, n, clustered, 0);
+}
+function spawnAround(w, n, clustered, forcedType) {
+  const p = w.player, T = w.terrain, rng = w.rng;
+  const camYaw = w.input.yaw;
+  const bx = -yawForwardX(camYaw), bz = -yawForwardZ(camYaw);
+  const backA = Math.atan2(bz, bx);
+  const center = backA + rng.range(-1.2, 1.2);
+  let spawned = 0;
+  for (let i = 0; i < n; i++) {
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const spreadA = clustered ? 0.9 : 1.1;
+      const a = attempt < 5 ? center + rng.range(-spreadA, spreadA) : rng.range(0, Math.PI * 2);
+      const r = rng.range(SPAWN_R_MIN, SPAWN_R_MAX);
+      const x = p.pos.x + Math.cos(a) * r, z = p.pos.z + Math.sin(a) * r;
+      if (!T.isOnIsland(x, z, 3)) continue;
+      if (insideBox(w, x, z)) continue;
+      const type = forcedType >= 0 ? forcedType : pickEnemyType(w);
+      const e = spawnScaled(w, type, x, z, forcedType < 0);
+      if (e >= 0) {
+        spawned++;
+        if (spawned <= 24) w.vfx.push("enemySpawn", x, w.enemies.y[e], z);
+      }
+      break;
+    }
+  }
+  return spawned;
+}
+function insideBox(w, x, z, pad = 0.8) {
+  const T = w.terrain, ids = w.scratchB;
+  const n = T.queryBoxes(x - pad, z - pad, x + pad, z + pad, ids);
+  for (let k = 0; k < n; k++) {
+    const b = T.boxes[ids[k]];
+    if (x > b.minX - pad && x < b.maxX + pad && z > b.minZ - pad && z < b.maxZ + pad) return true;
+  }
+  return false;
+}
 const roll = { amount: 0, crit: false, critLevel: 0 };
 const ELEMENT_COLOR = {
   physical: 15266047,
@@ -6580,6 +7215,19 @@ function damageEnemy(w, e, amount, crit, tags, sourceKind, kdx, kdz, knock, dept
     const wd = w.weapons[0] ? w.weapons[0].def : null;
     if (wd && wd.bossDamage) amount *= wd.bossDamage;
   }
+  const B2 = w.bosses;
+  if (B2 && e === B2.king.slot && B2.king.dmgCap > 0) {
+    const K = B2.king;
+    if (amount > K.dmgBudget) {
+      amount = K.dmgBudget + (amount - K.dmgBudget) * KING_OVERCAP_MULT;
+      K.dmgBudget = 0;
+    } else K.dmgBudget -= amount;
+  }
+  if (B2 && B2.king.headT > 0 && e === B2.king.slot && w.powers) {
+    const extra = amount * (HEAD_STRIKE_MULT - 1);
+    amount += extra;
+    w.powers.headBonusDamage += extra;
+  }
   E.hp[e] -= amount;
   E.flash[e] = crit ? 0.16 : 0.11;
   E.lastHitTick[e] = w.tickCount;
@@ -6609,7 +7257,7 @@ function damageEnemy(w, e, amount, crit, tags, sourceKind, kdx, kdz, knock, dept
   const st = w.player.stats;
   if (st.lifesteal > 0 && depth <= 1 && fx.lifestealBudget > 0) {
     const heal = Math.min(fx.lifestealBudget, amount * st.lifesteal * (depth === 0 ? 1 : 0.5));
-    fx.lifestealBudget -= healPlayer(w, heal);
+    fx.lifestealBudget -= healPlayer(w, heal) / healMult(w);
   }
   if (crit) fx.sfxCrit++;
   else if (!isDot) fx.sfxHit++;
@@ -6658,7 +7306,7 @@ function killEnemy(w, e, tags, sourceKind, depth) {
   if (def) {
     w.vfx.push("death", x, y + def.height * 0.5, z, elite ? def.radius * 2 : def.radius, 0, E.kx[e], E.kz[e], def.color);
     const boss = def.ai === "boss" || def.ai === "miniboss";
-    const loot = boss || !w.director ? 1 : w.director.stage.lootMult;
+    const loot = boss || !w.director ? 1 : w.director.stage.lootMult * onboardXp(w);
     spawnGem(w, x, y + 0.6, z, def.xp * (E.elite[e] ? 5 : 1) * loot);
   }
   w.kills++;
@@ -6701,7 +7349,7 @@ function areaDamage(w, x, y, z, radius, base, tags, sourceKind, knock, maxDy = 3
     const dx = E.x[e] - x, dz = E.z[e] - z;
     const d2 = dx * dx + dz * dz;
     const rr = radius + E.radius[e];
-    if (d2 > rr * rr || Math.abs(E.y[e] - y) > maxDy + E.radius[e]) continue;
+    if (d2 > rr * rr || enemyDy(E, e, y) > maxDy + E.radius[e]) continue;
     const d = Math.sqrt(d2) || 1e-3;
     const r = rollDamage(w, base, tags, depth, scaled, canCrit);
     damageEnemy(w, e, r.amount, r.crit, tags, sourceKind, dx / d, dz / d, knock * (1.2 - 0.5 * Math.min(1, d / radius)), depth);
@@ -6710,9 +7358,17 @@ function areaDamage(w, x, y, z, radius, base, tags, sourceKind, knock, maxDy = 3
   areaNest--;
   return hits;
 }
+const KING_HEAL_MULT = 0.4;
+function healMult(w) {
+  const B2 = w.bosses;
+  return B2 && B2.kingActive && !B2.kingDefeated ? KING_HEAL_MULT : 1;
+}
+const KING_OVERCAP_MULT = 0.25;
+const HEAD_STRIKE_MULT = 3;
 function healPlayer(w, amount) {
   const p = w.player;
   if (!p.alive || !(amount > 0) || w.ruleStacks("deathDeal") > 0) return 0;
+  amount *= healMult(w);
   const before = p.hp;
   p.hp = Math.min(p.stats.maxHp, p.hp + amount);
   return p.hp - before;
@@ -6728,6 +7384,7 @@ function damagePlayer(w, amount, fromX, fromZ, cause) {
     w.vfx.push("hit", p.pos.x, p.pos.y + 1.2, p.pos.z, 0, 1, 0, 0, 10478591);
     return;
   }
+  if (!w.godMode && consumeWard(w)) return;
   let dmg = amount * (100 / (100 + Math.max(-90, p.stats.armor)));
   p.hurtCd = 0.12;
   if (w.godMode) {
@@ -7004,7 +7661,7 @@ function updatePlayer(w, dt) {
     wishX = 0;
     wishZ = 0;
   }
-  const walk = M.walkSpeed * st.moveSpeed;
+  const walk2 = M.walkSpeed * st.moveSpeed;
   const v = p.vel;
   if (inp.dashPressed && p.dashCharges >= 1 && p.dashTime <= 0) {
     let dx = wishX, dz = wishZ;
@@ -7047,7 +7704,7 @@ function updatePlayer(w, dt) {
     };
     if (wantGroundJump) {
       endDash();
-      groundJump(w, walk);
+      groundJump(w, walk2);
       jumpedThisTick = true;
     } else if (inp.jumpPressed && !p.onGround && p.jumpsUsed < 1 + st.extraJumps) {
       endDash();
@@ -7056,7 +7713,7 @@ function updatePlayer(w, dt) {
     } else if (p.dashTime <= 0) endDash();
   } else if (p.onGround) {
     if (wantGroundJump) {
-      groundJump(w, walk);
+      groundJump(w, walk2);
       jumpedThisTick = true;
     } else {
       const sp = Math.sqrt(v.x * v.x + v.z * v.z);
@@ -7078,7 +7735,7 @@ function updatePlayer(w, dt) {
         }
       } else {
         applyFriction(v, M.friction, M.stopSpeed, dt);
-        accelerate(v, wishX, wishZ, walk * wishLen, M.groundAccel * st.moveSpeed, dt);
+        accelerate(v, wishX, wishZ, walk2 * wishLen, M.groundAccel * st.moveSpeed, dt);
         v.x += gSlopeX * M.walkSlopeAccel * dt;
         v.z += gSlopeZ * M.walkSlopeAccel * dt;
       }
@@ -7086,7 +7743,7 @@ function updatePlayer(w, dt) {
   } else {
     p.airTime += dt;
     if (wantGroundJump) {
-      groundJump(w, walk);
+      groundJump(w, walk2);
       jumpedThisTick = true;
     } else if (inp.jumpPressed && p.jumpsUsed < 1 + st.extraJumps && !p.slamming) {
       airJump(w, wishX, wishZ, wishLen);
@@ -7095,10 +7752,10 @@ function updatePlayer(w, dt) {
     if (inp.slidePressed && !p.slamming) startSlam(w);
     if (!p.slamming) {
       const ac = st.airControl;
-      const wsCap = Math.min(walk * wishLen, M.airMaxWish * ac);
+      const wsCap = Math.min(walk2 * wishLen, M.airMaxWish * ac);
       accelerate(v, wishX, wishZ, wsCap, M.airAccel * ac, dt);
       const sp = Math.sqrt(v.x * v.x + v.z * v.z);
-      if (sp < walk * wishLen) accelerate(v, wishX, wishZ, walk * wishLen, M.airLowSpeedAccel * ac, dt);
+      if (sp < walk2 * wishLen) accelerate(v, wishX, wishZ, walk2 * wishLen, M.airLowSpeedAccel * ac, dt);
       if (wishLen > 0.1 && sp > 1) {
         const d = (v.x * wishX + v.z * wishZ) / sp;
         if (d > 0) steerToward(v, wishX, wishZ, M.airSteer * ac * d * d * dt);
@@ -7110,7 +7767,7 @@ function updatePlayer(w, dt) {
     if (v.y < -70) v.y = -70;
   }
   if (p.dashTime <= 0) {
-    const cap = walk * M.softCap * (1 + 0.25 * w.ruleStacks("momentum"));
+    const cap = walk2 * M.softCap * (1 + 0.25 * w.ruleStacks("momentum"));
     const s = Math.sqrt(v.x * v.x + v.z * v.z);
     if (s > cap) {
       const ns = s - (s - cap) * Math.min(1, M.softCapDrag * dt);
@@ -7130,13 +7787,13 @@ function updatePlayer(w, dt) {
   }
   p.speedH = Math.sqrt(v.x * v.x + v.z * v.z);
 }
-function groundJump(w, walk) {
+function groundJump(w, walk2) {
   const p = w.player, v = p.vel, M = MOVE;
   const bhop = p.sinceLand <= M.bhopWindow;
   const sp = Math.sqrt(v.x * v.x + v.z * v.z);
-  if (bhop && sp >= walk * 0.9) {
+  if (bhop && sp >= walk2 * 0.9) {
     p.hopChain++;
-    const cap = walk * M.hopBoostCap;
+    const cap = walk2 * M.hopBoostCap;
     if (sp < cap) {
       const ns = Math.min(cap, sp + M.hopBoost);
       v.x *= ns / sp;
@@ -7338,7 +7995,7 @@ function moveAndCollide(w, dt, jumpedThisTick) {
       v.y = Math.max(-10, Math.min(30, p.groundVy));
       p.groundVy = 0;
       p.sliding = false;
-    } else if (p.groundVy > 1.5 && g < predicted - 0.5 * M.gravity * M.launchFactor * dt * dt && boxOut.id === p.groundBox) {
+    } else if (p.groundVy > 1.5 && boxOut.id !== RAMP_ID && g < predicted - 0.5 * M.gravity * M.launchFactor * dt * dt && boxOut.id === p.groundBox) {
       p.onGround = false;
       p.coyote = M.coyoteTime;
       p.airTime = 0;
@@ -7351,11 +8008,7 @@ function moveAndCollide(w, dt, jumpedThisTick) {
       p.pos.y = g;
       v.y = 0;
       p.groundBox = boxOut.id;
-      if (boxOut.id >= 0) {
-        p.groundNormal.x = 0;
-        p.groundNormal.y = 1;
-        p.groundNormal.z = 0;
-      } else T.normal(nx, nz, p.groundNormal);
+      T.surfaceNormal(boxOut.id, nx, nz, p.groundNormal);
     }
   }
   if (!p.onGround) {
@@ -7392,11 +8045,7 @@ function land(w, boxId) {
   p.jumpsUsed = 0;
   p.coyote = 0;
   p.sinceLand = 0;
-  if (boxId >= 0) {
-    p.groundNormal.x = 0;
-    p.groundNormal.y = 1;
-    p.groundNormal.z = 0;
-  } else w.terrain.normal(p.pos.x, p.pos.z, p.groundNormal);
+  w.terrain.surfaceNormal(boxId, p.pos.x, p.pos.z, p.groundNormal);
   v.y = 0;
   p.landImpact = Math.min(1, fallSpeed / 30);
   if (wasSlam) {
@@ -7414,172 +8063,6 @@ function land(w, boxId) {
   p.airTime = 0;
   const sp = Math.sqrt(v.x * v.x + v.z * v.z);
   if (!wasSlam && w.input.slideHeld && sp > M.slideMinSpeed && !p.sliding) startSlide(w, sp);
-}
-const SPAWN_R_MIN = 25;
-const SPAWN_R_MAX = 45;
-const NORMAL_ENEMY_CAP = 420;
-const SPAWNS_PER_TICK_MAX = 12;
-const TOPUP_PER_TICK = 3;
-class Director {
-  constructor() {
-    /** Next clustered wave (floor time). > 1e8 = spawning disabled (tests). */
-    __publicField(this, "nextWaveT", 4);
-    __publicField(this, "waveIndex", 0);
-    __publicField(this, "trickleAcc", 0);
-    /** Seconds on the current floor (resets on landing). */
-    __publicField(this, "floorT", 0);
-    /** Greed altar: seconds left of double spawns / rewards. */
-    __publicField(this, "greedT", 0);
-    /** Current stage table entry (read by objects/bosses for reward multipliers). */
-    __publicField(this, "stage", pressureStageAt(0, 1));
-  }
-  reset() {
-    this.nextWaveT = 4;
-    this.waveIndex = 0;
-    this.trickleAcc = 0;
-    this.floorT = 0;
-    this.greedT = 0;
-    this.stage = pressureStageAt(0, 1);
-  }
-}
-function rewardMult(w) {
-  const D = w.director;
-  return D.stage.rewardMult * (D.greedT > 0 ? 2 : 1);
-}
-function enemyHpMul(w) {
-  return w.director.stage.enemyHp * FLOOR_SCALING.hp(w.floor);
-}
-function enemyDmgMul(w) {
-  return w.director.stage.enemyDamage * FLOOR_SCALING.damage(w.floor);
-}
-function updateDirector(w, dt) {
-  const D = w.director;
-  const dphase = w.descent ? w.descent.phase : "none";
-  if (dphase === "falling") return;
-  D.floorT += dt;
-  if (D.greedT > 0) {
-    D.greedT -= dt;
-    if (D.greedT <= 0) w.ui.push({ kind: "toast", text: "Жадность Бездны утихла.", tone: "info" });
-  }
-  const st = pressureStageAt(D.floorT, w.floor);
-  D.stage = st;
-  if (st.stage !== w.pressureStage) {
-    const rose = st.stage > w.pressureStage;
-    w.pressureStage = st.stage;
-    w.pressureName = st.name;
-    if (rose) {
-      w.ui.push({ kind: "toast", text: `Давление Бездны ${st.roman}: ${st.name}. ${st.description}`, tone: st.stage >= 6 ? "legendary" : "bad" });
-      w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.25, pitch: 1.6 });
-    }
-  }
-  if (D.nextWaveT > 1e8) return;
-  if (dphase !== "none") return;
-  const B2 = w.bosses;
-  if (B2 && B2.kingDefeated) return;
-  const greed = D.greedT > 0;
-  const bossFight = !!(B2 && B2.kingActive);
-  const minibossFight = !!(B2 && B2.minibossActive);
-  let cap = Math.min(NORMAL_ENEMY_CAP, st.maxAlive * (greed ? 1.5 : 1));
-  if (bossFight) cap *= 0.45;
-  const alive = w.enemies.count;
-  let rate = BASE_SPAWNS_PER_SECOND * st.spawnRate * FLOOR_SCALING.spawnRate(w.floor) * (greed ? 2 : 1);
-  if (bossFight) rate *= 0.35;
-  else if (minibossFight) rate *= 0.3;
-  rate *= Math.min(1, 0.35 + D.floorT / 30);
-  if (alive < cap) {
-    D.trickleAcc += rate * dt;
-    let budget = SPAWNS_PER_TICK_MAX;
-    while (D.trickleAcc >= 1 && budget-- > 0 && w.enemies.count < cap) {
-      D.trickleAcc -= 1;
-      spawnMixed(w, 1, false);
-    }
-    if (D.trickleAcc > 6) D.trickleAcc = 6;
-  } else D.trickleAcc = 0;
-  let minAlive = Math.min(cap, st.minAlive * (bossFight ? 0.25 : minibossFight ? 0.25 : 1) * Math.min(1, D.floorT / 20));
-  if (greed) minAlive *= 1.3;
-  if (w.enemies.count < minAlive) {
-    const need = Math.min(TOPUP_PER_TICK, Math.ceil(minAlive - w.enemies.count));
-    spawnMixed(w, need, false);
-  }
-  if (D.floorT >= D.nextWaveT) {
-    D.waveIndex++;
-    const n = Math.min(40, Math.round((6 + D.waveIndex * 2 + st.stage * 2) * (greed ? 1.5 : 1) * (bossFight ? 0.4 : 1)));
-    const room = Math.max(0, cap - w.enemies.count);
-    spawnMixed(w, Math.min(n, room), true);
-    D.nextWaveT = D.floorT + Math.max(14, 24 - D.waveIndex * 0.5);
-  }
-}
-function pickEnemyType(w) {
-  const types = w.enemies.types;
-  const minutes = (w.director.floorT + (w.floor - 1) * 120) / 60;
-  let total = 0;
-  for (let t = 0; t < types.length; t++) {
-    const d = types[t];
-    if (d.spawnWeight > 0 && d.spawnFrom <= minutes && (d.ai === "chaser" || d.ai === "tank" || d.ai === "ranged" || d.ai === "bomber" || d.ai === "flyer")) total += d.spawnWeight;
-  }
-  if (total <= 0) return 0;
-  let r = w.rng.next() * total;
-  for (let t = 0; t < types.length; t++) {
-    const d = types[t];
-    if (d.spawnWeight > 0 && d.spawnFrom <= minutes && (d.ai === "chaser" || d.ai === "tank" || d.ai === "ranged" || d.ai === "bomber" || d.ai === "flyer")) {
-      r -= d.spawnWeight;
-      if (r <= 0) return t;
-    }
-  }
-  return 0;
-}
-function spawnScaled(w, typeIdx, x, z, eliteRoll = true) {
-  const T = w.terrain, D = w.director;
-  const y = T.rawHeight(x, z);
-  const e = w.enemies.spawn(typeIdx, x, y, z, enemyHpMul(w), enemyDmgMul(w), w.rng.next() * 10);
-  if (e < 0) return -1;
-  w.enemies.speed[e] *= D.stage.enemySpeed;
-  if (eliteRoll && D.stage.eliteChance > 0 && w.rng.next() < D.stage.eliteChance) {
-    const r = w.rng.next();
-    makeElite(w, e, r < 0.4 ? ELITE_FAST : r < 0.7 ? ELITE_TELEPORT : ELITE_VOLATILE);
-  }
-  return e;
-}
-function spawnMixed(w, n, clustered) {
-  return spawnAround(w, n, clustered, -1);
-}
-function spawnGroup(w, n, clustered) {
-  return spawnAround(w, n, clustered, 0);
-}
-function spawnAround(w, n, clustered, forcedType) {
-  const p = w.player, T = w.terrain, rng = w.rng;
-  const camYaw = w.input.yaw;
-  const bx = -yawForwardX(camYaw), bz = -yawForwardZ(camYaw);
-  const backA = Math.atan2(bz, bx);
-  const center = backA + rng.range(-1.2, 1.2);
-  let spawned = 0;
-  for (let i = 0; i < n; i++) {
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const spreadA = clustered ? 0.9 : 1.1;
-      const a = attempt < 5 ? center + rng.range(-spreadA, spreadA) : rng.range(0, Math.PI * 2);
-      const r = rng.range(SPAWN_R_MIN, SPAWN_R_MAX);
-      const x = p.pos.x + Math.cos(a) * r, z = p.pos.z + Math.sin(a) * r;
-      if (!T.isOnIsland(x, z, 3)) continue;
-      if (insideBox(w, x, z)) continue;
-      const type = forcedType >= 0 ? forcedType : pickEnemyType(w);
-      const e = spawnScaled(w, type, x, z, forcedType < 0);
-      if (e >= 0) {
-        spawned++;
-        if (spawned <= 24) w.vfx.push("enemySpawn", x, w.enemies.y[e], z);
-      }
-      break;
-    }
-  }
-  return spawned;
-}
-function insideBox(w, x, z, pad = 0.8) {
-  const T = w.terrain, ids = w.scratchB;
-  const n = T.queryBoxes(x - pad, z - pad, x + pad, z + pad, ids);
-  for (let k = 0; k < n; k++) {
-    const b = T.boxes[ids[k]];
-    if (x > b.minX - pad && x < b.maxX + pad && z > b.minZ - pad && z < b.maxZ + pad) return true;
-  }
-  return false;
 }
 class VfxQueue {
   constructor(capacity) {
@@ -8443,6 +8926,23 @@ const SWEEP_T = 0.95;
 const DUAL_T1 = 0.6, DUAL_T2 = 0.95;
 const RAIN_P2 = 16, RAIN_P3 = 22;
 const RING_DMG = 0.9;
+const RAMP_T = 4;
+const RAMP_CHANCE = 0.5;
+const RAMP_BOTTOM_D = 16, RAMP_TOP_D = 4.7, RAMP_SIDE = 1.5, RAMP_TOP_H = 10.6;
+const HEAD_T = 2.6;
+const AURA_R = 6, AURA_PULSE = 0.5, AURA_DMG = 0.025;
+const ENRAGE = {
+  p2: 0.7,
+  p3: 0.35,
+  stagger: 0.6,
+  cd: 0.8,
+  rain: 1.3,
+  crownCast: 1.4,
+  /** Soft damage cap: fraction of max HP per second (burst allowance 1.5 s); see combat.KING_OVERCAP_MULT. */
+  dpsCap: 0.022
+};
+const C_AURA = "Последний король — королевская аура";
+const HEAL_NOTE = `Король подавляет исцеление: лечение ×${String(KING_HEAL_MULT).replace(".", ",")}`;
 const C_LANDING = "Последний король — приземление";
 const C_SWEEP = "Последний король — взмах меча";
 const C_DUAL = "Последний король — двойной взмах";
@@ -8495,6 +8995,25 @@ class KingState {
     __publicField(this, "crownY", 0);
     __publicField(this, "crownZ", 0);
     __publicField(this, "rainCount", 0);
+    // ---- polish round 3
+    /** Floor 2+ variant. */
+    __publicField(this, "enraged", false);
+    /** Seconds left of the planted-blade ramp (0 = none). */
+    __publicField(this, "rampT", 0);
+    /** This ramp: player stood on it / reached the head. */
+    __publicField(this, "rampStood", false);
+    __publicField(this, "headUsed", false);
+    /** Head-strike window left (s). */
+    __publicField(this, "headT", 0);
+    /** Phase-1 slams so far (the first one always plants the blade). */
+    __publicField(this, "slams", 0);
+    /** Attack queued to follow the current one without a pause (combos). */
+    __publicField(this, "next", "none");
+    __publicField(this, "leapsLeft", 0);
+    __publicField(this, "auraT", 0);
+    /** Floor 2+: damage budget per second (HP/s; 0 = no cap) and what is left of it. */
+    __publicField(this, "dmgCap", 0);
+    __publicField(this, "dmgBudget", 0);
   }
 }
 function spawnKing(w) {
@@ -8523,12 +9042,22 @@ function spawnKing(w) {
   K.crownFallT = -1;
   K.maxHp = w.enemies.maxHp[e];
   K.dmg = def.damage * FLOOR_SCALING.damage(w.floor) * (1 + 0.06 * (w.pressureStage - 1));
+  K.enraged = w.floor >= 2;
+  K.dmgCap = K.enraged ? K.maxHp * ENRAGE.dpsCap : 0;
+  K.dmgBudget = K.dmgCap;
+  K.rampT = 0;
+  K.headT = 0;
+  K.slams = 0;
+  K.next = "none";
+  K.leapsLeft = 0;
+  K.auraT = 0;
+  T.ramp.active = false;
   const p = w.player;
   K.yaw = Math.atan2(-(p.pos.x - ax), -(p.pos.z - az));
   w.enemies.yaw[e] = K.yaw;
   w.boss = { name: def.name, hp01: 1, phase: 1 };
   w.ui.push({ kind: "bossIntro", name: def.name, title: BOSS_TITLES.lastKing });
-  w.ui.push({ kind: "toast", text: "Последний король спускается на арену!", tone: "legendary" });
+  w.ui.push({ kind: "toast", text: K.enraged ? "Последний король спускается на арену — и он в ярости!" : "Последний король спускается на арену!", tone: "legendary" });
 }
 function faceToward(K, tx, tz, x, z, rate, dt) {
   const want = Math.atan2(-(tx - x), -(tz - z));
@@ -8561,7 +9090,10 @@ function updateKing(w, dt) {
   if (w.boss) {
     w.boss.hp01 = hp01;
     w.boss.phase = K.phase;
+    w.boss.note = K.mode === "intro" ? void 0 : HEAL_NOTE;
   }
+  if (K.dmgCap > 0) K.dmgBudget = Math.min(K.dmgCap * 1.5, K.dmgBudget + K.dmgCap * dt);
+  updateRamp(w, dt);
   if (K.mode === "intro") {
     E.hp[i] = E.maxHp[i];
     const fallT = 2.2;
@@ -8575,22 +9107,26 @@ function updateKing(w, dt) {
       w.ui.push({ kind: "sfx", name: "slam", volume: 1.4, intensity: 1 });
       withCause(spawnRing(w, x0, z0, 16, 40, K.dmg * 0.5, 0, 11563263, 5), C_LANDING);
       pushEnemiesAway(w, x0, z0, 14, 22);
+      scatterHorde(w);
     }
     if (K.t >= fallT + 1) {
       K.mode = "fight";
       K.t = 0;
+      w.ui.push({ kind: "toast", text: HEAL_NOTE, tone: "bad" });
     }
     return;
   }
-  if (K.phase === 1 && hp01 < 0.6) {
+  const p2At = K.enraged ? ENRAGE.p2 : 0.6, p3At = K.enraged ? ENRAGE.p3 : 0.25;
+  const stg = K.enraged ? ENRAGE.stagger : 1;
+  if (K.phase === 1 && hp01 < p2At) {
     K.phase = 2;
-    enterStagger(w, 1.8);
+    enterStagger(w, 1.8 * stg);
     w.ui.push({ kind: "toast", text: "Король ломает меч надвое!", tone: "bad" });
     w.ui.push({ kind: "sfx", name: "bossRoar", volume: 1.2, pitch: 0.9 });
     w.vfx.push("shake", x0, 0, z0, 0.5);
-  } else if (K.phase === 2 && hp01 < 0.25) {
+  } else if (K.phase === 2 && hp01 < p3At) {
     K.phase = 3;
-    enterStagger(w, 1.4);
+    enterStagger(w, 1.4 * stg);
     detachCrown(w);
   }
   if (K.mode === "stagger") {
@@ -8602,6 +9138,7 @@ function updateKing(w, dt) {
       K.atkCd = 0.8;
     }
     bodyContact(w, i);
+    royalAura(w, i, dt);
     return;
   }
   let dx = p.pos.x - x0, dz = p.pos.z - z0;
@@ -8610,6 +9147,11 @@ function updateKing(w, dt) {
   dz /= dist;
   let vx = 0, vz = 0;
   const speed = E.speed[i] * (K.phase >= 2 ? 1.3 : 1);
+  if (K.atk === "none" && K.rampT > 0) {
+    K.atk = "planted";
+    K.atkT = 0;
+    K.next = "none";
+  }
   if (K.atk === "none") {
     faceToward(K, p.pos.x, p.pos.z, x0, z0, 2, dt);
     if (dist > 9) {
@@ -8644,6 +9186,81 @@ function updateKing(w, dt) {
   E.yaw[i] = K.yaw;
   E.phase[i] += dt * (1 + Math.sqrt(vx * vx + vz * vz) * 0.5);
   bodyContact(w, i);
+  royalAura(w, i, dt);
+}
+function royalAura(w, i, dt) {
+  const K = w.bosses.king, E = w.enemies, p = w.player;
+  K.auraT -= dt;
+  if (K.auraT > 0) return;
+  K.auraT = AURA_PULSE;
+  if (K.alt > 2 || !p.alive) return;
+  const dx = p.pos.x - E.x[i], dz = p.pos.z - E.z[i];
+  const surf = Math.sqrt(dx * dx + dz * dz) - E.radius[i];
+  if (surf > AURA_R || p.pos.y > E.y[i] + KING_HEIGHT * 0.75) return;
+  const keep = p.iframes;
+  p.iframes = 0;
+  const keepCd = p.hurtCd;
+  p.hurtCd = 0;
+  damagePlayer(w, K.dmg * AURA_DMG, E.x[i], E.z[i], C_AURA);
+  p.iframes = Math.max(p.iframes, keep);
+  p.hurtCd = Math.max(p.hurtCd, keepCd);
+}
+function updateRamp(w, dt) {
+  const K = w.bosses.king, T = w.terrain, p = w.player, P = w.powers;
+  if (K.headT > 0) K.headT = Math.max(0, K.headT - dt);
+  if (K.rampT <= 0) {
+    if (T.ramp.active) T.ramp.active = false;
+    return;
+  }
+  K.rampT -= dt;
+  if (K.rampT <= 0) {
+    K.rampT = 0;
+    T.ramp.active = false;
+    return;
+  }
+  if (!p.onGround || p.groundBox !== RAMP_ID) return;
+  if (!K.rampStood) {
+    K.rampStood = true;
+    if (P) P.rampUses++;
+  }
+  if (!K.headUsed && T.rampProgress(p.pos.x, p.pos.z) >= 0.9) {
+    K.headUsed = true;
+    K.headT = HEAD_T;
+    if (P) P.headStrikes++;
+    w.ui.push({ kind: "toast", text: "Удар в голову! Урон по королю ×3", tone: "legendary" });
+    w.ui.push({ kind: "sfx", name: "bossHit", volume: 1.2, pitch: 0.7 });
+    w.vfx.push("shake", p.pos.x, p.pos.y, p.pos.z, 0.3);
+    w.vfx.push("levelUp", p.pos.x, p.pos.y, p.pos.z, 0, 0, 0, 0, 16765503);
+  }
+}
+function plantBlade(w) {
+  const K = w.bosses.king, E = w.enemies, T = w.terrain, i = K.slot;
+  const fx = -Math.sin(K.yaw), fz = -Math.cos(K.yaw), rx = Math.cos(K.yaw), rz = -Math.sin(K.yaw);
+  const x = E.x[i], z = E.z[i], gy = E.y[i];
+  const bx = x + fx * RAMP_BOTTOM_D + rx * RAMP_SIDE, bz = z + fz * RAMP_BOTTOM_D + rz * RAMP_SIDE;
+  const tx = x + fx * RAMP_TOP_D + rx * RAMP_SIDE, tz = z + fz * RAMP_TOP_D + rz * RAMP_SIDE;
+  if (!T.isOnIsland(bx, bz, 2) || insideBox(w, bx, bz, 1.5)) return false;
+  const R = T.ramp;
+  R.x0 = bx;
+  R.z0 = bz;
+  R.y0 = T.rawHeight(bx, bz) - 0.05;
+  R.x1 = tx;
+  R.z1 = tz;
+  R.y1 = gy + RAMP_TOP_H;
+  R.active = true;
+  K.rampT = RAMP_T;
+  K.rampStood = false;
+  K.headUsed = false;
+  const P = w.powers;
+  if (P) {
+    P.rampsOffered++;
+    if (!P.rampHintShown) {
+      P.rampHintShown = true;
+      w.ui.push({ kind: "toast", text: "Клинок вонзён в землю — взбегите по нему к голове короля!", tone: "legendary" });
+    }
+  }
+  w.vfx.push("slam", bx, R.y0, bz, 3, 6, 0, 0, 16769162);
+  return true;
 }
 let staggerDur = 1.5;
 function enterStagger(w, dur) {
@@ -8654,6 +9271,8 @@ function enterStagger(w, dur) {
   K.atkT = 0;
   staggerDur = dur;
   K.alt = 0;
+  K.next = "none";
+  K.leapsLeft = 0;
 }
 function bodyContact(w, i) {
   const E = w.enemies, p = w.player, K = w.bosses.king;
@@ -8688,7 +9307,30 @@ function chooseAttack(w, dist) {
   K.atk = a;
   K.atkT = 0;
   K.rainCount = 0;
+  K.next = "none";
+  if (K.enraged) {
+    const c = w.rng.next();
+    if (a === "sweep" && c < 0.45) K.next = "slam";
+    else if (a === "dual" && c < 0.35) K.next = "rain";
+    else if (a === "throw" && c < 0.35) K.next = K.phase >= 2 ? "leap" : "slam";
+    if (a === "leap") K.leapsLeft = 1;
+  }
   startAttack(w, a);
+}
+function startNext(w) {
+  const K = w.bosses.king;
+  let a = K.next;
+  if (a === "none" && K.atk === "leap" && K.leapsLeft > 0) {
+    K.leapsLeft--;
+    a = "leap";
+  }
+  if (a === "none") return false;
+  K.next = "none";
+  K.atk = a;
+  K.atkT = 0;
+  K.rainCount = 0;
+  startAttack(w, a);
+  return true;
 }
 function startAttack(w, a) {
   const B2 = w.bosses, K = B2.king, E = w.enemies, i = K.slot, p = w.player, T = w.terrain;
@@ -8727,6 +9369,9 @@ function startAttack(w, a) {
     case "summon":
       w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.8, pitch: 0.6 });
       break;
+    case "rain":
+      if (K.enraged) withCause(spawnRing(w, x, z, 12, 40, K.dmg * RING_DMG * 0.8, 0, 16726826, 4), C_RING);
+      break;
   }
 }
 function runAttack(w, i, dt, dist) {
@@ -8734,8 +9379,9 @@ function runAttack(w, i, dt, dist) {
   const x = E.x[i], z = E.z[i], gy = E.y[i];
   const t = K.atkT, t0 = t - dt;
   const at = (s) => t >= s && t0 < s;
-  const cdMul = K.phase === 1 ? 1 : K.phase === 2 ? 0.75 : 0.68;
+  const cdMul = (K.phase === 1 ? 1 : K.phase === 2 ? 0.75 : 0.68) * (K.enraged ? ENRAGE.cd : 1);
   const done = (cd) => {
+    if (startNext(w)) return;
     K.atk = "none";
     K.atkT = 0;
     K.atkCd = cd * cdMul;
@@ -8762,18 +9408,33 @@ function runAttack(w, i, dt, dist) {
         w.vfx.push("shake", sx, gy, sz, 0.5);
         w.ui.push({ kind: "sfx", name: "slam", volume: 1.3, intensity: 1 });
         withCause(spawnRing(w, sx, sz, 13, 46, K.dmg * RING_DMG, 0, 16726826, 3), C_RING);
+        if (K.phase === 1) {
+          K.slams++;
+          if (K.slams === 1 || w.rng.next() < RAMP_CHANCE) plantBlade(w);
+        }
       }
-      if (K.phase >= 2 && at(1.35)) {
+      const waves = (K.phase >= 3 ? 3 : K.phase >= 2 ? 2 : 1) + (K.enraged && K.phase >= 2 ? 1 : 0);
+      for (let k = 1; k < waves; k++) {
+        if (!at(0.85 + k * 0.5)) continue;
         const sx = x - Math.sin(K.yaw) * 6, sz = z - Math.cos(K.yaw) * 6;
-        withCause(spawnRing(w, sx, sz, 13, 46, K.dmg * RING_DMG, 1, 16756778, 3), C_RING);
+        withCause(spawnRing(w, sx, sz, 13 + (k === 2 ? 1 : 0), 46, K.dmg * RING_DMG, k % 2, k % 2 ? 16756778 : 16726826, 3), C_RING);
       }
-      if (K.phase >= 3 && at(1.85)) {
-        const sx = x - Math.sin(K.yaw) * 6, sz = z - Math.cos(K.yaw) * 6;
-        withCause(spawnRing(w, sx, sz, 14, 46, K.dmg * RING_DMG, 0, 16726826, 3), C_RING);
+      if (t > 0.85 + (waves - 1) * 0.5 + (waves === 1 ? 1.15 : 0.6)) {
+        if (K.rampT > 0) {
+          K.atk = "planted";
+          K.atkT = 0;
+          K.next = "none";
+        } else done(2.6);
       }
-      if (t > (K.phase >= 3 ? 2.4 : 2)) done(2.6);
       break;
     }
+    case "planted":
+      if (K.rampT <= 0) {
+        w.vfx.push("shake", x, gy, z, 0.25);
+        w.ui.push({ kind: "sfx", name: "swing", volume: 1.2, pitch: 0.45 });
+        done(1.4);
+      }
+      break;
     case "throw":
       if (t < 0.7) faceToward(K, p.pos.x, p.pos.z, x, z, 3, dt);
       if (at(0.7)) {
@@ -8796,7 +9457,7 @@ function runAttack(w, i, dt, dist) {
       break;
     case "summon":
       if (at(1)) {
-        const n = K.phase === 1 ? 2 : 3;
+        const n = (K.phase === 1 ? 2 : 3) + (K.enraged ? 1 : 0);
         for (let k = 0; k < n; k++) {
           const a = k / n * Math.PI * 2 + w.rng.next() * 0.5;
           const sx = x + Math.cos(a) * 8, sz = z + Math.sin(a) * 8;
@@ -8831,7 +9492,7 @@ function runAttack(w, i, dt, dist) {
       break;
     }
     case "rain": {
-      const total = K.phase >= 3 ? RAIN_P3 : RAIN_P2;
+      const total = Math.round((K.phase >= 3 ? RAIN_P3 : RAIN_P2) * (K.enraged ? ENRAGE.rain : 1));
       while (K.rainCount < total && t >= 0.25 + K.rainCount * 0.06) {
         const a = w.rng.range(0, Math.PI * 2), r = K.rainCount === 0 ? 0 : w.rng.range(1.5, 13);
         const cx = p.pos.x + Math.cos(a) * r, cz = p.pos.z + Math.sin(a) * r;
@@ -8839,12 +9500,27 @@ function runAttack(w, i, dt, dist) {
         K.rainCount++;
       }
       if (at(0.2)) w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.5, pitch: 1.4 });
-      if (t > 2.4) done(2.4);
+      if (t > 0.25 + total * 0.06 + 0.9) done(2.4);
       break;
     }
     default:
       done(1);
   }
+}
+const SCATTER_FRAC = 0.5;
+function scatterHorde(w) {
+  const E = w.enemies;
+  let n = 0;
+  for (let k = E.count - 1; k >= 0; k--) {
+    const j = E.active[k];
+    if (E.ai[j] === AI_SPECIAL || E.elite[j]) continue;
+    if ((k * 2654435761 >>> 0) / 4294967296 >= SCATTER_FRAC) continue;
+    if (n < 60) w.vfx.push("death", E.x[j], E.y[j] + 0.6, E.z[j], 1, 0, 0, 0, 6969998);
+    E.remove(j);
+    n++;
+  }
+  E.lastRemovedSlot = -1;
+  if (n > 0) w.ui.push({ kind: "toast", text: "Орда расступается перед королём…", tone: "info" });
 }
 function pushEnemiesAway(w, x, z, r, strength) {
   const E = w.enemies;
@@ -8927,7 +9603,7 @@ function updateCrown(w, dt) {
       }
     }
     w.ui.push({ kind: "sfx", name: "lightning", volume: 0.5, pitch: 1.6 });
-    K.crownCast = 2;
+    K.crownCast = K.enraged ? ENRAGE.crownCast : 2;
   }
 }
 function onCrownKilled(w, x, y, z) {
@@ -8949,6 +9625,10 @@ function onKingKilled(w, x, y, z) {
   K.t = 0;
   K.atk = "none";
   K.alt = 0;
+  K.rampT = 0;
+  K.headT = 0;
+  K.next = "none";
+  w.terrain.ramp.active = false;
   K.deathX = x;
   K.deathY = y;
   K.deathZ = z;
@@ -8999,6 +9679,7 @@ function updateDying(w, dt) {
     K.mode = "gone";
     K.t = 0;
     w.boss = null;
+    offerBossPower(w);
   }
 }
 function clearFloorEnemies(w) {
@@ -9540,6 +10221,8 @@ class World {
     __publicField(this, "bosses");
     /** Pit / free fall / landing (C2, core/descent.ts). Read `descent.phase` ('none'|'pit'|'falling'|'landing'). */
     __publicField(this, "descent");
+    /** «Сила короля» powers + king-fight run counters (polish round 3, core/boss/powers.ts). */
+    __publicField(this, "powers");
     /** Wall-clock ms spent in the last tick (debug HUD). */
     __publicField(this, "lastTickMs", 0);
     // shared scratch buffers for spatial queries (never hold across calls that may reuse them)
@@ -9595,6 +10278,7 @@ class World {
     resetObjects(this);
     resetBosses(this);
     resetDescent(this);
+    resetPowers(this);
     resetBuildSystems(this);
   }
   start() {
@@ -9640,6 +10324,7 @@ class World {
       tickBuildSystems(this, dt);
       updateObjects(this, dt);
       updateBosses(this, dt);
+      updatePowers(this, dt);
       updateDescent(this, dt);
       if (this.pendingLevelUpBlast) {
         this.pendingLevelUpBlast = false;
@@ -9647,7 +10332,7 @@ class World {
         areaDamage(this, p2.pos.x, p2.pos.y, p2.pos.z, 7 * p2.stats.area, 6, ["physical", "area"], "proc", 16);
       }
       const p = this.player;
-      if (p.alive && p.hp < p.stats.maxHp) p.hp = Math.min(p.stats.maxHp, p.hp + p.stats.regen * dt);
+      if (p.alive && p.hp < p.stats.maxHp) p.hp = Math.min(p.stats.maxHp, p.hp + p.stats.regen * healMult(this) * dt);
     } else if (this.state === "dead") {
       this.tickCount++;
       updatePlayer(this, dt);
@@ -11843,11 +12528,11 @@ class Quaternion {
     const theta1 = 2 * Math.PI * Math.random();
     const theta2 = 2 * Math.PI * Math.random();
     const x0 = Math.random();
-    const r1 = Math.sqrt(1 - x0);
+    const r12 = Math.sqrt(1 - x0);
     const r2 = Math.sqrt(x0);
     return this.set(
-      r1 * Math.sin(theta1),
-      r1 * Math.cos(theta1),
+      r12 * Math.sin(theta1),
+      r12 * Math.cos(theta1),
       r2 * Math.sin(theta2),
       r2 * Math.cos(theta2)
     );
@@ -32246,14 +32931,14 @@ class VfxView {
     f.mesh.scale.setScalar(r * 0.3);
     f.mesh.visible = true;
   }
-  ring(x, y, z, r0, r1, life, color, alpha = 1) {
+  ring(x, y, z, r0, r12, life, color, alpha = 1) {
     let r = this.rings.find((q) => !q.alive);
     if (!r) r = this.rings.reduce((a, b) => a.t / a.life > b.t / b.life ? a : b);
     r.alive = true;
     r.t = 0;
     r.life = life;
     r.r0 = r0;
-    r.r1 = r1;
+    r.r1 = r12;
     r.a0 = alpha;
     r.mat.color.setHex(color);
     r.mesh.position.set(x, y + 0.15, z);
@@ -32586,9 +33271,9 @@ class CameraRig {
     const cp = Math.cos(pitch);
     this.back.set(Math.sin(yaw) * cp, -Math.sin(pitch), Math.cos(yaw) * cp);
     this.right.set(Math.cos(yaw), 0, -Math.sin(yaw));
-    let speedK = clamp01$1((p.speedH - CAMERA.fovSpeedFrom) / (CAMERA.fovSpeedTo - CAMERA.fovSpeedFrom));
+    let speedK = clamp01$2((p.speedH - CAMERA.fovSpeedFrom) / (CAMERA.fovSpeedTo - CAMERA.fovSpeedFrom));
     const D = w.descent;
-    if (D && D.phase === "falling" && Number.isFinite(D.fallSpeed)) speedK = Math.max(speedK, clamp01$1(D.fallSpeed / 55));
+    if (D && D.phase === "falling" && Number.isFinite(D.fallSpeed)) speedK = Math.max(speedK, clamp01$2(D.fallSpeed / 55));
     this.speed01 = speedK;
     const size = Number.isFinite(p.sizeScale) ? Math.max(1, Math.min(3, p.sizeScale)) : 1;
     const want = (CAMERA.distance + CAMERA.distanceSpeedBonus * speedK) * (1 + (size - 1) * 0.45);
@@ -32641,7 +33326,7 @@ class CameraRig {
     this.camera.updateProjectionMatrix();
   }
 }
-function clamp01$1(v) {
+function clamp01$2(v) {
   return v < 0 ? 0 : v > 1 ? 1 : v;
 }
 function smooth(t) {
@@ -32997,7 +33682,7 @@ function buildBellRinger() {
   return { root, body, armL, armR, bell, mat };
 }
 const easeOut = (u) => 1 - (1 - u) * (1 - u);
-const clamp01 = (u) => u < 0 ? 0 : u > 1 ? 1 : u;
+const clamp01$1 = (u) => u < 0 ? 0 : u > 1 ? 1 : u;
 const lerp = (a, b, t) => a + (b - a) * t;
 class BossView {
   constructor() {
@@ -33007,6 +33692,15 @@ class BossView {
     __publicField(this, "bell");
     __publicField(this, "tmp", new Vector3());
     __publicField(this, "time", 0);
+    /** The planted blade (walkable ramp): a big greatsword laid along terrain.ramp, glowing. */
+    __publicField(this, "ramp");
+    __publicField(this, "rampMat");
+    __publicField(this, "rampGlow");
+    __publicField(this, "rampGlowMat");
+    __publicField(this, "bx", new Vector3());
+    __publicField(this, "by", new Vector3());
+    __publicField(this, "bz", new Vector3());
+    __publicField(this, "basis", new Matrix4());
     this.group.name = "bosses";
     this.king = buildKing();
     this.crown = buildCrown();
@@ -33015,12 +33709,56 @@ class BossView {
     this.crown.root.visible = false;
     this.bell.root.visible = false;
     this.group.add(this.king.root, this.crown.root, this.bell.root);
+    this.rampMat = new MeshLambertMaterial({ vertexColors: true, emissive: new Color(0) });
+    this.ramp = new Mesh(greatswordGeometry(8), this.rampMat);
+    this.ramp.castShadow = true;
+    this.ramp.matrixAutoUpdate = false;
+    this.ramp.visible = false;
+    this.rampGlowMat = new MeshBasicMaterial({ color: 16766826, transparent: true, opacity: 0.35, blending: AdditiveBlending, depthWrite: false });
+    const gl = new BoxGeometry(1, 1, 1);
+    gl.translate(0, 0.5, 0);
+    this.rampGlow = new Mesh(gl, this.rampGlowMat);
+    this.rampGlow.matrixAutoUpdate = false;
+    this.rampGlow.visible = false;
+    this.group.add(this.ramp, this.rampGlow);
+  }
+  updateRamp(w) {
+    const R = w.terrain.ramp, K = w.bosses ? w.bosses.king : null;
+    const on = !!K && R.active && K.rampT > 0 && !w.terrain.voidAll;
+    this.ramp.visible = on;
+    this.rampGlow.visible = on;
+    if (!on || !K) return;
+    const top = this.tmp.set(R.x1, R.y1, R.z1);
+    this.by.set(R.x0 - R.x1, R.y0 - R.y1, R.z0 - R.z1);
+    const len = this.by.length() || 1;
+    this.by.multiplyScalar(1 / len);
+    this.bx.set(-this.by.z, 0, this.by.x).normalize();
+    this.bz.crossVectors(this.bx, this.by).normalize();
+    if (this.bz.y < 0) this.bz.multiplyScalar(-1);
+    const thick = 0.18 * 2.2;
+    this.basis.makeBasis(this.bx, this.by, this.bz);
+    this.basis.scale(this.tmp.set(R.halfW * 2 / 0.95, (len + 1.5) / 10, 2.2));
+    this.basis.setPosition(R.x1 - this.by.x * 0.2 - this.bz.x * thick * 0.5, R.y1 - this.by.y * 0.2 - this.bz.y * thick * 0.5 - 0.1, R.z1 - this.by.z * 0.2 - this.bz.z * thick * 0.5);
+    this.ramp.matrix.copy(this.basis);
+    this.ramp.matrixWorldNeedsUpdate = true;
+    this.basis.makeBasis(this.bx, this.by, this.bz);
+    this.basis.scale(this.tmp.set(R.halfW * 2 * 0.7, len, 0.06));
+    this.basis.setPosition(top.set(R.x1 + this.bz.x * 0.02, R.y1 + this.bz.y * 0.02, R.z1 + this.bz.z * 0.02));
+    this.rampGlow.matrix.copy(this.basis);
+    this.rampGlow.matrixWorldNeedsUpdate = true;
+    const left = K.rampT;
+    const intro = clamp01$1((RAMP_T - left) / 0.3);
+    const flicker = left < 0.8 ? Math.sin(this.time * 40) > 0 ? 1 : 0.25 : 1;
+    const pulse = 0.65 + 0.35 * Math.sin(this.time * 6);
+    this.rampGlowMat.opacity = 0.42 * pulse * flicker * intro;
+    this.rampMat.emissive.setRGB(0.55 * pulse * flicker, 0.42 * pulse * flicker, 0.1 * flicker);
   }
   update(w, dt) {
     this.time += dt;
     const hidden = w.terrain.voidAll || !w.bosses;
     this.updateBell(w, hidden);
     this.updateKing(w, hidden, dt);
+    this.updateRamp(w);
   }
   // ---------------------------------------------------------------- miniboss
   updateBell(w, hidden) {
@@ -33042,13 +33780,13 @@ class BossView {
       y = M.deadY;
       z = M.deadZ;
     }
-    const emerge = alive ? clamp01(E.spawnT[i] / 1.2) : 1;
+    const emerge = alive ? clamp01$1(E.spawnT[i] / 1.2) : 1;
     R.root.position.set(x, y - (1 - easeOut(emerge)) * 4.5, z);
     R.root.rotation.set(0, M.yaw, 0);
     const ph = alive ? E.phase[i] : 0;
-    const walk = alive ? Math.min(1, Math.sqrt(E.vx[i] * E.vx[i] + E.vz[i] * E.vz[i]) / 3) : 0;
-    R.body.rotation.set(0.35 + Math.sin(ph * 2) * 0.05 * walk, 0, Math.sin(ph) * 0.08 * walk);
-    let aR = 0.2 + Math.sin(ph) * 0.3 * walk, aRZ = -0.15, aL = 1.3, bellSwing = Math.sin(this.time * 1.7) * 0.15;
+    const walk2 = alive ? Math.min(1, Math.sqrt(E.vx[i] * E.vx[i] + E.vz[i] * E.vz[i]) / 3) : 0;
+    R.body.rotation.set(0.35 + Math.sin(ph * 2) * 0.05 * walk2, 0, Math.sin(ph) * 0.08 * walk2);
+    let aR = 0.2 + Math.sin(ph) * 0.3 * walk2, aRZ = -0.15, aL = 1.3, bellSwing = Math.sin(this.time * 1.7) * 0.15;
     if (alive && M.atk === MB_RING) {
       const t = M.atkT;
       if (t < 0.9) aR = lerp(0.2, 2.6, easeOut(t / 0.9));
@@ -33061,7 +33799,7 @@ class BossView {
       bellSwing = t > 0.9 ? Math.sin(t * 20) * 0.25 : 0;
     } else if (alive && M.atk === MB_SLAM) {
       const t = M.atkT;
-      aL = t < 1 ? lerp(1.3, 2.9, easeOut(t / 1)) : lerp(2.9, 0.9, clamp01((t - 1) / 0.12));
+      aL = t < 1 ? lerp(1.3, 2.9, easeOut(t / 1)) : lerp(2.9, 0.9, clamp01$1((t - 1) / 0.12));
       aR = aL * 0.9;
       bellSwing = 0;
     } else if (alive && M.atk === MB_SUMMON) {
@@ -33073,7 +33811,7 @@ class BossView {
     R.armL.rotation.set(aL, 0, 0.2);
     R.bell.rotation.set(-aL - R.body.rotation.x + bellSwing, 0, 0);
     if (!alive) {
-      const d = clamp01(M.deadT / 2.2);
+      const d = clamp01$1(M.deadT / 2.2);
       R.body.rotation.x = 0.35 + d * 1;
       R.root.position.y = y - d * 2.5;
       R.bell.rotation.x = -aL + d * 1.2;
@@ -33099,14 +33837,14 @@ class BossView {
     R.root.rotation.set(0, K.yaw, 0);
     const ph = alive ? E.phase[i] : 0;
     const speed = alive ? Math.sqrt(E.vx[i] * E.vx[i] + E.vz[i] * E.vz[i]) : 0;
-    const walk = Math.min(1, speed / 4);
-    let legL = Math.sin(ph * 1.6) * 0.35 * walk, legR = -legL;
-    let bodyX = 0.05 + Math.abs(Math.sin(ph * 1.6)) * 0.03 * walk, bodyY = 0, bodyZ = 0;
+    const walk2 = Math.min(1, speed / 4);
+    let legL = Math.sin(ph * 1.6) * 0.35 * walk2, legR = -legL;
+    let bodyX = 0.05 + Math.abs(Math.sin(ph * 1.6)) * 0.03 * walk2, bodyY = 0, bodyZ = 0;
     let armRX = 0.75 + Math.sin(this.time * 0.8) * 0.05, armRZ = -0.1, armLX = 0.2, armLZ = 0.15;
     let swordRX = Math.PI, swordLX = Math.PI;
     let rootDrop = 0;
     const phase2 = K.phase >= 2;
-    R.fullBlade.visible = !phase2 && !K.swordOut;
+    R.fullBlade.visible = !phase2 && !K.swordOut && K.rampT <= 0;
     R.halfBladeR.visible = phase2;
     R.halfBladeL.visible = phase2;
     if (phase2) {
@@ -33114,11 +33852,11 @@ class BossView {
     }
     const t = K.atkT;
     if (K.mode === "intro") {
-      const land2 = K.t > 2.2 ? clamp01(1 - (K.t - 2.2) / 0.8) : 0;
+      const land2 = K.t > 2.2 ? clamp01$1(1 - (K.t - 2.2) / 0.8) : 0;
       legL = legR = -0.25 * land2;
       rootDrop = land2 * 1.4;
       bodyX = 0.3 * land2;
-      armRX = K.t < 2.2 ? 2.6 : lerp(2.6, 0.5, clamp01((K.t - 2.2) / 0.5));
+      armRX = K.t < 2.2 ? 2.6 : lerp(2.6, 0.5, clamp01$1((K.t - 2.2) / 0.5));
       armLX = armRX * 0.8;
     } else if (K.mode === "stagger") {
       bodyX = -0.3;
@@ -33135,7 +33873,7 @@ class BossView {
     } else if (K.mode === "fight") {
       switch (K.atk) {
         case "sweep": {
-          const wind = clamp01(t / SWEEP_T), strike = clamp01((t - SWEEP_T) / 0.2);
+          const wind = clamp01$1(t / SWEEP_T), strike = clamp01$1((t - SWEEP_T) / 0.2);
           bodyY = t < SWEEP_T ? lerp(0, 0.9, easeOut(wind)) : lerp(0.9, -1, strike);
           armRX = 1;
           armRZ = -0.25;
@@ -33143,7 +33881,7 @@ class BossView {
           break;
         }
         case "dual": {
-          const s1 = clamp01((t - DUAL_T1) / 0.18), s2 = clamp01((t - DUAL_T2) / 0.18);
+          const s1 = clamp01$1((t - DUAL_T1) / 0.18), s2 = clamp01$1((t - DUAL_T2) / 0.18);
           bodyY = t < DUAL_T1 ? lerp(0, 0.7, t / DUAL_T1) : t < DUAL_T2 ? lerp(0.7, -0.7, s1) : lerp(-0.7, 0.6, s2);
           armRX = 1.1;
           armLX = 1.1;
@@ -33153,15 +33891,15 @@ class BossView {
           break;
         }
         case "slam": {
-          const up = clamp01(t / 0.85), down = clamp01((t - 0.85) / 0.12);
+          const up = clamp01$1(t / 0.85), down = clamp01$1((t - 0.85) / 0.12);
           armRX = t < 0.85 ? lerp(0.45, 2.9, easeOut(up)) : lerp(2.9, 0.6, down);
           armLX = phase2 ? armRX : armRX * 0.95;
           bodyX = t < 0.85 ? -0.15 * up : 0.35 * down;
           break;
         }
         case "throw": {
-          const wind = clamp01(t / 0.7);
-          armRX = t < 0.7 ? lerp(0.45, -0.9, easeOut(wind)) : lerp(-0.9, 1.7, clamp01((t - 0.7) / 0.15));
+          const wind = clamp01$1(t / 0.7);
+          armRX = t < 0.7 ? lerp(0.45, -0.9, easeOut(wind)) : lerp(-0.9, 1.7, clamp01$1((t - 0.7) / 0.15));
           bodyY = t < 0.7 ? 0.5 * wind : -0.4;
           break;
         }
@@ -33173,7 +33911,7 @@ class BossView {
           bodyX = -0.15;
           break;
         case "leap": {
-          const u = clamp01(t / 1.15);
+          const u = clamp01$1(t / 1.15);
           legL = legR = u < 0.15 ? -0.6 : u < 0.9 ? 0.5 : -0.5;
           armRX = u < 0.9 ? 2.6 : 0.6;
           armLX = u < 0.9 ? 2.4 : 0.6;
@@ -33187,9 +33925,18 @@ class BossView {
           armLX = phase2 ? 2.5 : 0.3;
           bodyX = -0.2;
           break;
+        case "planted":
+          armRX = 0.95;
+          armRZ = -0.05;
+          armLX = 0.7;
+          bodyX = 0.32;
+          legL = -0.2;
+          legR = 0.25;
+          rootDrop = 0.5;
+          break;
       }
     } else if (K.mode === "dying" || K.mode === "gone") {
-      const kneel = easeOut(clamp01(K.t / 1.2));
+      const kneel = easeOut(clamp01$1(K.t / 1.2));
       legL = -1.3 * kneel;
       legR = 0.4 * kneel;
       rootDrop = 2.6 * kneel;
@@ -33212,7 +33959,8 @@ class BossView {
     R.swordR.rotation.set(swordRX, 0, 0);
     R.swordL.rotation.set(swordLX, 0, 0);
     const fl = alive ? Math.max(0, E.flash[i]) / 0.12 : 0;
-    R.mat.emissive.setRGB(fl * 0.45, fl * 0.4, fl * 0.5);
+    const head = K.headT > 0 ? 0.25 + 0.2 * Math.sin(this.time * 18) : 0;
+    R.mat.emissive.setRGB(fl * 0.45 + head, fl * 0.4 + head * 0.8, fl * 0.5);
     const glowPulse = 0.6 + 0.4 * Math.sin(this.time * 3);
     R.glowMat.color.setRGB(0.55 * glowPulse + (K.phase >= 3 ? 0.4 : 0), 0.3 * glowPulse, 1 * glowPulse);
     if (K.mode === "dying" || K.mode === "gone") R.glowMat.color.setRGB(0.15, 0.05, 0.2);
@@ -33904,6 +34652,119 @@ class DescentView {
     }
   }
 }
+const clamp01 = (u) => u < 0 ? 0 : u > 1 ? 1 : u;
+class PowersView {
+  constructor() {
+    __publicField(this, "group", new Group());
+    __publicField(this, "crown");
+    __publicField(this, "ward");
+    __publicField(this, "wardMat");
+    __publicField(this, "allies", []);
+    __publicField(this, "allyMat");
+    __publicField(this, "swords", []);
+    __publicField(this, "swordMat");
+    __publicField(this, "marks", []);
+    __publicField(this, "markMat", []);
+    __publicField(this, "time", 0);
+    this.group.name = "king-powers";
+    this.crown = buildCrown();
+    this.crown.root.scale.setScalar(0.32);
+    this.crown.root.visible = false;
+    this.wardMat = new MeshBasicMaterial({ color: 8382719, transparent: true, opacity: 0.18, blending: AdditiveBlending, depthWrite: false, side: DoubleSide });
+    this.ward = new Mesh(new IcosahedronGeometry(1.35, 1), this.wardMat);
+    this.ward.visible = false;
+    this.group.add(this.crown.root, this.ward);
+    this.allyMat = new MeshLambertMaterial({ vertexColors: true, color: 16769696, emissive: new Color(3811848) });
+    const ag = hollowArmorGeometry();
+    for (let i = 0; i < MAX_ALLIES; i++) {
+      const m = new Mesh(ag, this.allyMat);
+      m.castShadow = true;
+      m.visible = false;
+      this.allies.push(m);
+      this.group.add(m);
+    }
+    this.swordMat = new MeshLambertMaterial({ vertexColors: true, emissive: new Color(2111568) });
+    const sg = greatswordGeometry(8);
+    const mg = new RingGeometry(0.86, 1, 40);
+    mg.rotateX(-Math.PI / 2);
+    for (let i = 0; i < MAX_SKY_SWORDS; i++) {
+      const m = new Mesh(sg, this.swordMat);
+      m.visible = false;
+      m.castShadow = true;
+      m.rotation.x = Math.PI;
+      this.swords.push(m);
+      this.group.add(m);
+      const mm = new MeshBasicMaterial({ color: 10475775, transparent: true, opacity: 0.6, depthWrite: false });
+      const mk = new Mesh(mg, mm);
+      mk.visible = false;
+      this.markMat.push(mm);
+      this.marks.push(mk);
+      this.group.add(mk);
+    }
+  }
+  update(w, pos, dt) {
+    this.time += dt;
+    const P = w.powers;
+    const hidden = !P || w.terrain.voidAll && w.descent.phase !== "falling";
+    const px2 = pos ? pos.x : w.player.pos.x, py2 = pos ? pos.y : w.player.pos.y, pz2 = pos ? pos.z : w.player.pos.z;
+    const size = w.player.sizeScale > 0 ? w.player.sizeScale : 1;
+    const crownOn = !!P && P.has("kingsDominion") && w.player.alive;
+    this.crown.root.visible = crownOn;
+    if (crownOn) {
+      this.crown.root.position.set(px2, py2 + 2.55 * size + Math.sin(this.time * 2) * 0.08, pz2);
+      this.crown.root.rotation.set(0.12, this.time * 0.8, 0.1);
+      this.crown.gemMat.color.setRGB(1, 0.8, 0.35);
+    }
+    const wardOn = !!P && P.has("unbreakable") && P.wardReady && w.player.alive;
+    this.ward.visible = wardOn;
+    if (wardOn) {
+      const s = size * (1 + 0.04 * Math.sin(this.time * 5));
+      this.ward.position.set(px2, py2 + 1 * size, pz2);
+      this.ward.scale.set(s, s * 1.15, s);
+      this.ward.rotation.y = this.time * 0.6;
+      this.wardMat.opacity = 0.14 + 0.06 * Math.sin(this.time * 3);
+    }
+    for (let i = 0; i < this.allies.length; i++) {
+      const m = this.allies[i];
+      const a = P && !hidden ? P.allies[i] : null;
+      if (!a || !a.active) {
+        m.visible = false;
+        continue;
+      }
+      m.visible = true;
+      const rise = clamp01(a.age / 0.6);
+      const fade = clamp01(a.life / 0.6);
+      const bob = a.moving ? Math.abs(Math.sin(a.phase)) * 0.12 : 0;
+      m.position.set(a.x, a.y - (1 - rise) * 2.4 + bob, a.z);
+      const swing = a.swingT < 0.25 ? Math.sin(a.swingT / 0.25 * Math.PI) * 0.35 : 0;
+      m.rotation.set(swing, a.yaw, 0);
+      m.scale.setScalar(1.05 * (0.6 + 0.4 * fade));
+    }
+    this.allyMat.emissive.setRGB(0.25 + 0.1 * Math.sin(this.time * 4), 0.18, 0.04);
+    const fallT = BOSS_POWER_TUNING.bladeLegacy.fallTime, R = BOSS_POWER_TUNING.bladeLegacy.radius;
+    for (let i = 0; i < this.swords.length; i++) {
+      const m = this.swords[i], mk = this.marks[i];
+      const s = P && !hidden ? P.swords[i] : null;
+      if (!s || !s.active) {
+        m.visible = false;
+        mk.visible = false;
+        continue;
+      }
+      m.visible = true;
+      const u = clamp01(s.t / fallT);
+      const after = Math.max(0, s.t - fallT);
+      const tipY = s.y - 3 + (1 - u * u) * 34 - after * after * 2;
+      m.position.set(s.x, tipY + 1.4 * 10.4, s.z);
+      m.scale.set(1.6, 1.4, 1.6);
+      m.rotation.set(Math.PI, s.x * 0.7, 0);
+      mk.visible = !s.struck || after < 0.3;
+      mk.position.set(s.x, s.y + 0.08, s.z);
+      mk.scale.setScalar(R * (s.struck ? 1 + after * 1.5 : 0.4 + 0.6 * u));
+      this.markMat[i].opacity = s.struck ? Math.max(0, 0.6 - after * 2) : 0.35 + 0.35 * u;
+    }
+    this.swordMat.emissive.setRGB(0.12, 0.22 + 0.1 * Math.sin(this.time * 7), 0.36);
+  }
+}
 class WorldContentView {
   constructor(world, staticMat) {
     __publicField(this, "group", new Group());
@@ -33911,18 +34772,20 @@ class WorldContentView {
     __publicField(this, "hazards", new BossHazardView());
     __publicField(this, "objects", new ObjectView());
     __publicField(this, "descent", new DescentView());
+    __publicField(this, "powers", new PowersView());
     __publicField(this, "errorLogged", false);
     this.group.name = "world-content";
-    this.group.add(this.bosses.group, this.hazards.group, this.objects.group, this.descent.group);
+    this.group.add(this.bosses.group, this.hazards.group, this.objects.group, this.descent.group, this.powers.group);
   }
   /** Called every frame after the core views. */
-  update(world, dt, camera) {
+  update(world, dt, camera, playerPos) {
     const d = Number.isFinite(dt) ? Math.max(0, Math.min(0.1, dt)) : 0;
     try {
       this.bosses.update(world, d);
       this.hazards.update(world, d);
       this.objects.update(world, d);
       this.descent.update(world, d, camera);
+      this.powers.update(world, playerPos ?? null, d);
     } catch (err) {
       if (!this.errorLogged) {
         this.errorLogged = true;
@@ -34333,7 +35196,7 @@ class GameRenderer {
     }
     this.vfx.update(dt, this.rig.camera);
     this.terrainView.update(dt);
-    this.content.update(w, dt, this.rig.camera);
+    this.content.update(w, dt, this.rig.camera, this.interp);
     this.rig.update(w, this.interp, dt, this.titleMode);
     const cam = this.rig.camera;
     this.sky.update(dt, cam.position);
@@ -34684,6 +35547,16 @@ const UI_CSS = (
   background: linear-gradient(180deg, #ff5a5a, #a0101a); transition: width .2s; }
 .ds-bossbar .ds-bbar > .ds-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.6); }
 .ds-bossbar .ds-phase { font-size: 12px; color: var(--ds-dim); margin-top: 3px; font-weight: 700; letter-spacing: .1em; }
+.ds-bossbar .ds-bnote { font-size: 12px; color: #ff9aa8; margin-top: 2px; font-weight: 700; letter-spacing: .04em; text-shadow: 0 1px 0 #000; }
+.ds-powers { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.ds-power { display: flex; gap: 8px; align-items: center; padding: 4px 10px 4px 6px; background: rgba(10,8,16,.72);
+  border: 1px solid color-mix(in srgb, var(--pc) 55%, transparent); border-radius: 6px; opacity: .78; }
+.ds-power.ds-ready { opacity: 1; box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 45%, transparent); }
+.ds-power > i { font-style: normal; font-size: 20px; color: var(--pc); width: 24px; text-align: center; }
+.ds-power b { display: block; font-size: 12px; color: #fff; letter-spacing: .04em; }
+.ds-power span { display: block; font-size: 11px; color: var(--ds-dim); }
+.ds-powermenu .ds-h1 { color: #ffd76a; }
+.ds-card.ds-kingpower .ds-big { font-size: 46px; color: var(--rc); text-align: center; margin: 8px 0; }
 .ds-minibar { width: min(380px, 50vw); }
 .ds-minibar .ds-bname { font-size: 15px; color: #ffe2b0; }
 .ds-minibar .ds-bbar { height: 10px; border-color: rgba(255,190,80,.4); }
@@ -34994,10 +35867,12 @@ function createUI(root, hooks = {}) {
   const bossFill = el("i", void 0, bossBar);
   for (const m of [0.6, 0.25]) el("div", "ds-mark", bossBar).style.left = `${m * 100}%`;
   const bossPhase = el("div", "ds-phase", boss);
+  const bossNote = el("div", "ds-bnote ds-hidden", boss);
   const tr = el("div", "ds-tr", hudLayer);
   const fpsText = el("div", void 0, tr, "");
   const aim2 = el("div", "ds-aim", tr, "T · Автоприцел");
   const itemsBox = el("div", "ds-items", hudLayer);
+  const powersBox = el("div", "ds-powers", tl);
   const bl = el("div", "ds-bl", hudLayer);
   const mad = el("div", "ds-mad", bl);
   const madLabel = el("div", "ds-madlabel", mad);
@@ -35098,7 +35973,26 @@ function createUI(root, hooks = {}) {
       diff("bPh", bs.phase, () => {
         bossPhase.textContent = `ФАЗА ${ROMAN[bs.phase] ?? bs.phase}`;
       });
+      const note = bs.note ?? "";
+      diff("bNote", note, () => {
+        bossNote.textContent = note ? `✚ ${note}` : "";
+        bossNote.classList.toggle("ds-hidden", !note);
+      });
     }
+    const pw = v.powers ?? [];
+    const pKey = pw.map((x) => `${x.id}:${x.text}`).join(",");
+    diff("powers", pKey, () => {
+      powersBox.textContent = "";
+      for (const x of pw) {
+        const row = el("div", "ds-power", powersBox);
+        row.style.setProperty("--pc", hex(x.color));
+        row.classList.toggle("ds-ready", x.ready01 >= 1);
+        el("i", void 0, row, x.icon);
+        const t = el("div", void 0, row);
+        el("b", void 0, t, x.name);
+        el("span", void 0, t, x.text);
+      }
+    });
     diff("fps", v.fps === void 0 ? -1 : Math.round(v.fps), () => {
       fpsText.textContent = v.fps === void 0 ? "" : `${Math.round(v.fps)} FPS`;
     });
@@ -35398,6 +36292,37 @@ function createUI(root, hooks = {}) {
   function hideLevelUp() {
     if (menuKind === "levelup") closeMenu();
   }
+  function showBossPower(cards, onPick) {
+    const m = openMenu("power", "ds-powermenu");
+    inputLockUntil = performance.now() + 700;
+    el("div", "ds-h1", m, "СИЛА КОРОЛЯ");
+    el("div", "ds-sub", m, "Король пал. Возьми одну из его сил — она останется с тобой до конца забега.");
+    const row = el("div", "ds-cards", m);
+    const cardEls = [];
+    cards.forEach((card, i) => {
+      const color = hex(card.color);
+      const c = cardShell(row, i, color, glow(card.color, 0.36), "ds-kingpower", () => onPick(i));
+      el("div", "ds-rar", c, "Сила короля");
+      el("div", "ds-big", c, card.icon);
+      el("div", "ds-name", c, card.name);
+      el("div", "ds-desc", c, card.description);
+      cardEls.push(c);
+    });
+    keyHandler = (e) => {
+      if (locked()) return false;
+      const n = Number(e.key);
+      if (n >= 1 && n <= cards.length) {
+        hooks.pick?.();
+        onPick(n - 1);
+        return true;
+      }
+      return arrowNav(e, cardEls);
+    };
+    window.setTimeout(() => cardEls[0]?.focus({ preventScroll: true }), 0);
+  }
+  function hideBossPower() {
+    if (menuKind === "power") closeMenu();
+  }
   const pickupQueue = [];
   let pickupBusy = false;
   function showItemPickup(item) {
@@ -35567,6 +36492,8 @@ function createUI(root, hooks = {}) {
     showStart,
     showLevelUp,
     hideLevelUp,
+    showBossPower,
+    hideBossPower,
     showItemPickup,
     showPause,
     hidePause,
@@ -35931,6 +36858,407 @@ function createSfx() {
     }
   };
 }
+const ENDPOINT = "https://api2.amplitude.com/2/httpapi";
+const DEVICE_KEY = "descent.anon.v1";
+const OFF_KEY = "descent.noanalytics";
+const FALLBACK_CONFIG = "https://sergeyafin3-a11y.github.io/the-descent-play/analytics-config.json";
+const BUILD_VERSION = "0.2.0";
+function randomId() {
+  try {
+    if (crypto?.randomUUID) return crypto.randomUUID();
+  } catch {
+  }
+  return "x" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+class Amplitude {
+  constructor() {
+    __publicField(this, "key", null);
+    __publicField(this, "queue", []);
+    __publicField(this, "deviceId");
+    __publicField(this, "sessionId", Date.now());
+    __publicField(this, "timer", null);
+    __publicField(this, "seq", 0);
+    __publicField(this, "disabled");
+    /** For the in-game check: how many events were accepted by Amplitude. */
+    __publicField(this, "sent", 0);
+    __publicField(this, "lastError", "");
+    let off = false;
+    try {
+      off = /[?&]noanalytics\b/.test(location.search) || localStorage.getItem(OFF_KEY) === "1";
+    } catch {
+    }
+    this.disabled = off;
+    let id = "";
+    try {
+      id = localStorage.getItem(DEVICE_KEY) ?? "";
+      if (!id) {
+        id = randomId();
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+    } catch {
+      id = randomId();
+    }
+    this.deviceId = id;
+  }
+  async init() {
+    if (this.disabled) return;
+    for (const url of ["analytics-config.json", FALLBACK_CONFIG]) {
+      try {
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (j && typeof j.amplitudeApiKey === "string" && /^[0-9a-f]{32}$/i.test(j.amplitudeApiKey.trim())) {
+          this.key = j.amplitudeApiKey.trim();
+          break;
+        }
+      } catch {
+      }
+    }
+    if (!this.key) return;
+    this.timer = setInterval(() => this.flush(), 15e3);
+    window.addEventListener("pagehide", () => this.flush(true));
+    this.flush();
+  }
+  get active() {
+    return !this.disabled && this.key !== null;
+  }
+  newSession() {
+    this.sessionId = Date.now();
+  }
+  track(name, props) {
+    if (this.disabled) return;
+    if (this.queue.length > 400) this.queue.shift();
+    this.queue.push({
+      device_id: this.deviceId,
+      event_type: name,
+      time: Date.now(),
+      session_id: this.sessionId,
+      insert_id: `${this.deviceId}-${this.sessionId}-${this.seq++}`,
+      event_properties: props,
+      app_version: BUILD_VERSION,
+      platform: "Web"
+    });
+    if (this.key && this.queue.length >= 30) this.flush();
+  }
+  flush(beacon = false) {
+    if (!this.key || this.queue.length === 0) return;
+    const events = this.queue.splice(0, 100);
+    const body = JSON.stringify({ api_key: this.key, events });
+    if (beacon && navigator.sendBeacon) {
+      try {
+        if (navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain" }))) {
+          this.sent += events.length;
+          return;
+        }
+      } catch {
+      }
+    }
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "*/*" }, body, keepalive: body.length < 6e4 }).then((r) => {
+      if (r.ok) this.sent += events.length;
+      else {
+        this.lastError = `HTTP ${r.status}`;
+        if (r.status >= 500 || r.status === 429) this.queue.unshift(...events);
+      }
+    }).catch((e) => {
+      this.lastError = String(e);
+      this.queue.unshift(...events);
+    });
+  }
+}
+const byRef = /* @__PURE__ */ new Map();
+const byId = /* @__PURE__ */ new Map();
+function reg(info) {
+  const prev = byId.get(info.id);
+  if (prev) return prev;
+  byId.set(info.id, info);
+  return info;
+}
+function walk(obj, info, depth = 0) {
+  if (!obj || typeof obj !== "object" || depth > 6) return;
+  if (Array.isArray(obj)) {
+    for (const v of obj) walk(v, info, depth + 1);
+    return;
+  }
+  for (const [k, v] of Object.entries(obj)) {
+    if (k === "tags" && Array.isArray(v)) {
+      if (!byRef.has(v)) byRef.set(v, info);
+      continue;
+    }
+    if (k === "levels" || k === "mods" || k === "tagBonus") continue;
+    walk(v, info, depth + 1);
+  }
+}
+for (const wd of WEAPONS) walk(wd, reg({ id: `weapon:${wd.id}`, group: "weapon", name: wd.name }));
+for (const a of ABILITIES) walk(a, reg({ id: `ability:${a.id}`, group: "ability", name: a.name }));
+for (const it of ITEMS) walk(it, reg({ id: `item:${it.id}`, group: "item", name: it.name }));
+for (const u of UPGRADES) walk(u, reg({ id: `upgrade:${u.id}`, group: "upgrade", name: u.name }));
+const SIG = {};
+function sig(kind, tags) {
+  return `${kind}|${[...tags].sort().join(",")}`;
+}
+function sigReg(kind, tags, info) {
+  SIG[sig(kind, tags)] = reg(info);
+}
+sigReg("proc", ["fire", "dot"], { id: "dot:ignite", group: "dot", name: "Поджог" });
+sigReg("proc", ["poison", "dot"], { id: "dot:poison", group: "dot", name: "Яд" });
+sigReg("slam", ["physical", "area", "fall", "movement"], { id: "move:slam", group: "movement", name: "Удар о землю" });
+sigReg("proc", ["fire", "area", "dot"], { id: "zone:fireGround", group: "dot", name: "Горящая земля (особый удар посоха, кратер метеора)" });
+sigReg("proc", ["physical", "area"], { id: "other:levelBlast", group: "other", name: "Волна уровня" });
+sigReg("ability", ["fire", "orbit", "area"], { id: "item:pocketSun", group: "item", name: "Карманное солнце" });
+sigReg("ability", ["ice", "area", "explosion"], { id: "ability:frostNova", group: "ability", name: "Ледяная волна" });
+const UNKNOWN = {};
+function classifySource(tags, sourceKind, weaponId) {
+  const hit = byRef.get(tags);
+  if (hit) return hit;
+  const s = SIG[sig(sourceKind, tags)];
+  if (s) return s;
+  if (sourceKind === "weapon") return reg({ id: `weapon:${weaponId}`, group: "weapon", name: weaponId });
+  if (sourceKind === "slam") return SIG[sig("slam", ["physical", "area", "fall", "movement"])];
+  const key = sig(sourceKind, tags);
+  let u = UNKNOWN[key];
+  if (!u) u = UNKNOWN[key] = reg({ id: `other:${sourceKind}:${[...tags].sort().join("+")}`, group: "other", name: key });
+  return u;
+}
+class RunStats {
+  constructor(w) {
+    __publicField(this, "bySource", /* @__PURE__ */ new Map());
+    __publicField(this, "fights", []);
+    __publicField(this, "floorReachedAt", { 1: 0 });
+    __publicField(this, "damageTaken", 0);
+    __publicField(this, "cache", /* @__PURE__ */ new Map());
+    __publicField(this, "open", { miniboss: null, boss: null });
+    __publicField(this, "lastFloor", 1);
+    __publicField(this, "off");
+    /** Called when a fight ends or a floor is reached (browser analytics hooks in here). */
+    __publicField(this, "onFight", null);
+    __publicField(this, "onFloor", null);
+    this.w = w;
+    this.off = w.events.on((world, ev, c) => {
+      if (ev === "hit" || ev === "kill") {
+        const info = this.classify(c.tags, c.sourceKind, world.build.weaponId);
+        let t = this.bySource.get(info.id);
+        if (!t) {
+          t = { damage: 0, hits: 0, crits: 0, kills: 0, firstAt: world.time };
+          this.bySource.set(info.id, t);
+        }
+        if (ev === "hit") {
+          t.damage += c.amount;
+          t.hits++;
+          if (c.crit) t.crits++;
+        } else t.kills++;
+      } else if (ev === "takeDamage") this.damageTaken += c.amount;
+    });
+  }
+  dispose() {
+    this.off();
+  }
+  reset() {
+    this.bySource.clear();
+    this.fights.length = 0;
+    this.floorReachedAt = { 1: 0 };
+    this.damageTaken = 0;
+    this.open = { miniboss: null, boss: null };
+    this.lastFloor = 1;
+  }
+  classify(tags, kind, weaponId) {
+    let m = this.cache.get(kind);
+    if (!m) {
+      m = /* @__PURE__ */ new Map();
+      this.cache.set(kind, m);
+    }
+    let info = m.get(tags);
+    if (!info) {
+      info = classifySource(tags, kind, weaponId);
+      if (m.size < 512) m.set(tags, info);
+    }
+    return info;
+  }
+  /** Poll world state for fight / floor transitions. */
+  update() {
+    const w = this.w, p = w.player;
+    const hp01 = p.stats.maxHp > 0 ? Math.max(0, p.hp) / p.stats.maxHp : 0;
+    for (const kind of ["miniboss", "boss"]) {
+      const hud = w[kind];
+      const cur = this.open[kind];
+      if (hud && !cur) {
+        this.open[kind] = { kind, floor: w.floor, name: hud.name, start: w.time, end: -1, seconds: 0, hpStart01: hp01, hpEnd01: hp01, won: false };
+      } else if (!hud && cur) this.closeFight(kind, p.alive);
+    }
+    if (w.floor !== this.lastFloor) {
+      this.lastFloor = w.floor;
+      if (this.floorReachedAt[w.floor] === void 0) {
+        this.floorReachedAt[w.floor] = w.time;
+        this.onFloor?.(w.floor, w.time);
+      }
+    }
+  }
+  /** Close open fights (call on death / run end). */
+  finish() {
+    if (this.open.miniboss) this.closeFight("miniboss", false);
+    if (this.open.boss) this.closeFight("boss", false);
+  }
+  closeFight(kind, won) {
+    const f = this.open[kind];
+    if (!f) return;
+    const w = this.w, p = w.player;
+    f.end = w.time;
+    f.seconds = +(f.end - f.start).toFixed(2);
+    f.hpEnd01 = p.stats.maxHp > 0 ? Math.max(0, p.hp) / p.stats.maxHp : 0;
+    f.won = won && p.alive;
+    this.fights.push(f);
+    this.open[kind] = null;
+    this.onFight?.(f);
+  }
+  totalDamage() {
+    let s = 0;
+    for (const t of this.bySource.values()) s += t.damage;
+    return s;
+  }
+  /** Sources sorted by damage: id, damage, share 0..1, dps over the time since the source first hit. */
+  ranked(now = this.w.time) {
+    const total = this.totalDamage() || 1;
+    return [...this.bySource.entries()].map(([id, t]) => ({ id, damage: t.damage, share: t.damage / total, dps: t.damage / Math.max(1, now - t.firstAt), hits: t.hits, kills: t.kills })).sort((a, b) => b.damage - a.damage);
+  }
+}
+const r1 = (v) => Math.round(v * 10) / 10;
+const offerId = (c) => c.type === "ability" ? `ability:${c.def.id}:${c.level}` : `upgrade:${c.def.id}`;
+class GameAnalytics {
+  constructor(w) {
+    __publicField(this, "amp", new Amplitude());
+    __publicField(this, "stats");
+    __publicField(this, "running", false);
+    __publicField(this, "items", /* @__PURE__ */ new Map());
+    __publicField(this, "abil", /* @__PURE__ */ new Map());
+    __publicField(this, "offered", []);
+    __publicField(this, "offeredLevel", 0);
+    __publicField(this, "picks", 0);
+    __publicField(this, "notice", null);
+    this.w = w;
+    this.stats = new RunStats(w);
+    this.stats.onFight = (f) => {
+      if (!this.running) return;
+      this.amp.track("fight_end", {
+        kind: f.kind,
+        floor: f.floor,
+        boss: f.name,
+        seconds: f.seconds,
+        won: f.won,
+        hp_start: r1(f.hpStart01 * 100),
+        hp_end: r1(f.hpEnd01 * 100),
+        level: w.player.level,
+        run_time: r1(w.time)
+      });
+    };
+    this.stats.onFloor = (floor, t) => {
+      if (this.running) this.amp.track("floor_reached", { floor, run_time: r1(t), level: w.player.level });
+    };
+    void this.amp.init();
+  }
+  /** One line on the start screen about the anonymous statistics. */
+  mountNotice(root) {
+    if (this.amp.disabled) return;
+    const d = document.createElement("div");
+    d.textContent = "Игра отправляет анонимную статистику забегов для настройки баланса: без IP-адреса и личных данных.";
+    d.style.cssText = "position:fixed;left:0;right:0;bottom:10px;text-align:center;font:12px/1.4 system-ui,sans-serif;color:rgba(255,255,255,.55);pointer-events:none;z-index:50;padding:0 12px";
+    root.appendChild(d);
+    this.notice = d;
+  }
+  showNotice(on) {
+    if (this.notice) this.notice.style.display = on ? "" : "none";
+  }
+  runStart(weaponId) {
+    if (this.running) this.runEnd("restart");
+    this.stats.reset();
+    this.items.clear();
+    this.abil.clear();
+    this.picks = 0;
+    this.offered = [];
+    this.amp.newSession();
+    this.running = true;
+    this.amp.track("run_start", { weapon: weaponId, build: BUILD_VERSION });
+  }
+  /** Cards currently shown on the level-up screen. */
+  offers(cards) {
+    this.offered = cards.map(offerId);
+    this.offeredLevel = this.w.player.level;
+  }
+  /** action: pick (with the card), skip, reroll, banish (with the card). */
+  choice(action, card) {
+    if (!this.running) return;
+    if (action === "pick") this.picks++;
+    this.amp.track("levelup_choice", {
+      action,
+      picked: card ? offerId(card) : null,
+      picked_type: card?.type ?? null,
+      picked_rarity: card && card.type === "upgrade" ? card.def.rarity : null,
+      offered: this.offered,
+      level: this.offeredLevel,
+      floor: this.w.floor,
+      run_time: r1(this.w.time)
+    });
+  }
+  /** Call every frame (after the sim stepped). */
+  frame() {
+    if (!this.running) return;
+    const w = this.w;
+    this.stats.update();
+    for (const [id, n] of w.build.items) {
+      const prev = this.items.get(id) ?? 0;
+      if (n > prev) {
+        const def = ITEM_BY_ID[id];
+        this.amp.track("item_acquired", { item: id, rarity: def?.rarity ?? null, stacks: n, floor: w.floor, level: w.player.level, run_time: r1(w.time) });
+      }
+      this.items.set(id, n);
+    }
+    for (const a of w.abil.list) {
+      const prev = this.abil.get(a.def.id) ?? 0;
+      if (a.level > prev && prev === 0) this.amp.track("ability_acquired", { ability: a.def.id, floor: w.floor, level: w.player.level, run_time: r1(w.time) });
+      this.abil.set(a.def.id, a.level);
+    }
+  }
+  runEnd(outcome) {
+    if (!this.running) return;
+    this.running = false;
+    const w = this.w;
+    this.stats.finish();
+    const ranked = this.stats.ranked(w.time);
+    const dmg = {}, dps = {}, share = {};
+    for (const r of ranked.slice(0, 20)) {
+      dmg[r.id] = Math.round(r.damage);
+      dps[r.id] = r1(r.dps);
+      share[r.id] = Math.round(r.share * 1e3) / 10;
+    }
+    const total = this.stats.totalDamage();
+    this.amp.track("run_end", {
+      outcome,
+      run_time: r1(w.time),
+      floor: w.floor,
+      level: w.player.level,
+      kills: w.kills,
+      death_cause: outcome === "death" ? w.fx.lastDamageCause || "unknown" : null,
+      weapon: w.build.weaponId,
+      damage_total: Math.round(total),
+      dps_total: r1(total / Math.max(1, w.time)),
+      top_source: ranked[0]?.id ?? null,
+      damage_by_source: dmg,
+      dps_by_source: dps,
+      share_by_source: share,
+      damage_taken: Math.round(this.stats.damageTaken),
+      abilities: w.abil.list.map((a) => `${a.def.id}:${a.level}`),
+      items: [...w.build.items.entries()].map(([id, n]) => `${id}:${n}`),
+      upgrades: Object.entries(w.build.upgrades).filter(([, n]) => n > 0).map(([id, n]) => `${id}:${n}`),
+      picks: this.picks,
+      gold: Math.round(w.gold),
+      fights: this.stats.fights.map((f) => `${f.kind}@${f.floor}:${f.seconds}s:${f.won ? "won" : "lost"}`)
+    });
+    this.amp.flush();
+  }
+  /** Page closed mid-run. */
+  pageHide() {
+    if (this.running) this.runEnd("quit");
+    this.amp.flush(true);
+  }
+}
 function randomSeed() {
   return Math.random() * 2147483647 | 0;
 }
@@ -36011,6 +37339,9 @@ function boot() {
     }
   });
   const debug = new DebugHud(uiRoot);
+  const analytics = new GameAnalytics(world);
+  analytics.mountNotice(uiRoot);
+  window.addEventListener("pagehide", () => analytics.pageHide());
   const loop = new FixedLoop();
   let app = "start";
   let hadLock = false;
@@ -36171,7 +37502,8 @@ function boot() {
     miniboss: null,
     prompt: null,
     aimMode: "auto",
-    fps: void 0
+    fps: void 0,
+    powers: []
   };
   function buildHud() {
     const w = world, p = w.player, st = p.stats;
@@ -36203,7 +37535,8 @@ function boot() {
     }
     hud.abilities = abilities;
     hud.items = buildItemsView(w).map((it) => ({ id: it.id, name: it.name, count: it.count, rarity: it.def.rarity, color: it.def.color }));
-    hud.boss = w.boss ? { name: w.boss.name, hp01: w.boss.hp01, phase: w.boss.phase } : null;
+    hud.boss = w.boss ? { name: w.boss.name, hp01: w.boss.hp01, phase: w.boss.phase, note: w.boss.note } : null;
+    hud.powers = powersHud(w);
     hud.miniboss = w.miniboss ? { name: w.miniboss.name, hp01: w.miniboss.hp01 } : null;
     hud.prompt = w.interactPrompt;
     hud.aimMode = w.input.manualAim ? "manual" : "auto";
@@ -36217,9 +37550,12 @@ function boot() {
     dom.active = false;
     dom.releaseAll();
     dom.exitLock();
+    analytics.showNotice(true);
     ui.showStart(WEAPONS, (weaponId) => {
       selectWeapon(world, weaponId);
       world.start();
+      analytics.showNotice(false);
+      analytics.runStart(weaponId);
       startPlaying();
       const wdef = currentWeapon(world);
       ui.toast(`${wdef.name}: ${wdef.special.name} — ПКМ`, "info");
@@ -36267,18 +37603,26 @@ function boot() {
     showLevelUpMenu();
   }
   function showLevelUpMenu() {
+    analytics.offers(world.levelUp.offers);
     ui.showLevelUp(world.levelUp.offers, { rerolls: world.build.rerolls, banishes: world.build.banishes }, {
       pick: (i) => {
+        analytics.choice("pick", world.levelUp.offers[i]);
         pickOffer(world, i);
         afterChoice();
       },
       reroll: () => {
+        if (world.build.rerolls > 0) analytics.choice("reroll");
         if (rerollOffers(world)) showLevelUpMenu();
       },
       banish: (i) => {
-        if (banishOffer(world, i)) showLevelUpMenu();
+        const card = world.levelUp.offers[i];
+        if (banishOffer(world, i)) {
+          analytics.choice("banish", card);
+          showLevelUpMenu();
+        }
       },
       skip: () => {
+        analytics.choice("skip");
         const g = skipOffer(world);
         ui.toast(`+${Math.round(g)} золота`, "good");
         afterChoice();
@@ -36298,11 +37642,31 @@ function boot() {
     if (!dom.isLocked()) lockCheckAt = performance.now() + 1500;
     loop.reset();
   }
+  function openBossPower() {
+    app = "power";
+    dom.active = false;
+    dom.releaseAll();
+    dom.exitLock();
+    const cards = world.powers.offers.map((id) => {
+      const d = BOSS_POWER_BY_ID[id];
+      return { id, name: d.name, description: d.description, icon: d.icon, color: d.color };
+    });
+    ui.showBossPower(cards, (i) => {
+      if (!chooseBossPower(world, i)) return;
+      ui.hideBossPower();
+      app = "playing";
+      dom.active = true;
+      dom.requestLock();
+      if (!dom.isLocked()) lockCheckAt = performance.now() + 1500;
+      loop.reset();
+    });
+  }
   function deathSummary() {
     const w = world;
     const build = [];
     build.push({ name: currentWeapon(w).name, count: 1 });
     for (const a of w.abil.list) build.push({ name: `${a.def.name} ${a.level > 5 ? "VI" : `ур. ${a.level}`}`, count: 1 });
+    for (const id of w.powers.owned) build.push({ name: `Сила короля: ${BOSS_POWER_BY_ID[id].name}`, count: 1 });
     for (const it of buildItemsView(w)) build.push({ name: it.name, count: it.count });
     const ups = Object.entries(w.build.upgrades).filter(([, n]) => n > 0).length;
     if (ups > 0) build.push({ name: `Улучшений: ${Object.values(w.build.upgrades).reduce((a, b) => a + b, 0)}`, count: 1 });
@@ -36359,7 +37723,7 @@ function boot() {
           renderDt = dt * 0.15;
         } else {
           alpha = loop.advance(dt, (s) => {
-            if (world.levelUp.pending > 0 && world.state === "playing") return;
+            if ((world.levelUp.pending > 0 || world.powers.pending) && world.state === "playing") return;
             world.tick(s);
           });
           if (world.fx.hitStop > 0) {
@@ -36370,9 +37734,12 @@ function boot() {
       } else {
         renderDt = 0;
       }
-      if (app === "playing" && world.state === "playing" && world.levelUp.pending > 0) openLevelUp();
+      if (app === "playing" || app === "dead") analytics.frame();
+      if (app === "playing" && world.state === "playing" && world.powers.pending) openBossPower();
+      else if (app === "playing" && world.state === "playing" && world.levelUp.pending > 0) openLevelUp();
       if (app === "playing" && world.state === "dead") {
         app = "dead";
+        analytics.runEnd("death");
         deadSince = now;
         dom.active = false;
         dom.releaseAll();
