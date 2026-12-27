@@ -1,5 +1,5 @@
-import { y as h, P as rankRows, ap as RELIC_HERO_BY_ID } from "./index--IPN1NB8.js";
-import { m as mix, R as RARITY_METAL, o as ornament, e as el, r as rhomb, p as path, f as foil, i as inked, a as points, l as lerp$1, b as place$1, c as lookOf, s as stage, d as drawCard, g as relicFace, h as svg, j as restRare, k as iconOnStage, n as io3, q as rays, t as part$1, u as out5, v as sparks$1, w as flight, x as gleam, y as rarityWord, z as numberRow, A as groupLine, U as UI, B as out3, C as back, D as clamp, E as bump, F as uid, S as SMALL$1, G as FUSION_COLOR, H as lettersSvg, I as FUSION_SIGN, J as relicSign, K as SIZE, L as itemPlace, M as FX_TEXT, N as FORM_COLOR, O as FORM_EYES, P as formFace, Q as heroFace, T as colorOf, V as KEYS } from "./app-M4GHXzse.js";
+import { y as h, P as rankRows, ap as RELIC_HERO_BY_ID } from "./index-Bsr9rIJK.js";
+import { m as mix, R as RARITY_METAL, o as ornament, e as el, r as rhomb, p as path, f as foil, i as inked, a as points, l as lerp$1, b as place$1, c as lookOf, s as stage, d as drawCard, g as relicFace, h as svg, j as restRare, k as iconOnStage, n as io3, q as rays, t as part$1, u as out5, v as sparks$1, w as flight, x as gleam, y as rarityWord, z as numberRow, A as groupLine, U as UI, B as out3, C as back, D as clamp, E as bump, F as uid, S as SMALL$1, G as FUSION_COLOR, H as lettersSvg, I as FUSION_SIGN, J as relicSign, K as SIZE, L as itemPlace, M as FX_TEXT, N as FORM_COLOR, O as FORM_EYES, P as formFace, Q as heroFace, T as colorOf, V as KEYS } from "./app-CqENfF--.js";
 const BONE = "#cdc8bd", NIGHT = ["#0a0b13", "#11121e", "#1b1d2f"];
 const X$2 = 220, Y$1 = 390;
 let backEls = null;
@@ -407,7 +407,7 @@ function fusionMoment(j) {
       text.style.top = "836px";
       h("b", "", text, j.made.text);
       const made = h("div", "rx-fx-made", m);
-      made.style.top = "922px";
+      made.style.top = "948px";
       made.innerHTML = svg(190, 74, `<g transform="translate(45 37) scale(1.25)">${relicSign(j.base)}</g><g transform="translate(145 37) scale(1.25)">${relicSign(j.second)}</g>${stroke("M88 37H102M95 30V44", "#a9adbf", 2.6)}`);
       const next = h("div", "rx-fx-next", m, FX_TEXT.next);
       let left = false;
