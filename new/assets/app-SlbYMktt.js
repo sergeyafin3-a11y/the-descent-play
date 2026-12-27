@@ -1,8 +1,9 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./moments-BBV3d5YO.js","./index-Bsr9rIJK.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./moments-BNmiCJ4m.js","./index-0ZwC79HQ.js","./calm-Cp1Ibsqv.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-import { G as Group, M as MeshBasicMaterial, D as DoubleSide, A as AdditiveBlending, R as RingGeometry, a as AI_SNAIL, S as SNAIL, b as Matrix4, V as Vector3, Q as Quaternion, C as Color, t as tiltToGround, I as InstancedMesh, c as DynamicDrawUsage, d as InstancedBufferAttribute, e as Shape, f as Vector2, g as ShapeGeometry, B as BoxGeometry, h as CircleGeometry, i as ConeGeometry, j as MeshLambertMaterial, k as SphereGeometry, l as DodecahedronGeometry, m as IcosahedronGeometry, n as Mesh, o as CapsuleGeometry, E as EXTRA_WEAPONS, p as blood, q as ENEMY_TINT, r as SIM_DT, s as CylinderGeometry, T as TetrahedronGeometry, O as OctahedronGeometry, u as BufferGeometry, F as Float32BufferAttribute, v as BackSide, w as TorusGeometry, x as spaced, y as h, z as countOf, H as roman, J as relicOffers, K as cardId, L as hudCard, N as canRisk, P as rankRows, U as relicRisk, W as relicReroll, X as relicPick, Y as toggleStar, Z as relicBlock, _ as fusionAsk, $ as relicFound, a0 as fuse, a1 as leaveFusions, a2 as chooseRelic, a3 as relicsHud, a4 as runStats, a5 as moveFocus, a6 as clock, a7 as big, a8 as hudStatCards, a9 as TEST_MODE, aa as RELIC_HEROES, ab as runContent, ac as RELIC_GROUP_BY_ID, ad as __vitePreload, ae as FUSIONS, af as fightView, ag as calm, ah as mapView, ai as mapIsland, aj as formOf, ak as inGroup, al as offerFusions, am as rankUp, an as gainCurse, ao as gainRelic, ap as RELIC_HERO_BY_ID, aq as selectRelicHero, ar as shelter, as as FUSION_RULES } from "./index-Bsr9rIJK.js";
+import { G as Group, M as MeshBasicMaterial, D as DoubleSide, A as AdditiveBlending, R as RingGeometry, a as AI_SNAIL, S as SNAIL, b as Matrix4, V as Vector3, Q as Quaternion, C as Color, t as tiltToGround, I as InstancedMesh, c as DynamicDrawUsage, d as InstancedBufferAttribute, e as Shape, f as Vector2, g as ShapeGeometry, B as BoxGeometry, h as CircleGeometry, i as ConeGeometry, j as MeshLambertMaterial, k as SphereGeometry, l as DodecahedronGeometry, m as IcosahedronGeometry, n as Mesh, o as CapsuleGeometry, E as EXTRA_WEAPONS, p as blood, q as ENEMY_TINT, r as SIM_DT, s as CylinderGeometry, T as TetrahedronGeometry, O as OctahedronGeometry, u as BufferGeometry, F as Float32BufferAttribute, v as BackSide, w as TorusGeometry, x as spaced, y as h, z as roman, H as countOf, J as relicOffers, K as cardId, L as hudCard, N as canRisk, P as rankRows, U as relicRisk, W as relicReroll, X as relicPick, Y as toggleStar, Z as relicBlock, _ as fusionAsk, $ as relicFound, a0 as fuse, a1 as leaveFusions, a2 as chooseRelic, a3 as relicsHud, a4 as runStats, a5 as moveFocus, a6 as clock, a7 as big, a8 as hudStatCards, a9 as TEST_MODE, aa as RELIC_HEROES, ab as runContent, ac as RELIC_GROUP_BY_ID, ad as __vitePreload, ae as FUSIONS, af as fightView, ag as calm, ah as mapView, ai as mapIsland, aj as formOf, ak as inGroup, al as offerFusions, am as rankUp, an as gainCurse, ao as gainRelic, ap as RELIC_HERO_BY_ID, aq as selectRelicHero, ar as shelter, as as FUSION_RULES } from "./index-0ZwC79HQ.js";
+import { c as calmFx, s as setCalmFx } from "./calm-Cp1Ibsqv.js";
 const TRACKS = 6, WAVES = 3, NOTES = 96, FADE = 2.2, LIFT = 0.14;
 const COLOR = new Color(14262527);
 const M$1 = new Matrix4(), P$1 = new Vector3(), Q$1 = new Quaternion(), S$1 = new Vector3(), C = new Color(), UP$1 = new Vector3(0, 1, 0);
@@ -345,15 +346,6 @@ const staffModel = once(() => {
   glow2.castShadow = false;
   return g;
 });
-let chosen = null, media;
-function setCalmFx(v) {
-  chosen = v;
-}
-function calmFx() {
-  if (chosen !== null) return chosen;
-  if (media === void 0) media = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  return media?.matches === true;
-}
 const RARITY = ["dim", "rarity-simple", "rarity-rare", "rarity-legendary", "rarity-cursed", "suction", "shine", "hover", "hover-legendary", "take-card", "card-fly", "card-land"];
 const STEM_FILES = {
   cards: ["level-up", "card-deal-1", "card-deal-2", "card-deal-3", "rank-seal", ...RARITY],
@@ -1030,11 +1022,13 @@ const UI = {
     risk: "Рискнуть: случайный новый предмет вместо карт",
     riskLater: (level) => `Рискнуть: снова с уровня ${level}`,
     riskEmpty: "Рискнуть: новых предметов не осталось",
-    star: "Звезда",
+    /** The same words on the button, on the marked card and on the pause screen. */
+    often: "Предлагать чаще",
     block: (n2) => `Убрать карту (${n2})`,
     reroll: (n2) => `Другие карты (${n2})`,
     hintBlock: "Выберите карту, которая больше не появится в этом забеге. B: отмена",
-    hintStar: "Выберите предмет со звездой: он первым попадёт на карты. Звёзд две. Z: отмена"
+    // core/relics/levels.ts: the marked one comes first at every level until its last rank; two take turns; a third takes the place of the first
+    hintOften: "Предмет будет на картах каждого уровня до последнего ранга. Отметить можно два: они чередуются, третий заменит первый. Z: отмена"
   },
   pair: { title: "Двойное дно", hint: "В сундуке два предмета. Возьмите один, второй исчезнет" },
   pause: {
@@ -1319,7 +1313,18 @@ function islandSvg(I, F2) {
 const mark = (file) => image(file, -18, -18, 36, 36);
 const MARK = { chest: mark("m-chest"), exit: mark("m-exit"), hero: mark("m-hero"), boss: mark("m-boss") };
 const healthKey = (v) => `${Math.ceil(v.hp)}|${Math.round(v.maxHp)}|${Math.round(v.shield)}|${Math.round(v.hp / Math.max(1, v.maxHp) * 340)}`;
-const NOTE_MS = 2e3, FLASH_MS = 150;
+const READ = {
+  /** s */
+  least: 4.5,
+  most: 7,
+  notice: 2.4,
+  /** letters a second */
+  pace: 22
+};
+const readTime = (letters2) => Math.max(READ.least, Math.min(READ.most, READ.notice + letters2 / READ.pace));
+const FLASH_MS = 150;
+const NOTE = { most: 3, pitch: 110, low: 94, under: 274, lines: 140, least: 4.5, hurry: 3, beside: 0.8, out: 160 };
+const noteRoom = (height, rows) => Math.max(1, Math.min(NOTE.most, Math.floor((height / hudScale(height) - NOTE.under - NOTE.lines - NOTE.low - (Math.max(rows, 1) - 1) * SIZE.itemY) / NOTE.pitch)));
 const hudScale = (height) => Math.max(0.85, height / 1080);
 class FightHud {
   constructor(layer) {
@@ -1341,12 +1346,11 @@ class FightHud {
     __publicField(this, "rows", 0);
     __publicField(this, "fresh", "");
     __publicField(this, "landed", "");
+    /** Notes on the screen, the oldest first, and those that wait for a place. */
     __publicField(this, "notes", []);
-    __publicField(this, "note", null);
-    __publicField(this, "noteTimer", 0);
-    __publicField(this, "noteLeft", 0);
-    __publicField(this, "noteFrom", 0);
+    __publicField(this, "wait", []);
     __publicField(this, "held", false);
+    __publicField(this, "last", 0);
     __publicField(this, "bossLag", 1);
     __publicField(this, "k", 0);
     __publicField(this, "wide", -1);
@@ -1403,6 +1407,7 @@ class FightHud {
   }
   update(v, hero) {
     this.fitScreen(!!v.form && !!v.artifact);
+    this.runNotes(v.time);
     const P2 = this.parts;
     this.once("level", String(v.level), () => {
       P2.level.innerHTML = svg(90, 96, levelSign(v.level), "-45 -48 90 96");
@@ -1449,7 +1454,7 @@ class FightHud {
     }
     for (let i = n2; i < this.cells.length; i++) this.cells[i].root.classList.add("rx-off");
     for (let i = 0; i < v.items.length; i++) {
-      const d = v.items[i], fresh = d.id === this.fresh;
+      const d = v.items[i], fresh = this.isFresh(d.id);
       let q = this.itemEls.get(d.id);
       if (q && q.fresh === fresh && q.at === i) continue;
       if (!q) {
@@ -1527,10 +1532,10 @@ class FightHud {
     const [x, y] = onMap(this.fit, v.hero);
     put2(this.hero, x, y, ` rotate(${Math.round(v.hero.angle * 180 / Math.PI)}deg)`);
   }
-  // ---------------------------------------------------------------- the note about a find: 2 s, one after the other
+  // ---------------------------------------------------------------- the notes about finds: the newest at the icons, older ones above
   found(f2) {
-    const g = f2.group, r = f2.relic, curse = r.slot === "curse";
-    this.say({ icon: relicSvg(r, 1.36), name: r.name, line: r.short, score: g ? `${g.name}: ${countOf(f2.count, f2.of)}` : curse ? UI.runCurse : "", color: colorOf(r), tint: g ? GROUP_COLOR[g.id] : colorOf(r), key: r.slot === "artifact" ? KEYS.artifact : "", fresh: r.id });
+    const g = f2.group, r = f2.relic, curse = r.slot === "curse", rank = r.rank > 1 && r.maxRank > 1 ? UI.pause.rank(roman(r.rank)) : "";
+    this.say({ id: r.id, icon: relicSvg(r, 1.36), name: r.name, line: r.short, score: [g ? `${g.name}: ${countOf(f2.count, f2.of)}` : curse ? UI.runCurse : "", rank].filter(Boolean).join(" · "), color: colorOf(r), tint: g ? GROUP_COLOR[g.id] : colorOf(r), key: r.slot === "artifact" ? KEYS.artifact : "", fresh: r.id });
   }
   /** A card has flown into the corner: its icon takes it. */
   accept(id) {
@@ -1543,54 +1548,83 @@ class FightHud {
     }, 500);
   }
   form(g, line2, full, button) {
-    this.say({ icon: svg(66, 66, formSign(g.id, 66), "-33 -33 66 66"), name: g.form, line: line2, score: full ? UI.setFull(g.name) : UI.setDone(g.name), color: GROUP_COLOR[g.id], tint: GROUP_COLOR[g.id], key: button ? KEYS.form : "", fresh: "" });
+    this.say({ id: `form:${g.id}`, icon: svg(66, 66, formSign(g.id, 66), "-33 -33 66 66"), name: g.form, line: line2, score: full ? UI.setFull(g.name) : UI.setDone(g.name), color: GROUP_COLOR[g.id], tint: GROUP_COLOR[g.id], key: button ? KEYS.form : "", fresh: "" });
+  }
+  /** Its icon in the corner is bright while its note is there. */
+  isFresh(id) {
+    if (id === this.fresh) return true;
+    for (const q of this.notes) if (q.n.fresh === id) return true;
+    return false;
   }
   say(n2) {
-    this.notes.push(n2);
-    if (!this.note) this.next();
+    const on = this.notes.find((q) => q.n.id === n2.id), k = this.wait.findIndex((q) => q.id === n2.id);
+    if (on) {
+      on.n = n2;
+      on.t = 0;
+      on.time = this.timeOf(n2);
+      fillNote(on.el, n2);
+      return;
+    }
+    if (k >= 0) this.wait[k] = n2;
+    else this.wait.push(n2);
+    this.feed();
   }
-  next() {
-    const n2 = this.notes.shift();
-    if (!n2) return;
-    const p = this.note = h("div", "rx-note", this.corner);
-    p.style.borderImageSource = frameImage(n2.color, field(n2.color), 11);
-    h("div", "rx-note-i", p).innerHTML = n2.icon;
-    const t = h("div", "", p), name = h("b", "", t);
-    h("i", "", name).innerHTML = lettersSvg(n2.name, 18, mix(n2.color, "#ffffff", 0.35), 420);
-    if (n2.key) h("kbd", "", name, n2.key).style.color = mix(n2.color, "#ffffff", 0.35);
-    h("span", "", t, n2.line);
-    if (n2.score) h("em", "", t, n2.score).style.color = n2.tint;
-    this.fresh = n2.fresh;
-    this.noteLeft = NOTE_MS;
-    if (!this.held) this.runNote();
+  timeOf(n2) {
+    return Math.min(READ.most, readTime(n2.name.length + n2.line.length + n2.score.length) + NOTE.beside * this.notes.length);
   }
-  runNote() {
-    this.noteFrom = performance.now();
-    this.noteTimer = window.setTimeout(() => {
-      this.note?.remove();
-      this.fresh = "";
-      this.note = null;
-      this.next();
-    }, this.noteLeft);
+  /** Waiting notes come up while there is room; an old one that had its time to be read makes room. */
+  feed() {
+    const soon = this.wait.reduce((n2, q) => n2 + (q.fresh && !this.itemEls.has(q.fresh) ? 1 : 0), this.notes.reduce((n2, q) => n2 + (q.n.fresh && !this.itemEls.has(q.n.fresh) ? 1 : 0), 0));
+    const room = noteRoom(window.innerHeight, Math.max(this.rows, itemRows(this.itemEls.size + soon)));
+    while (this.wait.length > 0) {
+      if (this.notes.length >= room) {
+        if (this.notes[0].t < (this.wait.length > 3 ? NOTE.hurry : NOTE.least)) return;
+        this.drop(0);
+        continue;
+      }
+      const n2 = this.wait.shift(), time = this.timeOf(n2), el2 = h("div", "rx-note", this.corner);
+      fillNote(el2, n2);
+      this.notes.push({ n: n2, el: el2, t: 0, time });
+      this.stack();
+    }
+  }
+  drop(i) {
+    const [q] = this.notes.splice(i, 1);
+    q.el.classList.add("rx-note-out");
+    window.setTimeout(() => q.el.remove(), NOTE.out);
+    this.stack();
+  }
+  /** Only when a note comes or goes: they slide by `transform`, nothing is laid out anew. */
+  stack() {
+    const n2 = this.notes.length;
+    for (let i = 0; i < n2; i++) this.notes[i].el.style.setProperty("--n", String(n2 - 1 - i));
+    this.layer.style.setProperty("--notes", String(n2));
+  }
+  /** Every frame with the clock of the run: it stands still under a level-up, a moment and the pause, and so do the notes. */
+  runNotes(time) {
+    const dt = Math.max(0, Math.min(0.1, time - this.last));
+    this.last = time;
+    if (this.held || dt === 0) return;
+    for (let i = this.notes.length - 1; i >= 0; i--) {
+      const q = this.notes[i];
+      q.t += dt;
+      if (q.t >= q.time) this.drop(i);
+    }
+    if (this.wait.length > 0) this.feed();
   }
   /** A moment stands in front of the notes: their time stands still, or the player would miss a find. */
   hold(on) {
-    if (this.held === on) return;
     this.held = on;
-    if (!this.note) return;
-    if (on) {
-      window.clearTimeout(this.noteTimer);
-      this.noteLeft = Math.max(0, this.noteLeft - (performance.now() - this.noteFrom));
-    } else this.runNote();
   }
   /** New run. */
   clear() {
-    window.clearTimeout(this.noteTimer);
-    this.note?.remove();
-    this.note = null;
-    this.notes = [];
+    for (const q of this.notes) q.el.remove();
+    this.notes.length = 0;
+    this.wait = [];
     this.held = false;
+    this.last = 0;
     this.fresh = this.landed = "";
+    this.stack();
     this.items.textContent = "";
     this.itemEls.clear();
     this.keys.clear();
@@ -1600,6 +1634,16 @@ class FightHud {
       c.ready = true;
     }
   }
+}
+function fillNote(p, n2) {
+  p.textContent = "";
+  p.style.borderImageSource = frameImage(n2.color, field(n2.color), 11);
+  h("div", "rx-note-i", p).innerHTML = n2.icon;
+  const t = h("div", "", p), name = h("b", "", t);
+  h("i", "", name).innerHTML = lettersSvg(n2.name, 18, mix(n2.color, "#ffffff", 0.35), 420);
+  if (n2.key) h("kbd", "", name, n2.key).style.color = mix(n2.color, "#ffffff", 0.35);
+  h("span", "", t, n2.line);
+  if (n2.score) h("em", "", t, n2.score).style.color = n2.tint;
 }
 const relicFace = (r) => r.slot === "fusion" ? { name: r.name, color: colorOf(r), two: FUSION_COLOR[r.id], file: `fusion/${r.id}`, rank: 0, double: false, stat: false, sign: "" } : { name: r.name, color: colorOf(r), file: cardArt(r, r.rank), rank: r.maxRank > 1 ? r.rank : 0, double: r.rank >= 3, stat: false, sign: `<g transform="translate(220 330) scale(4.4)">${r.slot === "curse" ? relicSign(r) : bareSign(r)}</g>` };
 const statFace = (id, name) => ({ name, color: STAT_CARD_COLOR, file: statArt(id), rank: 0, double: false, stat: true, sign: "" });
@@ -1673,7 +1717,12 @@ function drawCard(parent, c, width) {
   h("div", "rx-kc-rare", e);
   return e;
 }
-const FORM_CARD = { three: 3.2, five: 4, click: 0.6, quiet: 0.6, seen: 1.5, load: 1.5, top: 176, words: 205, low: 24, most: 330 };
+function oftenMark(kc) {
+  const m = h("div", "rx-star");
+  m.textContent = UI.level.often;
+  kc.insertBefore(m, kc.children[kc.children.length - 1]);
+}
+const FORM_CARD = { click: 0.6, quiet: 0.6, seen: 2.5, load: 1.5, top: 176, words: 205, low: 24, most: 330 };
 const formCardWidth = (height) => Math.min(FORM_CARD.most, Math.floor((height / hudScale(height) - FORM_CARD.top - FORM_CARD.words - FORM_CARD.low) * 440 / 780));
 class FormCards {
   constructor(layer) {
@@ -1728,7 +1777,7 @@ class FormCards {
     if (this.on) {
       this.on.t += dt;
       if (!calm2 && this.on.t < FORM_CARD.seen) this.queue.unshift(this.on.job);
-      if (!calm2 || this.on.t >= (this.on.job.full ? FORM_CARD.five : FORM_CARD.three)) this.leave();
+      if (!calm2 || this.on.t >= this.on.time) this.leave();
       return;
     }
     this.quiet = calm2 ? this.quiet + dt : 0;
@@ -1747,8 +1796,9 @@ class FormCards {
     head.style.color = light;
     if (q.button) h("kbd", "", head, KEYS.form);
     h("b", "", t, q.line);
-    h("p", "", t, q.g.formText[q.full ? 1 : 0]);
-    this.on = { el: e, job: q, t: 0 };
+    const text = q.g.formText[q.full ? 1 : 0];
+    h("p", "", t, text);
+    this.on = { el: e, job: q, t: 0, time: readTime(q.line.length + text.length) };
   }
   leave() {
     const e = this.on?.el;
@@ -2176,7 +2226,6 @@ function relicTile(parent, r, size) {
   t.title = r.name;
   t.dataset.r = r.id;
   if (r.maxRank > 1 && r.rank > 1) h("b", "", t, roman(r.rank));
-  if (r.star) h("u", "", t, "★");
   return t;
 }
 const signSvg = (g, s) => svg(s, s, groupSign(g, s, 0, 0));
@@ -2308,7 +2357,7 @@ function draw(host, w, cb, again) {
     }
   });
   bRisk.disabled = !risk;
-  const bStar = barButton(host, bar, "Z", UI.level.star, "", () => setMode("star"));
+  const bStar = barButton(host, bar, "Z", UI.level.often, "", () => setMode("star"));
   bStar.disabled = !offers.some((c) => c.type === "relic");
   const bBlock = barButton(host, bar, "B", UI.level.block(S2.blocks), "", () => setMode("block"));
   bBlock.disabled = S2.blocks <= 0;
@@ -2325,7 +2374,16 @@ function draw(host, w, cb, again) {
     row.classList.toggle("rx-mode-star", mode === "star");
     bStar.classList.toggle("rx-on-btn", mode === "star");
     bBlock.classList.toggle("rx-on-btn", mode === "block");
-    sub.textContent = mode === "block" ? UI.level.hintBlock : mode === "star" ? UI.level.hintStar : "";
+    hint();
+  }
+  function hint(m2 = mode) {
+    sub.textContent = m2 === "block" ? UI.level.hintBlock : m2 === "star" ? UI.level.hintOften : "";
+  }
+  for (const [b, m2] of [[bStar, "star"], [bBlock, "block"]]) {
+    b.addEventListener("mouseenter", () => {
+      if (mode === "pick") hint(m2);
+    });
+    b.addEventListener("mouseleave", () => hint());
   }
   setMode("pick");
   host.setKeys((e) => {
@@ -2377,7 +2435,7 @@ function bigCard(host, row, i, face, width, look, onClick) {
 function card$1(host, row, i, v, onClick) {
   const c = bigCard(host, row, i, v.relic ? relicFace(v.relic) : statFace(v.id, v.name), LEVEL.width, v.relic && lookOf(v.relic), onClick);
   if (v.type === "relic") c.root.classList.add("rx-can");
-  if (v.star) h("div", "rx-star", c.root, "★");
+  if (v.star) oftenMark(c.kc);
   if (v.type === "relic") {
     h("p", "", c.words, v.text);
     const rows = rankRows(v.next, v.now || null).filter((r) => !r.same);
@@ -2390,7 +2448,7 @@ function card$1(host, row, i, v, onClick) {
   if (sum.ref) numberRow(c.words, { ...sum, before: UI.level.total, after: "" }, "was", 22, c.bright, c.dim);
   return c;
 }
-function openFusionAsk(host, w, chosen2, done2) {
+function openFusionAsk(host, w, chosen, done2) {
   const list = fusionAsk(w), T = FX_TEXT.ask;
   if (list.length === 0) {
     w.relics.st.fusion.waiting = [];
@@ -2405,7 +2463,7 @@ function openFusionAsk(host, w, chosen2, done2) {
   const cards = list.map((d, i) => {
     const r = relicFound(w, d.id).relic, c = bigCard(host, row, i, relicFace(r), LEVEL.width, null, () => {
       host.close();
-      chosen2(d.id, () => fuse(w, d.id));
+      chosen(d.id, () => fuse(w, d.id));
       done2();
     });
     h("div", "rx-kind", c.words, T.join);
@@ -2672,9 +2730,7 @@ function openPause(host, w, api) {
     e.addEventListener("focus", pick);
     e.addEventListener("click", pick);
   };
-  const face = (f2) => {
-    drawCard(show, f2, ESC.cardW);
-  };
+  const face = (f2) => drawCard(show, f2, ESC.cardW);
   const head = (name, color, kind, rank = "") => {
     const d = box("rx-head2", 48, 384, about);
     h("i", "", d).innerHTML = lettersSvg(name, 30, mix(color, "#ffffff", 0.35), 320);
@@ -2693,7 +2749,8 @@ function openPause(host, w, api) {
     if (more) text("rx-t-set2", 94, y + 77, g.count < 3 ? P2.setMore(3 - g.count, g.form) : g.count < 5 ? P2.setHave(g.form, v.button.some((b) => b.id === `form:${g.id}`) ? KEYS.form : "") : P2.setFull(g.form), about);
   };
   const aboutRelic = (r) => {
-    face(relicFace(r));
+    const kc = face(relicFace(r));
+    if (r.star && r.rank < r.maxRank) oftenMark(kc);
     head(r.name, colorOf(r), UI.kind(r.slot, r.tier), r.maxRank > 1 ? P2.rank(roman(r.rank)) : "");
     const body = box(`rx-body${r.text.length + (r.price?.length ?? 0) > 112 ? " rx-long" : ""}`, 48, ESC.body, about);
     if (r.price) {
@@ -3221,7 +3278,9 @@ const RELICS_CSS = (
 .rx-on .ds-xpbar, .rx-on .ds-tl, .rx-on .ds-tc, .rx-on .ds-bl, .rx-on .ds-abil, .rx-on .ds-madvig, .rx-on .ds-itembar, .rx-on .ds-powers, .rx-on .s3-souls, .rx-on .s3-meter,
 .rx-on .ds-pickup, .rx-on .ds-aim { display: none !important; }
 .rx-on .ds-tr { left: 32px; right: auto; top: calc(134px * var(--k, 1)); text-align: left; }
-.rx-on .ds-toasts { top: calc(274px * var(--k, 1)); right: calc(32px * var(--k, 1)); }
+.rx-on .ds-toasts { top: calc(274px * var(--k, 1)); right: calc(32px * var(--k, 1)); /* ends above the notes: what does not fit is the oldest line */
+  max-height: max(${NOTE.lines}px * var(--k, 1), 100vh - (${NOTE.under + NOTE.low}px + (max(var(--rows, 0), 1) - 1) * ${SIZE.itemY}px + var(--notes, 0) * ${NOTE.pitch}px) * var(--k, 1)); justify-content: flex-end; overflow: hidden; }
+.rx-on .ds-toast { flex: none; }
 .rx-on .ds-btn.ds-primary kbd { color: inherit; }
 /* the line about a refused mouse capture: at the lower edge, never over a menu or the finds */
 .rx-page .locknote { bottom: 40px; width: min(460px, 34vw); box-sizing: border-box; }
@@ -3245,13 +3304,14 @@ const RELICS_CSS = (
 .rx-mark { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; }
 .rx-items { position: absolute; right: 25px; bottom: 25px; }
 .rx-item { position: absolute; width: 54px; height: 60px; }
-.rx-note { position: absolute; right: 32px; bottom: calc(94px + (max(var(--rows, 0), 1) - 1) * 52px); box-sizing: border-box; min-height: 104px; display: flex; align-items: center; gap: 12px; padding: 0 2px 0 0; white-space: nowrap;
-  color: #eceaf2; border: 12px solid transparent; border-right-width: 24px; border-image-slice: 24 fill; border-image-width: 24px; font: 600 20px/1.2 var(--rx-font); animation: rx-in .12s ease-out; }
+.rx-note { position: absolute; right: 32px; bottom: calc(${NOTE.low}px + (max(var(--rows, 0), 1) - 1) * ${SIZE.itemY}px); box-sizing: border-box; min-height: 104px; display: flex; align-items: center; gap: 12px; padding: 0 2px 0 0; white-space: nowrap;
+  color: #eceaf2; border: 12px solid transparent; border-right-width: 24px; border-image-slice: 24 fill; border-image-width: 24px; font: 600 20px/1.2 var(--rx-font); transform: translateY(calc(var(--n, 0) * ${-110}px)); transition: transform .18s ease-out, opacity .16s ease-in; animation: rx-note-in .16s ease-out; }
+.rx-note.rx-note-out { opacity: 0; } .rx-page:has(.ds-overlay) .rx-note { visibility: hidden; }
+@keyframes rx-note-in { from { opacity: 0; } to { opacity: 1; } }
 .rx-note-i { width: 76px; display: grid; place-items: center; }
 .rx-note b { display: flex; align-items: center; gap: 12px; height: 28px; margin-bottom: 1px; } .rx-note b > i { display: block; }
 .rx-note span { display: block; line-height: 26px; } .rx-note em { display: block; font-style: normal; font-weight: 700; line-height: 26px; }
 .rx-note kbd { min-width: 26px; box-sizing: border-box; padding: 0 6px; text-align: center; font: 800 15px/20px var(--rx-font) !important; background: none; border: 2px solid currentColor; border-radius: 6px; }
-@keyframes rx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------------------- the card of a transformation: at the left edge, under the health */
 .rx-fcs { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; transform: scale(var(--k, 1)); --rx-font: 'Nunito RX', 'Nunito', 'Segoe UI', system-ui, sans-serif; font-family: var(--rx-font); }
@@ -3338,7 +3398,7 @@ const RELICS_CSS = (
 .rx-words .rx-num { font-size: 20px; min-height: 33px; } .rx-kind { margin-bottom: 4px; font-size: 17px; line-height: 22px; opacity: .8; }
 .rx-big { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 14px; min-height: 66px; font-size: 22px; }
 .rx-words .rx-group { justify-content: center; margin-top: 5px; font-size: 18px; color: var(--rc); }
-.rx-stage .rx-star { position: absolute; right: 34px; top: -15px; width: 36px; height: 36px; font-size: 23px; line-height: 33px; color: #f7c65a; background: ${INK}; border: 2px solid #f7c65a; border-radius: 50%; box-sizing: border-box; z-index: 2; }
+.rx-kc > .rx-star { /* above the strip of the name, 694 of 780 */ inset: auto; left: 50%; bottom: calc(var(--w) * 94 / 440); transform: translateX(-50%); padding: 4px 14px 5px; white-space: nowrap; font: 800 18px/24px var(--rx-font); color: ${INK}; background: #f7c65a; border-radius: 7px; box-shadow: 0 0 0 3px ${INK}; }
 .rx-mode-star .ds-card:not(.rx-can) { opacity: .35; }
 .rx-mode-star .rx-can > .rx-kc { outline: 3px dashed #f7c65a; outline-offset: 7px; }
 .rx-mode-block .ds-card:hover > .rx-kc, .rx-mode-block .ds-card:focus-visible > .rx-kc { transform: translateY(14px); color: #9a9eb0; background: linear-gradient(180deg, #0d0e14, #12141c 50%, #191b26); opacity: .6; box-shadow: none; outline: 3px dashed #9a9eb0; outline-offset: 7px; }
@@ -3348,14 +3408,13 @@ const RELICS_CSS = (
 .rx-stage .ds-btn.rx-risk { color: #dcc2f7; }
 .rx-stage .ds-btn:hover, .rx-stage .ds-btn:focus-visible, .rx-stage .ds-btn.rx-on-btn { background: none; transform: none; border-image-source: ${frameImage("#ffffff", "#31375f", 9)}; }
 .rx-stage .ds-btn:disabled { opacity: .4; }
-.rx-stage .rx-hint { position: absolute; left: 0; right: 0; top: 1047px; display: block; text-align: center; font-size: 18px; line-height: 27px; color: #c3c8dc; }
+.rx-stage .rx-hint { position: absolute; left: 0; right: 0; top: 1047px; display: block; text-align: center; font-size: 20px; line-height: 27px; color: #c3c8dc; }
 .rx-pair .rx-hint { top: 1040px; font-size: 21px; } .rx-pair .ds-cards { gap: 90px; }
 
 /* ------------------------------------------------------------- shared by the temporary screens */
 .rx-tile { position: relative; flex: none; display: grid; place-items: center; font-style: normal; }
 .rx-tile svg { display: block; }
 .rx-tile > b { position: absolute; right: -2px; bottom: -3px; min-width: 16px; padding: 0 3px; text-align: center; font: 400 11px/15px var(--ds-display); color: #fff; background: #141a2c; border-radius: 6px; }
-.rx-tile > u { position: absolute; left: -4px; top: -7px; font-size: 13px; line-height: 1; text-decoration: none; color: var(--ds-gold); text-shadow: 0 1px 2px #000; }
 .rx-group { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
 .rx-group > i { font-style: normal; line-height: 0; }
 .rx-pips { display: flex; gap: 3px; }
@@ -3440,6 +3499,8 @@ class RelicsApp {
     __publicField(this, "show", null);
     /** Words of the shared modules as this mode says them. */
     __publicField(this, "words", words);
+    /** Seconds a line of the game stays (reading.ts). */
+    __publicField(this, "readTime", (text) => readTime(text.length));
     __publicField(this, "mapT", 0);
     __publicField(this, "flights");
     /** The find of a cursed chest that still waits for its curse (same tick); null when nothing waits. */
@@ -3504,7 +3565,7 @@ class RelicsApp {
   /** The moments are not part of the first load. No code (yet, or the net is gone): the game goes on without them, the next run asks again. */
   async loadMoments() {
     if (!this.show) try {
-      this.show = await __vitePreload(() => import("./moments-BBV3d5YO.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url);
+      this.show = await __vitePreload(() => import("./moments-BNmiCJ4m.js"), true ? __vite__mapDeps([0,1,2]) : void 0, import.meta.url);
     } catch (e) {
       console.warn("[descent] no moments", e);
     }

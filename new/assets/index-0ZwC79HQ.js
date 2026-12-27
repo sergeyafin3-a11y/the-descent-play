@@ -1,3 +1,4 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./chars-DUX9Wltx.js","./calm-Cp1Ibsqv.js","./app-SlbYMktt.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
@@ -190,10 +191,10 @@ class Rng {
   }
 }
 function hash2(ix, iz, seed) {
-  let h2 = Math.imul(ix, 374761393) ^ Math.imul(iz, 668265263) ^ Math.imul(seed, 1274126177);
-  h2 = Math.imul(h2 ^ h2 >>> 13, 1274126177);
-  h2 ^= h2 >>> 16;
-  return (h2 >>> 0) / 4294967296;
+  let h3 = Math.imul(ix, 374761393) ^ Math.imul(iz, 668265263) ^ Math.imul(seed, 1274126177);
+  h3 = Math.imul(h3 ^ h3 >>> 13, 1274126177);
+  h3 ^= h3 >>> 16;
+  return (h3 >>> 0) / 4294967296;
 }
 function vec3(x = 0, y = 0, z = 0) {
   return { x, y, z };
@@ -239,8 +240,8 @@ const LAYOUTS = /* @__PURE__ */ new WeakMap();
 function forestLayout(t2) {
   return LAYOUTS.get(t2) ?? { mushrooms: [], walkways: [] };
 }
-function terrace(h2) {
-  const u2 = h2 / TERRACE_H, f2 = Math.floor(u2);
+function terrace(h3) {
+  const u2 = h3 / TERRACE_H, f2 = Math.floor(u2);
   return (f2 + smoothstep$1(0.5 - TERRACE_W, 0.5 + TERRACE_W, u2 - f2)) * TERRACE_H;
 }
 function heightRows$1(t2, iz0, iz1, bumps, hollows, paths, seed) {
@@ -248,19 +249,19 @@ function heightRows$1(t2, iz0, iz1, bumps, hollows, paths, seed) {
   for (let iz = iz0; iz < iz1; iz++) for (let ix = 0; ix < v; ix++) {
     const x = TERRAIN_ORIGIN + ix * TERRAIN_CELL, z = TERRAIN_ORIGIN + iz * TERRAIN_CELL;
     const r = Math.sqrt(x * x + z * z);
-    let h2 = (fbm(x / 80, z / 80, seed, 3) - 0.5) * 20 + 1.5;
+    let h3 = (fbm(x / 80, z / 80, seed, 3) - 0.5) * 20 + 1.5;
     for (const b of bumps) {
       const dx = x - b.x, dz = z - b.z;
-      h2 += b.amp * Math.exp(-(dx * dx + dz * dz) / (b.s * b.s));
+      h3 += b.amp * Math.exp(-(dx * dx + dz * dz) / (b.s * b.s));
     }
-    h2 = terrace(h2) + (fbm(x / 17, z / 17, seed + 999, 2) - 0.5) * 1.1;
+    h3 = terrace(h3) + (fbm(x / 17, z / 17, seed + 999, 2) - 0.5) * 1.1;
     for (const o2 of hollows) {
       const dx = x - o2.x, dz = z - o2.z, d = Math.sqrt(dx * dx + dz * dz) / o2.r;
-      if (d < 1) h2 -= o2.depth * (1 - smoothstep$1(0.42, 1, d));
+      if (d < 1) h3 -= o2.depth * (1 - smoothstep$1(0.42, 1, d));
     }
     const wA = smoothstep$1(ARENA_RADIUS - 3, ARENA_RADIUS + 17, r);
-    h2 = lerp$3(0.5 + 0.15 * Math.sin(x * 0.4) * Math.sin(z * 0.37), h2, wA);
-    h2 -= 3 * smoothstep$1(-22, 0, r - t2.edgeAt(x, z));
+    h3 = lerp$3(0.5 + 0.15 * Math.sin(x * 0.4) * Math.sin(z * 0.37), h3, wA);
+    h3 -= 3 * smoothstep$1(-22, 0, r - t2.edgeAt(x, z));
     let dmin = 1e9;
     for (const pts of paths) for (let k = 0; k < pts.length - 1; k++) {
       const d = distToSeg(x, z, pts[k].x, pts[k].z, pts[k + 1].x, pts[k + 1].z);
@@ -269,7 +270,7 @@ function heightRows$1(t2, iz0, iz1, bumps, hollows, paths, seed) {
     const pm = 1 - smoothstep$1(1.2, 3.4, dmin);
     const ring2 = (1 - smoothstep$1(ARENA_RADIUS - 5, ARENA_RADIUS + 1, r)) * (0.35 + 0.4 * (0.5 + 0.5 * Math.sin(r * 0.9)));
     t2.pathMask[iz * v + ix] = Math.max(pm, ring2);
-    t2.heights[iz * v + ix] = h2 - pm * 0.2;
+    t2.heights[iz * v + ix] = h3 - pm * 0.2;
   }
 }
 class Builder {
@@ -313,10 +314,10 @@ class Builder {
   }
   pad(x, z, r, reach) {
     const g = this.t.heightRange(x - r, z - r, x + r, z + r);
-    const h2 = r * 0.62;
-    const top = g.max + h2;
+    const h3 = r * 0.62;
+    const top = g.max + h3;
     this.box(x, z, r * 0.84, r * 0.84, g.min - 1.5, top, "mushroom", 0.5);
-    const power2 = clamp$1(Math.sqrt(60 * (Math.max(1, reach - h2) + 1.1)), 14, 20);
+    const power2 = clamp$1(Math.sqrt(60 * (Math.max(1, reach - h3) + 1.1)), 14, 20);
     this.t.pads.push({ x, y: g.max, z, r, top, power: power2 });
     this.occ.push({ x, z, r: r + 1.2 });
   }
@@ -325,7 +326,7 @@ class Builder {
   descend(x, z, dx, dz, halfW, top, thick, curve, maxSteps) {
     const RISE = 0.38, RUN = 0.74;
     const out = [];
-    let h2 = top - RISE;
+    let h3 = top - RISE;
     const at2 = (k) => {
       const off = (k + 0.5) * RUN, side = curve * Math.sin(k * 0.17);
       return { x: x + dx * off + (dz !== 0 ? side : 0), z: z + dz * off + (dx !== 0 ? side : 0) };
@@ -339,11 +340,11 @@ class Builder {
       const c = at2(k);
       if (!this.t.isOnIsland(c.x, c.z, 9)) return null;
       const g = range(k);
-      if (h2 <= g.min + 0.05) return out;
-      const open = h2 - thick - g.max >= CLEAR;
-      out.push({ x: c.x, z: c.z, top: h2, bottom: open ? h2 - thick : g.min - 1.5, alongX: dx !== 0, len: RUN, width: halfW * 2, open, variant: this.rng.next() });
-      if (h2 - range(k + 1).min <= RISE + 0.03) return out;
-      h2 -= RISE;
+      if (h3 <= g.min + 0.05) return out;
+      const open = h3 - thick - g.max >= CLEAR;
+      out.push({ x: c.x, z: c.z, top: h3, bottom: open ? h3 - thick : g.min - 1.5, alongX: dx !== 0, len: RUN, width: halfW * 2, open, variant: this.rng.next() });
+      if (h3 - range(k + 1).min <= RISE + 0.03) return out;
+      h3 -= RISE;
     }
     return null;
   }
@@ -426,16 +427,16 @@ class Builder {
     const g = t2.heightRange(c.x - (alongX ? half : halfW), c.z - (alongX ? halfW : half), c.x + (alongX ? half : halfW), c.z + (alongX ? halfW : half));
     const top = g.max + CLEAR + thick + rng.range(0.2, 1.3);
     const curve = rng.range(0.5, 1.1) * rng.sign();
-    const A = this.descend(c.x + dx * half, c.z + dz * half, dx, dz, halfW, top, thick, curve, 26);
-    const B2 = A && this.descend(c.x - dx * half, c.z - dz * half, -dx, -dz, halfW, top, thick, -curve, 26);
-    if (!A || !B2 || A.length < 5 || B2.length < 5) return false;
-    if (!this.piecesFree(A, halfW + 2) || !this.piecesFree(B2, halfW + 2)) return false;
+    const A2 = this.descend(c.x + dx * half, c.z + dz * half, dx, dz, halfW, top, thick, curve, 26);
+    const B2 = A2 && this.descend(c.x - dx * half, c.z - dz * half, -dx, -dz, halfW, top, thick, -curve, 26);
+    if (!A2 || !B2 || A2.length < 5 || B2.length < 5) return false;
+    if (!this.piecesFree(A2, halfW + 2) || !this.piecesFree(B2, halfW + 2)) return false;
     const mid = [];
     for (let k = 0; k < span; k++) {
       const off = -half + (k + 0.5) * len;
       mid.push({ x: c.x + dx * off, z: c.z + dz * off, top, bottom: top - thick, alongX, len, width: halfW * 2, open: true, variant: rng.next() });
     }
-    const all = [...B2.reverse(), ...mid, ...A];
+    const all = [...B2.reverse(), ...mid, ...A2];
     this.addWalkway("root", all);
     this.occupy(all, halfW + 1.2);
     for (const p2 of mid) if (rng.next() < 0.5) this.t.decorations.push({ kind: "vine", x: p2.x + (alongX ? 0 : halfW * rng.sign()), y: p2.bottom + 0.2, z: p2.z + (alongX ? halfW * rng.sign() : 0), rot: rng.range(0, TAU$1), scale: rng.range(0.7, 1.2), variant: rng.next() });
@@ -818,9 +819,9 @@ class Terrain {
       boxId = scratch[k];
     }
     if (this.ramp.active && !this.voidAll) {
-      const h2 = this.rampHeight(x, z, r);
-      if (h2 !== NO_GROUND && h2 <= maxY + RAMP_EXTRA_STEP && h2 > g) {
-        g = h2;
+      const h3 = this.rampHeight(x, z, r);
+      if (h3 !== NO_GROUND && h3 <= maxY + RAMP_EXTRA_STEP && h3 > g) {
+        g = h3;
         boxId = RAMP_ID;
       }
     }
@@ -911,9 +912,9 @@ class Terrain {
     let mn = Infinity, mx = -Infinity;
     const sx = Math.max(2, Math.ceil((x1 - x0) / 1.5)), sz = Math.max(2, Math.ceil((z1 - z0) / 1.5));
     for (let j = 0; j <= sz; j++) for (let i = 0; i <= sx; i++) {
-      const h2 = this.rawHeight(lerp$3(x0, x1, i / sx), lerp$3(z0, z1, j / sz));
-      if (h2 < mn) mn = h2;
-      if (h2 > mx) mx = h2;
+      const h3 = this.rawHeight(lerp$3(x0, x1, i / sx), lerp$3(z0, z1, j / sz));
+      if (h3 < mn) mn = h3;
+      if (h3 > mx) mx = h3;
     }
     return { min: mn, max: mx };
   }
@@ -948,18 +949,18 @@ function heightRows(t2, iz0, iz1, bumps, paths, noiseSeed) {
       const x = TERRAIN_ORIGIN + ix * TERRAIN_CELL;
       const z = TERRAIN_ORIGIN + iz * TERRAIN_CELL;
       const r = Math.sqrt(x * x + z * z);
-      let h2 = (fbm(x / 70, z / 70, noiseSeed, 4) - 0.5) * 14;
-      h2 += (fbm(x / 22, z / 22, noiseSeed + 999, 2) - 0.5) * 2.2;
+      let h3 = (fbm(x / 70, z / 70, noiseSeed, 4) - 0.5) * 14;
+      h3 += (fbm(x / 22, z / 22, noiseSeed + 999, 2) - 0.5) * 2.2;
       for (const b of bumps) {
         const dx = x - b.x, dz = z - b.z;
         const c = Math.cos(b.rot), s = Math.sin(b.rot);
         const u2 = (dx * c + dz * s) / b.sx, w = (-dx * s + dz * c) / b.sz;
-        h2 += b.amp * Math.exp(-(u2 * u2 + w * w));
+        h3 += b.amp * Math.exp(-(u2 * u2 + w * w));
       }
       const wA = smoothstep$1(ARENA_RADIUS - 4, ARENA_RADIUS + 16, r);
-      h2 = lerp$3(0.6 + 0.4 * Math.sin(Math.atan2(z, x) * 3) * smoothstep$1(ARENA_RADIUS - 8, ARENA_RADIUS, r), h2 + 2, wA);
+      h3 = lerp$3(0.6 + 0.4 * Math.sin(Math.atan2(z, x) * 3) * smoothstep$1(ARENA_RADIUS - 8, ARENA_RADIUS, r), h3 + 2, wA);
       const edge = t2.edgeAt(x, z);
-      h2 -= 4 * smoothstep$1(edge - 26, edge, r);
+      h3 -= 4 * smoothstep$1(edge - 26, edge, r);
       let dmin = 1e9;
       for (const pts of paths) {
         for (let k = 0; k < pts.length - 1; k++) {
@@ -970,8 +971,8 @@ function heightRows(t2, iz0, iz1, bumps, paths, noiseSeed) {
       const pm = 1 - smoothstep$1(1.4, 3.6, dmin);
       const arenaRing = (1 - smoothstep$1(ARENA_RADIUS - 3, ARENA_RADIUS + 1, r)) * (0.55 + 0.45 * (r < 9 ? 1 : 0));
       t2.pathMask[iz * v + ix] = Math.max(pm, arenaRing);
-      h2 -= pm * 0.25;
-      t2.heights[iz * v + ix] = h2;
+      h3 -= pm * 0.25;
+      t2.heights[iz * v + ix] = h3;
     }
   }
 }
@@ -1186,8 +1187,8 @@ function* generateTerrainSteps(seed, biome = "shards") {
     if (valueNoise(x / 30, z / 30, seed + 77) < 0.42) continue;
     const y = t2.rawHeight(x, z);
     const s = rng.range(0.8, 1.35);
-    const pine = rng.next() < 0.35;
-    t2.decorations.push({ kind: pine ? "pine" : "tree", x, y, z, rot: rng.range(0, TAU2), scale: s, variant: rng.next() });
+    const pine2 = rng.next() < 0.35;
+    t2.decorations.push({ kind: pine2 ? "pine" : "tree", x, y, z, rot: rng.range(0, TAU2), scale: s, variant: rng.next() });
     const tw = 0.4 * s;
     t2.addBox(x - tw, y - 1, z - tw, x + tw, y + 3.2 * s, z + tw, "trunk", 0);
     occ.push({ x, z, r: 1.6 * s });
@@ -2328,26 +2329,26 @@ function ringShape(variant) {
   return variant === 1 ? HIGH_RING : LOW_RING;
 }
 const TAU = Math.PI * 2;
-function ringSampleBase(T, cx, cz, r, k) {
+function ringSampleBase(T2, cx, cz, r, k) {
   const a = k * TAU / RING_SEGMENTS;
-  return T.rawHeight(cx + Math.cos(a) * r, cz + Math.sin(a) * r);
+  return T2.rawHeight(cx + Math.cos(a) * r, cz + Math.sin(a) * r);
 }
-function ringBaseAt(T, cx, cz, r, a) {
+function ringBaseAt(T2, cx, cz, r, a) {
   let f2 = a / TAU * RING_SEGMENTS;
   f2 -= Math.floor(f2 / RING_SEGMENTS) * RING_SEGMENTS;
   const k0 = Math.floor(f2), u2 = f2 - k0;
-  const b0 = ringSampleBase(T, cx, cz, r, k0), b1 = ringSampleBase(T, cx, cz, r, k0 + 1);
+  const b0 = ringSampleBase(T2, cx, cz, r, k0), b1 = ringSampleBase(T2, cx, cz, r, k0 + 1);
   return b0 + (b1 - b0) * u2;
 }
 function bandOverlapsY(s, base2, feet, head) {
   return feet < base2 + s.top && head > base2 + s.bottom;
 }
-function ringHits(T, cx, cz, r, variant, px2, pz2, pr, feet, head) {
+function ringHits(T2, cx, cz, r, variant, px2, pz2, pr, feet, head) {
   const s = ringShape(variant);
   const dx = px2 - cx, dz = pz2 - cz;
   const d = Math.sqrt(dx * dx + dz * dz);
   if (Math.abs(d - r) >= s.thick * 0.5 + pr) return false;
-  return bandOverlapsY(s, ringBaseAt(T, cx, cz, r, Math.atan2(dz, dx)), feet, head);
+  return bandOverlapsY(s, ringBaseAt(T2, cx, cz, r, Math.atan2(dz, dx)), feet, head);
 }
 function waveHits(x, z, ux, uz, hw, gy, px2, pz2, pr, feet, head) {
   const rx = px2 - x, rz = pz2 - z;
@@ -2358,30 +2359,30 @@ function waveHits(x, z, ux, uz, hw, gy, px2, pz2, pr, feet, head) {
 function beamSegments(len) {
   return Math.max(1, Math.ceil(len / BEAM_SEG_LEN));
 }
-function beamBaseAt(T, cx, cz, a, len, d) {
-  const n = beamSegments(len), step = len / n;
-  const f2 = Math.max(0, Math.min(n, d / step));
+function beamBaseAt(T2, cx, cz, a, len, d) {
+  const n = beamSegments(len), step2 = len / n;
+  const f2 = Math.max(0, Math.min(n, d / step2));
   const k0 = Math.min(n - 1, Math.floor(f2)), u2 = f2 - k0;
   const c = Math.cos(a), s = Math.sin(a);
-  const b0 = T.rawHeight(cx + c * k0 * step, cz + s * k0 * step);
-  const b1 = T.rawHeight(cx + c * (k0 + 1) * step, cz + s * (k0 + 1) * step);
+  const b0 = T2.rawHeight(cx + c * k0 * step2, cz + s * k0 * step2);
+  const b1 = T2.rawHeight(cx + c * (k0 + 1) * step2, cz + s * (k0 + 1) * step2);
   return b0 + (b1 - b0) * u2;
 }
-function drawnOnly(h2, top, core = -1) {
-  if (h2) {
-    h2.top = top;
-    if (core >= 0) h2.core = core;
+function drawnOnly(h3, top, core = -1) {
+  if (h3) {
+    h3.top = top;
+    if (core >= 0) h3.core = core;
   }
-  return h2;
+  return h3;
 }
 function feetInShape(w, x, z, gy, top) {
-  const T = w.terrain, p2 = w.player.pos;
-  const base2 = gy > T.rawHeight(x, z) + 1 ? gy : T.isOnIsland(p2.x, p2.z) ? T.rawHeight(p2.x, p2.z) : gy;
+  const T2 = w.terrain, p2 = w.player.pos;
+  const base2 = gy > T2.rawHeight(x, z) + 1 ? gy : T2.isOnIsland(p2.x, p2.z) ? T2.rawHeight(p2.x, p2.z) : gy;
   return p2.y < base2 + top && p2.y > base2 - 1;
 }
-function withCause(h2, cause) {
-  if (h2) h2.cause = cause;
-  return h2;
+function withCause(h3, cause) {
+  if (h3) h3.cause = cause;
+  return h3;
 }
 const STRUCK_SHOW$1 = 0.3;
 class HazardPool {
@@ -2422,530 +2423,530 @@ class HazardPool {
     }
   }
   clear() {
-    for (const h2 of this.items) h2.active = false;
+    for (const h3 of this.items) h3.active = false;
     this.count = 0;
   }
   alloc(kind) {
     const it = this.items;
     for (let i = 0; i < it.length; i++) {
-      const h2 = it[i];
-      if (h2.active) continue;
-      h2.active = true;
-      h2.kind = kind;
-      h2.t = 0;
-      h2.hit = false;
-      h2.struck = false;
-      h2.stage = 0;
-      h2.owner = -1;
-      h2.vx = h2.vy = h2.vz = 0;
-      h2.variant = 0;
-      h2.knock = 0;
-      h2.angle = 0;
-      h2.speed = 0;
-      h2.r2 = 0;
-      h2.gy = 0;
-      h2.cause = "";
-      h2.top = 0;
-      h2.core = 2.5;
+      const h3 = it[i];
+      if (h3.active) continue;
+      h3.active = true;
+      h3.kind = kind;
+      h3.t = 0;
+      h3.hit = false;
+      h3.struck = false;
+      h3.stage = 0;
+      h3.owner = -1;
+      h3.vx = h3.vy = h3.vz = 0;
+      h3.variant = 0;
+      h3.knock = 0;
+      h3.angle = 0;
+      h3.speed = 0;
+      h3.r2 = 0;
+      h3.gy = 0;
+      h3.cause = "";
+      h3.top = 0;
+      h3.core = 2.5;
       this.count++;
-      return h2;
+      return h3;
     }
     return null;
   }
 }
 function spawnShot(w, x, y, z, tx, ty, tz, speed, dmg, color = 16734751, kind = "shot") {
-  const h2 = w.hazards.alloc(kind);
-  if (!h2) return null;
+  const h3 = w.hazards.alloc(kind);
+  if (!h3) return null;
   let dx = tx - x, dy = ty - y, dz = tz - z;
   const d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
   dx /= d;
   dy /= d;
   dz /= d;
-  h2.x = x;
-  h2.y = y;
-  h2.z = z;
-  h2.vx = dx * speed;
-  h2.vy = dy * speed;
-  h2.vz = dz * speed;
-  h2.r = kind === "bolt" ? 0.55 : 0.4;
-  h2.dur = Math.min(4, d / speed + 1.5);
-  h2.dmg = dmg;
-  h2.color = color;
-  h2.knock = 3;
-  return h2;
+  h3.x = x;
+  h3.y = y;
+  h3.z = z;
+  h3.vx = dx * speed;
+  h3.vy = dy * speed;
+  h3.vz = dz * speed;
+  h3.r = kind === "bolt" ? 0.55 : 0.4;
+  h3.dur = Math.min(4, d / speed + 1.5);
+  h3.dmg = dmg;
+  h3.color = color;
+  h3.knock = 3;
+  return h3;
 }
 function spawnRing(w, x, z, speed, maxR, dmg, variant = 0, color = 16726826, startR = 0.5) {
-  const h2 = w.hazards.alloc("ring");
-  if (!h2) return null;
+  const h3 = w.hazards.alloc("ring");
+  if (!h3) return null;
   const gy = w.terrain.rawHeight(x, z);
-  h2.x = x;
-  h2.z = z;
-  h2.y = gy;
-  h2.gy = gy;
-  h2.r = startR;
-  h2.r2 = maxR;
-  h2.speed = speed;
-  h2.dur = (maxR - startR) / Math.max(0.1, speed);
-  h2.dmg = dmg;
-  h2.variant = variant;
-  h2.color = color;
-  h2.knock = 9;
-  return h2;
+  h3.x = x;
+  h3.z = z;
+  h3.y = gy;
+  h3.gy = gy;
+  h3.r = startR;
+  h3.r2 = maxR;
+  h3.speed = speed;
+  h3.dur = (maxR - startR) / Math.max(0.1, speed);
+  h3.dmg = dmg;
+  h3.variant = variant;
+  h3.color = color;
+  h3.knock = 9;
+  return h3;
 }
 function spawnCircle(w, x, z, radius, delay, dmg, color = 16722474, knock2 = 8) {
-  const h2 = w.hazards.alloc("circle");
-  if (!h2) return null;
+  const h3 = w.hazards.alloc("circle");
+  if (!h3) return null;
   const gy = w.terrain.rawHeight(x, z);
-  h2.x = x;
-  h2.z = z;
-  h2.y = gy;
-  h2.gy = gy;
-  h2.r = radius;
-  h2.dur = delay;
-  h2.dmg = dmg;
-  h2.color = color;
-  h2.knock = knock2;
-  return h2;
+  h3.x = x;
+  h3.z = z;
+  h3.y = gy;
+  h3.gy = gy;
+  h3.r = radius;
+  h3.dur = delay;
+  h3.dmg = dmg;
+  h3.color = color;
+  h3.knock = knock2;
+  return h3;
 }
 function spawnArc(w, x, z, angle, half, range, delay, dmg, color = 16722474) {
-  const h2 = w.hazards.alloc("arc");
-  if (!h2) return null;
+  const h3 = w.hazards.alloc("arc");
+  if (!h3) return null;
   const gy = w.terrain.rawHeight(x, z);
-  h2.x = x;
-  h2.z = z;
-  h2.y = gy;
-  h2.gy = gy;
-  h2.angle = angle;
-  h2.r2 = half;
-  h2.r = range;
-  h2.dur = delay;
-  h2.dmg = dmg;
-  h2.color = color;
-  h2.knock = 14;
-  return h2;
+  h3.x = x;
+  h3.z = z;
+  h3.y = gy;
+  h3.gy = gy;
+  h3.angle = angle;
+  h3.r2 = half;
+  h3.r = range;
+  h3.dur = delay;
+  h3.dmg = dmg;
+  h3.color = color;
+  h3.knock = 14;
+  return h3;
 }
 function spawnSword(w, owner, x, y, z, dx, dz, speed, maxDist, dmg) {
-  const h2 = w.hazards.alloc("sword");
-  if (!h2) return null;
+  const h3 = w.hazards.alloc("sword");
+  if (!h3) return null;
   const d = Math.sqrt(dx * dx + dz * dz) || 1;
-  h2.x = x;
-  h2.y = y;
-  h2.z = z;
-  h2.gy = x;
-  h2.angle = z;
-  h2.vx = dx / d * speed;
-  h2.vz = dz / d * speed;
-  h2.speed = speed;
-  h2.r = 1.8;
-  h2.r2 = maxDist;
-  h2.dur = 12;
-  h2.dmg = dmg;
-  h2.owner = owner;
-  h2.color = 14674160;
-  h2.knock = 12;
-  return h2;
+  h3.x = x;
+  h3.y = y;
+  h3.z = z;
+  h3.gy = x;
+  h3.angle = z;
+  h3.vx = dx / d * speed;
+  h3.vz = dz / d * speed;
+  h3.speed = speed;
+  h3.r = 1.8;
+  h3.r2 = maxDist;
+  h3.dur = 12;
+  h3.dmg = dmg;
+  h3.owner = owner;
+  h3.color = 14674160;
+  h3.knock = 12;
+  return h3;
 }
-function hurt$1(w, h2, fromX, fromZ) {
+function hurt$1(w, h3, fromX, fromZ) {
   const p2 = w.player;
   if (!p2.alive) return;
   const canHit = p2.iframes <= 0 && p2.hurtCd <= 0;
-  w.relics.st.thorns.shotBy(h2, w.tickCount);
-  damagePlayer(w, h2.dmg, fromX, fromZ, h2.cause || "Орды Бездны");
-  if (canHit && h2.knock > 0) {
+  w.relics.st.thorns.shotBy(h3, w.tickCount);
+  damagePlayer(w, h3.dmg, fromX, fromZ, h3.cause || "Орды Бездны");
+  if (canHit && h3.knock > 0) {
     let dx = p2.pos.x - fromX, dz = p2.pos.z - fromZ;
     const d = Math.sqrt(dx * dx + dz * dz) || 1;
     dx /= d;
     dz /= d;
-    p2.vel.x += dx * h2.knock;
-    p2.vel.z += dz * h2.knock;
+    p2.vel.x += dx * h3.knock;
+    p2.vel.z += dz * h3.knock;
     if (p2.onGround) {
-      p2.vel.y = Math.max(p2.vel.y, 4 + h2.knock * 0.25);
+      p2.vel.y = Math.max(p2.vel.y, 4 + h3.knock * 0.25);
       p2.onGround = false;
     }
   }
 }
 function updateHazards(w, dt) {
-  const H = w.hazards.items, p2 = w.player, T = w.terrain;
+  const H = w.hazards.items, p2 = w.player, T2 = w.terrain;
   const size = p2.hitSize;
   const pr = PLAYER_RADIUS * size;
   const px2 = p2.pos.x, pz2 = p2.pos.z, feet = p2.pos.y, head = p2.pos.y + p2.capsuleHeight * size, chest = p2.pos.y + 0.9 * size;
-  const E = w.enemies;
+  const E2 = w.enemies;
   let active = 0;
   for (let i = 0; i < H.length; i++) {
-    const h2 = H[i];
-    if (!h2.active) continue;
-    h2.t += dt;
-    switch (h2.kind) {
+    const h3 = H[i];
+    if (!h3.active) continue;
+    h3.t += dt;
+    switch (h3.kind) {
       case "shot":
       case "bolt": {
-        if (h2.variant !== 0) {
-          updateVariantShot(w, h2, dt, px2, pz2, feet, head, chest, pr);
+        if (h3.variant !== 0) {
+          updateVariantShot(w, h3, dt, px2, pz2, feet, head, chest, pr);
           break;
         }
-        if (h2.kind === "bolt" && h2.t < 1.6) {
-          const dx2 = px2 - h2.x, dy2 = chest - h2.y, dz2 = pz2 - h2.z;
+        if (h3.kind === "bolt" && h3.t < 1.6) {
+          const dx2 = px2 - h3.x, dy2 = chest - h3.y, dz2 = pz2 - h3.z;
           const d = Math.sqrt(dx2 * dx2 + dy2 * dy2 + dz2 * dz2) || 1;
-          const sp = Math.sqrt(h2.vx * h2.vx + h2.vy * h2.vy + h2.vz * h2.vz) || 1;
+          const sp = Math.sqrt(h3.vx * h3.vx + h3.vy * h3.vy + h3.vz * h3.vz) || 1;
           const k = Math.min(1, 1.6 * dt);
-          h2.vx += (dx2 / d * sp - h2.vx) * k;
-          h2.vy += (dy2 / d * sp - h2.vy) * k;
-          h2.vz += (dz2 / d * sp - h2.vz) * k;
-        } else if (h2.kind === "shot") {
-          h2.vy -= 6 * dt;
+          h3.vx += (dx2 / d * sp - h3.vx) * k;
+          h3.vy += (dy2 / d * sp - h3.vy) * k;
+          h3.vz += (dz2 / d * sp - h3.vz) * k;
+        } else if (h3.kind === "shot") {
+          h3.vy -= 6 * dt;
         }
-        h2.x += h2.vx * dt;
-        h2.y += h2.vy * dt;
-        h2.z += h2.vz * dt;
-        const dx = px2 - h2.x, dz = pz2 - h2.z;
-        const dy = h2.y < feet ? feet - h2.y : h2.y > head ? h2.y - head : 0;
-        const rr = h2.r + pr;
+        h3.x += h3.vx * dt;
+        h3.y += h3.vy * dt;
+        h3.z += h3.vz * dt;
+        const dx = px2 - h3.x, dz = pz2 - h3.z;
+        const dy = h3.y < feet ? feet - h3.y : h3.y > head ? h3.y - head : 0;
+        const rr = h3.r + pr;
         if (dx * dx + dz * dz + dy * dy < rr * rr) {
-          hurt$1(w, h2, h2.x - h2.vx * 0.1, h2.z - h2.vz * 0.1);
-          h2.active = false;
+          hurt$1(w, h3, h3.x - h3.vx * 0.1, h3.z - h3.vz * 0.1);
+          h3.active = false;
           break;
         }
-        const g = T.height(h2.x, h2.z);
-        if (g !== NO_GROUND && h2.y < g || h2.t > h2.dur || h2.y < -60 || !Number.isFinite(h2.x + h2.y + h2.z)) h2.active = false;
+        const g = T2.height(h3.x, h3.z);
+        if (g !== NO_GROUND && h3.y < g || h3.t > h3.dur || h3.y < -60 || !Number.isFinite(h3.x + h3.y + h3.z)) h3.active = false;
         break;
       }
       case "ring": {
-        h2.r += h2.speed * dt;
-        if (h2.r >= h2.r2 || h2.t > h2.dur + 0.1) {
-          h2.active = false;
+        h3.r += h3.speed * dt;
+        if (h3.r >= h3.r2 || h3.t > h3.dur + 0.1) {
+          h3.active = false;
           break;
         }
-        if (!h2.hit && p2.iframes <= 0 && ringHits(T, h2.x, h2.z, h2.r, h2.variant, px2, pz2, pr, feet, head)) {
-          h2.hit = true;
-          hurt$1(w, h2, h2.x, h2.z);
+        if (!h3.hit && p2.iframes <= 0 && ringHits(T2, h3.x, h3.z, h3.r, h3.variant, px2, pz2, pr, feet, head)) {
+          h3.hit = true;
+          hurt$1(w, h3, h3.x, h3.z);
         }
         break;
       }
       case "circle": {
-        if (!h2.struck && h2.t >= h2.dur) {
-          h2.struck = true;
-          const dx = px2 - h2.x, dz = pz2 - h2.z;
-          const rr = h2.r + pr - 0.05;
-          if (dx * dx + dz * dz < rr * rr && (h2.top > 0 ? feetInShape(w, h2.x, h2.z, h2.gy, h2.top) : feet < h2.gy + 3.2)) {
-            h2.hit = true;
-            hurt$1(w, h2, h2.x, h2.z);
+        if (!h3.struck && h3.t >= h3.dur) {
+          h3.struck = true;
+          const dx = px2 - h3.x, dz = pz2 - h3.z;
+          const rr = h3.r + pr - 0.05;
+          if (dx * dx + dz * dz < rr * rr && (h3.top > 0 ? feetInShape(w, h3.x, h3.z, h3.gy, h3.top) : feet < h3.gy + 3.2)) {
+            h3.hit = true;
+            hurt$1(w, h3, h3.x, h3.z);
           }
-          w.vfx.push("shockwave", h2.x, h2.gy + 0.2, h2.z, h2.r, 0, 0, 0, h2.color);
+          w.vfx.push("shockwave", h3.x, h3.gy + 0.2, h3.z, h3.r, 0, 0, 0, h3.color);
         }
-        if (h2.struck && h2.t >= h2.dur + STRUCK_SHOW$1) h2.active = false;
+        if (h3.struck && h3.t >= h3.dur + STRUCK_SHOW$1) h3.active = false;
         break;
       }
       case "arc": {
-        if (h2.variant === 1) {
-          updateStrip(w, h2, px2, pz2, feet, pr);
+        if (h3.variant === 1) {
+          updateStrip(w, h3, px2, pz2, feet, pr);
           break;
         }
-        if (!h2.struck && h2.t >= h2.dur) {
-          h2.struck = true;
-          const dx = px2 - h2.x, dz = pz2 - h2.z;
+        if (!h3.struck && h3.t >= h3.dur) {
+          h3.struck = true;
+          const dx = px2 - h3.x, dz = pz2 - h3.z;
           const d = Math.sqrt(dx * dx + dz * dz);
-          if (d < h2.r + pr - 0.05 && (h2.top > 0 ? feetInShape(w, h2.x, h2.z, h2.gy, h2.top) : feet < h2.gy + 2.6)) {
-            let da = Math.atan2(dz, dx) - h2.angle;
+          if (d < h3.r + pr - 0.05 && (h3.top > 0 ? feetInShape(w, h3.x, h3.z, h3.gy, h3.top) : feet < h3.gy + 2.6)) {
+            let da = Math.atan2(dz, dx) - h3.angle;
             while (da > Math.PI) da -= Math.PI * 2;
             while (da < -Math.PI) da += Math.PI * 2;
-            if (Math.abs(da) <= h2.r2 + 0.08 || d < h2.core) {
-              h2.hit = true;
-              hurt$1(w, h2, h2.x, h2.z);
+            if (Math.abs(da) <= h3.r2 + 0.08 || d < h3.core) {
+              h3.hit = true;
+              hurt$1(w, h3, h3.x, h3.z);
             }
           }
         }
-        if (h2.struck && h2.t >= h2.dur + STRUCK_SHOW$1) h2.active = false;
+        if (h3.struck && h3.t >= h3.dur + STRUCK_SHOW$1) h3.active = false;
         break;
       }
       case "sword": {
-        if (h2.stage === 0) {
-          const ox = h2.x - h2.gy, oz = h2.z - h2.angle;
-          if (ox * ox + oz * oz >= h2.r2 * h2.r2 || !T.isOnIsland(h2.x, h2.z, -6)) {
-            h2.stage = 1;
-            h2.hit = false;
+        if (h3.stage === 0) {
+          const ox = h3.x - h3.gy, oz = h3.z - h3.angle;
+          if (ox * ox + oz * oz >= h3.r2 * h3.r2 || !T2.isOnIsland(h3.x, h3.z, -6)) {
+            h3.stage = 1;
+            h3.hit = false;
           }
         } else {
-          let tx = h2.gy, tz = h2.angle;
-          if (h2.owner >= 0 && E.isAlive(h2.owner)) {
-            tx = E.x[h2.owner];
-            tz = E.z[h2.owner];
+          let tx = h3.gy, tz = h3.angle;
+          if (h3.owner >= 0 && E2.isAlive(h3.owner)) {
+            tx = E2.x[h3.owner];
+            tz = E2.z[h3.owner];
           }
-          const dx = tx - h2.x, dz = tz - h2.z;
+          const dx = tx - h3.x, dz = tz - h3.z;
           const d = Math.sqrt(dx * dx + dz * dz) || 1;
           if (d < 3) {
-            h2.active = false;
+            h3.active = false;
             break;
           }
-          if (h2.variant !== 0) {
-            const cs = h2.variant === 1 ? 1 : -1, bend = Math.min(0.85, d / 24);
+          if (h3.variant !== 0) {
+            const cs = h3.variant === 1 ? 1 : -1, bend = Math.min(0.85, d / 24);
             let ux = dx / d - dz / d * cs * bend, uz = dz / d + dx / d * cs * bend;
             const ul = Math.sqrt(ux * ux + uz * uz) || 1;
             ux /= ul;
             uz /= ul;
             const k = Math.min(1, 2.6 * dt);
-            h2.vx += (ux * h2.speed - h2.vx) * k;
-            h2.vz += (uz * h2.speed - h2.vz) * k;
-            if (h2.t > 7) {
-              h2.active = false;
+            h3.vx += (ux * h3.speed - h3.vx) * k;
+            h3.vz += (uz * h3.speed - h3.vz) * k;
+            if (h3.t > 7) {
+              h3.active = false;
               break;
             }
           } else {
             const k = Math.min(1, 4 * dt);
-            h2.vx += (dx / d * h2.speed - h2.vx) * k;
-            h2.vz += (dz / d * h2.speed - h2.vz) * k;
+            h3.vx += (dx / d * h3.speed - h3.vx) * k;
+            h3.vz += (dz / d * h3.speed - h3.vz) * k;
           }
         }
-        h2.x += h2.vx * dt;
-        h2.z += h2.vz * dt;
-        const gy = T.rawHeight(h2.x, h2.z);
-        h2.y = gy + 1.4;
-        if (!h2.hit) {
-          const dx = px2 - h2.x, dz = pz2 - h2.z;
-          if (dx * dx + dz * dz < (h2.r + pr) * (h2.r + pr) && feet < h2.y + 1.2) {
-            h2.hit = true;
-            hurt$1(w, h2, h2.x, h2.z);
+        h3.x += h3.vx * dt;
+        h3.z += h3.vz * dt;
+        const gy = T2.rawHeight(h3.x, h3.z);
+        h3.y = gy + 1.4;
+        if (!h3.hit) {
+          const dx = px2 - h3.x, dz = pz2 - h3.z;
+          if (dx * dx + dz * dz < (h3.r + pr) * (h3.r + pr) && feet < h3.y + 1.2) {
+            h3.hit = true;
+            hurt$1(w, h3, h3.x, h3.z);
           }
         }
-        if (h2.t > h2.dur || !Number.isFinite(h2.x + h2.z)) h2.active = false;
+        if (h3.t > h3.dur || !Number.isFinite(h3.x + h3.z)) h3.active = false;
         break;
       }
       case "beam":
-        updateBeam(w, h2, dt, px2, pz2, feet, head, pr);
+        updateBeam(w, h3, dt, px2, pz2, feet, head, pr);
         break;
       case "pool":
-        updatePool(w, h2, dt, px2, pz2, feet, pr);
+        updatePool(w, h3, dt, px2, pz2, feet, pr);
         break;
     }
-    if (h2.active) active++;
+    if (h3.active) active++;
   }
   w.hazards.count = active;
 }
 const ORB_HOME_T = 3.2;
 function spawnWave(w, x, z, dx, dz, speed, maxDist, halfW, dmg, color = 16756810) {
-  const h2 = w.hazards.alloc("shot");
-  if (!h2) return null;
+  const h3 = w.hazards.alloc("shot");
+  if (!h3) return null;
   const d = Math.sqrt(dx * dx + dz * dz) || 1;
   const gy = w.terrain.rawHeight(x, z);
-  h2.variant = 2;
-  h2.x = x;
-  h2.z = z;
-  h2.gy = gy;
-  h2.y = gy;
-  h2.vx = dx / d * speed;
-  h2.vz = dz / d * speed;
-  h2.vy = 0;
-  h2.speed = speed;
-  h2.r = halfW;
-  h2.dur = maxDist / Math.max(0.1, speed);
-  h2.dmg = dmg;
-  h2.color = color;
-  h2.knock = 7;
-  return h2;
+  h3.variant = 2;
+  h3.x = x;
+  h3.z = z;
+  h3.gy = gy;
+  h3.y = gy;
+  h3.vx = dx / d * speed;
+  h3.vz = dz / d * speed;
+  h3.vy = 0;
+  h3.speed = speed;
+  h3.r = halfW;
+  h3.dur = maxDist / Math.max(0.1, speed);
+  h3.dmg = dmg;
+  h3.color = color;
+  h3.knock = 7;
+  return h3;
 }
 function spawnStrip(w, x, z, angle, length, halfW, delay, dmg, color = 16722474) {
-  const h2 = w.hazards.alloc("arc");
-  if (!h2) return null;
+  const h3 = w.hazards.alloc("arc");
+  if (!h3) return null;
   const gy = w.terrain.rawHeight(x, z);
-  h2.variant = 1;
-  h2.x = x;
-  h2.z = z;
-  h2.y = gy;
-  h2.gy = gy;
-  h2.angle = angle;
-  h2.r = length;
-  h2.speed = halfW;
-  h2.r2 = Math.atan(halfW / Math.max(1, length));
-  h2.dur = delay;
-  h2.dmg = dmg;
-  h2.color = color;
-  h2.knock = 16;
-  return h2;
+  h3.variant = 1;
+  h3.x = x;
+  h3.z = z;
+  h3.y = gy;
+  h3.gy = gy;
+  h3.angle = angle;
+  h3.r = length;
+  h3.speed = halfW;
+  h3.r2 = Math.atan(halfW / Math.max(1, length));
+  h3.dur = delay;
+  h3.dmg = dmg;
+  h3.color = color;
+  h3.knock = 16;
+  return h3;
 }
 function spawnOrb(w, x, y, z, speed, dmg, life = 6, color = 12611839) {
   const p2 = w.player;
-  const h2 = spawnShot(w, x, y, z, p2.pos.x, p2.pos.y + 0.9, p2.pos.z, speed, dmg, color, "bolt");
-  if (!h2) return null;
-  h2.variant = 1;
-  h2.r = 0.75;
-  h2.dur = life;
-  h2.speed = speed;
-  h2.knock = 6;
-  return h2;
+  const h3 = spawnShot(w, x, y, z, p2.pos.x, p2.pos.y + 0.9, p2.pos.z, speed, dmg, color, "bolt");
+  if (!h3) return null;
+  h3.variant = 1;
+  h3.r = 0.75;
+  h3.dur = life;
+  h3.speed = speed;
+  h3.knock = 6;
+  return h3;
 }
 function spawnBeam(w, owner, x, z, angle, angSpeed, length, warm, active, dmg, color = 16726634) {
-  const h2 = w.hazards.alloc("beam");
-  if (!h2) return null;
+  const h3 = w.hazards.alloc("beam");
+  if (!h3) return null;
   const gy = w.terrain.rawHeight(x, z);
-  h2.x = x;
-  h2.z = z;
-  h2.y = gy;
-  h2.gy = gy;
-  h2.owner = owner;
-  h2.angle = angle;
-  h2.speed = angSpeed;
-  h2.r = length;
-  h2.dur = warm;
-  h2.r2 = active;
-  h2.dmg = dmg;
-  h2.color = color;
-  h2.knock = 8;
-  h2.vz = 0;
-  return h2;
+  h3.x = x;
+  h3.z = z;
+  h3.y = gy;
+  h3.gy = gy;
+  h3.owner = owner;
+  h3.angle = angle;
+  h3.speed = angSpeed;
+  h3.r = length;
+  h3.dur = warm;
+  h3.r2 = active;
+  h3.dmg = dmg;
+  h3.color = color;
+  h3.knock = 8;
+  h3.vz = 0;
+  return h3;
 }
 function blockedAt(w, x, z, gyPrev) {
-  const T = w.terrain;
-  if (!T.isOnIsland(x, z, 1.5)) return true;
-  const gy = T.rawHeight(x, z);
+  const T2 = w.terrain;
+  if (!T2.isOnIsland(x, z, 1.5)) return true;
+  const gy = T2.rawHeight(x, z);
   if (gy - gyPrev > 1.4) return true;
   const ids2 = w.scratchC, pad = 0.3;
-  const n = T.queryBoxes(x - pad, z - pad, x + pad, z + pad, ids2);
+  const n = T2.queryBoxes(x - pad, z - pad, x + pad, z + pad, ids2);
   for (let k = 0; k < n; k++) {
-    const b = T.boxes[ids2[k]];
+    const b = T2.boxes[ids2[k]];
     if (b.minY > gy + WAVE.top) continue;
     if (x > b.minX - pad && x < b.maxX + pad && z > b.minZ - pad && z < b.maxZ + pad) return true;
   }
   return false;
 }
-function updateVariantShot(w, h2, dt, px2, pz2, feet, head, chest, pr) {
-  const p2 = w.player, T = w.terrain;
-  if (h2.kind === "shot" && h2.variant === 2) {
-    const nx = h2.x + h2.vx * dt, nz = h2.z + h2.vz * dt;
-    if (blockedAt(w, nx, nz, h2.gy)) {
-      w.vfx.push("shockwave", h2.x, h2.gy + 0.3, h2.z, 1.6, 0, 0, 0, h2.color);
-      h2.active = false;
+function updateVariantShot(w, h3, dt, px2, pz2, feet, head, chest, pr) {
+  const p2 = w.player, T2 = w.terrain;
+  if (h3.kind === "shot" && h3.variant === 2) {
+    const nx = h3.x + h3.vx * dt, nz = h3.z + h3.vz * dt;
+    if (blockedAt(w, nx, nz, h3.gy)) {
+      w.vfx.push("shockwave", h3.x, h3.gy + 0.3, h3.z, 1.6, 0, 0, 0, h3.color);
+      h3.active = false;
       return;
     }
-    h2.x = nx;
-    h2.z = nz;
-    h2.gy = T.rawHeight(nx, nz);
-    h2.y = h2.gy;
-    if (!h2.hit && p2.iframes <= 0) {
-      const sp = h2.speed > 0 ? h2.speed : 1;
-      if (waveHits(h2.x, h2.z, h2.vx / sp, h2.vz / sp, h2.r, h2.gy, px2, pz2, pr, feet, head)) {
-        h2.hit = true;
-        hurt$1(w, h2, h2.x - h2.vx * 0.1, h2.z - h2.vz * 0.1);
+    h3.x = nx;
+    h3.z = nz;
+    h3.gy = T2.rawHeight(nx, nz);
+    h3.y = h3.gy;
+    if (!h3.hit && p2.iframes <= 0) {
+      const sp = h3.speed > 0 ? h3.speed : 1;
+      if (waveHits(h3.x, h3.z, h3.vx / sp, h3.vz / sp, h3.r, h3.gy, px2, pz2, pr, feet, head)) {
+        h3.hit = true;
+        hurt$1(w, h3, h3.x - h3.vx * 0.1, h3.z - h3.vz * 0.1);
       }
     }
-    if (h2.t > h2.dur || !Number.isFinite(h2.x + h2.z)) h2.active = false;
+    if (h3.t > h3.dur || !Number.isFinite(h3.x + h3.z)) h3.active = false;
     return;
   }
-  if (h2.kind === "bolt" && h2.variant === 1) {
-    if (h2.t < ORB_HOME_T) {
-      const dx2 = px2 - h2.x, dy2 = chest - h2.y, dz2 = pz2 - h2.z;
+  if (h3.kind === "bolt" && h3.variant === 1) {
+    if (h3.t < ORB_HOME_T) {
+      const dx2 = px2 - h3.x, dy2 = chest - h3.y, dz2 = pz2 - h3.z;
       const d = Math.sqrt(dx2 * dx2 + dy2 * dy2 + dz2 * dz2) || 1;
       const k = Math.min(1, 2.4 * dt);
-      h2.vx += (dx2 / d * h2.speed - h2.vx) * k;
-      h2.vy += (dy2 / d * h2.speed - h2.vy) * k;
-      h2.vz += (dz2 / d * h2.speed - h2.vz) * k;
+      h3.vx += (dx2 / d * h3.speed - h3.vx) * k;
+      h3.vy += (dy2 / d * h3.speed - h3.vy) * k;
+      h3.vz += (dz2 / d * h3.speed - h3.vz) * k;
     }
-    h2.x += h2.vx * dt;
-    h2.y += h2.vy * dt;
-    h2.z += h2.vz * dt;
-    const g = T.rawHeight(h2.x, h2.z);
-    if (h2.y < g + 0.5) {
-      h2.y = g + 0.5;
-      if (h2.vy < 0) h2.vy = 0;
+    h3.x += h3.vx * dt;
+    h3.y += h3.vy * dt;
+    h3.z += h3.vz * dt;
+    const g = T2.rawHeight(h3.x, h3.z);
+    if (h3.y < g + 0.5) {
+      h3.y = g + 0.5;
+      if (h3.vy < 0) h3.vy = 0;
     }
-    const dx = px2 - h2.x, dz = pz2 - h2.z;
-    const dy = h2.y < feet ? feet - h2.y : h2.y > head ? h2.y - head : 0;
-    const rr = h2.r + pr;
+    const dx = px2 - h3.x, dz = pz2 - h3.z;
+    const dy = h3.y < feet ? feet - h3.y : h3.y > head ? h3.y - head : 0;
+    const rr = h3.r + pr;
     if (dx * dx + dz * dz + dy * dy < rr * rr) {
-      if (p2.dashTime > 0 || p2.iframes > 0) w.vfx.push("hit", h2.x, h2.y, h2.z, 1.2, 0, 0, 0, h2.color);
-      else hurt$1(w, h2, h2.x - h2.vx * 0.1, h2.z - h2.vz * 0.1);
-      h2.active = false;
+      if (p2.dashTime > 0 || p2.iframes > 0) w.vfx.push("hit", h3.x, h3.y, h3.z, 1.2, 0, 0, 0, h3.color);
+      else hurt$1(w, h3, h3.x - h3.vx * 0.1, h3.z - h3.vz * 0.1);
+      h3.active = false;
       return;
     }
-    if (h2.t > h2.dur || h2.y < -60 || !Number.isFinite(h2.x + h2.y + h2.z)) h2.active = false;
+    if (h3.t > h3.dur || h3.y < -60 || !Number.isFinite(h3.x + h3.y + h3.z)) h3.active = false;
     return;
   }
-  h2.active = false;
+  h3.active = false;
 }
-function updateStrip(w, h2, px2, pz2, feet, pr) {
-  if (!h2.struck && h2.t >= h2.dur) {
-    h2.struck = true;
-    if (h2.dmg <= 0) {
-      h2.active = false;
+function updateStrip(w, h3, px2, pz2, feet, pr) {
+  if (!h3.struck && h3.t >= h3.dur) {
+    h3.struck = true;
+    if (h3.dmg <= 0) {
+      h3.active = false;
       return;
     }
-    const c = Math.cos(h2.angle), s = Math.sin(h2.angle);
-    const rx = px2 - h2.x, rz = pz2 - h2.z;
+    const c = Math.cos(h3.angle), s = Math.sin(h3.angle);
+    const rx = px2 - h3.x, rz = pz2 - h3.z;
     const along2 = rx * c + rz * s, perp = -rx * s + rz * c;
-    if (along2 > -pr && along2 < h2.r + pr && Math.abs(perp) < h2.speed + pr - 0.05 && feet < h2.gy + 2.6) {
-      h2.hit = true;
-      hurt$1(w, h2, h2.x + c * Math.max(0, along2 - 3), h2.z + s * Math.max(0, along2 - 3));
+    if (along2 > -pr && along2 < h3.r + pr && Math.abs(perp) < h3.speed + pr - 0.05 && feet < h3.gy + 2.6) {
+      h3.hit = true;
+      hurt$1(w, h3, h3.x + c * Math.max(0, along2 - 3), h3.z + s * Math.max(0, along2 - 3));
     }
   }
-  if (h2.struck && h2.t >= h2.dur + STRUCK_SHOW$1) h2.active = false;
+  if (h3.struck && h3.t >= h3.dur + STRUCK_SHOW$1) h3.active = false;
 }
-function updateBeam(w, h2, dt, px2, pz2, feet, head, pr) {
-  const E = w.enemies;
-  if (h2.owner >= 0 && E.isAlive(h2.owner)) {
-    h2.x = E.x[h2.owner];
-    h2.z = E.z[h2.owner];
-    h2.gy = E.y[h2.owner];
-    h2.y = h2.gy;
+function updateBeam(w, h3, dt, px2, pz2, feet, head, pr) {
+  const E2 = w.enemies;
+  if (h3.owner >= 0 && E2.isAlive(h3.owner)) {
+    h3.x = E2.x[h3.owner];
+    h3.z = E2.z[h3.owner];
+    h3.gy = E2.y[h3.owner];
+    h3.y = h3.gy;
   }
-  if (h2.vz > 0) h2.vz -= dt;
-  if (h2.t < h2.dur) return;
-  const prev = h2.angle;
-  h2.angle += h2.speed * dt;
-  if (h2.angle > Math.PI * 4) h2.angle -= Math.PI * 2;
-  else if (h2.angle < -Math.PI * 4) h2.angle += Math.PI * 2;
-  if (h2.t > h2.dur + h2.r2) {
-    h2.active = false;
+  if (h3.vz > 0) h3.vz -= dt;
+  if (h3.t < h3.dur) return;
+  const prev = h3.angle;
+  h3.angle += h3.speed * dt;
+  if (h3.angle > Math.PI * 4) h3.angle -= Math.PI * 2;
+  else if (h3.angle < -Math.PI * 4) h3.angle += Math.PI * 2;
+  if (h3.t > h3.dur + h3.r2) {
+    h3.active = false;
     return;
   }
-  const dx = px2 - h2.x, dz = pz2 - h2.z;
+  const dx = px2 - h3.x, dz = pz2 - h3.z;
   const d = Math.sqrt(dx * dx + dz * dz);
-  if (d > h2.r + pr || d < 0.5 || h2.vz > 0) return;
+  if (d > h3.r + pr || d < 0.5 || h3.vz > 0) return;
   const ap = Math.atan2(dz, dx);
   const wrap = (a) => {
     while (a > Math.PI) a -= Math.PI * 2;
     while (a < -Math.PI) a += Math.PI * 2;
     return a;
   };
-  const a0 = wrap(ap - prev), a1 = wrap(ap - h2.angle);
+  const a0 = wrap(ap - prev), a1 = wrap(ap - h3.angle);
   const half = (BEAM.thick * 0.5 + pr) / d;
   const crossed = Math.abs(a1) < half || Math.sign(a0) !== Math.sign(a1) && Math.abs(a0) < 1 && Math.abs(a1) < 1;
-  if (crossed && bandOverlapsY(BEAM, beamBaseAt(w.terrain, h2.x, h2.z, h2.angle, h2.r, Math.min(d, h2.r)), feet, head)) {
-    h2.vz = 0.8;
-    hurt$1(w, h2, h2.x, h2.z);
+  if (crossed && bandOverlapsY(BEAM, beamBaseAt(w.terrain, h3.x, h3.z, h3.angle, h3.r, Math.min(d, h3.r)), feet, head)) {
+    h3.vz = 0.8;
+    hurt$1(w, h3, h3.x, h3.z);
   }
 }
 const POOL_TICK$1 = 0.5;
 function spawnPool$1(w, x, z, radius, delay, life, dmg, color = 10109183) {
-  const h2 = w.hazards.alloc("pool");
-  if (!h2) return null;
+  const h3 = w.hazards.alloc("pool");
+  if (!h3) return null;
   const gy = w.terrain.rawHeight(x, z);
-  h2.x = x;
-  h2.z = z;
-  h2.y = gy;
-  h2.gy = gy;
-  h2.r = radius;
-  h2.dur = delay;
-  h2.r2 = life;
-  h2.dmg = dmg;
-  h2.color = color;
-  h2.knock = 0;
-  return h2;
+  h3.x = x;
+  h3.z = z;
+  h3.y = gy;
+  h3.gy = gy;
+  h3.r = radius;
+  h3.dur = delay;
+  h3.r2 = life;
+  h3.dmg = dmg;
+  h3.color = color;
+  h3.knock = 0;
+  return h3;
 }
-function updatePool(w, h2, dt, px2, pz2, feet, pr) {
-  if (h2.vz > 0) h2.vz -= dt;
-  if (h2.t < h2.dur) return;
-  if (!h2.struck) {
-    h2.struck = true;
-    w.vfx.push("shockwave", h2.x, h2.gy + 0.2, h2.z, h2.r, 0, 0, 0, h2.color);
+function updatePool(w, h3, dt, px2, pz2, feet, pr) {
+  if (h3.vz > 0) h3.vz -= dt;
+  if (h3.t < h3.dur) return;
+  if (!h3.struck) {
+    h3.struck = true;
+    w.vfx.push("shockwave", h3.x, h3.gy + 0.2, h3.z, h3.r, 0, 0, 0, h3.color);
   }
-  if (h2.t > h2.dur + h2.r2 || !w.terrain.isOnIsland(h2.x, h2.z)) {
-    h2.active = false;
+  if (h3.t > h3.dur + h3.r2 || !w.terrain.isOnIsland(h3.x, h3.z)) {
+    h3.active = false;
     return;
   }
-  if (h2.vz > 0) return;
-  const dx = px2 - h2.x, dz = pz2 - h2.z;
-  const rr = h2.r + pr - 0.1;
-  if (dx * dx + dz * dz < rr * rr && feet < h2.gy + 2.2 && feet > h2.gy - 2) {
-    h2.vz = POOL_TICK$1;
-    h2.hit = true;
-    hurt$1(w, h2, h2.x, h2.z);
+  if (h3.vz > 0) return;
+  const dx = px2 - h3.x, dz = pz2 - h3.z;
+  const rr = h3.r + pr - 0.1;
+  if (dx * dx + dz * dz < rr * rr && feet < h3.gy + 2.2 && feet > h3.gy - 2) {
+    h3.vz = POOL_TICK$1;
+    h3.hit = true;
+    hurt$1(w, h3, h3.x, h3.z);
   }
 }
 const STAGE3_REGULARS = [
@@ -3333,10 +3334,10 @@ function hint(w, id2) {
 }
 const subscribed$2 = /* @__PURE__ */ new WeakSet();
 function resetForest(w) {
-  const F = w.forest, T = w.terrain;
+  const F = w.forest, T2 = w.terrain;
   F.reset();
   if (w.floor <= 1) F.hints = 0;
-  F.active = T.biome === "forest";
+  F.active = T2.biome === "forest";
   if (!F.active) return;
   if (!subscribed$2.has(w)) {
     subscribed$2.add(w);
@@ -3349,13 +3350,13 @@ function resetForest(w) {
       } else if (ev === "hit" && !hasTag(c.tags, "dot") && c.tags !== POD_TAGS) hitPods(world, c.x, c.y, c.z, 0.5);
     });
   }
-  F.rng = new Rng(T.seed * 40503 + 77 | 0);
+  F.rng = new Rng(T2.seed * 40503 + 77 | 0);
   const ids2 = new Int32Array(64);
-  for (let k = 0; k < T.pads.length && k < PAD_CAP; k++) {
-    const p2 = T.pads[k];
-    const n = T.queryBoxes(p2.x - 0.1, p2.z - 0.1, p2.x + 0.1, p2.z + 0.1, ids2);
+  for (let k = 0; k < T2.pads.length && k < PAD_CAP; k++) {
+    const p2 = T2.pads[k];
+    const n = T2.queryBoxes(p2.x - 0.1, p2.z - 0.1, p2.x + 0.1, p2.z + 0.1, ids2);
     for (let m = 0; m < n; m++) {
-      const b = T.boxes[ids2[m]];
+      const b = T2.boxes[ids2[m]];
       if (Math.abs(b.maxY - p2.top) < 1e-6 && p2.x > b.minX && p2.x < b.maxX && p2.z > b.minZ && p2.z < b.maxZ) F.padBox[k] = ids2[m];
     }
   }
@@ -3374,15 +3375,15 @@ function resetForest(w) {
   }
 }
 function addPatch$1(w, x, z, maxR = 0) {
-  const F = w.forest, T = w.terrain;
+  const F = w.forest, T2 = w.terrain;
   const R = maxR > 0 ? maxR : F.rng.range(5, 7.5);
-  if (!T.isOnIsland(x, z, 4) || Math.sqrt(x * x + z * z) < ARENA_RADIUS + R) return -1;
+  if (!T2.isOnIsland(x, z, 4) || Math.sqrt(x * x + z * z) < ARENA_RADIUS + R) return -1;
   for (let k = 0; k < ZONE_CAP$2; k++) {
     if (F.zOn[k]) continue;
     F.zOn[k] = 1;
     F.zx[k] = x;
     F.zz[k] = z;
-    F.zy[k] = T.rawHeight(x, z);
+    F.zy[k] = T2.rawHeight(x, z);
     F.zr[k] = ZONE_MIN_R;
     F.zmax[k] = R;
     F.zt[k] = 0;
@@ -3452,7 +3453,7 @@ function spread(w) {
   if (best < Infinity) addPatch$1(w, bx, bz);
 }
 function updatePatches$1(w, dt) {
-  const F = w.forest, p2 = w.player, T = w.terrain, S = w.status;
+  const F = w.forest, p2 = w.player, T2 = w.terrain, S = w.status;
   F.spreadT += dt;
   if (F.spreadT >= Math.max(5, 11 - w.pressureStage)) {
     F.spreadT = 0;
@@ -3460,7 +3461,7 @@ function updatePatches$1(w, dt) {
   }
   const fireTick = w.tickCount % 6 === 0;
   F.heroZone = -1;
-  const low2 = p2.alive && p2.pos.y < T.rawHeight(p2.pos.x, p2.pos.z) + 0.9;
+  const low2 = p2.alive && p2.pos.y < T2.rawHeight(p2.pos.x, p2.pos.z) + 0.9;
   for (let k = 0; k < ZONE_CAP$2; k++) {
     if (!F.zOn[k]) continue;
     F.zt[k] += dt;
@@ -3532,20 +3533,20 @@ function forestBlast(w, x, y, z, r, tags) {
   }
 }
 function podHit(w, e, frac2) {
-  const E = w.enemies, def = E.types[E.type[e]], wd = w.weapons[0];
+  const E2 = w.enemies, def = E2.types[E2.type[e]], wd = w.weapons[0];
   const base2 = (wd ? wd.def.damage : 20) * w.player.stats.damage * w.fx.dmgMul;
   const boss2 = def.ai === "boss" || def.ai === "miniboss";
-  const amount = boss2 ? base2 * frac2 * 16 : E.maxHp[e] * frac2 * (E.elite[e] ? 0.5 : 1);
+  const amount = boss2 ? base2 * frac2 * 16 : E2.maxHp[e] * frac2 * (E2.elite[e] ? 0.5 : 1);
   damageEnemy(w, e, amount, false, POD_TAGS, "proc", 0, 0, 0, PROC_MAX_DEPTH);
 }
 const areaIds = new Int32Array(1500);
 function podArea(w, x, y, z, r, frac2) {
-  const E = w.enemies, n = E.grid.query(x, z, r + 1.2, areaIds);
+  const E2 = w.enemies, n = E2.grid.query(x, z, r + 1.2, areaIds);
   for (let m = 0; m < n; m++) {
     const e = areaIds[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z, d2 = dx * dx + dz * dz, rr = r + E.radius[e];
-    if (d2 > rr * rr || Math.abs(E.y[e] - y) > 4) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z, d2 = dx * dx + dz * dz, rr = r + E2.radius[e];
+    if (d2 > rr * rr || Math.abs(E2.y[e] - y) > 4) continue;
     podHit(w, e, frac2);
   }
 }
@@ -3783,19 +3784,19 @@ const yawOf$2 = (dx, dz) => Math.atan2(-dx, -dz);
 function cancelArcs(w, slot) {
   const H = w.hazards.items;
   for (let k = 0; k < H.length; k++) {
-    const h2 = H[k];
-    if (h2.active && h2.kind === "arc" && h2.owner === slot && !h2.struck) h2.active = false;
+    const h3 = H[k];
+    if (h3.active && h3.kind === "arc" && h3.owner === slot && !h3.struck) h3.active = false;
   }
 }
-function own(h2, slot, knock2) {
-  if (h2) {
-    h2.owner = slot;
-    h2.knock = knock2;
+function own(h3, slot, knock2) {
+  if (h3) {
+    h3.owner = slot;
+    h3.knock = knock2;
   }
 }
 const AIM$1 = { x: 0, y: 0, z: 0, high: false };
 function predict$1(w, i, lead2, max) {
-  const p2 = w.player, T = w.terrain, decoy = w.relics.st.attack.decoy;
+  const p2 = w.player, T2 = w.terrain, decoy = w.relics.st.attack.decoy;
   if (decoy && decoy.lures(w.enemies.x[i], w.enemies.z[i])) {
     AIM$1.high = false;
     AIM$1.x = decoy.x;
@@ -3803,7 +3804,7 @@ function predict$1(w, i, lead2, max) {
     AIM$1.z = decoy.z;
     return;
   }
-  const gy = T.rawHeight(p2.pos.x, p2.pos.z);
+  const gy = T2.rawHeight(p2.pos.x, p2.pos.z);
   AIM$1.high = p2.onGround && p2.groundBox >= 0 && p2.pos.y > gy + 2.4;
   let lx = p2.vel.x * lead2, lz = p2.vel.z * lead2;
   const l2 = Math.sqrt(lx * lx + lz * lz);
@@ -3811,53 +3812,53 @@ function predict$1(w, i, lead2, max) {
     lx *= max / l2;
     lz *= max / l2;
   }
-  if (AIM$1.high || !T.isOnIsland(p2.pos.x + lx, p2.pos.z + lz, 1)) {
+  if (AIM$1.high || !T2.isOnIsland(p2.pos.x + lx, p2.pos.z + lz, 1)) {
     lx = 0;
     lz = 0;
   }
   AIM$1.x = p2.pos.x + lx;
   AIM$1.z = p2.pos.z + lz;
-  AIM$1.y = AIM$1.high ? p2.pos.y : T.rawHeight(AIM$1.x, AIM$1.z);
+  AIM$1.y = AIM$1.high ? p2.pos.y : T2.rawHeight(AIM$1.x, AIM$1.z);
 }
 function spawnPack(w, i, dist) {
-  const E = w.enemies, F = w.forest;
+  const E2 = w.enemies, F = w.forest;
   if (dist < 18 || w.bosses && w.bosses.kingActive) return;
   const thin = w.descent.end.mode === "collapse" ? 0.5 : 1;
   const cap2 = w.director.stage.maxAlive * thin + 20;
-  const n = Math.min(4 + Math.floor(w.rng.next() * 3), cap2 - E.count);
+  const n = Math.min(4 + Math.floor(w.rng.next() * 3), cap2 - E2.count);
   for (let k = 0; k < n; k++) {
     const a = w.rng.next() * Math.PI * 2, r = 0.9 + w.rng.next() * 1.8;
-    const x = E.x[i] + Math.cos(a) * r, z = E.z[i] + Math.sin(a) * r;
+    const x = E2.x[i] + Math.cos(a) * r, z = E2.z[i] + Math.sin(a) * r;
     if (!w.terrain.isOnIsland(x, z, 2)) continue;
-    const e = spawnScaled(w, E.type[i], x, z, false);
+    const e = spawnScaled(w, E2.type[i], x, z, false);
     if (e < 0) return;
     F.pack[e] = 1;
   }
 }
 function forestIntent(w, i, dt, dx, dz, dist, emerging, playerAlive, out) {
-  const E = w.enemies, F = w.forest, ai = E.ai[i], S = w.status;
+  const E2 = w.enemies, F = w.forest, ai = E2.ai[i], S = w.status;
   out.yaw = 1e9;
-  if (E.spawnT[i] <= dt * 1.01) {
+  if (E2.spawnT[i] <= dt * 1.01) {
     F.haste[i] = 0;
-    F.ext[i] = ai === AI_SUPPORT ? 2 + E.phase[i] % 2 : 0;
-    E.tx[i] = dx;
-    E.tz[i] = dz;
+    F.ext[i] = ai === AI_SUPPORT ? 2 + E2.phase[i] % 2 : 0;
+    E2.tx[i] = dx;
+    E2.tz[i] = dz;
     const sibling = F.pack[i] === 1;
     F.pack[i] = 0;
     if (ai === AI_LEAPER && !sibling) spawnPack(w, i, dist);
   }
   if (S.inActive[i] && (S.freezeT[i] > 0 || S.stunT[i] > 0)) {
-    if (E.st[i] !== 0 && ai !== AI_AMBUSHER) {
+    if (E2.st[i] !== 0 && ai !== AI_AMBUSHER) {
       cancelArcs(w, i);
-      E.st[i] = 0;
-      E.stT[i] = 0;
-      E.attackCd[i] = Math.max(E.attackCd[i], 0.6);
-    } else if (ai === AI_AMBUSHER && E.st[i] === 3) {
+      E2.st[i] = 0;
+      E2.stT[i] = 0;
+      E2.attackCd[i] = Math.max(E2.attackCd[i], 0.6);
+    } else if (ai === AI_AMBUSHER && E2.st[i] === 3) {
       cancelArcs(w, i);
-      E.st[i] = 5;
-      E.stT[i] = 0;
+      E2.st[i] = 5;
+      E2.stT[i] = 0;
     }
-    E.alt[i] = Math.max(0, E.alt[i] - 14 * dt);
+    E2.alt[i] = Math.max(0, E2.alt[i] - 14 * dt);
     out.dvx = 0;
     out.dvz = 0;
     out.contact = false;
@@ -3868,9 +3869,9 @@ function forestIntent(w, i, dt, dx, dz, dist, emerging, playerAlive, out) {
   if (F.haste[i] > 0) {
     F.haste[i] -= dt;
     hm = 1 + HASTE;
-    if (E.attackCd[i] > 0) E.attackCd[i] -= dt * HASTE;
+    if (E2.attackCd[i] > 0) E2.attackCd[i] -= dt * HASTE;
   }
-  const cdMul = E.elite[i] === ELITE_FAST ? 0.6 : 1;
+  const cdMul = E2.elite[i] === ELITE_FAST ? 0.6 : 1;
   const ready2 = !emerging && playerAlive;
   switch (ai) {
     case AI_SPITTER:
@@ -3894,11 +3895,11 @@ function forestIntent(w, i, dt, dx, dz, dist, emerging, playerAlive, out) {
   }
 }
 function spitter(w, i, dx, dz, dist, ready2, cdMul, out) {
-  const E = w.enemies, F = w.forest, sp = ready2 ? E.speed[i] : 0;
+  const E2 = w.enemies, F = w.forest, sp = ready2 ? E2.speed[i] : 0;
   out.contact = false;
   out.yaw = yawOf$2(dx, dz);
-  const def = E.types[E.type[i]];
-  if (E.st[i] === 0) {
+  const def = E2.types[E2.type[i]];
+  if (E2.st[i] === 0) {
     const side = i & 1 ? 1 : -1;
     if (dist < 10) {
       out.dvx = -dx * sp;
@@ -3907,53 +3908,53 @@ function spitter(w, i, dx, dz, dist, ready2, cdMul, out) {
       out.dvx = -dz * side * sp * 0.45;
       out.dvz = dx * side * sp * 0.45;
     }
-    if (ready2 && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 17) && F.lobCd <= 0) {
-      E.st[i] = 1;
-      E.stT[i] = 0;
+    if (ready2 && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 17) && F.lobCd <= 0) {
+      E2.st[i] = 1;
+      E2.stT[i] = 0;
       F.lobCd = w.bosses.kingActive ? 0.9 : 0.25;
     }
     return;
   }
   out.dvx = 0;
   out.dvz = 0;
-  if (E.stT[i] < SWELL) return;
-  E.st[i] = 0;
-  E.stT[i] = 0;
-  E.attackCd[i] = (def.attackCooldown ?? 4) * (0.85 + E.phase[i] % 0.3) * cdMul;
+  if (E2.stT[i] < SWELL) return;
+  E2.st[i] = 0;
+  E2.stT[i] = 0;
+  E2.attackCd[i] = (def.attackCooldown ?? 4) * (0.85 + E2.phase[i] % 0.3) * cdMul;
   if (!playerNear(w)) return;
   predict$1(w, i, SPORE_FLIGHT * 0.75, 8);
   const cause = enemyCause(w, i, "спора");
-  const R = SPORE_R * (E.elite[i] ? 1.25 : 1);
-  if (!throwSpore(w, E.x[i], E.y[i] + 1.6 * E.scale[i], E.z[i], AIM$1.x, AIM$1.y, AIM$1.z, SPORE_FLIGHT, R, E.damage[i] * 0.5, enemyCause(w, i, "ядовитая лужа"))) return;
-  const c = drawnOnly(withCause(spawnCircle(w, AIM$1.x, AIM$1.z, R, SPORE_FLIGHT, E.damage[i], C_SPORE, 4), cause), SPLASH_H);
+  const R = SPORE_R * (E2.elite[i] ? 1.25 : 1);
+  if (!throwSpore(w, E2.x[i], E2.y[i] + 1.6 * E2.scale[i], E2.z[i], AIM$1.x, AIM$1.y, AIM$1.z, SPORE_FLIGHT, R, E2.damage[i] * 0.5, enemyCause(w, i, "ядовитая лужа"))) return;
+  const c = drawnOnly(withCause(spawnCircle(w, AIM$1.x, AIM$1.z, R, SPORE_FLIGHT, E2.damage[i], C_SPORE, 4), cause), SPLASH_H);
   if (c && AIM$1.high) {
     c.gy = AIM$1.y;
     c.y = AIM$1.y;
   }
-  w.vfx.push("hit", E.x[i], E.y[i] + 1.7, E.z[i], 1, 0, 0, 0, C_SPORE);
+  w.vfx.push("hit", E2.x[i], E2.y[i] + 1.7, E2.z[i], 1, 0, 0, 0, C_SPORE);
 }
 function playerNear(w) {
   return w.player.alive && !w.terrain.voidAll;
 }
 function ambusher(w, i, dt, dx, dz, dist, ready2, out) {
-  const E = w.enemies, F = w.forest, p2 = w.player, sc = E.scale[i];
+  const E2 = w.enemies, F = w.forest, p2 = w.player, sc = E2.scale[i];
   out.contact = false;
   out.rooted = true;
   out.dvx = 0;
   out.dvz = 0;
-  const level = Math.abs(p2.pos.y - E.y[i]) < 3;
-  const st2 = E.st[i];
+  const level = Math.abs(p2.pos.y - E2.y[i]) < 3;
+  const st2 = E2.st[i];
   if (st2 < 3) {
-    E.tx[i] = dx;
-    E.tz[i] = dz;
+    E2.tx[i] = dx;
+    E2.tz[i] = dz;
   }
-  out.yaw = yawOf$2(E.tx[i], E.tz[i]);
+  out.yaw = yawOf$2(E2.tx[i], E2.tz[i]);
   if (st2 <= 2 && ready2) {
     if (dist > (st2 === 0 ? 20 : PLANT_FAR)) {
       F.ext[i] = Math.max(0, F.ext[i]) + dt;
       if (F.ext[i] > (dist > PLANT_FAR ? 2.5 : 10)) {
-        E.st[i] = 6;
-        E.stT[i] = 0;
+        E2.st[i] = 6;
+        E2.stT[i] = 0;
         F.ext[i] = 0;
         return;
       }
@@ -3966,47 +3967,47 @@ function ambusher(w, i, dt, dx, dz, dist, ready2, out) {
         F.ext[i] -= dt;
         if (F.ext[i] <= 0) {
           F.ext[i] = 0.7;
-          w.vfx.push("hit", E.x[i], E.y[i] + 0.6, E.z[i], 1, 0, 0, 0, 16752720);
-          w.vfx.push("enemySpawn", E.x[i], E.y[i] - 0.2, E.z[i]);
+          w.vfx.push("hit", E2.x[i], E2.y[i] + 0.6, E2.z[i], 1, 0, 0, 0, 16752720);
+          w.vfx.push("enemySpawn", E2.x[i], E2.y[i] - 0.2, E2.z[i]);
         }
       }
-      if (dist < PLANT_OPEN_D && level && E.attackCd[i] <= 0) {
-        E.st[i] = 1;
-        E.stT[i] = 0;
-        w.vfx.push("enemyTelegraph", E.x[i], E.y[i] + 0.3, E.z[i], 1.8 * sc, 0.45, 0, 0, C_BITE$1);
+      if (dist < PLANT_OPEN_D && level && E2.attackCd[i] <= 0) {
+        E2.st[i] = 1;
+        E2.stT[i] = 0;
+        w.vfx.push("enemyTelegraph", E2.x[i], E2.y[i] + 0.3, E2.z[i], 1.8 * sc, 0.45, 0, 0, C_BITE$1);
       }
       return;
     case 1:
-      if (E.stT[i] >= 0.4) {
-        E.st[i] = 2;
-        E.stT[i] = 0;
+      if (E2.stT[i] >= 0.4) {
+        E2.st[i] = 2;
+        E2.stT[i] = 0;
         return;
       }
-      if (E.stT[i] < 0.15) return;
+      if (E2.stT[i] < 0.15) return;
     // falls through
     case 2:
-      if (dist < PLANT_BITE_R * sc + 0.3 && level && ready2 && E.attackCd[i] <= 0) {
-        E.st[i] = 3;
-        E.stT[i] = 0;
+      if (dist < PLANT_BITE_R * sc + 0.3 && level && ready2 && E2.attackCd[i] <= 0) {
+        E2.st[i] = 3;
+        E2.stT[i] = 0;
         let ax = dx * dist + p2.vel.x * 0.25, az = dz * dist + p2.vel.z * 0.25;
         const al = Math.sqrt(ax * ax + az * az) || 1;
         ax /= al;
         az /= al;
-        E.tx[i] = ax;
-        E.tz[i] = az;
-        own(spawnArc(w, E.x[i], E.z[i], Math.atan2(az, ax), PLANT_BITE_HALF, PLANT_BITE_R * sc, PLANT_TELL, 0, C_BITE$1), i, 0);
-      } else if (dist > PLANT_OPEN_D + 2.5 && E.stT[i] > 1.5) {
-        E.st[i] = 0;
-        E.stT[i] = 0;
+        E2.tx[i] = ax;
+        E2.tz[i] = az;
+        own(spawnArc(w, E2.x[i], E2.z[i], Math.atan2(az, ax), PLANT_BITE_HALF, PLANT_BITE_R * sc, PLANT_TELL, 0, C_BITE$1), i, 0);
+      } else if (dist > PLANT_OPEN_D + 2.5 && E2.stT[i] > 1.5) {
+        E2.st[i] = 0;
+        E2.stT[i] = 0;
       }
       return;
     case 3:
-      if (E.stT[i] < PLANT_TELL) return;
-      E.st[i] = 4;
-      E.stT[i] = 0;
-      if (ready2 && feetInShape(w, E.x[i], E.z[i], E.y[i], BITE_H) && dist < PLANT_BITE_R * sc + PLAYER_RADIUS && (dx * E.tx[i] + dz * E.tz[i] > Math.cos(PLANT_BITE_HALF + 0.08) || dist < 1.2)) {
+      if (E2.stT[i] < PLANT_TELL) return;
+      E2.st[i] = 4;
+      E2.stT[i] = 0;
+      if (ready2 && feetInShape(w, E2.x[i], E2.z[i], E2.y[i], BITE_H) && dist < PLANT_BITE_R * sc + PLAYER_RADIUS && (dx * E2.tx[i] + dz * E2.tz[i] > Math.cos(PLANT_BITE_HALF + 0.08) || dist < 1.2)) {
         const hit = p2.iframes <= 0 && p2.hurtCd <= 0;
-        damagePlayer(w, E.damage[i], E.x[i], E.z[i], enemyCause(w, i, "укус"));
+        damagePlayer(w, E2.damage[i], E2.x[i], E2.z[i], enemyCause(w, i, "укус"));
         if (hit && p2.alive) {
           const v = Math.min(13, Math.max(0, dist - 1.2) * 5);
           p2.vel.x = -dx * v;
@@ -4017,49 +4018,49 @@ function ambusher(w, i, dt, dx, dz, dist, ready2, out) {
       }
       return;
     case 4:
-      if (E.stT[i] >= 0.25) {
-        E.st[i] = 5;
-        E.stT[i] = 0;
+      if (E2.stT[i] >= 0.25) {
+        E2.st[i] = 5;
+        E2.stT[i] = 0;
       }
       return;
     case 5:
-      if (E.stT[i] >= 1.3) {
-        E.st[i] = 2;
-        E.stT[i] = 0;
-        E.attackCd[i] = E.types[E.type[i]].attackCooldown ?? 1.4;
+      if (E2.stT[i] >= 1.3) {
+        E2.st[i] = 2;
+        E2.stT[i] = 0;
+        E2.attackCd[i] = E2.types[E2.type[i]].attackCooldown ?? 1.4;
       }
       return;
     default: {
-      if (E.stT[i] < 0.6) return;
-      E.st[i] = 0;
-      E.stT[i] = 0;
-      const T = w.terrain, sp = Math.sqrt(p2.vel.x * p2.vel.x + p2.vel.z * p2.vel.z);
+      if (E2.stT[i] < 0.6) return;
+      E2.st[i] = 0;
+      E2.stT[i] = 0;
+      const T2 = w.terrain, sp = Math.sqrt(p2.vel.x * p2.vel.x + p2.vel.z * p2.vel.z);
       const a0 = sp > 3 ? Math.atan2(p2.vel.z, p2.vel.x) : w.rng.next() * Math.PI * 2;
       for (let a = 0; a < 10; a++) {
         const an = a0 + (w.rng.next() - 0.5) * (0.8 + a * 0.5), r = 18 + w.rng.next() * 10;
         const x = p2.pos.x + Math.cos(an) * r, z = p2.pos.z + Math.sin(an) * r;
-        if (!T.isOnIsland(x, z, 4) || insideBox(w, x, z, 1.2)) continue;
-        E.x[i] = x;
-        E.z[i] = z;
-        E.y[i] = T.rawHeight(x, z);
-        E.spawnT[i] = 0;
-        w.vfx.push("enemySpawn", x, E.y[i], z);
+        if (!T2.isOnIsland(x, z, 4) || insideBox(w, x, z, 1.2)) continue;
+        E2.x[i] = x;
+        E2.z[i] = z;
+        E2.y[i] = T2.rawHeight(x, z);
+        E2.spawnT[i] = 0;
+        w.vfx.push("enemySpawn", x, E2.y[i], z);
         break;
       }
     }
   }
 }
 function leaper(w, i, dt, dx, dz, dist, ready2, cdMul, out) {
-  const E = w.enemies, p2 = w.player, def = E.types[E.type[i]];
+  const E2 = w.enemies, p2 = w.player, def = E2.types[E2.type[i]];
   out.attack = "укус";
-  const st2 = E.st[i];
-  if (st2 !== 2 && E.alt[i] > 0) E.alt[i] = Math.max(0, E.alt[i] - 16 * dt);
+  const st2 = E2.st[i];
+  if (st2 !== 2 && E2.alt[i] > 0) E2.alt[i] = Math.max(0, E2.alt[i] - 16 * dt);
   if (st2 === 0) {
     out.contactMul = 0.8;
-    if (ready2 && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 6.5) && p2.pos.y - E.y[i] < LEAP_UP_MAX) {
-      E.st[i] = 1;
-      E.stT[i] = 0;
-    } else if (dist < 3 && p2.pos.y - E.y[i] > 2) {
+    if (ready2 && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 6.5) && p2.pos.y - E2.y[i] < LEAP_UP_MAX) {
+      E2.st[i] = 1;
+      E2.stT[i] = 0;
+    } else if (dist < 3 && p2.pos.y - E2.y[i] > 2) {
       out.dvx *= 0.3;
       out.dvz *= 0.3;
     }
@@ -4070,70 +4071,70 @@ function leaper(w, i, dt, dx, dz, dist, ready2, cdMul, out) {
     out.dvz = 0;
     out.contact = false;
     out.yaw = yawOf$2(dx, dz);
-    if (E.stT[i] < LEAP_CROUCH) return;
+    if (E2.stT[i] < LEAP_CROUCH) return;
     predict$1(w, i, 0.25, 2.5);
-    let lx = AIM$1.x - E.x[i], lz = AIM$1.z - E.z[i];
+    let lx = AIM$1.x - E2.x[i], lz = AIM$1.z - E2.z[i];
     const l2 = Math.sqrt(lx * lx + lz * lz) || 1, reach = Math.min(7, l2 + 0.6);
     lx /= l2;
     lz /= l2;
-    E.tx[i] = lx * reach;
-    E.tz[i] = lz * reach;
-    w.forest.ext[i] = Math.max(0, Math.min(LEAP_UP_MAX, p2.pos.y - E.y[i]));
-    E.st[i] = 2;
-    E.stT[i] = 0;
+    E2.tx[i] = lx * reach;
+    E2.tz[i] = lz * reach;
+    w.forest.ext[i] = Math.max(0, Math.min(LEAP_UP_MAX, p2.pos.y - E2.y[i]));
+    E2.st[i] = 2;
+    E2.stT[i] = 0;
     return;
   }
   if (st2 === 2) {
-    const up2 = w.forest.ext[i], T = 0.42 + up2 * 0.04, t2 = Math.min(1, E.stT[i] / T);
+    const up2 = w.forest.ext[i], T2 = 0.42 + up2 * 0.04, t2 = Math.min(1, E2.stT[i] / T2);
     out.direct = true;
     out.contact = false;
-    out.dvx = E.tx[i] / T;
-    out.dvz = E.tz[i] / T;
-    E.alt[i] = up2 * Math.sin(t2 * Math.PI * 0.5) + 4 * 1.2 * t2 * (1 - t2);
+    out.dvx = E2.tx[i] / T2;
+    out.dvz = E2.tz[i] / T2;
+    E2.alt[i] = up2 * Math.sin(t2 * Math.PI * 0.5) + 4 * 1.2 * t2 * (1 - t2);
     const size = p2.hitSize;
-    const ey = p2.pos.y + 0.8 * size - (E.y[i] + E.alt[i] + 0.3), rr = E.radius[i] + PLAYER_RADIUS * size + 0.45;
-    const ex = p2.pos.x - E.x[i], ez = p2.pos.z - E.z[i];
+    const ey = p2.pos.y + 0.8 * size - (E2.y[i] + E2.alt[i] + 0.3), rr = E2.radius[i] + PLAYER_RADIUS * size + 0.45;
+    const ex = p2.pos.x - E2.x[i], ez = p2.pos.z - E2.z[i];
     if (ready2 && !w.hero.ghost && ex * ex + ez * ez + ey * ey * 0.6 < rr * rr) {
-      damagePlayer(w, E.damage[i], E.x[i], E.z[i], enemyCause(w, i, "прыжок"));
-      E.st[i] = 3;
-      E.stT[i] = 0;
+      damagePlayer(w, E2.damage[i], E2.x[i], E2.z[i], enemyCause(w, i, "прыжок"));
+      E2.st[i] = 3;
+      E2.stT[i] = 0;
     } else if (t2 >= 1) {
-      E.st[i] = 3;
-      E.stT[i] = 0;
+      E2.st[i] = 3;
+      E2.stT[i] = 0;
     }
     return;
   }
   out.dvx *= 0.25;
   out.dvz *= 0.25;
   out.contact = false;
-  if (E.stT[i] >= 0.45) {
-    E.st[i] = 0;
-    E.stT[i] = 0;
-    E.attackCd[i] = (def.attackCooldown ?? 2.6) * (0.8 + E.phase[i] % 0.5) * cdMul;
+  if (E2.stT[i] >= 0.45) {
+    E2.st[i] = 0;
+    E2.stT[i] = 0;
+    E2.attackCd[i] = (def.attackCooldown ?? 2.6) * (0.8 + E2.phase[i] % 0.5) * cdMul;
   }
 }
 function guardian(w, i, dt, dx, dz, dist, ready2, cdMul, out) {
-  const E = w.enemies, F = w.forest, def = E.types[E.type[i]], sc = E.scale[i], sp = ready2 ? E.speed[i] : 0;
+  const E2 = w.enemies, F = w.forest, def = E2.types[E2.type[i]], sc = E2.scale[i], sp = ready2 ? E2.speed[i] : 0;
   out.contact = false;
-  let st2 = E.st[i];
+  let st2 = E2.st[i];
   if (st2 >= 1 && st2 <= 5) F.comboNow++;
-  if (st2 === 0 || st2 === 2 || st2 === 4 || st2 === 6) turn$3(E.tx, E.tz, i, dx, dz, KNIGHT_TURN * (st2 === 0 ? 1 : st2 === 6 ? 0.3 : 2) * dt);
-  const fx = E.tx[i], fz = E.tz[i];
+  if (st2 === 0 || st2 === 2 || st2 === 4 || st2 === 6) turn$3(E2.tx, E2.tz, i, dx, dz, KNIGHT_TURN * (st2 === 0 ? 1 : st2 === 6 ? 0.3 : 2) * dt);
+  const fx = E2.tx[i], fz = E2.tz[i];
   out.yaw = yawOf$2(fx, fz);
   if (st2 === 0) {
     const go = dist < 2.6 ? 0 : fx * dx + fz * dz > 0.2 ? 1 : 0.25;
     out.dvx = fx * sp * go;
     out.dvz = fz * sp * go;
-    if (ready2 && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 3.3) * sc && fx * dx + fz * dz > 0.6 && Math.max(F.comboPrev, F.comboNow) < KNIGHT_COMBOS_MAX && Math.abs(w.player.pos.y - E.y[i]) < 3) startBlow(w, i, 0);
+    if (ready2 && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 3.3) * sc && fx * dx + fz * dz > 0.6 && Math.max(F.comboPrev, F.comboNow) < KNIGHT_COMBOS_MAX && Math.abs(w.player.pos.y - E2.y[i]) < 3) startBlow(w, i, 0);
     return;
   }
   out.dvx = 0;
   out.dvz = 0;
   if (st2 === 6) {
-    if (E.stT[i] >= 1.4) {
-      E.st[i] = 0;
-      E.stT[i] = 0;
-      E.attackCd[i] = (def.attackCooldown ?? 2.4) * cdMul;
+    if (E2.stT[i] >= 1.4) {
+      E2.st[i] = 0;
+      E2.stT[i] = 0;
+      E2.attackCd[i] = (def.attackCooldown ?? 2.4) * cdMul;
     }
     return;
   }
@@ -4143,25 +4144,25 @@ function guardian(w, i, dt, dx, dz, dist, ready2, cdMul, out) {
       out.dvx = fx * 7;
       out.dvz = fz * 7;
     }
-    if (E.stT[i] >= 0.2) startBlow(w, i, st2 >> 1);
+    if (E2.stT[i] >= 0.2) startBlow(w, i, st2 >> 1);
     return;
   }
   const b = st2 - 1 >> 1;
-  if (E.stT[i] >= BLOWS[b].t) {
+  if (E2.stT[i] >= BLOWS[b].t) {
     st2++;
-    E.st[i] = st2;
-    E.stT[i] = 0;
+    E2.st[i] = st2;
+    E2.stT[i] = 0;
   }
 }
 function startBlow(w, i, b) {
-  const E = w.enemies, B2 = BLOWS[b], sc = E.scale[i];
-  E.st[i] = 1 + b * 2;
-  E.stT[i] = 0;
+  const E2 = w.enemies, B2 = BLOWS[b], sc = E2.scale[i];
+  E2.st[i] = 1 + b * 2;
+  E2.stT[i] = 0;
   if (b === 0) w.forest.comboNow++;
   own(drawnOnly(withCause(
-    spawnArc(w, E.x[i], E.z[i], Math.atan2(E.tz[i], E.tx[i]), B2.half, B2.range * sc, B2.t, E.damage[i] * B2.dmg, C_BLADE),
+    spawnArc(w, E2.x[i], E2.z[i], Math.atan2(E2.tz[i], E2.tx[i]), B2.half, B2.range * sc, B2.t, E2.damage[i] * B2.dmg, C_BLADE),
     enemyCause(w, i, b === 2 ? "выпад" : "удар")
-  ), BLOW_H, E.radius[i] + PLAYER_RADIUS), i, B2.knock);
+  ), BLOW_H, E2.radius[i] + PLAYER_RADIUS), i, B2.knock);
 }
 function turn$3(vx, vz, i, dx, dz, max) {
   const cur = Math.atan2(vz[i], vx[i]);
@@ -4173,18 +4174,18 @@ function turn$3(vx, vz, i, dx, dz, max) {
   vz[i] = Math.sin(a);
 }
 function shaman(w, i, dt, dx, dz, dist, ready2, out) {
-  const E = w.enemies, F = w.forest, T = w.terrain, def = E.types[E.type[i]], sp = ready2 ? E.speed[i] : 0;
+  const E2 = w.enemies, F = w.forest, T2 = w.terrain, def = E2.types[E2.type[i]], sp = ready2 ? E2.speed[i] : 0;
   out.contact = false;
   out.yaw = yawOf$2(dx, dz);
   if (ready2) F.ext[i] -= dt;
-  const st2 = E.st[i];
+  const st2 = E2.st[i];
   if (st2 === 0) {
     const side = i & 1 ? 1 : -1;
     if (dist < 14) {
       const run2 = dist < 10 ? 1.3 : 1;
       out.dvx = -dx * sp * run2;
       out.dvz = -dz * sp * run2;
-      if (!T.isOnIsland(E.x[i] - dx * 5, E.z[i] - dz * 5, 2)) {
+      if (!T2.isOnIsland(E2.x[i] - dx * 5, E2.z[i] - dz * 5, 2)) {
         out.dvx = -dz * side * sp * run2;
         out.dvz = dx * side * sp * run2;
       }
@@ -4195,62 +4196,62 @@ function shaman(w, i, dt, dx, dz, dist, ready2, out) {
     }
     if (!ready2) return;
     if (F.ext[i] <= 0) {
-      E.st[i] = 1;
-      E.stT[i] = 0;
-      w.vfx.push("enemyTelegraph", E.x[i], E.y[i] + 0.2, E.z[i], PULSE_R, PULSE_CAST, 0, 0, 16752704);
-    } else if (E.attackCd[i] <= 0 && dist < (def.attackRange ?? 22)) {
-      E.st[i] = 2;
-      E.stT[i] = 0;
-      E.attackCd[i] = def.attackCooldown ?? 5;
+      E2.st[i] = 1;
+      E2.stT[i] = 0;
+      w.vfx.push("enemyTelegraph", E2.x[i], E2.y[i] + 0.2, E2.z[i], PULSE_R, PULSE_CAST, 0, 0, 16752704);
+    } else if (E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 22)) {
+      E2.st[i] = 2;
+      E2.stT[i] = 0;
+      E2.attackCd[i] = def.attackCooldown ?? 5;
     }
     return;
   }
   out.dvx = 0;
   out.dvz = 0;
   if (st2 === 1) {
-    if (E.stT[i] < PULSE_CAST) return;
-    E.st[i] = 0;
-    E.stT[i] = 0;
+    if (E2.stT[i] < PULSE_CAST) return;
+    E2.st[i] = 0;
+    E2.stT[i] = 0;
     F.ext[i] = PULSE_EVERY - PULSE_CAST;
     pulse(w, i);
     return;
   }
-  if (E.stT[i] < 0.35) return;
-  E.st[i] = 0;
-  E.stT[i] = 0;
+  if (E2.stT[i] < 0.35) return;
+  E2.st[i] = 0;
+  E2.stT[i] = 0;
   predict$1(w, i, 0.5, 5);
-  const c = drawnOnly(withCause(spawnCircle(w, AIM$1.x, AIM$1.z, 1.9, 0.85, E.damage[i], C_ROOT, 7), enemyCause(w, i, "корни")), ROOT_H);
+  const c = drawnOnly(withCause(spawnCircle(w, AIM$1.x, AIM$1.z, 1.9, 0.85, E2.damage[i], C_ROOT, 7), enemyCause(w, i, "корни")), ROOT_H);
   if (c && AIM$1.high) {
     c.gy = AIM$1.y;
     c.y = AIM$1.y;
   }
 }
 function pulse(w, i) {
-  const E = w.enemies, F = w.forest, ids2 = w.scratchA;
-  const n = E.grid.query(E.x[i], E.z[i], PULSE_R, ids2);
+  const E2 = w.enemies, F = w.forest, ids2 = w.scratchA;
+  const n = E2.grid.query(E2.x[i], E2.z[i], PULSE_R, ids2);
   let fx = 0;
   for (let k = 0; k < n; k++) {
     const e = ids2[k];
-    if (e === i || !E.isAlive(e) || E.ai[e] === AI_SPECIAL) continue;
-    const ex = E.x[e] - E.x[i], ez = E.z[e] - E.z[i];
+    if (e === i || !E2.isAlive(e) || E2.ai[e] === AI_SPECIAL) continue;
+    const ex = E2.x[e] - E2.x[i], ez = E2.z[e] - E2.z[i];
     if (ex * ex + ez * ez > PULSE_R * PULSE_R) continue;
-    if (E.hp[e] < E.maxHp[e]) {
-      E.hp[e] = Math.min(E.maxHp[e], E.hp[e] + E.maxHp[e] * PULSE_HEAL);
-      if (fx++ < 8) w.vfx.push("heal", E.x[e], E.y[e] + 0.8, E.z[e], 0, 0, 0, 0, 16756832);
+    if (E2.hp[e] < E2.maxHp[e]) {
+      E2.hp[e] = Math.min(E2.maxHp[e], E2.hp[e] + E2.maxHp[e] * PULSE_HEAL);
+      if (fx++ < 8) w.vfx.push("heal", E2.x[e], E2.y[e] + 0.8, E2.z[e], 0, 0, 0, 0, 16756832);
     }
     F.haste[e] = HASTE_S;
   }
   F.pulses++;
-  w.vfx.push("shockwave", E.x[i], E.y[i] + 0.3, E.z[i], PULSE_R, 1, 0, 0, 16752704);
+  w.vfx.push("shockwave", E2.x[i], E2.y[i] + 0.3, E2.z[i], PULSE_R, 1, 0, 0, 16752704);
   w.ui.push({ kind: "sfx", name: "altar", volume: 0.35, pitch: 1.5 });
 }
 function forestTakenMul(w, i, kdx, kdz) {
-  const E = w.enemies, st2 = E.st[i];
-  if (E.ai[i] === AI_AMBUSHER) return st2 === 0 || st2 === 6 ? 0.4 : st2 === 5 ? 1.25 : 1;
-  if (E.ai[i] !== AI_GUARDIAN || st2 === 6) return 1;
+  const E2 = w.enemies, st2 = E2.st[i];
+  if (E2.ai[i] === AI_AMBUSHER) return st2 === 0 || st2 === 6 ? 0.4 : st2 === 5 ? 1.25 : 1;
+  if (E2.ai[i] !== AI_GUARDIAN || st2 === 6) return 1;
   const l2 = Math.sqrt(kdx * kdx + kdz * kdz);
-  if (l2 < 0.1 || (E.tx[i] * kdx + E.tz[i] * kdz) / l2 > -0.4) return 1;
-  if ((w.tickCount + i) % 5 === 0) w.vfx.push("hit", E.x[i] + E.tx[i] * 0.9, E.y[i] + 1.3, E.z[i] + E.tz[i] * 0.9, 1, 0, E.tx[i], E.tz[i], 16777215);
+  if (l2 < 0.1 || (E2.tx[i] * kdx + E2.tz[i] * kdz) / l2 > -0.4) return 1;
+  if ((w.tickCount + i) % 5 === 0) w.vfx.push("hit", E2.x[i] + E2.tx[i] * 0.9, E2.y[i] + 1.3, E2.z[i] + E2.tz[i] * 0.9, 1, 0, E2.tx[i], E2.tz[i], 16777215);
   return BLOCK_MUL;
 }
 function onForestKill(w, type, x, y, z, elite) {
@@ -4263,12 +4264,12 @@ function onForestKill(w, type, x, y, z, elite) {
 }
 const SHARE = { sporeWalker: [0.12, 24], snapPlant: [0.08, 16], rootShaman: [0.03, 6], blightKnight: [0.12, 30] };
 function forestQuota(w, type) {
-  const E = w.enemies, q = SHARE[E.types[type].id];
+  const E2 = w.enemies, q = SHARE[E2.types[type].id];
   if (!q) return type;
   let n = 0;
-  for (let k = 0; k < E.count; k++) if (E.type[E.active[k]] === type) n++;
-  if (n < Math.max(4, Math.min(q[1], E.count * q[0]))) return type;
-  return E.types.findIndex((t2) => t2.id === "swarmBeetle");
+  for (let k = 0; k < E2.count; k++) if (E2.type[E2.active[k]] === type) n++;
+  if (n < Math.max(4, Math.min(q[1], E2.count * q[0]))) return type;
+  return E2.types.findIndex((t2) => t2.id === "swarmBeetle");
 }
 const CHESTS = [
   {
@@ -4717,26 +4718,26 @@ class SnailDollState {
   }
   /** Speed of enemy `i`: faster inside the circle of a snail that plays. Snails do not hurry each other. */
   pace(w, i) {
-    const L = this.snails, E = w.enemies;
+    const L = this.snails, E2 = w.enemies;
     for (let k = 0; k < L.length; k++) {
       const s = L[k];
-      if (E.st[s] !== 1 || E.uid[s] !== this.snailUid[k] || !E.isAlive(s)) continue;
-      const dx = E.x[i] - E.x[s], dz = E.z[i] - E.z[s];
-      if (dx * dx + dz * dz <= SNAIL.radius * SNAIL.radius) return E.ai[i] === AI_SNAIL ? 1 : SNAIL.pace;
+      if (E2.st[s] !== 1 || E2.uid[s] !== this.snailUid[k] || !E2.isAlive(s)) continue;
+      const dx = E2.x[i] - E2.x[s], dz = E2.z[i] - E2.z[s];
+      if (dx * dx + dz * dz <= SNAIL.radius * SNAIL.radius) return E2.ai[i] === AI_SNAIL ? 1 : SNAIL.pace;
     }
     return 1;
   }
   /** Forgets the dead, sends the lost away. */
   keep(w, dt) {
-    const L = this.snails, E = w.enemies, p2 = w.player.pos;
+    const L = this.snails, E2 = w.enemies, p2 = w.player.pos;
     for (let k = L.length - 1; k >= 0; k--) {
       const s = L[k];
-      let gone = E.uid[s] !== this.snailUid[k] || !E.isAlive(s);
+      let gone = E2.uid[s] !== this.snailUid[k] || !E2.isAlive(s);
       if (!gone) {
-        this.lost[s] = Math.hypot(E.x[s] - p2.x, E.z[s] - p2.z) > SNAIL.lostAt ? this.lost[s] + dt : 0;
+        this.lost[s] = Math.hypot(E2.x[s] - p2.x, E2.z[s] - p2.z) > SNAIL.lostAt ? this.lost[s] + dt : 0;
         if (this.lost[s] > SNAIL.lostFor) {
-          E.remove(s);
-          E.lastRemovedSlot = -1;
+          E2.remove(s);
+          E2.lastRemovedSlot = -1;
           gone = true;
         }
       }
@@ -4749,23 +4750,23 @@ class SnailDollState {
 }
 const yawOf$1 = (dx, dz) => Math.atan2(-dx, -dz);
 function snailDollIntent(w, i, dt, dx, dz, dist, emerging, playerAlive, out) {
-  const E = w.enemies, S = w.relics.snailDoll, T = w.status, ai = E.ai[i];
+  const E2 = w.enemies, S = w.relics.snailDoll, T2 = w.status, ai = E2.ai[i];
   out.yaw = 1e9;
   out.contact = false;
-  if (ai === AI_SNAIL && E.spawnT[i] <= dt * 1.01) S.meet(w, i);
-  if (T.inActive[i] && (T.freezeT[i] > 0 || T.stunT[i] > 0)) {
-    if (E.st[i] !== 0) {
-      E.st[i] = 0;
-      E.stT[i] = 0;
-      E.attackCd[i] = Math.max(E.attackCd[i], 0.6);
+  if (ai === AI_SNAIL && E2.spawnT[i] <= dt * 1.01) S.meet(w, i);
+  if (T2.inActive[i] && (T2.freezeT[i] > 0 || T2.stunT[i] > 0)) {
+    if (E2.st[i] !== 0) {
+      E2.st[i] = 0;
+      E2.stT[i] = 0;
+      E2.attackCd[i] = Math.max(E2.attackCd[i], 0.6);
     }
     out.dvx = 0;
     out.dvz = 0;
     return;
   }
   const ready2 = playerAlive && !emerging;
-  if (ai === AI_SNAIL) snail(E.st, E.stT, i, dx, dz, dist, ready2, out);
-  else fighter(w, i, dx, dz, dist, ready2, FOE_BLOWS[E.types[E.type[i]].id], out);
+  if (ai === AI_SNAIL) snail(E2.st, E2.stT, i, dx, dz, dist, ready2, out);
+  else fighter(w, i, dx, dz, dist, ready2, FOE_BLOWS[E2.types[E2.type[i]].id], out);
 }
 function snail(st2, t2, i, dx, dz, dist, ready2, out) {
   if (st2[i] !== 0) {
@@ -4789,52 +4790,52 @@ function snail(st2, t2, i, dx, dz, dist, ready2, out) {
   }
 }
 function fighter(w, i, dx, dz, dist, ready2, B2, out) {
-  const E = w.enemies, S = w.relics.snailDoll, st2 = E.st[i];
+  const E2 = w.enemies, S = w.relics.snailDoll, st2 = E2.st[i];
   if (st2 === 0) {
-    if (!ready2 || E.attackCd[i] > 0 || dist > B2.start * E.scale[i] || S.blows.length >= FOE_BLOWS_MAX || Math.abs(w.player.pos.y - E.y[i]) > B2.top + 0.6 || lifted$1(w) > LIFTED_MAX) return;
-    const h2 = drawnOnly(withCause(spawnArc(w, E.x[i], E.z[i], Math.atan2(dz, dx), B2.half, B2.range * E.scale[i], B2.wind, E.damage[i], C_BITE), enemyCause(w, i, B2.cause)), B2.top, E.radius[i]);
-    if (!h2) return;
-    h2.owner = i;
-    h2.by = E.uid[i];
-    h2.knock = B2.knock;
-    S.blows.push({ h: h2, e: i, uid: E.uid[i] });
-    E.st[i] = 1;
-    E.stT[i] = 0;
-    E.tx[i] = dx;
-    E.tz[i] = dz;
-  } else if (E.stT[i] >= (st2 === 1 ? B2.wind : st2 === 2 ? B2.rest : SNAIL.stumble)) {
-    if (st2 === 1) E.st[i] = 2;
+    if (!ready2 || E2.attackCd[i] > 0 || dist > B2.start * E2.scale[i] || S.blows.length >= FOE_BLOWS_MAX || Math.abs(w.player.pos.y - E2.y[i]) > B2.top + 0.6 || lifted$1(w) > LIFTED_MAX) return;
+    const h3 = drawnOnly(withCause(spawnArc(w, E2.x[i], E2.z[i], Math.atan2(dz, dx), B2.half, B2.range * E2.scale[i], B2.wind, E2.damage[i], C_BITE), enemyCause(w, i, B2.cause)), B2.top, E2.radius[i]);
+    if (!h3) return;
+    h3.owner = i;
+    h3.by = E2.uid[i];
+    h3.knock = B2.knock;
+    S.blows.push({ h: h3, e: i, uid: E2.uid[i] });
+    E2.st[i] = 1;
+    E2.stT[i] = 0;
+    E2.tx[i] = dx;
+    E2.tz[i] = dz;
+  } else if (E2.stT[i] >= (st2 === 1 ? B2.wind : st2 === 2 ? B2.rest : SNAIL.stumble)) {
+    if (st2 === 1) E2.st[i] = 2;
     else {
-      E.st[i] = 0;
-      E.attackCd[i] = Math.max(E.attackCd[i], st2 === 2 ? B2.again : 0.2);
+      E2.st[i] = 0;
+      E2.attackCd[i] = Math.max(E2.attackCd[i], st2 === 2 ? B2.again : 0.2);
     }
-    E.stT[i] = 0;
+    E2.stT[i] = 0;
   }
-  if (E.st[i] === 0) return;
+  if (E2.st[i] === 0) return;
   out.dvx = 0;
   out.dvz = 0;
   out.direct = true;
-  if (E.st[i] < 3) out.yaw = yawOf$1(E.tx[i], E.tz[i]);
+  if (E2.st[i] < 3) out.yaw = yawOf$1(E2.tx[i], E2.tz[i]);
 }
 function snailDollTick(w, dt) {
-  const S = w.relics.snailDoll, E = w.enemies, T = w.status;
+  const S = w.relics.snailDoll, E2 = w.enemies, T2 = w.status;
   if (w.terrain.voidAll) {
     if (S.extra || S.births.length || S.snails.length) S.clear();
     return;
   }
   for (let k = S.blows.length - 1; k >= 0; k--) {
-    const { h: h2, e, uid } = S.blows[k];
-    let over = !h2.active || h2.struck || h2.owner !== e || h2.by !== uid;
+    const { h: h3, e, uid } = S.blows[k];
+    let over = !h3.active || h3.struck || h3.owner !== e || h3.by !== uid;
     if (!over) {
-      const lives = E.uid[e] === uid && E.isAlive(e), kept = lives && (E.st[e] === 1 || E.st[e] === 2) && !(T.inActive[e] && (T.freezeT[e] > 0 || T.stunT[e] > 0)) && !w.relics.st.fall.isThrown(w, e) && Math.hypot(E.x[e] - h2.x, E.z[e] - h2.z) < FOE_BLOW_SLIP;
+      const lives = E2.uid[e] === uid && E2.isAlive(e), kept = lives && (E2.st[e] === 1 || E2.st[e] === 2) && !(T2.inActive[e] && (T2.freezeT[e] > 0 || T2.stunT[e] > 0)) && !w.relics.st.fall.isThrown(w, e) && Math.hypot(E2.x[e] - h3.x, E2.z[e] - h3.z) < FOE_BLOW_SLIP;
       if (!kept) {
-        h2.active = false;
+        h3.active = false;
         over = true;
         S.broken++;
-        if (lives && E.st[e] === 1) {
-          E.st[e] = 0;
-          E.stT[e] = 0;
-          E.attackCd[e] = Math.max(E.attackCd[e], 0.6);
+        if (lives && E2.st[e] === 1) {
+          E2.st[e] = 0;
+          E2.stT[e] = 0;
+          E2.attackCd[e] = Math.max(E2.attackCd[e], 0.6);
         }
       }
     }
@@ -4851,12 +4852,12 @@ function snailDollTick(w, dt) {
     bear(w, b);
   }
   let n = 0, shoes = 0, families = S.births.length;
-  for (let k = 0; k < E.count; k++) {
-    const i = E.active[k], ai = E.ai[i];
+  for (let k = 0; k < E2.count; k++) {
+    const i = E2.active[k], ai = E2.ai[i];
     if (!isSnailDoll(ai)) continue;
     n++;
     if (ai === AI_SHOE) shoes++;
-    else if (ai === AI_DOLL && DOLL_SPLIT[E.types[E.type[i]].id]) families++;
+    else if (ai === AI_DOLL && DOLL_SPLIT[E2.types[E2.type[i]].id]) families++;
   }
   S.extra = n + S.births.length * 2;
   S.shoes = shoes;
@@ -4864,39 +4865,39 @@ function snailDollTick(w, dt) {
 }
 const typeOf = (w, id2) => w.enemies.types.findIndex((t2) => t2.id === id2);
 function bear(w, b) {
-  const E = w.enemies, T = w.terrain, type = typeOf(w, b.split.into), sx = Math.cos(b.yaw), sz = -Math.sin(b.yaw);
+  const E2 = w.enemies, T2 = w.terrain, type = typeOf(w, b.split.into), sx = Math.cos(b.yaw), sz = -Math.sin(b.yaw);
   for (let q = 0; q < b.split.n; q++) {
-    const s = q % 2 ? -1 : 1, x = b.x + sx * s * b.split.aside, z = b.z + sz * s * b.split.aside, on = T.isOnIsland(x, z, 1.5) && !insideBox(w, x, z, 0.3);
+    const s = q % 2 ? -1 : 1, x = b.x + sx * s * b.split.aside, z = b.z + sz * s * b.split.aside, on = T2.isOnIsland(x, z, 1.5) && !insideBox(w, x, z, 0.3);
     const e = spawnScaled(w, type, on ? x : b.x, on ? z : b.z, false);
     if (e < 0) return;
-    E.kx[e] = sx * s * 4;
-    E.kz[e] = sz * s * 4;
-    E.yaw[e] = b.yaw;
+    E2.kx[e] = sx * s * 4;
+    E2.kz[e] = sz * s * 4;
+    E2.yaw[e] = b.yaw;
   }
 }
 function snailDollKilled(w, type, x, z) {
-  const E = w.enemies, S = w.relics.snailDoll, id2 = E.types[type].id, slot = E.lastRemovedSlot, split2 = DOLL_SPLIT[id2];
+  const E2 = w.enemies, S = w.relics.snailDoll, id2 = E2.types[type].id, slot = E2.lastRemovedSlot, split2 = DOLL_SPLIT[id2];
   if (split2) {
-    S.births.push({ split: split2, t: split2.after, x, z, yaw: E.yaw[slot] });
+    S.births.push({ split: split2, t: split2.after, x, z, yaw: E2.yaw[slot] });
     S.splits++;
     return;
   }
-  if (E.types[type].ai !== "snail" || E.st[slot] !== 1) return;
-  for (let k = 0; k < E.count; k++) {
-    const i = E.active[k];
-    if (E.ai[i] !== AI_SHOE || (E.x[i] - x) ** 2 + (E.z[i] - z) ** 2 > SNAIL.radius * SNAIL.radius) continue;
-    E.st[i] = 3;
-    E.stT[i] = 0;
+  if (E2.types[type].ai !== "snail" || E2.st[slot] !== 1) return;
+  for (let k = 0; k < E2.count; k++) {
+    const i = E2.active[k];
+    if (E2.ai[i] !== AI_SHOE || (E2.x[i] - x) ** 2 + (E2.z[i] - z) ** 2 > SNAIL.radius * SNAIL.radius) continue;
+    E2.st[i] = 3;
+    E2.stT[i] = 0;
     S.stumbles++;
   }
 }
-const at = (a, floor) => a[Math.min(a.length, floor) - 1];
+const at$1 = (a, floor) => a[Math.min(a.length, floor) - 1];
 const SPOT$1 = { x: 0, z: 0 };
 function place(w, min, max, wide) {
-  const p2 = w.player, T = w.terrain, r = w.rng, front = p2.speedH > 2 ? Math.atan2(p2.vel.z, p2.vel.x) : r.range(0, Math.PI * 2);
+  const p2 = w.player, T2 = w.terrain, r = w.rng, front = p2.speedH > 2 ? Math.atan2(p2.vel.z, p2.vel.x) : r.range(0, Math.PI * 2);
   for (let k = 0; k < 14; k++) {
     const a = k < 8 ? front + r.range(-wide, wide) : r.range(0, Math.PI * 2), d = r.range(min, max), x = p2.pos.x + Math.cos(a) * d, z = p2.pos.z + Math.sin(a) * d;
-    if (!T.isOnIsland(x, z, 3) || insideBox(w, x, z, 1.2)) continue;
+    if (!T2.isOnIsland(x, z, 3) || insideBox(w, x, z, 1.2)) continue;
     SPOT$1.x = x;
     SPOT$1.z = z;
     return true;
@@ -4923,8 +4924,8 @@ function sendShoes(w, n, withSnail = true) {
 function snailDollWaves(w) {
   const S = w.relics.snailDoll, W2 = SNAIL_DOLL_WAVES, D = w.director, B2 = w.bosses, f2 = w.floor, t2 = D.floorT;
   if (S.nextShoes < 0) {
-    S.nextShoes = at(W2.shoes.from, f2);
-    S.nextDolls = at(W2.dolls.from, f2);
+    S.nextShoes = at$1(W2.shoes.from, f2);
+    S.nextDolls = at$1(W2.dolls.from, f2);
   }
   if (t2 < S.nextShoes && t2 < S.nextDolls || w.descent.phase !== "none") return;
   if (B2.kingActive || B2.minibossActive) {
@@ -4933,16 +4934,16 @@ function snailDollWaves(w) {
     return;
   }
   if (t2 >= S.nextShoes) {
-    S.nextShoes = t2 + at(W2.shoes.every, f2);
-    const n = Math.min(Math.round((W2.shoes.pack[0] + w.rng.next() * (W2.shoes.pack[1] - W2.shoes.pack[0])) * w.relics.rules.crowd), at(W2.shoes.most, f2) - S.shoes);
+    S.nextShoes = t2 + at$1(W2.shoes.every, f2);
+    const n = Math.min(Math.round((W2.shoes.pack[0] + w.rng.next() * (W2.shoes.pack[1] - W2.shoes.pack[0])) * w.relics.rules.crowd), at$1(W2.shoes.most, f2) - S.shoes);
     if (n > 1) {
       sendShoes(w, n, S.snails.length < W2.shoes.snails);
       S.packs++;
     }
   }
   if (t2 >= S.nextDolls) {
-    S.nextDolls = t2 + at(W2.dolls.every, f2);
-    const n = Math.min(W2.dolls.group[S.dollWave++ % W2.dolls.group.length], at(W2.dolls.most, f2) - S.families);
+    S.nextDolls = t2 + at$1(W2.dolls.every, f2);
+    const n = Math.min(W2.dolls.group[S.dollWave++ % W2.dolls.group.length], at$1(W2.dolls.most, f2) - S.families);
     for (let k = 0; k < n; k++) if (place(w, W2.dollAt[0], W2.dollAt[1], 1.6)) come(w, "matreshka", SPOT$1.x, SPOT$1.z);
   }
 }
@@ -4983,7 +4984,7 @@ function isBurrowed(S) {
 }
 const PICK = { x: 0, z: 0 };
 function pickEmergePoint(w, bodyR, o2, out) {
-  const p2 = w.player, T = w.terrain;
+  const p2 = w.player, T2 = w.terrain;
   const lead2 = o2.underT * 0.6;
   let lx = p2.vel.x * lead2, lz = p2.vel.z * lead2;
   const ll = Math.sqrt(lx * lx + lz * lz);
@@ -4992,7 +4993,7 @@ function pickEmergePoint(w, bodyR, o2, out) {
     lz *= 7 / ll;
   }
   let cx = p2.pos.x + lx, cz = p2.pos.z + lz;
-  if (!T.isOnIsland(cx, cz, 2)) {
+  if (!T2.isOnIsland(cx, cz, 2)) {
     cx = p2.pos.x;
     cz = p2.pos.z;
   }
@@ -5005,7 +5006,7 @@ function pickEmergePoint(w, bodyR, o2, out) {
     for (let k = 0; k < 16; k++) {
       const a = k / 16 * Math.PI * 2;
       const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
-      if (!T.isOnIsland(x, z, bodyR + 3) || insideBox(w, x, z, bodyR + 1)) continue;
+      if (!T2.isOnIsland(x, z, bodyR + 3) || insideBox(w, x, z, bodyR + 1)) continue;
       const dpx = x - p2.pos.x, dpz = z - p2.pos.z;
       if (dpx * dpx + dpz * dpz < clear * clear) continue;
       let hitPath = false;
@@ -5035,18 +5036,18 @@ function pickEmergePoint(w, bodyR, o2, out) {
   return best >= 0;
 }
 function updateBossLeash(w, slot, S, o2, canStart, dt) {
-  const E = w.enemies, p2 = w.player, T = w.terrain;
+  const E2 = w.enemies, p2 = w.player, T2 = w.terrain;
   if (S.cd > 0) S.cd -= dt;
-  if (slot < 0 || !E.isAlive(slot)) {
+  if (slot < 0 || !E2.isAlive(slot)) {
     S.phase = BURROW_NONE;
     S.depth01 = 0;
     return false;
   }
-  const bodyR = E.radius[slot];
+  const bodyR = E2.radius[slot];
   switch (S.phase) {
     case BURROW_NONE: {
       S.depth01 = 0;
-      const dx = p2.pos.x - E.x[slot], dz = p2.pos.z - E.z[slot];
+      const dx = p2.pos.x - E2.x[slot], dz = p2.pos.z - E2.z[slot];
       const surf = Math.sqrt(dx * dx + dz * dz) - bodyR;
       if (p2.alive && surf > o2.far) S.farT += dt;
       else S.farT = Math.max(0, S.farT - 2 * dt);
@@ -5057,10 +5058,10 @@ function updateBossLeash(w, slot, S, o2, canStart, dt) {
       }
       S.phase = BURROW_SINK;
       S.t = 0;
-      S.fromX = E.x[slot];
-      S.fromZ = E.z[slot];
-      for (const h2 of w.hazards.items) if (h2.active && h2.kind === "beam" && h2.owner === slot) h2.owner = -1;
-      const gy = T.rawHeight(S.fromX, S.fromZ);
+      S.fromX = E2.x[slot];
+      S.fromZ = E2.z[slot];
+      for (const h3 of w.hazards.items) if (h3.active && h3.kind === "beam" && h3.owner === slot) h3.owner = -1;
+      const gy = T2.rawHeight(S.fromX, S.fromZ);
       w.vfx.push("slam", S.fromX, gy, S.fromZ, bodyR + 1.5, 6, 0, 0, 9071176);
       w.vfx.push("shake", S.fromX, gy, S.fromZ, 0.25);
       w.ui.push({ kind: "sfx", name: "slam", volume: 0.9, intensity: 0.5 });
@@ -5072,8 +5073,8 @@ function updateBossLeash(w, slot, S, o2, canStart, dt) {
       S.t += dt;
       S.depth01 = Math.min(1, S.t / o2.sinkT);
       holdStill(w, slot);
-      E.y[slot] = T.rawHeight(E.x[slot], E.z[slot]);
-      dust(w, E.x[slot], E.z[slot], bodyR, S.t, dt);
+      E2.y[slot] = T2.rawHeight(E2.x[slot], E2.z[slot]);
+      dust(w, E2.x[slot], E2.z[slot], bodyR, S.t, dt);
       if (S.t >= o2.sinkT) {
         if (!pickEmergePoint(w, bodyR, o2, PICK)) {
           PICK.x = S.fromX;
@@ -5084,9 +5085,9 @@ function updateBossLeash(w, slot, S, o2, canStart, dt) {
         S.phase = BURROW_UNDER;
         S.t = 0;
         S.depth01 = 1;
-        E.x[slot] = S.toX;
-        E.z[slot] = S.toZ;
-        E.y[slot] = T.rawHeight(S.toX, S.toZ) - BURROW_HIDE_Y;
+        E2.x[slot] = S.toX;
+        E2.z[slot] = S.toZ;
+        E2.y[slot] = T2.rawHeight(S.toX, S.toZ) - BURROW_HIDE_Y;
         withCause(spawnCircle(w, S.toX, S.toZ, o2.shockR, o2.underT, S.shockDmg, o2.color, 9), o2.cause);
         w.ui.push({ kind: "sfx", name: "altar", volume: 0.6, pitch: 0.3 });
       }
@@ -5095,15 +5096,15 @@ function updateBossLeash(w, slot, S, o2, canStart, dt) {
     case BURROW_UNDER: {
       S.t += dt;
       holdStill(w, slot);
-      E.x[slot] = S.toX;
-      E.z[slot] = S.toZ;
-      const gy = T.rawHeight(S.toX, S.toZ);
-      E.y[slot] = gy - BURROW_HIDE_Y;
+      E2.x[slot] = S.toX;
+      E2.z[slot] = S.toZ;
+      const gy = T2.rawHeight(S.toX, S.toZ);
+      E2.y[slot] = gy - BURROW_HIDE_Y;
       dust(w, S.toX, S.toZ, o2.shockR * 0.6, S.t, dt);
       if (S.t >= o2.underT) {
         S.phase = BURROW_RISE;
         S.t = 0;
-        E.y[slot] = gy;
+        E2.y[slot] = gy;
         w.vfx.push("slam", S.toX, gy, S.toZ, o2.shockR, 10, 0, 0, 9071176);
         w.vfx.push("enemySpawn", S.toX, gy, S.toZ);
         w.vfx.push("shake", S.toX, gy, S.toZ, 0.45);
@@ -5115,7 +5116,7 @@ function updateBossLeash(w, slot, S, o2, canStart, dt) {
       S.t += dt;
       S.depth01 = Math.max(0, 1 - S.t / o2.riseT);
       holdStill(w, slot);
-      E.y[slot] = T.rawHeight(E.x[slot], E.z[slot]);
+      E2.y[slot] = T2.rawHeight(E2.x[slot], E2.z[slot]);
       if (S.t >= o2.riseT) {
         S.phase = BURROW_NONE;
         S.t = 0;
@@ -5131,11 +5132,11 @@ function updateBossLeash(w, slot, S, o2, canStart, dt) {
   return false;
 }
 function holdStill(w, slot) {
-  const E = w.enemies;
-  E.vx[slot] = 0;
-  E.vz[slot] = 0;
-  E.kx[slot] = 0;
-  E.kz[slot] = 0;
+  const E2 = w.enemies;
+  E2.vx[slot] = 0;
+  E2.vz[slot] = 0;
+  E2.kx[slot] = 0;
+  E2.kz[slot] = 0;
 }
 function dust(w, x, z, r, t2, dt) {
   if (Math.floor(t2 * 6) === Math.floor((t2 - dt) * 6)) return;
@@ -5242,7 +5243,7 @@ function addGold(w, amount) {
   w.events.emit(w, "pickupGold");
 }
 function updateCoins(w, dt) {
-  const C2 = w.coins, p2 = w.player, T = w.terrain;
+  const C2 = w.coins, p2 = w.player, T2 = w.terrain;
   if (C2.count === 0) return;
   const px2 = p2.pos.x, py2 = p2.pos.y + 0.9, pz2 = p2.pos.z;
   const pr = p2.stats.pickupRadius;
@@ -5265,13 +5266,13 @@ function updateCoins(w, dt) {
       C2.x[k] += C2.vx[k] * dt;
       C2.y[k] += C2.vy[k] * dt;
       C2.z[k] += C2.vz[k] * dt;
-      if (!T.isOnIsland(C2.x[k], C2.z[k], 0.5)) {
+      if (!T2.isOnIsland(C2.x[k], C2.z[k], 0.5)) {
         C2.vx[k] *= -0.5;
         C2.vz[k] *= -0.5;
         C2.x[k] += C2.vx[k] * dt * 2;
         C2.z[k] += C2.vz[k] * dt * 2;
       }
-      const g = T.rawHeight(C2.x[k], C2.z[k]) + 0.35;
+      const g = T2.rawHeight(C2.x[k], C2.z[k]) + 0.35;
       if (C2.y[k] < g) {
         C2.y[k] = g;
         C2.vy[k] = 0;
@@ -5281,10 +5282,10 @@ function updateCoins(w, dt) {
     } else {
       const d = Math.sqrt(d2) || 1e-3;
       C2.magnetSpeed[k] = Math.min(45, C2.magnetSpeed[k] + 70 * dt);
-      const step = Math.min(d, C2.magnetSpeed[k] * dt);
-      C2.x[k] += dx / d * step;
-      C2.y[k] += dy / d * step;
-      C2.z[k] += dz / d * step;
+      const step2 = Math.min(d, C2.magnetSpeed[k] * dt);
+      C2.x[k] += dx / d * step2;
+      C2.y[k] += dy / d * step2;
+      C2.z[k] += dz / d * step2;
     }
     if (!Number.isFinite(C2.x[k] + C2.y[k] + C2.z[k])) {
       C2.removeAt(k);
@@ -6966,7 +6967,7 @@ const HEROES = [
     color: 11549270
   }
 ];
-const HERO_BY_ID = Object.fromEntries(HEROES.map((h2) => [h2.id, h2]));
+const HERO_BY_ID = Object.fromEntries(HEROES.map((h3) => [h3.id, h3]));
 const HERO_TUNING = {
   /** Time-based effects use weapon damage per this many seconds (the blade's cadence) when that is lower
    *  than its damage per hit, so slow weapons with huge hits do not multiply them. */
@@ -7231,29 +7232,29 @@ function isBossSlot(w, e) {
   return def !== void 0 && (def.ai === "boss" || def.ai === "miniboss");
 }
 function reused(w, e) {
-  const S = w.status, E = w.enemies;
-  return E.spawnT[e] + 1e-4 < S.birth[e] || E.type[e] !== S.etype[e];
+  const S = w.status, E2 = w.enemies;
+  return E2.spawnT[e] + 1e-4 < S.birth[e] || E2.type[e] !== S.etype[e];
 }
 function touch$1(w, e) {
-  const S = w.status, E = w.enemies;
-  if (e < 0 || e >= S.cap || !E.isAlive(e)) return false;
+  const S = w.status, E2 = w.enemies;
+  if (e < 0 || e >= S.cap || !E2.isAlive(e)) return false;
   if (S.inActive[e]) {
     if (reused(w, e)) {
       S.resetSlot(e);
-      S.prevX[e] = E.x[e];
-      S.prevZ[e] = E.z[e];
+      S.prevX[e] = E2.x[e];
+      S.prevZ[e] = E2.z[e];
     }
     S.inActive[e] = 1;
-    S.birth[e] = E.spawnT[e];
-    S.etype[e] = E.type[e];
+    S.birth[e] = E2.spawnT[e];
+    S.etype[e] = E2.type[e];
     return true;
   }
   S.resetSlot(e);
   S.inActive[e] = 1;
-  S.birth[e] = E.spawnT[e];
-  S.etype[e] = E.type[e];
-  S.prevX[e] = E.x[e];
-  S.prevZ[e] = E.z[e];
+  S.birth[e] = E2.spawnT[e];
+  S.etype[e] = E2.type[e];
+  S.prevX[e] = E2.x[e];
+  S.prevZ[e] = E2.z[e];
   if (!S.inList[e]) {
     S.inList[e] = 1;
     S.active[S.activeCount++] = e;
@@ -7286,7 +7287,7 @@ function applyPoison(w, e, dps, seconds, depth) {
 }
 function applyChill(w, e, slow, seconds, freezeAt = 0) {
   if (!touch$1(w, e)) return false;
-  const S = w.status, E = w.enemies;
+  const S = w.status, E2 = w.enemies;
   const boss2 = isBossSlot(w, e);
   S.chillSlow[e] = Math.max(S.chillT[e] > 0 ? S.chillSlow[e] : 0, slow * (boss2 ? 0.35 : 1));
   S.chillT[e] = Math.max(S.chillT[e], seconds * w.player.stats.duration);
@@ -7296,8 +7297,8 @@ function applyChill(w, e, slow, seconds, freezeAt = 0) {
     S.freezeT[e] = FREEZE_SECONDS * w.player.stats.duration;
     S.chillStacks[e] = 0;
     S.freezes++;
-    const def = E.types[E.type[e]];
-    w.vfx.push("iceBurst", E.x[e], E.y[e] + (def ? def.height * 0.5 : 0.6), E.z[e], def ? def.radius + 0.6 : 1, 1, 0, 0, ELEMENT_COLOR.ice);
+    const def = E2.types[E2.type[e]];
+    w.vfx.push("iceBurst", E2.x[e], E2.y[e] + (def ? def.height * 0.5 : 0.6), E2.z[e], def ? def.radius + 0.6 : 1, 1, 0, 0, ELEMENT_COLOR.ice);
     w.fx.sfxFrost++;
     return true;
   }
@@ -7365,26 +7366,26 @@ function addMeteor(w, s) {
   w.vfx.push("meteor", s.x, S.my[k], s.z, s.radius, S.mdelay[k], 0, 0, ELEMENT_COLOR.fire);
 }
 function updateStatus(w, dt) {
-  const S = w.status, E = w.enemies;
+  const S = w.status, E2 = w.enemies;
   for (let k = 0; k < S.activeCount; k++) {
     const e = S.active[k];
-    let alive = S.inActive[e] === 1 && E.isAlive(e);
+    let alive = S.inActive[e] === 1 && E2.isAlive(e);
     if (alive && reused(w, e)) alive = false;
-    if (alive) S.birth[e] = E.spawnT[e];
+    if (alive) S.birth[e] = E2.spawnT[e];
     if (alive) {
       const m = S.slowMul(e);
       if (m < 1 && !S.slowHandledByEnemies) {
-        const x = E.x[e], z = E.z[e];
-        E.x[e] = S.prevX[e] + (x - S.prevX[e]) * m;
-        E.z[e] = S.prevZ[e] + (z - S.prevZ[e]) * m;
+        const x = E2.x[e], z = E2.z[e];
+        E2.x[e] = S.prevX[e] + (x - S.prevX[e]) * m;
+        E2.z[e] = S.prevZ[e] + (z - S.prevZ[e]) * m;
       }
       if (m === 0) {
-        E.vx[e] = 0;
-        E.vz[e] = 0;
-        if (E.attackCd[e] < 0.15) E.attackCd[e] = 0.15;
+        E2.vx[e] = 0;
+        E2.vz[e] = 0;
+        if (E2.attackCd[e] < 0.15) E2.attackCd[e] = 0.15;
       }
-      S.prevX[e] = E.x[e];
-      S.prevZ[e] = E.z[e];
+      S.prevX[e] = E2.x[e];
+      S.prevZ[e] = E2.z[e];
       if (S.chillT[e] > 0) {
         S.chillT[e] -= dt;
         if (S.chillT[e] <= 0) S.chillSlow[e] = 0;
@@ -7408,7 +7409,7 @@ function updateStatus(w, dt) {
             const r = rollDamage(w, S.igniteDps[e] * DOT_TICK, IGNITE_TAGS, S.igniteDepth[e], false, false);
             damageEnemy(w, e, r.amount, false, IGNITE_TAGS, "proc", 0, 0, 0, S.igniteDepth[e]);
           }
-          if (poisoned && E.isAlive(e)) {
+          if (poisoned && E2.isAlive(e)) {
             const r = rollDamage(w, S.poisonDps[e] * S.poisonStacks[e] * DOT_TICK, POISON_TAGS, S.poisonDepth[e], false, false);
             damageEnemy(w, e, r.amount, false, POISON_TAGS, "proc", 0, 0, 0, S.poisonDepth[e]);
           }
@@ -7425,7 +7426,7 @@ function updateStatus(w, dt) {
           }
         }
       } else S.tickAcc[e] = 0;
-      alive = E.isAlive(e) && S.inActive[e] === 1 && (S.igniteT[e] > 0 || S.poisonT[e] > 0 || S.chillT[e] > 0 || S.chillStackT[e] > 0 || S.freezeT[e] > 0 || S.stunT[e] > 0 || S.extSlowT[e] > 0);
+      alive = E2.isAlive(e) && S.inActive[e] === 1 && (S.igniteT[e] > 0 || S.poisonT[e] > 0 || S.chillT[e] > 0 || S.chillStackT[e] > 0 || S.freezeT[e] > 0 || S.stunT[e] > 0 || S.extSlowT[e] > 0);
     }
     if (!alive) {
       if (S.inActive[e]) S.resetSlot(e);
@@ -7477,22 +7478,22 @@ function updateStatus(w, dt) {
 }
 const zoneIds = new Int32Array(1500);
 function zoneTick(w, k) {
-  const S = w.status, E = w.enemies;
+  const S = w.status, E2 = w.enemies;
   const x = S.zx[k], y = S.zy[k], z = S.zz[k], r = S.zr[k];
   const tags = S.ztags[k];
   const depth = S.zdepth[k];
   const base2 = S.zdps[k] * DOT_TICK;
-  const n = E.grid.query(x, z, r + 1, zoneIds);
+  const n = E2.grid.query(x, z, r + 1, zoneIds);
   for (let m = 0; m < n; m++) {
     const e = zoneIds[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z;
-    const rr = r + E.radius[e];
-    if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, y) > 3) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z;
+    const rr = r + E2.radius[e];
+    if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, y) > 3) continue;
     const rd = rollDamage(w, base2, tags, depth, S.zscaled[k] === 1, false);
     damageEnemy(w, e, rd.amount, false, tags, "proc", 0, 0, 0, depth);
-    if (S.zignite[k] > 0 && E.isAlive(e)) applyIgnite(w, e, S.zdps[k] * 0.5 * (S.zscaled[k] ? w.player.stats.damage : 1), S.zignite[k], depth);
-    if (S.zchill[k] > 0 && E.isAlive(e)) applyChill(w, e, S.zchill[k], 1, 0);
+    if (S.zignite[k] > 0 && E2.isAlive(e)) applyIgnite(w, e, S.zdps[k] * 0.5 * (S.zscaled[k] ? w.player.stats.damage : 1), S.zignite[k], depth);
+    if (S.zchill[k] > 0 && E2.isAlive(e)) applyChill(w, e, S.zchill[k], 1, 0);
   }
 }
 function copyZone(S, from, to) {
@@ -7671,7 +7672,7 @@ class ProjectilePool {
     this.tags[k] = this.tags[last];
     const hc = Math.min(HIT_MEMORY, this.hitCount[last]);
     this.hitCount[k] = this.hitCount[last];
-    for (let h2 = 0; h2 < hc; h2++) this.hits[k * HIT_MEMORY + h2] = this.hits[last * HIT_MEMORY + h2];
+    for (let h3 = 0; h3 < hc; h3++) this.hits[k * HIT_MEMORY + h3] = this.hits[last * HIT_MEMORY + h3];
   }
 }
 const LAST_BULLET_DRUM = 6;
@@ -7740,18 +7741,18 @@ function spawnVolley(w, s) {
 }
 const qIds = new Int32Array(1500);
 function nearestUnhit(w, k, x, y, z, maxD) {
-  const P2 = w.projectiles, E = w.enemies;
-  const n = E.grid.query(x, z, maxD, qIds);
+  const P2 = w.projectiles, E2 = w.enemies;
+  const n = E2.grid.query(x, z, maxD, qIds);
   let best = -1, bestD = maxD * maxD;
   const base2 = k * HIT_MEMORY, hc = Math.min(HIT_MEMORY, P2.hitCount[k]);
   for (let m = 0; m < n; m++) {
     const e = qIds[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z;
     const d2 = dx * dx + dz * dz;
-    if (d2 >= bestD || enemyDy(E, e, y) > 5) continue;
+    if (d2 >= bestD || enemyDy(E2, e, y) > 5) continue;
     let seen2 = false;
-    for (let h2 = 0; h2 < hc; h2++) if (P2.hits[base2 + h2] === e) {
+    for (let h3 = 0; h3 < hc; h3++) if (P2.hits[base2 + h3] === e) {
       seen2 = true;
       break;
     }
@@ -7762,34 +7763,34 @@ function nearestUnhit(w, k, x, y, z, maxD) {
   return best;
 }
 function updateProjectiles(w, dt) {
-  const P2 = w.projectiles, E = w.enemies, T = w.terrain, ids2 = qIds;
+  const P2 = w.projectiles, E2 = w.enemies, T2 = w.terrain, ids2 = qIds;
   for (let k = 0; k < P2.count; k++) {
     P2.life[k] -= dt;
     if (P2.turnRate[k] > 0) {
       let t2 = P2.target[k];
-      if ((t2 < 0 || !E.isAlive(t2)) && (w.tickCount + k) % 4 === 0) {
+      if ((t2 < 0 || !E2.isAlive(t2)) && (w.tickCount + k) % 4 === 0) {
         t2 = nearestUnhit(w, k, P2.x[k], P2.y[k], P2.z[k], 20);
         P2.target[k] = t2;
       }
-      if (t2 >= 0 && E.isAlive(t2)) {
+      if (t2 >= 0 && E2.isAlive(t2)) {
         const sp = Math.sqrt(P2.vx[k] * P2.vx[k] + P2.vz[k] * P2.vz[k]) || 1;
         const cur = Math.atan2(P2.vz[k], P2.vx[k]);
-        const want = Math.atan2(E.z[t2] - P2.z[k], E.x[t2] - P2.x[k]);
+        const want = Math.atan2(E2.z[t2] - P2.z[k], E2.x[t2] - P2.x[k]);
         let d = want - cur;
         while (d > Math.PI) d -= Math.PI * 2;
         while (d < -Math.PI) d += Math.PI * 2;
-        const step = Math.max(-P2.turnRate[k] * dt, Math.min(P2.turnRate[k] * dt, d));
-        const a = cur + step;
+        const step2 = Math.max(-P2.turnRate[k] * dt, Math.min(P2.turnRate[k] * dt, d));
+        const a = cur + step2;
         P2.vx[k] = Math.cos(a) * sp;
         P2.vz[k] = Math.sin(a) * sp;
-        P2.y[k] += (E.y[t2] + 0.8 - P2.y[k]) * Math.min(1, 4 * dt);
+        P2.y[k] += (E2.y[t2] + 0.8 - P2.y[k]) * Math.min(1, 4 * dt);
       }
     }
     const nx = P2.x[k] + P2.vx[k] * dt, nz = P2.z[k] + P2.vz[k] * dt;
     P2.x[k] = nx;
     P2.z[k] = nz;
     const kind = P2.kind[k];
-    const g = T.rawHeight(nx, nz);
+    const g = T2.rawHeight(nx, nz);
     if (kind === ProjKind.SwordWave) {
       P2.y[k] += (g + 0.7 - P2.y[k]) * Math.min(1, 14 * dt);
     } else if (P2.turnRate[k] <= 0 && P2.y[k] < g + 0.6) {
@@ -7800,19 +7801,19 @@ function updateProjectiles(w, dt) {
     if (dead && exploding && Number.isFinite(nx)) explode(w, k);
     if (!dead) {
       const r = P2.radius[k];
-      const n = E.grid.query(nx, nz, r + 1.2, ids2);
+      const n = E2.grid.query(nx, nz, r + 1.2, ids2);
       const sp = Math.sqrt(P2.vx[k] * P2.vx[k] + P2.vz[k] * P2.vz[k]) || 1;
       const ddx = P2.vx[k] / sp, ddz = P2.vz[k] / sp;
       for (let m = 0; m < n && !dead; m++) {
         const e = ids2[m];
-        if (!E.isAlive(e)) continue;
-        const dx = E.x[e] - nx, dz = E.z[e] - nz;
-        const rr = r + E.radius[e];
-        if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, P2.y[k] - 0.6) > 2.4) continue;
+        if (!E2.isAlive(e)) continue;
+        const dx = E2.x[e] - nx, dz = E2.z[e] - nz;
+        const rr = r + E2.radius[e];
+        if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, P2.y[k] - 0.6) > 2.4) continue;
         const base2 = k * HIT_MEMORY, hc = P2.hitCount[k];
         let seen2 = false;
         const lim = Math.min(hc, HIT_MEMORY);
-        for (let h2 = 0; h2 < lim; h2++) if (P2.hits[base2 + h2] === e) {
+        for (let h3 = 0; h3 < lim; h3++) if (P2.hits[base2 + h3] === e) {
           seen2 = true;
           break;
         }
@@ -7843,7 +7844,7 @@ function updateProjectiles(w, dt) {
           const t2 = nearestUnhit(w, k, nx, P2.y[k], nz, 12);
           if (t2 >= 0) {
             P2.bounces[k]--;
-            const bx = E.x[t2] - nx, bz = E.z[t2] - nz;
+            const bx = E2.x[t2] - nx, bz = E2.z[t2] - nz;
             const bl = Math.sqrt(bx * bx + bz * bz) || 1;
             P2.vx[k] = bx / bl * sp;
             P2.vz[k] = bz / bl * sp;
@@ -8157,14 +8158,14 @@ function onKillRules(w) {
 }
 const clockIds = new Int32Array(1500);
 function brokenClock(w) {
-  const p2 = w.player, E = w.enemies;
+  const p2 = w.player, E2 = w.enemies;
   const r = 12 * Math.sqrt(p2.stats.area);
-  const n = E.grid.query(p2.pos.x, p2.pos.z, r, clockIds);
+  const n = E2.grid.query(p2.pos.x, p2.pos.z, r, clockIds);
   const slow = Math.min(0.8, 0.5 + 0.1 * w.ruleStacks("brokenClock"));
   for (let m = 0; m < n; m++) {
     const e = clockIds[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - p2.pos.x, dz = E.z[e] - p2.pos.z;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - p2.pos.x, dz = E2.z[e] - p2.pos.z;
     if (dx * dx + dz * dz > r * r) continue;
     applyExtSlow(w, e, slow, 2 * p2.stats.duration);
   }
@@ -8245,17 +8246,17 @@ function scaleValue(w, pi, k) {
       return SV.set(currentWeapon(w).damage * st2.damage * fx.dmgMul, false);
   }
 }
-const SV = { v: 0, fromHit: false, set(v, h2) {
+const SV = { v: 0, fromHit: false, set(v, h3) {
   this.v = Number.isFinite(v) ? v : 0;
-  this.fromHit = h2;
+  this.fromHit = h3;
   return this;
 } };
 function eventPos(w, k, out) {
-  const fx = w.fx, E = w.enemies, t2 = fx.qTarget[k];
-  if (t2 >= 0 && fx.qEvent[k] !== "kill" && fx.qEvent[k] !== "eliteKill" && E.isAlive(t2)) {
-    out.x = E.x[t2];
-    out.y = E.y[t2];
-    out.z = E.z[t2];
+  const fx = w.fx, E2 = w.enemies, t2 = fx.qTarget[k];
+  if (t2 >= 0 && fx.qEvent[k] !== "kill" && fx.qEvent[k] !== "eliteKill" && E2.isAlive(t2)) {
+    out.x = E2.x[t2];
+    out.y = E2.y[t2];
+    out.z = E2.z[t2];
   } else {
     out.x = fx.qX[k];
     out.y = fx.qY[k];
@@ -8429,24 +8430,24 @@ function runAction(w, pi, k, depth) {
 }
 const chainIds = new Int32Array(1500);
 function chainStrike(w, x, y, z, exclude, jumps, range, damage, tags, source, depth, scaled, canCrit, growthPerJump = 0, firstRange = range, color = ELEMENT_COLOR.lightning, first = -1) {
-  const E = w.enemies, fx = w.fx;
+  const E2 = w.enemies, fx = w.fx;
   const id2 = ++fx.chainId;
   if (exclude >= 0 && exclude < fx.chainStamp.length) fx.chainStamp[exclude] = id2;
   let cx = x, cy = y, cz = z;
-  let cur = first >= 0 && E.isAlive(first) ? first : -1;
+  let cur = first >= 0 && E2.isAlive(first) ? first : -1;
   let hits = 0;
   const total = 1 + Math.max(0, Math.min(30, Math.floor(jumps)));
   for (let j = 0; j < total; j++) {
     if (cur < 0) {
       const rr = j === 0 ? firstRange : range;
-      const n = E.grid.query(cx, cz, rr, chainIds);
+      const n = E2.grid.query(cx, cz, rr, chainIds);
       let best = -1, bestD = rr * rr;
       for (let m = 0; m < n; m++) {
         const e = chainIds[m];
-        if (!E.isAlive(e) || fx.chainStamp[e] === id2) continue;
-        const dx2 = E.x[e] - cx, dz2 = E.z[e] - cz;
+        if (!E2.isAlive(e) || fx.chainStamp[e] === id2) continue;
+        const dx2 = E2.x[e] - cx, dz2 = E2.z[e] - cz;
         const d2 = dx2 * dx2 + dz2 * dz2;
-        if (d2 < bestD && enemyDy(E, e, cy) < 6) {
+        if (d2 < bestD && enemyDy(E2, e, cy) < 6) {
           bestD = d2;
           best = e;
         }
@@ -8455,12 +8456,12 @@ function chainStrike(w, x, y, z, exclude, jumps, range, damage, tags, source, de
     }
     if (cur < 0) break;
     fx.chainStamp[cur] = id2;
-    const def = E.types[E.type[cur]];
-    const ty = E.y[cur] + (def ? def.height * 0.6 : 0.8);
-    w.vfx.push("lightning", cx, cy, cz, ty, 0.5 + (j === 0 ? 0.3 : 0), E.x[cur], E.z[cur], color);
-    const dx = E.x[cur] - cx, dz = E.z[cur] - cz, dl = Math.sqrt(dx * dx + dz * dz) || 1;
+    const def = E2.types[E2.type[cur]];
+    const ty = E2.y[cur] + (def ? def.height * 0.6 : 0.8);
+    w.vfx.push("lightning", cx, cy, cz, ty, 0.5 + (j === 0 ? 0.3 : 0), E2.x[cur], E2.z[cur], color);
+    const dx = E2.x[cur] - cx, dz = E2.z[cur] - cz, dl = Math.sqrt(dx * dx + dz * dz) || 1;
     const r = rollDamage(w, damage * (1 + growthPerJump * j), tags, depth, scaled, canCrit);
-    const nx = E.x[cur], nz = E.z[cur];
+    const nx = E2.x[cur], nz = E2.z[cur];
     damageEnemy(w, cur, r.amount, r.crit, tags, source, dx / dl, dz / dl, 2, depth);
     hits++;
     cx = nx;
@@ -8475,8 +8476,8 @@ const meteorIds = new Int32Array(1500);
 const METEOR_PICK_MAX = 16;
 const pickX = new Float32Array(METEOR_PICK_MAX), pickZ = new Float32Array(METEOR_PICK_MAX);
 function castMeteors(w, x, z, count, radius, damage, tags, depth, scaled, burnSeconds, delay, ability) {
-  const E = w.enemies, rng = w.rng;
-  const n = E.grid.query(x, z, 18, meteorIds);
+  const E2 = w.enemies, rng = w.rng;
+  const n = E2.grid.query(x, z, 18, meteorIds);
   const sep = radius * 1.5, sep2 = sep * sep;
   let picked = 0;
   for (let i = 0; i < count; i++) {
@@ -8485,8 +8486,8 @@ function castMeteors(w, x, z, count, radius, damage, tags, depth, scaled, burnSe
       let best = -1, bestScore = -1, anyBest = -1, anyScore = -1;
       for (let s = 0; s < 8; s++) {
         const e = meteorIds[Math.floor(rng.next() * n)];
-        if (!E.isAlive(e)) continue;
-        const ex = E.x[e], ez = E.z[e];
+        if (!E2.isAlive(e)) continue;
+        const ex = E2.x[e], ez = E2.z[e];
         const ddx = ex - x, ddz = ez - z;
         if (ddx * ddx + ddz * ddz > 18 * 18) continue;
         let taken = false;
@@ -8500,7 +8501,7 @@ function castMeteors(w, x, z, count, radius, damage, tags, depth, scaled, burnSe
         let score = 0;
         for (let q = 0; q < Math.min(n, 40); q++) {
           const o2 = meteorIds[q];
-          const ox = E.x[o2] - ex, oz = E.z[o2] - ez;
+          const ox = E2.x[o2] - ex, oz = E2.z[o2] - ez;
           if (ox * ox + oz * oz < radius * radius) score++;
         }
         if (score > anyScore) {
@@ -8514,8 +8515,8 @@ function castMeteors(w, x, z, count, radius, damage, tags, depth, scaled, burnSe
       }
       if (best < 0) best = anyBest;
       if (best >= 0) {
-        tx = E.x[best] + rng.range(-0.8, 0.8);
-        tz = E.z[best] + rng.range(-0.8, 0.8);
+        tx = E2.x[best] + rng.range(-0.8, 0.8);
+        tz = E2.z[best] + rng.range(-0.8, 0.8);
       }
     }
     if (picked < METEOR_PICK_MAX) {
@@ -8528,7 +8529,7 @@ function castMeteors(w, x, z, count, radius, damage, tags, depth, scaled, burnSe
 }
 const pullIds = new Int32Array(1500);
 function pullAround(w, radius, strength) {
-  const p2 = w.player, E = w.enemies, G = w.gems;
+  const p2 = w.player, E2 = w.enemies, G = w.gems;
   const r2 = radius * radius;
   for (let k = 0; k < G.count; k++) {
     const dx = G.x[k] - p2.pos.x, dz = G.z[k] - p2.pos.z;
@@ -8537,21 +8538,21 @@ function pullAround(w, radius, strength) {
       G.magnetSpeed[k] = Math.max(G.magnetSpeed[k], 10);
     }
   }
-  const n = E.grid.query(p2.pos.x, p2.pos.z, radius, pullIds);
+  const n = E2.grid.query(p2.pos.x, p2.pos.z, radius, pullIds);
   for (let m = 0; m < n; m++) {
     const e = pullIds[m];
-    if (!E.isAlive(e)) continue;
-    const def = E.types[E.type[e]];
+    if (!E2.isAlive(e)) continue;
+    const def = E2.types[E2.type[e]];
     if (!def || def.knockbackResist > 0.6) continue;
-    const dx = p2.pos.x - E.x[e], dz = p2.pos.z - E.z[e];
+    const dx = p2.pos.x - E2.x[e], dz = p2.pos.z - E2.z[e];
     const d = Math.sqrt(dx * dx + dz * dz);
     if (d > radius || d < 1.5) continue;
-    E.kx[e] += dx / d * strength;
-    E.kz[e] += dz / d * strength;
+    E2.kx[e] += dx / d * strength;
+    E2.kz[e] += dz / d * strength;
   }
   w.vfx.push("shockwave", p2.pos.x, p2.pos.y, p2.pos.z, radius, 1, 0, 0, 6288639);
 }
-const C$d = 16757850;
+const C$e = 16757850;
 const ATTACK_RELICS = [
   {
     id: "crown",
@@ -8561,7 +8562,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "legendary",
     glyph: "◯",
-    color: C$d,
+    color: C$e,
     tags: ["physical", "area"],
     text: "Атака идёт кругом вокруг вас.",
     ranks: ["50% обычной дальности", "65% обычной дальности", "80% обычной дальности"],
@@ -8582,7 +8583,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "simple",
     glyph: "Ψ",
-    color: C$d,
+    color: C$e,
     tags: ["physical", "projectile"],
     text: "Добавляет боковые атаки.",
     ranks: ["2 по 35% урона", "4 по 35% урона", "4 по 50% урона"],
@@ -8602,7 +8603,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "simple",
     glyph: "↩",
-    color: C$d,
+    color: C$e,
     tags: ["physical", "melee"],
     text: "Атака возвращается и бьёт второй раз.",
     ranks: ["50% силы на обратном пути", "70% силы на обратном пути", "90% силы на обратном пути"],
@@ -8622,7 +8623,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "simple",
     glyph: "ϟ",
-    color: C$d,
+    color: C$e,
     tags: ["physical", "chain"],
     text: "Атака перескакивает на других врагов.",
     ranks: ["1 отскок, 50% урона", "2 отскока по 50%", "3 отскока по 50%"],
@@ -8642,7 +8643,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "simple",
     glyph: "⁂",
-    color: C$d,
+    color: C$e,
     tags: ["physical", "projectile"],
     text: "Из первого задетого врага разлетаются осколки.",
     ranks: ["3 осколка по 25%", "5 осколков по 25%", "7 осколков по 25%"],
@@ -8662,7 +8663,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "rare",
     glyph: "⊚",
-    color: C$d,
+    color: C$e,
     tags: ["physical", "area"],
     text: "Попадание стягивает врагов в одну точку. Боссы не поддаются.",
     ranks: ["Радиус 4 м", "Радиус 5 м", "Радиус 6 м"],
@@ -8682,7 +8683,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "rare",
     glyph: "⑥",
-    color: C$d,
+    color: C$e,
     tags: ["physical", "area"],
     text: "Одна атака из шести намного больше и сильнее.",
     ranks: ["Урон втрое", "Урон вчетверо", "Урон впятеро"],
@@ -8702,7 +8703,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "rare",
     glyph: "≷",
-    color: C$d,
+    color: C$e,
     tags: ["physical"],
     text: "Оружие бьёт вдвое чаще, но слабее. Всё, что срабатывает от попаданий, срабатывает вдвое чаще.",
     ranks: ["60% силы удара", "65% силы удара", "70% силы удара"],
@@ -8722,7 +8723,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "rare",
     glyph: "⇤",
-    color: C$d,
+    color: C$e,
     tags: ["physical", "movement"],
     text: "Каждая атака толкает вас назад. В воздухе она держит вас наверху.",
     ranks: ["+30% урона атаки", "+45% урона атаки", "+60% урона атаки"],
@@ -8742,7 +8743,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "rare",
     glyph: "●",
-    color: C$d,
+    color: C$e,
     tags: ["physical", "projectile"],
     text: "Все лишние снаряды и дуги сливаются в один огромный удар.",
     ranks: ["80% их урона", "90% их урона", "100% их урона"],
@@ -8762,7 +8763,7 @@ const ATTACK_RELICS = [
     slot: "attack",
     tier: "rare",
     glyph: "✋",
-    color: C$d,
+    color: C$e,
     tags: ["physical"],
     text: "Иногда вместо вашей атаки бьёт атака другого героя. Само оружие не меняется.",
     ranks: ["Каждая 5-я атака", "Каждая 4-я атака", "Каждая 3-я атака"],
@@ -8815,7 +8816,7 @@ const ARTIFACT_RELICS = [
     v: { grab: [8], damage: [2, 3, 4], radius: [4], height: [6], coef: [0.5], cooldown: [14, 12, 10] }
   }
 ];
-const C$c = 14698602;
+const C$d = 14698602;
 const WOUND = { perMeter: 0.06, baseChance: 0.1, seconds: 6, stacks: 10 };
 const BLOOD_RELICS = [
   {
@@ -8827,7 +8828,7 @@ const BLOOD_RELICS = [
     group: "blood",
     tier: "simple",
     glyph: "⌇",
-    color: C$c,
+    color: C$d,
     tags: ["physical", "dot"],
     text: "Попадания оставляют рану. Она отнимает здоровье, пока враг движется, и складывается.",
     ranks: ["Шанс раны 25%", "Шанс раны 40%", "Шанс раны 55%"],
@@ -8847,7 +8848,7 @@ const BLOOD_RELICS = [
     group: "blood",
     tier: "simple",
     glyph: "V",
-    color: C$c,
+    color: C$d,
     tags: ["physical"],
     text: "Каждое попадание по раненому возвращает вам здоровье. Чем чаще бьёте, тем больше.",
     ranks: ["0,2 здоровья за раненого", "0,35 за раненого", "0,5 за раненого"],
@@ -8867,7 +8868,7 @@ const BLOOD_RELICS = [
     group: "blood",
     tier: "simple",
     glyph: "≋",
-    color: C$c,
+    color: C$d,
     tags: ["physical"],
     text: "Каждый раненый рядом ускоряет ваше оружие. В гуще боя оно строчит.",
     ranks: ["+1% за врага в 15 м", "+1,5% за врага", "+2% за врага"],
@@ -8887,7 +8888,7 @@ const BLOOD_RELICS = [
     group: "blood",
     tier: "rare",
     glyph: "∴",
-    color: C$c,
+    color: C$d,
     tags: ["physical", "area", "dot"],
     text: "Раненые оставляют лужи. Кто бежит следом, получает урон и сам может пораниться.",
     ranks: ["Лужа 2 с", "Лужа 3 с", "Лужа 4 с"],
@@ -8902,7 +8903,7 @@ const BLOOD_RELICS = [
     group: "blood",
     tier: "rare",
     glyph: "✹",
-    color: C$c,
+    color: C$d,
     tags: ["physical", "area", "explosion"],
     text: "Убитый вами раненый враг взрывается. Погибшие от этого взрыва сами не взрываются.",
     ranks: ["60% урона, 4 м", "90% урона, 4 м", "120% урона, 4 м"],
@@ -8917,7 +8918,7 @@ const BLOOD_RELICS = [
     group: "blood",
     tier: "rare",
     glyph: "⏚",
-    color: C$c,
+    color: C$d,
     tags: ["physical", "area", "magic"],
     text: "Лечение сверх полного здоровья копится в кубке. Полный кубок выплёскивается волной по всем вокруг.",
     ranks: ["Волна 150% урона", "Волна 220% урона", "Волна 300% урона"],
@@ -8937,7 +8938,7 @@ const BLOOD_RELICS = [
     group: "blood",
     tier: "rare",
     glyph: "§",
-    color: C$c,
+    color: C$d,
     tags: ["physical", "dash"],
     text: "Рывок сквозь раненого вырывает рану: весь оставшийся урон сразу, часть здоровья вам.",
     ranks: ["Лечит 1% здоровья за врага", "Лечит 2% за врага", "Лечит 3% за врага"],
@@ -8957,14 +8958,14 @@ const BLOOD_RELICS = [
     group: "blood",
     tier: "legendary",
     glyph: "∞",
-    color: C$c,
+    color: C$d,
     tags: ["physical", "chain"],
     text: "Раненые связаны нитями. Урон по одному частично получают все остальные.",
     ranks: ["30% урона", "40% урона", "50% урона"],
     v: { share: [0.3, 0.4, 0.5], radius: [20], drawn: [20] }
   }
 ];
-const C$b = 12592186;
+const C$c = 12592186;
 const CURSED_RELICS = [
   {
     id: "crackedHeart",
@@ -8974,7 +8975,7 @@ const CURSED_RELICS = [
     slot: "cursed",
     tier: "legendary",
     glyph: "♡",
-    color: C$b,
+    color: C$c,
     tags: ["physical"],
     text: "Весь ваш урон вдвое больше.",
     ranks: ["Урон ×2"],
@@ -8990,7 +8991,7 @@ const CURSED_RELICS = [
     slot: "cursed",
     tier: "legendary",
     glyph: "◗",
-    color: C$b,
+    color: C$c,
     tags: ["physical"],
     text: "Каждое убийство прибавляет урон до конца забега. Потолка нет.",
     ranks: ["+0,1% урона за убийство"],
@@ -9005,7 +9006,7 @@ const CURSED_RELICS = [
     slot: "cursed",
     tier: "legendary",
     glyph: "●",
-    color: C$b,
+    color: C$c,
     tags: ["physical"],
     text: "Платные сундуки открываются за здоровье. Монеты остаются у вас.",
     ranks: ["Монеты не нужны"],
@@ -9020,7 +9021,7 @@ const CURSED_RELICS = [
     slot: "cursed",
     tier: "legendary",
     glyph: "⌒",
-    color: C$b,
+    color: C$c,
     tags: ["physical"],
     text: "Опыт и монеты с врагов падают вдвойне.",
     ranks: ["×2 опыта и монет с врагов"],
@@ -9035,7 +9036,7 @@ const CURSED_RELICS = [
     slot: "cursed",
     tier: "legendary",
     glyph: "⟳",
-    color: C$b,
+    color: C$c,
     tags: ["physical"],
     text: "Оружие бьёт в 2,5 раза быстрее.",
     ranks: ["Темп атаки ×2,5"],
@@ -9050,7 +9051,7 @@ const CURSED_RELICS = [
     slot: "cursed",
     tier: "legendary",
     glyph: "☟",
-    color: C$b,
+    color: C$c,
     tags: ["physical"],
     text: "Все платные сундуки бесплатны.",
     ranks: ["Сундуки даром"],
@@ -9058,7 +9059,7 @@ const CURSED_RELICS = [
     v: { every: [3], hp: [0.25], keep: [0.1] }
   }
 ];
-const C$a = 10115792;
+const C$b = 10115792;
 const CURSES = [
   {
     id: "leadBones",
@@ -9068,7 +9069,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "⚓",
-    color: C$a,
+    color: C$b,
     tags: ["physical"],
     text: "Урон +25%, броня +20.",
     ranks: ["Урон +25%, броня +20"],
@@ -9083,7 +9084,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "▬",
-    color: C$a,
+    color: C$b,
     tags: ["physical"],
     text: "Броня +40.",
     ranks: ["Броня +40"],
@@ -9098,7 +9099,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "∪",
-    color: C$a,
+    color: C$b,
     tags: ["physical"],
     text: "С врагов падает вдвое больше монет.",
     ranks: ["Монеты с врагов ×2"],
@@ -9113,7 +9114,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "♫",
-    color: C$a,
+    color: C$b,
     tags: ["physical"],
     text: "3 с оружие бьёт втрое быстрее.",
     ranks: ["3 с темп ×3"],
@@ -9128,7 +9129,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "◠",
-    color: C$a,
+    color: C$b,
     tags: ["physical"],
     text: "Каждое убийство лечит на 1.",
     ranks: ["+1 здоровья за убийство"],
@@ -9143,7 +9144,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "⁂",
-    color: C$a,
+    color: C$b,
     tags: ["physical"],
     text: "Опыта и монет на 40% больше.",
     ranks: ["Опыт и монеты +40%"],
@@ -9159,7 +9160,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "≋",
-    color: C$a,
+    color: C$b,
     tags: ["physical", "movement"],
     text: "Бег быстрее на 30%.",
     ranks: ["Бег +30%"],
@@ -9175,7 +9176,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "⇄",
-    color: C$a,
+    color: C$b,
     tags: ["physical"],
     text: "Любой сундук на ступень лучше. Золотой даёт вещь сразу ранга II.",
     ranks: ["Сундуки на ступень лучше"],
@@ -9190,7 +9191,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "☻",
-    color: C$a,
+    color: C$b,
     tags: ["physical"],
     text: "Урон крита +60%.",
     ranks: ["Урон крита +60%"],
@@ -9206,7 +9207,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "✹",
-    color: C$a,
+    color: C$b,
     tags: ["physical", "area", "explosion"],
     text: "Убитые враги через полсекунды взрываются и ранят своих на 3 м.",
     ranks: ["Взрыв: 100% удара"],
@@ -9221,7 +9222,7 @@ const CURSES = [
     slot: "curse",
     tier: "legendary",
     glyph: "⌇",
-    color: C$a,
+    color: C$b,
     tags: ["physical"],
     text: "Раз в 20 с земля подбрасывает всех врагов, секунду они беспомощны. Стражи устоят.",
     ranks: ["Раз в 20 с"],
@@ -9229,7 +9230,7 @@ const CURSES = [
     v: { every: [20], stun: [1], up: [13] }
   }
 ];
-const C$9 = 9419007;
+const C$a = 9419007;
 const higher = (by) => ({ stat: "jumpPower", mult: Math.sqrt(1 + by) });
 const AIR_LIMITS = { maxJump: 15, maxJumps: 6 };
 const FALL_RELICS = [
@@ -9242,7 +9243,7 @@ const FALL_RELICS = [
     group: "fall",
     tier: "simple",
     glyph: "⇡",
-    color: C$9,
+    color: C$a,
     tags: ["physical", "fall"],
     text: "Дополнительные прыжки в воздухе.",
     ranks: ["+1 прыжок", "+1 прыжок, все прыжки на 15% выше", "+2 прыжка, все прыжки на 15% выше"],
@@ -9257,7 +9258,7 @@ const FALL_RELICS = [
     group: "fall",
     tier: "simple",
     glyph: "⬇",
-    color: C$9,
+    color: C$a,
     tags: ["physical", "area", "fall"],
     text: "Приземление бьёт волной. Чем дольше летели, тем сильнее. Удар о землю (C) с 4 м даёт миг неуязвимости.",
     ranks: ["100% урона за секунду полёта, защита 0,4 с", "140% за секунду полёта, защита 0,6 с", "180% за секунду полёта, защита 0,8 с"],
@@ -9277,7 +9278,7 @@ const FALL_RELICS = [
     group: "fall",
     tier: "simple",
     glyph: "ᐱ",
-    color: C$9,
+    color: C$a,
     tags: ["physical", "fall"],
     text: "Прыжки выше. Каждый метр падения усиливает удар о землю.",
     ranks: ["Высота +25%, +8% удара за метр", "Высота +50%, +8% за метр", "Высота +75%, +8% за метр"],
@@ -9293,7 +9294,7 @@ const FALL_RELICS = [
     group: "fall",
     tier: "rare",
     glyph: "Ω",
-    color: C$9,
+    color: C$a,
     tags: ["physical", "area", "dot"],
     text: "Удар о землю оставляет раскалённую площадку. Она жжёт всех, кто забежал.",
     ranks: ["2 с, 40% урона в секунду", "3 с, 40% в секунду", "4 с, 40% в секунду"],
@@ -9308,7 +9309,7 @@ const FALL_RELICS = [
     group: "fall",
     tier: "rare",
     glyph: "⤒",
-    color: C$9,
+    color: C$a,
     tags: ["physical", "fall"],
     text: "Волна приземления подкидывает мелких врагов. По летящим урон выше.",
     ranks: ["+30% по летящим", "+45% по летящим", "+60% по летящим"],
@@ -9328,7 +9329,7 @@ const FALL_RELICS = [
     group: "fall",
     tier: "rare",
     glyph: "⥮",
-    color: C$9,
+    color: C$a,
     tags: ["physical", "fall"],
     text: "Удар о землю подбрасывает вас снова и возвращает прыжки, если задел достаточно врагов.",
     ranks: ["Нужно задеть 3 врагов", "Нужно задеть 2 врагов", "Хватит 1 врага"],
@@ -9343,7 +9344,7 @@ const FALL_RELICS = [
     group: "fall",
     tier: "rare",
     glyph: "🜁",
-    color: C$9,
+    color: C$a,
     tags: ["physical", "fall"],
     text: "В воздухе оружие бьёт сильнее, а каждое попадание чуть держит вас наверху.",
     ranks: ["+30% урона в воздухе", "+45% урона в воздухе", "+60% урона в воздухе"],
@@ -9363,7 +9364,7 @@ const FALL_RELICS = [
     group: "fall",
     tier: "legendary",
     glyph: "☄",
-    color: C$9,
+    color: C$a,
     tags: ["physical", "area", "fall"],
     text: "Удар с высоты от 6 м обрушивает вокруг валуны.",
     ranks: ["3 валуна", "5 валунов", "7 валунов"],
@@ -9587,7 +9588,7 @@ const LEVELS = {
 function relicXpForLevel(level) {
   return Math.round(LEVELS.scale * (LEVELS.base + LEVELS.step * level));
 }
-const C$8 = 6285528;
+const C$9 = 6285528;
 const RUSH_RELICS = [
   {
     id: "swiftBoots",
@@ -9598,7 +9599,7 @@ const RUSH_RELICS = [
     group: "rush",
     tier: "simple",
     glyph: "⋙",
-    color: C$8,
+    color: C$9,
     tags: ["physical", "movement"],
     text: "Бегите без остановки, и скорость растёт. Остановка сбрасывает разгон, пропущенный удар отнимает половину.",
     ranks: ["До +40% бега", "До +60% бега", "До +80% бега"],
@@ -9613,7 +9614,7 @@ const RUSH_RELICS = [
     group: "rush",
     tier: "simple",
     glyph: "⟳",
-    color: C$8,
+    color: C$9,
     tags: ["physical", "dash"],
     text: "Дополнительные рывки, заряды возвращаются быстрее. После рывка вы ненадолго неуязвимы.",
     ranks: ["+1 заряд, возврат на 20% быстрее, защита 0,3 с", "+1 заряд, возврат на 40% быстрее, защита 0,4 с", "+2 заряда, возврат на 40% быстрее, защита 0,5 с"],
@@ -9629,7 +9630,7 @@ const RUSH_RELICS = [
     group: "rush",
     tier: "simple",
     glyph: "⟫",
-    color: C$8,
+    color: C$9,
     tags: ["physical", "dash", "movement"],
     text: "Рывок бьёт всех на пути и расталкивает их в стороны. Чем выше скорость, тем больнее.",
     ranks: ["100% урона", "150% урона", "200% урона"],
@@ -9649,7 +9650,7 @@ const RUSH_RELICS = [
     group: "rush",
     tier: "rare",
     glyph: "◎",
-    color: C$8,
+    color: C$9,
     tags: ["physical", "area", "movement"],
     text: "Каждые несколько метров бега от вас расходится удар.",
     ranks: ["Каждые 12 м, 70% урона", "Каждые 10 м, 70% урона", "Каждые 8 м, 70% урона"],
@@ -9669,7 +9670,7 @@ const RUSH_RELICS = [
     group: "rush",
     tier: "rare",
     glyph: "✇",
-    color: C$8,
+    color: C$9,
     tags: ["physical", "movement"],
     text: "Скорость превращается в урон всего, что вы делаете.",
     ranks: ["+4% урона за каждые +10% бега", "+5% за каждые +10%", "+6% за каждые +10%"],
@@ -9684,7 +9685,7 @@ const RUSH_RELICS = [
     group: "rush",
     tier: "rare",
     glyph: "☿",
-    color: C$8,
+    color: C$9,
     tags: ["physical", "dash"],
     text: "Убийство вскоре после рывка возвращает заряд.",
     ranks: ["Шанс 25%, 2 с после рывка", "Шанс 35%, 2 с после рывка", "Шанс 50%, 2 с после рывка"],
@@ -9699,7 +9700,7 @@ const RUSH_RELICS = [
     group: "rush",
     tier: "rare",
     glyph: "═",
-    color: C$8,
+    color: C$9,
     tags: ["physical", "projectile", "movement"],
     text: "После секунды скольжения (C) длинный удар прошивает всех в линии.",
     ranks: ["Удар на 8 м", "Удар на 9,5 м", "Удар на 11 м"],
@@ -9719,14 +9720,14 @@ const RUSH_RELICS = [
     group: "rush",
     tier: "legendary",
     glyph: "◉",
-    color: C$8,
+    color: C$9,
     tags: ["physical", "area", "movement"],
     text: "Перешли удвоенную скорость: хлопок оглушает всех вокруг, и время для них на миг замирает. Раз в 10 с.",
     ranks: ["Оглушение 2 с", "Оглушение 3 с", "Оглушение 4 с"],
     v: { stun: [2, 3, 4], cooldown: [10], speed: [2], radius: [12], bossSlow: [0.3] }
   }
 ];
-const C$7 = 15260064;
+const C$8 = 15260064;
 const SUPPORT_RELICS = [
   {
     id: "fourLeaf",
@@ -9764,7 +9765,7 @@ const SUPPORT_RELICS = [
     slot: "support",
     tier: "simple",
     glyph: "▭",
-    color: C$7,
+    color: C$8,
     tags: ["physical"],
     text: "На уровне можно сменить карточки.",
     ranks: ["2 раза за уступ", "3 раза за уступ", "4 раза за уступ"],
@@ -9778,7 +9779,7 @@ const SUPPORT_RELICS = [
     slot: "support",
     tier: "rare",
     glyph: "⧉",
-    color: C$7,
+    color: C$8,
     tags: ["physical"],
     text: "Иногда в сундуке две вещи. Вы берёте одну.",
     ranks: ["Шанс 30%", "Шанс 45%", "Шанс 60%"],
@@ -9813,7 +9814,7 @@ const SUPPORT_RELICS = [
     v: { blows: [1, 1, 2] }
   }
 ];
-const C$6 = 12111968;
+const C$7 = 12111968;
 const ANSWER = { radius: 5, floor: 1, armorPer: 0.01, noBlow: 15, every: 0.25 };
 const THORNS_RELICS = [
   {
@@ -9825,7 +9826,7 @@ const THORNS_RELICS = [
     group: "thorns",
     tier: "simple",
     glyph: "✳",
-    color: C$6,
+    color: C$7,
     tags: ["physical", "area"],
     text: "Получили удар: все в 5 м получают его обратно с добавкой.",
     ranks: ["150% удара до брони", "225% удара до брони", "300% удара до брони"],
@@ -9845,7 +9846,7 @@ const THORNS_RELICS = [
     group: "thorns",
     tier: "simple",
     glyph: "❋",
-    color: C$6,
+    color: C$7,
     tags: ["physical", "dash"],
     text: "Рывок катит вас шипастым шаром. Задетые получают ответный урон.",
     ranks: ["50% ответа", "75% ответа", "100% ответа"],
@@ -9865,7 +9866,7 @@ const THORNS_RELICS = [
     group: "thorns",
     tier: "simple",
     glyph: "⛨",
-    color: C$6,
+    color: C$7,
     tags: ["physical"],
     text: "Броня. И каждая единица брони прибавляет урон оружия.",
     ranks: ["+10 брони, +0,5% урона за единицу", "+20 брони, +0,5% за единицу", "+30 брони, +0,5% за единицу"],
@@ -9881,7 +9882,7 @@ const THORNS_RELICS = [
     group: "thorns",
     tier: "rare",
     glyph: "◇",
-    color: C$6,
+    color: C$7,
     tags: ["physical", "projectile"],
     text: "После рывка вас окружает зеркало. Вражеские снаряды летят обратно в стрелков.",
     ranks: ["0,6 с", "0,9 с", "1,2 с"],
@@ -9901,7 +9902,7 @@ const THORNS_RELICS = [
     group: "thorns",
     tier: "rare",
     glyph: "✊",
-    color: C$6,
+    color: C$7,
     tags: ["physical", "projectile", "melee"],
     text: "Ваши атаки сбивают вражеские снаряды. С ранга II сбитые летят обратно.",
     ranks: ["Сбивают", "Возвращают в стрелков", "Возвращают вдвое сильнее"],
@@ -9921,7 +9922,7 @@ const THORNS_RELICS = [
     group: "thorns",
     tier: "rare",
     glyph: "♔",
-    color: C$6,
+    color: C$7,
     tags: ["physical", "area", "orbit"],
     text: "Шипы колют всех рядом сами, даже если вас не трогают. Помогает против босса и тем, кто умеет уклоняться.",
     ranks: ["Раз в 4 с, 50% ответа", "Раз в 3 с, 50% ответа", "Раз в 2 с, 50% ответа"],
@@ -9936,7 +9937,7 @@ const THORNS_RELICS = [
     group: "thorns",
     tier: "rare",
     glyph: "⊗",
-    color: C$6,
+    color: C$7,
     tags: ["physical", "area", "explosion"],
     text: "Броня и щиты копят урон, который остановили. Удар о землю или атака после рывка вернёт его взрывом.",
     ranks: ["100% накопленного", "150% накопленного", "200% накопленного"],
@@ -9956,7 +9957,7 @@ const THORNS_RELICS = [
     group: "thorns",
     tier: "legendary",
     glyph: "◈",
-    color: C$6,
+    color: C$7,
     tags: ["physical", "magic"],
     text: "Раз в несколько секунд удар полностью достаётся тому, кто бил, впятеро сильнее.",
     ranks: ["Раз в 10 с", "Раз в 8 с", "Раз в 6 с"],
@@ -10054,37 +10055,37 @@ const JAR_PLACE = {
 };
 const ids$a = new Int32Array(256);
 const nrm$1 = { x: 0, y: 1, z: 0 };
-function jarGround(T, x, z) {
-  if (!T.isOnIsland(x, z, JAR_PLACE.rimMargin)) return NaN;
-  const dx = x - T.spawn.x, dz = z - T.spawn.z;
+function jarGround(T2, x, z) {
+  if (!T2.isOnIsland(x, z, JAR_PLACE.rimMargin)) return NaN;
+  const dx = x - T2.spawn.x, dz = z - T2.spawn.z;
   if (dx * dx + dz * dz < JAR_PLACE.spawnClear * JAR_PLACE.spawnClear) return NaN;
   const c = JAR_PLACE.boxClear;
-  const n = T.queryBoxes(x - c, z - c, x + c, z + c, ids$a);
+  const n = T2.queryBoxes(x - c, z - c, x + c, z + c, ids$a);
   for (let k = 0; k < n; k++) {
-    const b = T.boxes[ids$a[k]];
+    const b = T2.boxes[ids$a[k]];
     if (x + c > b.minX && x - c < b.maxX && z + c > b.minZ && z - c < b.maxZ) return NaN;
   }
-  T.normal(x, z, nrm$1);
-  return nrm$1.y >= JAR_PLACE.minNormalY ? T.rawHeight(x, z) : NaN;
+  T2.normal(x, z, nrm$1);
+  return nrm$1.y >= JAR_PLACE.minNormalY ? T2.rawHeight(x, z) : NaN;
 }
-function stairsReachGround(T, i) {
+function stairsReachGround(T2, i) {
   let last = i;
-  while (last + 1 < T.boxes.length && T.boxes[last + 1].kind === "step") last++;
+  while (last + 1 < T2.boxes.length && T2.boxes[last + 1].kind === "step") last++;
   if (last === i) return false;
-  const s = T.boxes[last], e = 0.8;
-  return s.maxY - T.heightRange(s.minX - e, s.minZ - e, s.maxX + e, s.maxZ + e).max < STEP_UP;
+  const s = T2.boxes[last], e = 0.8;
+  return s.maxY - T2.heightRange(s.minX - e, s.minZ - e, s.maxX + e, s.maxZ + e).max < STEP_UP;
 }
-function landmarks(T) {
+function landmarks(T2) {
   const out = [];
-  for (const b of T.boxes) {
+  for (const b of T2.boxes) {
     if (b.kind === "trunk" || b.kind === "pillar" || b.kind === "step") continue;
     const x = (b.minX + b.maxX) / 2, z = (b.minZ + b.maxZ) / 2;
     if (!out.some((s) => (s.x - x) ** 2 + (s.z - z) ** 2 < 144)) out.push({ x, z, chest: false });
   }
   return out;
 }
-function placeJars(T, objects) {
-  const rng = new Rng(T.seed * 69621 + 4051 | 0);
+function placeJars(T2, objects) {
+  const rng = new Rng(T2.seed * 69621 + 4051 | 0);
   const out = [];
   const groups = [];
   const near2 = (list, x, z, r) => {
@@ -10094,11 +10095,11 @@ function placeJars(T, objects) {
     }
     return false;
   };
-  const decor = T.decorations.filter((d) => d.kind === "bush" || d.kind === "rock");
+  const decor = T2.decorations.filter((d) => d.kind === "bush" || d.kind === "rock");
   const fits = (x, z) => !near2(decor, x, z, JAR_PLACE.decorClear) && !near2(objects, x, z, JAR_PLACE.objectClear) && !near2(out, x, z, JAR_PLACE.jarGap);
   const put = (kind, x, z) => {
     if (out.length >= JAR_PLACE.cap || !fits(x, z)) return false;
-    const y = jarGround(T, x, z);
+    const y = jarGround(T2, x, z);
     if (!Number.isFinite(y)) return false;
     out.push({ kind, x, y, z, rot: rng.range(0, Math.PI * 2) });
     return true;
@@ -10128,27 +10129,27 @@ function placeJars(T, objects) {
     groups.push({ x, z });
   };
   const m = JARS.rare.radius + 0.5;
-  for (let i = 0; i < T.boxes.length; i++) {
-    const b = T.boxes[i];
+  for (let i = 0; i < T2.boxes.length; i++) {
+    const b = T2.boxes[i];
     if (rares.length >= JAR_PLACE.rareOnPlatforms) break;
     if (b.kind !== "platform" || b.maxX - b.minX < m * 2 || b.maxZ - b.minZ < m * 2) continue;
     const x = (b.minX + b.maxX) / 2, z = (b.minZ + b.maxZ) / 2;
-    if (!near2(rares, x, z, JAR_PLACE.rareGap) && stairsReachGround(T, i)) rare(x, b.maxY, z);
+    if (!near2(rares, x, z, JAR_PLACE.rareGap) && stairsReachGround(T2, i)) rare(x, b.maxY, z);
   }
   for (let k = 0; k < 160 && rares.length < JAR_PLACE.rareCount; k++) {
     const a = rng.range(0, Math.PI * 2), c = Math.cos(a), s = Math.sin(a);
-    const r = T.edgeAt(c, s) - rng.range(JAR_PLACE.rareRimFrom, JAR_PLACE.rareRimTo);
+    const r = T2.edgeAt(c, s) - rng.range(JAR_PLACE.rareRimFrom, JAR_PLACE.rareRimTo);
     const x = c * r, z = s * r;
     if (near2(rares, x, z, JAR_PLACE.rareGap) || near2(objects, x, z, 14) || near2(decor, x, z, JAR_PLACE.decorClear)) continue;
-    const y = jarGround(T, x, z);
+    const y = jarGround(T2, x, z);
     if (Number.isFinite(y)) rare(x, y, z);
   }
   const a1 = rng.range(0, Math.PI * 2);
   for (let i = 0; i < 3; i++) {
     const a = a1 + i * Math.PI * 2 / 3, dx = Math.cos(a), dz = Math.sin(a);
-    group(T.spawn.x + dx * JAR_PLACE.firstAt, T.spawn.z + dz * JAR_PLACE.firstAt, JAR_PLACE.firstSize, i === 2 ? 0 : 1, dx, dz);
+    group(T2.spawn.x + dx * JAR_PLACE.firstAt, T2.spawn.z + dz * JAR_PLACE.firstAt, JAR_PLACE.firstSize, i === 2 ? 0 : 1, dx, dz);
   }
-  const sites = [...objects, ...landmarks(T)].sort((p2, q) => p2.x * p2.x + p2.z * p2.z - (q.x * q.x + q.z * q.z) || p2.x - q.x);
+  const sites = [...objects, ...landmarks(T2)].sort((p2, q) => p2.x * p2.x + p2.z * p2.z - (q.x * q.x + q.z * q.z) || p2.x - q.x);
   const reached = [];
   for (const s of sites) {
     const gold = s.chest ? JAR_PLACE.goldNearChest : JAR_PLACE.goldElsewhere;
@@ -10176,7 +10177,7 @@ function placeJars(T, objects) {
     for (let k = 0; k < 10; k++) {
       const a = a0 + k * 0.63, r = 4 + k * 0.45;
       const x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r;
-      if (Number.isFinite(jarGround(T, x, z)) && group(x, z, JAR_PLACE.siteSize, gold)) break;
+      if (Number.isFinite(jarGround(T2, x, z)) && group(x, z, JAR_PLACE.siteSize, gold)) break;
     }
   }
   const F = JAR_PLACE.fillCell, R = 160;
@@ -10185,7 +10186,7 @@ function placeJars(T, objects) {
     for (let k = 0; k < 4; k++) {
       const x = gx + rng.range(-F, F) * 0.4, z = gz + rng.range(-F, F) * 0.4;
       if (near2(groups, x, z, JAR_PLACE.fillReach)) continue;
-      if (Number.isFinite(jarGround(T, x, z)) && group(x, z, JAR_PLACE.fillSize, JAR_PLACE.goldElsewhere)) break;
+      if (Number.isFinite(jarGround(T2, x, z)) && group(x, z, JAR_PLACE.fillSize, JAR_PLACE.goldElsewhere)) break;
     }
   }
   return out;
@@ -10229,10 +10230,10 @@ function resetJars(w) {
   layOut$1(w);
 }
 function layOut$1(w) {
-  const J = w.jars, T = w.terrain;
-  J.terrain = T;
+  const J = w.jars, T2 = w.terrain;
+  J.terrain = T2;
   const sites = [...w.objects.list.map((o2) => ({ x: o2.x, z: o2.z, chest: o2.kind === "chest" })), ...w.charge.list.map((a) => ({ x: a.x, z: a.z, chest: false }))];
-  J.list = placeJars(T, sites).map((s) => ({ ...s, alive: true, goneT: -1 }));
+  J.list = placeJars(T2, sites).map((s) => ({ ...s, alive: true, goneT: -1 }));
   J.placed += J.list.length;
   J.version++;
   J.grid.begin();
@@ -10354,10 +10355,10 @@ function listen(w) {
   });
 }
 function updateJars(w, dt) {
-  const J = w.jars, T = w.terrain, p2 = w.player;
+  const J = w.jars, T2 = w.terrain, p2 = w.player;
   J.sfxLeft = SFX_PER_TICK;
-  if (T.voidAll) return;
-  if (J.terrain !== T) layOut$1(w);
+  if (T2.voidAll) return;
+  if (J.terrain !== T2) layOut$1(w);
   if (p2.alive) {
     touch(w);
     const P2 = w.projectiles;
@@ -10377,11 +10378,11 @@ function updateJars(w, dt) {
     }
     if (w.abil.sunActive) breakJarsAt(w, w.abil.sunX, w.abil.sunY, w.abil.sunZ, w.abil.sunSize, 1.5);
   }
-  const L = J.list, step = Math.ceil(L.length / 12);
-  for (let i = 0; i < step; i++) {
+  const L = J.list, step2 = Math.ceil(L.length / 12);
+  for (let i = 0; i < step2; i++) {
     J.scan = (J.scan + 1) % L.length;
     const j = L[J.scan];
-    if (j.alive && j.goneT < 0 && T.groundAt(j.x, j.z, j.y + 0.3, 0.2, w.scratchB) < j.y - 0.6) j.goneT = 0;
+    if (j.alive && j.goneT < 0 && T2.groundAt(j.x, j.z, j.y + 0.3, 0.2, w.scratchB) < j.y - 0.6) j.goneT = 0;
   }
   for (const j of L) if (j.goneT >= 0 && j.alive) {
     j.goneT += dt;
@@ -10613,15 +10614,15 @@ function relicStrike(w, r, e, amount, o2 = {}) {
 const BUFS = [new Int32Array(ENEMY_CAPACITY), new Int32Array(ENEMY_CAPACITY), new Int32Array(ENEMY_CAPACITY), new Int32Array(ENEMY_CAPACITY)];
 let nest = 0;
 function enemiesIn(w, x, y, z, radius, maxDy, use) {
-  const E = w.enemies, ids2 = BUFS[Math.min(nest, BUFS.length - 1)];
+  const E2 = w.enemies, ids2 = BUFS[Math.min(nest, BUFS.length - 1)];
   nest++;
-  const n = E.grid.query(x, z, radius + 1.2, ids2);
+  const n = E2.grid.query(x, z, radius + 1.2, ids2);
   let m = 0;
   for (let k = 0; k < n; k++) {
     const e = ids2[k];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z, rr = radius + E.radius[e];
-    if (dx * dx + dz * dz <= rr * rr && enemyDy(E, e, y) <= maxDy + E.radius[e]) ids2[m++] = e;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z, rr = radius + E2.radius[e];
+    if (dx * dx + dz * dz <= rr * rr && enemyDy(E2, e, y) <= maxDy + E2.radius[e]) ids2[m++] = e;
   }
   use(ids2, m);
   nest--;
@@ -10633,11 +10634,11 @@ function relicArea(w, r, x, y, z, radius, amount, o2 = {}) {
   if (w.forest.active) forestBlast(w, x, y, z, radius, r.def.tags);
   let hits = 0;
   enemiesIn(w, x, y, z, radius, maxDy, (ids2, n) => {
-    const E = w.enemies;
+    const E2 = w.enemies;
     for (let k = 0; k < n; k++) {
       const e = ids2[k];
-      if (!E.isAlive(e)) continue;
-      const dx = E.x[e] - x, dz = E.z[e] - z, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
+      if (!E2.isAlive(e)) continue;
+      const dx = E2.x[e] - x, dz = E2.z[e] - z, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
       relicStrike(w, r, e, amount, { small: 0.35, knock: 8, ...o2, dirX: dx / d, dirZ: dz / d });
       hits++;
     }
@@ -10760,32 +10761,32 @@ function endPass(w) {
   });
 }
 function updatePass(w, dt) {
-  const D = w.relics.dash, h2 = w.player, E = w.enemies;
+  const D = w.relics.dash, h3 = w.player, E2 = w.enemies;
   if (!D.active) return;
-  const ax = h2.prevPos.x, az = h2.prevPos.z, bx = h2.pos.x, bz = h2.pos.z, sx = bx - ax, sz = bz - az, l2 = Math.hypot(sx, sz);
+  const ax = h3.prevPos.x, az = h3.prevPos.z, bx = h3.pos.x, bz = h3.pos.z, sx = bx - ax, sz = bz - az, l2 = Math.hypot(sx, sz);
   if (l2 < 6) {
     D.len += l2;
     D.t += dt;
-    const n = E.grid.query((ax + bx) / 2, (az + bz) / 2, l2 / 2 + PASS_RADIUS + 2, ids$9);
+    const n = E2.grid.query((ax + bx) / 2, (az + bz) / 2, l2 / 2 + PASS_RADIUS + 2, ids$9);
     for (let k = 0; k < n; k++) {
       const e = ids$9[k];
-      if (!E.isAlive(e) || D.uid.includes(E.uid[e])) continue;
-      const t2 = l2 > 0 ? Math.max(0, Math.min(1, ((E.x[e] - ax) * sx + (E.z[e] - az) * sz) / (l2 * l2))) : 0;
-      const dx = E.x[e] - ax - sx * t2, dz = E.z[e] - az - sz * t2, r = PASS_RADIUS * h2.sizeScale + E.radius[e];
-      if (dx * dx + dz * dz > r * r || enemyDy(E, e, h2.pos.y) > 2.2) continue;
+      if (!E2.isAlive(e) || D.uid.includes(E2.uid[e])) continue;
+      const t2 = l2 > 0 ? Math.max(0, Math.min(1, ((E2.x[e] - ax) * sx + (E2.z[e] - az) * sz) / (l2 * l2))) : 0;
+      const dx = E2.x[e] - ax - sx * t2, dz = E2.z[e] - az - sz * t2, r = PASS_RADIUS * h3.sizeScale + E2.radius[e];
+      if (dx * dx + dz * dz > r * r || enemyDy(E2, e, h3.pos.y) > 2.2) continue;
       D.e.push(e);
-      D.uid.push(E.uid[e]);
+      D.uid.push(E2.uid[e]);
       emitRelic(w, "dashThrough", (c) => {
         c.target = e;
-        c.x = E.x[e];
-        c.y = E.y[e];
-        c.z = E.z[e];
+        c.x = E2.x[e];
+        c.y = E2.y[e];
+        c.z = E2.z[e];
         c.dirX = D.dirX;
         c.dirZ = D.dirZ;
       });
     }
   }
-  if (D.kind === "dash" ? h2.dashTime <= 0 : D.kind === "leap" ? h2.onGround && D.t > 0.1 || D.t > 0.7 : false) endPass(w);
+  if (D.kind === "dash" ? h3.dashTime <= 0 : D.kind === "leap" ? h3.onGround && D.t > 0.1 || D.t > 0.7 : false) endPass(w);
 }
 const BLADE = { waveEvery: 3, waveRange: 12, waveSpeed: 24, waveMult: 0.9, waveCoef: 0.5, dashReadiesWave: true, spinSeconds: 1.2, spinRadius: 4, spinMult: 0.8, spinEvery: 0.15 };
 const BOW = { speed: 48, farFrom: 10, farMult: 1.4, farPierce: 1, leapUp: 7, leapSpeed: 12.5, fan: 5, fanSpread: 0.17, cone: 0.7 };
@@ -10905,7 +10906,7 @@ const RELIC_HEROES = [
     }
   }
 ];
-const RELIC_HERO_BY_ID = Object.fromEntries(RELIC_HEROES.map((h2) => [h2.id, h2]));
+const RELIC_HERO_BY_ID = Object.fromEntries(RELIC_HEROES.map((h3) => [h3.id, h3]));
 const newBlow = () => ({ kind: "none", x: 0, y: 0, z: 0, radius: 0, far: false, coef: 1, shot: null, vol: 0, power: 0, by: null });
 function asBlow(w, kind, x, y, z, radius, coef, shot, fn) {
   const b = w.relics.blow, k = b.kind, bx = b.x, by = b.y, bz = b.z, r = b.radius, f2 = b.far, c = b.coef, s = b.shot;
@@ -11020,7 +11021,7 @@ function fireShot(w, o2) {
   s.onEnd = o2.onEnd ?? null;
   return s;
 }
-const COEF = Object.fromEntries(RELIC_HEROES.map((h2) => [h2.weapon.id, h2.weapon.coef]));
+const COEF = Object.fromEntries(RELIC_HEROES.map((h3) => [h3.weapon.id, h3.weapon.coef]));
 const blowCoef = (w, s) => Math.min(s.coef, s.by ? COEF[s.by] : w.relics.hero.weapon.coef);
 const powerOf = (w, s) => s.vol > 0 ? s.damage / weaponHit(w) : 0;
 const kindOf = (s) => s.kind === "orb" && s.returning ? "ball" : BLOW[s.kind] ?? "none";
@@ -11058,11 +11059,11 @@ function burst$2(w, s) {
     breakJarsAt(w, s.x, s.y, s.z, s.blast, 3);
     if (w.forest.active) forestBlast(w, s.x, s.y, s.z, s.blast, s.tags);
     enemiesIn(w, s.x, s.y - 0.6, s.z, s.blast, 3, (ids2, n) => {
-      const E = w.enemies;
+      const E2 = w.enemies;
       for (let k = 0; k < n; k++) {
         const e = ids2[k];
-        if (!E.isAlive(e)) continue;
-        const dx = E.x[e] - s.x, dz = E.z[e] - s.z, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
+        if (!E2.isAlive(e)) continue;
+        const dx = E2.x[e] - s.x, dz = E2.z[e] - s.z, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
         hitEnemy(w, e, dmg, s.tags, "weapon", dx / d, dz / d, s.knock, 0, true, true);
         hits++;
       }
@@ -11077,13 +11078,13 @@ function burst$2(w, s) {
 const BACK_SPEED$1 = 16;
 const ids$8 = new Int32Array(1500), nearIds$1 = new Int32Array(1500);
 function nearest(w, s, maxD) {
-  const E = w.enemies, n = E.grid.query(s.x, s.z, maxD, nearIds$1);
+  const E2 = w.enemies, n = E2.grid.query(s.x, s.z, maxD, nearIds$1);
   let best = -1, bd = maxD * maxD;
   for (let k = 0; k < n; k++) {
     const e = nearIds$1[k];
-    if (!E.isAlive(e) || s.hit.includes(birthOf(w, e))) continue;
-    const dx = E.x[e] - s.x, dz = E.z[e] - s.z, d = dx * dx + dz * dz;
-    if (d < bd && enemyDy(E, e, s.y - 0.6) < 5) {
+    if (!E2.isAlive(e) || s.hit.includes(birthOf(w, e))) continue;
+    const dx = E2.x[e] - s.x, dz = E2.z[e] - s.z, d = dx * dx + dz * dz;
+    if (d < bd && enemyDy(E2, e, s.y - 0.6) < 5) {
       bd = d;
       best = e;
     }
@@ -11091,27 +11092,27 @@ function nearest(w, s, maxD) {
   return best;
 }
 function jump(w, s) {
-  const E = w.enemies, to = nearest(w, s, 9);
+  const E2 = w.enemies, to = nearest(w, s, 9);
   if (to < 0) return false;
   s.jumps--;
   s.pierce = 0;
   s.damage *= s.jumpKeep;
   s.jumpKeep = 1;
   s.life = Math.max(s.life, 0.5);
-  turnTo(s, E.x[to], E.z[to], 99);
+  turnTo(s, E2.x[to], E2.z[to], 99);
   adopt(w, s, s.jumpR, 0.5);
   return true;
 }
-function split(w, s) {
-  const E = w.enemies, to = nearest(w, s, 9), r = s.jumpR ?? s.r;
+function split$1(w, s) {
+  const E2 = w.enemies, to = nearest(w, s, 9), r = s.jumpR ?? s.r;
   if (to < 0) return;
   fireShot(w, {
     kind: s.kind,
     x: s.x,
     y: s.y,
     z: s.z,
-    dx: E.x[to] - s.x,
-    dz: E.z[to] - s.z,
+    dx: E2.x[to] - s.x,
+    dz: E2.z[to] - s.z,
     speed: s.speed,
     damage: s.damage * s.jumpKeep,
     life: 0.5,
@@ -11140,32 +11141,32 @@ function turnTo(s, tx, tz, max) {
   s.dz = Math.sin(a);
 }
 function gather(w, s) {
-  const E = w.enemies, n = E.grid.query(s.x, s.z, s.roll + 1.2, nearIds$1), cx = s.x + s.dx * 1.2, cz = s.z + s.dz * 1.2;
+  const E2 = w.enemies, n = E2.grid.query(s.x, s.z, s.roll + 1.2, nearIds$1), cx = s.x + s.dx * 1.2, cz = s.z + s.dz * 1.2;
   for (let k = 0; k < n; k++) {
     const e = nearIds$1[k];
-    if (!E.isAlive(e) || E.ai[e] === AI_SPECIAL || enemyDy(E, e, s.y - 0.6) > 2.5) continue;
-    const dx = cx - E.x[e], dz = cz - E.z[e], d = Math.hypot(dx, dz);
-    if (d > s.roll + E.radius[e]) continue;
-    const f2 = E.elite[e] !== 0 ? 0.4 : 1, pull2 = Math.min(5, d * 3) / (d || 1);
-    E.kx[e] = (s.dx * s.speed + dx * pull2) * f2;
-    E.kz[e] = (s.dz * s.speed + dz * pull2) * f2;
+    if (!E2.isAlive(e) || E2.ai[e] === AI_SPECIAL || enemyDy(E2, e, s.y - 0.6) > 2.5) continue;
+    const dx = cx - E2.x[e], dz = cz - E2.z[e], d = Math.hypot(dx, dz);
+    if (d > s.roll + E2.radius[e]) continue;
+    const f2 = E2.elite[e] !== 0 ? 0.4 : 1, pull2 = Math.min(5, d * 3) / (d || 1);
+    E2.kx[e] = (s.dx * s.speed + dx * pull2) * f2;
+    E2.kz[e] = (s.dz * s.speed + dz * pull2) * f2;
   }
 }
 function updateShots(w, dt) {
-  const P2 = w.relics.shots, E = w.enemies, T = w.terrain, h2 = w.player;
+  const P2 = w.relics.shots, E2 = w.enemies, T2 = w.terrain, h3 = w.player;
   for (let k = P2.list.length - 1; k >= 0; k--) {
     const s = P2.list[k];
     s.life -= dt;
-    if (s.returning) turnTo(s, h2.pos.x, h2.pos.z, 99);
+    if (s.returning) turnTo(s, h3.pos.x, h3.pos.z, 99);
     else if (s.turn > 0) {
       const t2 = nearest(w, s, 12);
-      if (t2 >= 0) turnTo(s, E.x[t2], E.z[t2], s.turn * dt);
+      if (t2 >= 0) turnTo(s, E2.x[t2], E2.z[t2], s.turn * dt);
     }
-    const step = s.speed * dt, ox = s.x, oz = s.z;
-    s.x += s.dx * step;
-    s.z += s.dz * step;
-    s.flown += step;
-    const g = T.rawHeight(s.x, s.z);
+    const step2 = s.speed * dt, ox = s.x, oz = s.z;
+    s.x += s.dx * step2;
+    s.z += s.dz * step2;
+    s.flown += step2;
+    const g = T2.rawHeight(s.x, s.z);
     if (s.farFrom > 0 && !s.isFar && s.flown >= s.farFrom) {
       s.isFar = true;
       s.damage *= BOW.farMult;
@@ -11175,7 +11176,7 @@ function updateShots(w, dt) {
     if (s.lob > 0) {
       const u2 = Math.max(0, Math.min(1, 1 - s.life / s.lobT));
       s.y = s.lobY + ((Number.isNaN(s.aimY) ? g + 0.6 : s.aimY) - s.lobY) * u2 + s.lob * 4 * u2 * (1 - u2);
-    } else if (s.returning) s.y += (h2.pos.y + 1 - s.y) * Math.min(1, 8 * dt);
+    } else if (s.returning) s.y += (h3.pos.y + 1 - s.y) * Math.min(1, 8 * dt);
     else if (s.roll > 0) s.y += (g + 1 - s.y) * Math.min(1, 14 * dt);
     else if (s.climb > 0) {
       const m = s.climb * dt, to = Number.isNaN(s.aimY) ? g + 0.9 : Math.max(g + 0.9, s.aimY);
@@ -11183,13 +11184,13 @@ function updateShots(w, dt) {
     } else if (s.y < g + 0.7) s.y += (g + 0.9 - s.y) * Math.min(1, 14 * dt);
     let end2 = false;
     if (s.roll > 0) gather(w, s);
-    const r = s.radius * (1 + s.grow * s.flown * 0.5), mx = (ox + s.x) / 2, mz = (oz + s.z) / 2, n = s.lob > 0 || s.roll > 0 ? 0 : E.grid.query(mx, mz, r + step / 2 + 1.2, ids$8);
+    const r = s.radius * (1 + s.grow * s.flown * 0.5), mx = (ox + s.x) / 2, mz = (oz + s.z) / 2, n = s.lob > 0 || s.roll > 0 ? 0 : E2.grid.query(mx, mz, r + step2 / 2 + 1.2, ids$8);
     for (let q = 0; q < n; q++) {
       const e = ids$8[q];
-      if (!E.isAlive(e)) continue;
-      const t2 = Math.max(0, Math.min(1, ((E.x[e] - ox) * s.dx + (E.z[e] - oz) * s.dz) / (step || 1)));
-      const px2 = ox + s.dx * step * t2, pz2 = oz + s.dz * step * t2, dx = E.x[e] - px2, dz = E.z[e] - pz2, rr = r + E.radius[e];
-      if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, s.y - 0.9) > 2.4) continue;
+      if (!E2.isAlive(e)) continue;
+      const t2 = Math.max(0, Math.min(1, ((E2.x[e] - ox) * s.dx + (E2.z[e] - oz) * s.dz) / (step2 || 1)));
+      const px2 = ox + s.dx * step2 * t2, pz2 = oz + s.dz * step2 * t2, dx = E2.x[e] - px2, dz = E2.z[e] - pz2, rr = r + E2.radius[e];
+      if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, s.y - 0.9) > 2.4) continue;
       const u2 = birthOf(w, e);
       if (s.hit.includes(u2)) continue;
       s.hit.push(u2);
@@ -11201,7 +11202,7 @@ function updateShots(w, dt) {
       }
       strike$1(w, s, e, s.damage * (1 + s.grow * s.flown));
       s.count++;
-      if (s.pierce > 0 && s.jumps > 0 && !s.returning) split(w, s);
+      if (s.pierce > 0 && s.jumps > 0 && !s.returning) split$1(w, s);
       if (s.pierce-- > 0) continue;
       s.x = px2;
       s.z = pz2;
@@ -11211,7 +11212,7 @@ function updateShots(w, dt) {
       end2 = true;
       break;
     }
-    if (s.returning && Math.hypot(h2.pos.x - s.x, h2.pos.z - s.z) < 1.2) end2 = true;
+    if (s.returning && Math.hypot(h3.pos.x - s.x, h3.pos.z - s.z) < 1.2) end2 = true;
     else if (!end2 && s.life <= 0) end2 = true;
     else if (!end2 && !s.returning && s.lob <= 0 && s.y < g - 0.2) end2 = true;
     if (!end2) continue;
@@ -11486,38 +11487,38 @@ class BombBirdState {
   get extra() {
     return this.alive[0] + this.alive[1];
   }
-  mark(w, h2, e, cause) {
-    if (!h2) return;
-    h2.owner = e;
-    h2.by = w.enemies.uid[e];
-    h2.cause = cause;
-    this.marks.push({ h: h2, e, uid: h2.by });
+  mark(w, h3, e, cause) {
+    if (!h3) return;
+    h3.owner = e;
+    h3.by = w.enemies.uid[e];
+    h3.cause = cause;
+    this.marks.push({ h: h3, e, uid: h3.by });
   }
   /** Takes back what enemy `e` has announced. */
   drop(e) {
     for (let k = this.marks.length - 1; k >= 0; k--) if (this.marks[k].e === e) this.end(k);
   }
   end(k) {
-    const { h: h2, e, uid } = this.marks[k];
-    if (h2.active && h2.owner === e && h2.by === uid && !h2.struck) h2.active = false;
+    const { h: h3, e, uid } = this.marks[k];
+    if (h3.active && h3.owner === e && h3.by === uid && !h3.struck) h3.active = false;
     this.marks.splice(k, 1);
   }
   /** Every tick before the enemies move. */
   tick(w) {
-    const E = w.enemies;
+    const E2 = w.enemies;
     for (let k = this.marks.length - 1; k >= 0; k--) {
       const q = this.marks[k];
-      if (!q.h.active || q.h.struck || q.h.owner !== q.e || q.h.by !== q.uid || !E.isAlive(q.e) || E.uid[q.e] !== q.uid) this.end(k);
+      if (!q.h.active || q.h.struck || q.h.owner !== q.e || q.h.by !== q.uid || !E2.isAlive(q.e) || E2.uid[q.e] !== q.uid) this.end(k);
     }
     this.alive[0] = this.alive[1] = this.busy[0] = this.busy[1] = 0;
-    for (let k = 0; k < E.count; k++) {
-      const i = E.active[k], ai = E.ai[i];
+    for (let k = 0; k < E2.count; k++) {
+      const i = E2.active[k], ai = E2.ai[i];
       if (ai === AI_BOMB) {
         this.alive[0]++;
-        if (E.st[i] > 0) this.busy[0]++;
+        if (E2.st[i] > 0) this.busy[0]++;
       } else if (ai === AI_BIRD) {
         this.alive[1]++;
-        if (E.st[i] === 1 || E.st[i] === 2) this.busy[1]++;
+        if (E2.st[i] === 1 || E2.st[i] === 2) this.busy[1]++;
       }
     }
   }
@@ -11529,21 +11530,21 @@ class BombBirdState {
       this.next[0] = this.next[1] = 0;
     }
     for (let q = 0; q < 2; q++) {
-      const list = q === 0 ? ARRIVALS.bomba : ARRIVALS.ptica, A = list[Math.min(list.length, w.floor) - 1];
-      if (!A || quiet || t2 < A.from || t2 < this.next[q]) continue;
-      const more = t2 >= A.more ? 1 : 0, max = A.max + more;
-      this.next[q] = t2 + A.every * (slow ? 2 : 1);
+      const list = q === 0 ? ARRIVALS.bomba : ARRIVALS.ptica, A2 = list[Math.min(list.length, w.floor) - 1];
+      if (!A2 || quiet || t2 < A2.from || t2 < this.next[q]) continue;
+      const more = t2 >= A2.more ? 1 : 0, max = A2.max + more;
+      this.next[q] = t2 + A2.every * (slow ? 2 : 1);
       if (this.alive[q] >= max) this.leaveBehind(w, q === 0 ? AI_BOMB : AI_BIRD);
-      const n = Math.min(A.n + more, max - this.alive[q]);
+      const n = Math.min(A2.n + more, max - this.alive[q]);
       if (n > 0) this.alive[q] += spawnType(w, n, w.enemies.types.findIndex((d) => d.id === (q === 0 ? "bomba" : "ptica")));
     }
   }
   /** The hero outran them: their places are free again. */
   leaveBehind(w, ai) {
-    const E = w.enemies, p2 = w.player.pos;
-    for (let k = E.count - 1; k >= 0; k--) {
-      const i = E.active[k];
-      if (E.ai[i] !== ai || E.st[i] !== 0 || Math.hypot(E.x[i] - p2.x, E.z[i] - p2.z) < FAR_BEHIND) continue;
+    const E2 = w.enemies, p2 = w.player.pos;
+    for (let k = E2.count - 1; k >= 0; k--) {
+      const i = E2.active[k];
+      if (E2.ai[i] !== ai || E2.st[i] !== 0 || Math.hypot(E2.x[i] - p2.x, E2.z[i] - p2.z) < FAR_BEHIND) continue;
       vanish(w, i);
       this.alive[ai === AI_BOMB ? 0 : 1]--;
     }
@@ -11563,20 +11564,20 @@ const along = (a, t2) => {
 function underside(st2, t2) {
   return BIRD.scale * (st2 === 0 ? BIRD.fly : st2 === 1 ? BIRD.dip[0][1] : st2 === 2 ? along(BIRD.dip, t2) : st2 === 3 ? 0 : along(BIRD.rise, t2));
 }
-function birdDy(E, e, y) {
-  const lo = E.y[e] + E.alt[e], hi = lo + BIRD.thick * BIRD.scale * E.scale[e];
+function birdDy(E2, e, y) {
+  const lo = E2.y[e] + E2.alt[e], hi = lo + BIRD.thick * BIRD.scale * E2.scale[e];
   return y < lo ? lo - y : y > hi ? y - hi : 0;
 }
-function flyerMid(E, e) {
-  return E.ai[e] === AI_BIRD ? E.alt[e] + BIRD.thick * BIRD.scale * E.scale[e] * 0.5 : 0;
+function flyerMid(E2, e) {
+  return E2.ai[e] === AI_BIRD ? E2.alt[e] + BIRD.thick * BIRD.scale * E2.scale[e] * 0.5 : 0;
 }
-function birdAt(E, e, h2) {
-  return h2 > E.alt[e] - 0.3 && h2 < E.alt[e] + BIRD.thick * BIRD.scale * E.scale[e] + 0.3;
+function birdAt(E2, e, h3) {
+  return h3 > E2.alt[e] - 0.3 && h3 < E2.alt[e] + BIRD.thick * BIRD.scale * E2.scale[e] + 0.3;
 }
 const AT = { x: 0, z: 0 };
 function ahead(w, i, dx, dz, dist, lead2, max) {
-  const E = w.enemies, p2 = w.player, decoy = w.relics.st.attack.decoy, lured = decoy !== null && decoy.lures(E.x[i], E.z[i]);
-  const x = E.x[i] + dx * dist, z = E.z[i] + dz * dist, v = Math.hypot(p2.vel.x, p2.vel.z), k = lured || v < 0.01 ? 0 : Math.min(lead2, max / v);
+  const E2 = w.enemies, p2 = w.player, decoy = w.relics.st.attack.decoy, lured = decoy !== null && decoy.lures(E2.x[i], E2.z[i]);
+  const x = E2.x[i] + dx * dist, z = E2.z[i] + dz * dist, v = Math.hypot(p2.vel.x, p2.vel.z), k = lured || v < 0.01 ? 0 : Math.min(lead2, max / v);
   AT.x = x + p2.vel.x * k;
   AT.z = z + p2.vel.z * k;
   if (k > 0 && (!w.terrain.isOnIsland(AT.x, AT.z, 1) || insideBox(w, AT.x, AT.z, 0.3))) {
@@ -11586,23 +11587,23 @@ function ahead(w, i, dx, dz, dist, lead2, max) {
 }
 const yawOf = (dx, dz) => Math.atan2(-dx, -dz);
 function bombBirdIntent(w, i, dt, dx, dz, dist, emerging, playerAlive, out) {
-  const E = w.enemies, S = w.relics.st.bombBird, C2 = w.status, bomb = E.ai[i] === AI_BOMB;
+  const E2 = w.enemies, S = w.relics.st.bombBird, C2 = w.status, bomb = E2.ai[i] === AI_BOMB;
   out.contact = false;
   out.yaw = 1e9;
   if (C2.inActive[i] && (C2.freezeT[i] > 0 || C2.stunT[i] > 0)) {
-    if (E.st[i] > 0 && (bomb || E.st[i] < 3)) {
+    if (E2.st[i] > 0 && (bomb || E2.st[i] < 3)) {
       S.drop(i);
-      E.st[i] = !bomb && E.st[i] === 2 ? 3 : 0;
-      E.stT[i] = 0;
-      E.attackCd[i] = Math.max(E.attackCd[i], 0.6);
+      E2.st[i] = !bomb && E2.st[i] === 2 ? 3 : 0;
+      E2.stT[i] = 0;
+      E2.attackCd[i] = Math.max(E2.attackCd[i], 0.6);
     }
     out.dvx = 0;
     out.dvz = 0;
   } else if (bomb) roller(w, S, i, dx, dz, dist, !emerging && playerAlive, dt, out);
   else pecker(w, S, i, dx, dz, dist, !emerging && playerAlive, dt, out);
-  if (!bomb && E.isAlive(i)) E.alt[i] = underside(E.st[i], E.stT[i]);
-  S.lx[i] = E.x[i];
-  S.lz[i] = E.z[i];
+  if (!bomb && E2.isAlive(i)) E2.alt[i] = underside(E2.st[i], E2.stT[i]);
+  S.lx[i] = E2.x[i];
+  S.lz[i] = E2.z[i];
 }
 function freeWay(w, x, z, dx, dz, max) {
   let d = 0.5;
@@ -11610,15 +11611,15 @@ function freeWay(w, x, z, dx, dz, max) {
   return Math.min(max, d);
 }
 function roller(w, S, i, dx, dz, dist, ready2, dt, out) {
-  const E = w.enemies, p2 = w.player, t2 = E.stT[i], def = E.types[E.type[i]];
-  switch (E.st[i]) {
+  const E2 = w.enemies, p2 = w.player, t2 = E2.stT[i], def = E2.types[E2.type[i]];
+  switch (E2.st[i]) {
     case 0:
-      if (ready2 && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 13) && S.busy[0] < BOMB.atOnce && Math.abs(p2.pos.y - E.y[i]) < 4) {
-        E.st[i] = 1;
-        E.stT[i] = 0;
+      if (ready2 && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 13) && S.busy[0] < BOMB.atOnce && Math.abs(p2.pos.y - E2.y[i]) < 4) {
+        E2.st[i] = 1;
+        E2.stT[i] = 0;
         S.busy[0]++;
         S.len[i] = 0;
-        w.vfx.push("enemyTelegraph", E.x[i], E.y[i] + 0.8, E.z[i], 1.3, 0.6, dx, dz, C_BLAST);
+        w.vfx.push("enemyTelegraph", E2.x[i], E2.y[i] + 0.8, E2.z[i], 1.3, 0.6, dx, dz, C_BLAST);
         w.ui.push({ kind: "sfx", name: "fireball", volume: 0.3, pitch: 0.6 });
       }
       return;
@@ -11626,51 +11627,51 @@ function roller(w, S, i, dx, dz, dist, ready2, dt, out) {
       out.dvx = 0;
       out.dvz = 0;
       if (S.len[i] === 0) {
-        E.tx[i] = dx;
-        E.tz[i] = dz;
+        E2.tx[i] = dx;
+        E2.tz[i] = dz;
         if (t2 >= BOMB.lock) {
           ahead(w, i, dx, dz, dist, (BOMB.charge - BOMB.lock + dist / BOMB.roll) * 0.5, 5);
-          const ax = AT.x - E.x[i], az = AT.z - E.z[i], l2 = Math.hypot(ax, az) || 1;
-          E.tx[i] = ax / l2;
-          E.tz[i] = az / l2;
-          const len = S.len[i] = freeWay(w, E.x[i], E.z[i], E.tx[i], E.tz[i], Math.min(BOMB.far, l2 + 3));
-          S.mark(w, spawnStrip(w, E.x[i], E.z[i], Math.atan2(E.tz[i], E.tx[i]), len, BOMB.lane, BOMB.charge - t2 + len / BOMB.roll, 0, C_LANE), i, "");
+          const ax = AT.x - E2.x[i], az = AT.z - E2.z[i], l2 = Math.hypot(ax, az) || 1;
+          E2.tx[i] = ax / l2;
+          E2.tz[i] = az / l2;
+          const len = S.len[i] = freeWay(w, E2.x[i], E2.z[i], E2.tx[i], E2.tz[i], Math.min(BOMB.far, l2 + 3));
+          S.mark(w, spawnStrip(w, E2.x[i], E2.z[i], Math.atan2(E2.tz[i], E2.tx[i]), len, BOMB.lane, BOMB.charge - t2 + len / BOMB.roll, 0, C_LANE), i, "");
         }
       }
-      out.yaw = yawOf(E.tx[i], E.tz[i]);
+      out.yaw = yawOf(E2.tx[i], E2.tz[i]);
       if (t2 >= BOMB.charge) {
-        E.st[i] = 2;
-        E.stT[i] = 0;
+        E2.st[i] = 2;
+        E2.stT[i] = 0;
       }
       return;
     case 2: {
-      out.dvx = E.tx[i] * BOMB.roll;
-      out.dvz = E.tz[i] * BOMB.roll;
+      out.dvx = E2.tx[i] * BOMB.roll;
+      out.dvz = E2.tz[i] * BOMB.roll;
       out.direct = true;
-      out.yaw = yawOf(E.tx[i], E.tz[i]);
-      const passed = dx * E.tx[i] + dz * E.tz[i] < 0 && dist < 4, stopped = t2 > 0.1 && Math.hypot(E.x[i] - S.lx[i], E.z[i] - S.lz[i]) < BOMB.roll * dt * 0.3;
+      out.yaw = yawOf(E2.tx[i], E2.tz[i]);
+      const passed = dx * E2.tx[i] + dz * E2.tz[i] < 0 && dist < 4, stopped = t2 > 0.1 && Math.hypot(E2.x[i] - S.lx[i], E2.z[i] - S.lz[i]) < BOMB.roll * dt * 0.3;
       if (dist < BOMB.near || passed || stopped || t2 * BOMB.roll >= S.len[i]) {
-        E.st[i] = 3;
-        E.stT[i] = 0;
+        E2.st[i] = 3;
+        E2.stT[i] = 0;
         S.drop(i);
         const brake = stopped ? 0 : BOMB.roll * BOMB.brake / 2;
         S.len[i] = stopped ? 0 : BOMB.roll;
-        S.mark(w, drawnOnly(spawnCircle(w, E.x[i] + E.tx[i] * brake, E.z[i] + E.tz[i] * brake, BOMB.radius, BOMB.blast, E.damage[i], C_BLAST, 8), BOMB.top), i, enemyCause(w, i, BOMB_BIRD_CAUSE.blast));
+        S.mark(w, drawnOnly(spawnCircle(w, E2.x[i] + E2.tx[i] * brake, E2.z[i] + E2.tz[i] * brake, BOMB.radius, BOMB.blast, E2.damage[i], C_BLAST, 8), BOMB.top), i, enemyCause(w, i, BOMB_BIRD_CAUSE.blast));
       } else return;
     }
     // falls through: it brakes from this very tick on
     default: {
-      const s = E.stT[i], v = s < BOMB.brake ? S.len[i] * (1 - (s + dt * 0.5) / BOMB.brake) : 0;
-      E.kx[i] = 0;
-      E.kz[i] = 0;
-      out.yaw = yawOf(E.tx[i], E.tz[i]);
+      const s = E2.stT[i], v = s < BOMB.brake ? S.len[i] * (1 - (s + dt * 0.5) / BOMB.brake) : 0;
+      E2.kx[i] = 0;
+      E2.kz[i] = 0;
+      out.yaw = yawOf(E2.tx[i], E2.tz[i]);
       if (v > 0) {
-        out.dvx = E.tx[i] * v;
-        out.dvz = E.tz[i] * v;
+        out.dvx = E2.tx[i] * v;
+        out.dvz = E2.tz[i] * v;
         out.direct = true;
       } else out.rooted = true;
       if (s < BOMB.blast + dt * 0.5) return;
-      const x = E.x[i], y = E.y[i], z = E.z[i], dmg = E.damage[i] * BOMB.hurtsFoes;
+      const x = E2.x[i], y = E2.y[i], z = E2.z[i], dmg = E2.damage[i] * BOMB.hurtsFoes;
       vanish(w, i);
       w.vfx.push("explosion", x, y + 0.6, z, BOMB.radius, 0, 0, 0, C_BLAST);
       w.vfx.push("shake", x, y, z, 0.12);
@@ -11680,18 +11681,18 @@ function roller(w, S, i, dx, dz, dist, ready2, dt, out) {
   }
 }
 function hurtFoes(w, x, z, dmg) {
-  const E = w.enemies, ids2 = w.scratchC, n = E.grid.query(x, z, BOMB.radius + 1, ids2);
+  const E2 = w.enemies, ids2 = w.scratchC, n = E2.grid.query(x, z, BOMB.radius + 1, ids2);
   for (let k = 0; k < n; k++) {
     const e = ids2[k];
-    if (!E.isAlive(e) || E.ai[e] === AI_SPECIAL || Math.hypot(E.x[e] - x, E.z[e] - z) > BOMB.radius + E.radius[e]) continue;
-    E.hp[e] -= dmg;
-    E.flash[e] = 0.12;
-    if (E.hp[e] <= 0) killEnemy(w, e, BLAST_TAGS$2, "proc", PROC_MAX_DEPTH);
+    if (!E2.isAlive(e) || E2.ai[e] === AI_SPECIAL || Math.hypot(E2.x[e] - x, E2.z[e] - z) > BOMB.radius + E2.radius[e]) continue;
+    E2.hp[e] -= dmg;
+    E2.flash[e] = 0.12;
+    if (E2.hp[e] <= 0) killEnemy(w, e, BLAST_TAGS$2, "proc", PROC_MAX_DEPTH);
   }
 }
 function pecker(w, S, i, dx, dz, dist, ready2, dt, out) {
-  const E = w.enemies, p2 = w.player, sp = ready2 ? E.speed[i] : 0, t2 = E.stT[i], def = E.types[E.type[i]];
-  switch (E.st[i]) {
+  const E2 = w.enemies, p2 = w.player, sp = ready2 ? E2.speed[i] : 0, t2 = E2.stT[i], def = E2.types[E2.type[i]];
+  switch (E2.st[i]) {
     case 0: {
       const side = i & 1 ? 1 : -1, r = Math.max(-1, Math.min(1, (dist - BIRD.orbit) * 0.3));
       if (dist > 11) {
@@ -11701,33 +11702,33 @@ function pecker(w, S, i, dx, dz, dist, ready2, dt, out) {
         out.dvx = (-dz * side * 0.8 + dx * r) * sp;
         out.dvz = (dx * side * 0.8 + dz * r) * sp;
       }
-      if (!ready2 || E.attackCd[i] > 0 || dist > (def.attackRange ?? 7.5) || S.busy[1] >= BIRD.atOnce || p2.pos.y - w.terrain.rawHeight(p2.pos.x, p2.pos.z) > 4 || lifted$1(w) > LIFTED_MAX) return;
-      E.st[i] = 1;
-      E.stT[i] = 0;
+      if (!ready2 || E2.attackCd[i] > 0 || dist > (def.attackRange ?? 7.5) || S.busy[1] >= BIRD.atOnce || p2.pos.y - w.terrain.rawHeight(p2.pos.x, p2.pos.z) > 4 || lifted$1(w) > LIFTED_MAX) return;
+      E2.st[i] = 1;
+      E2.stT[i] = 0;
       S.busy[1]++;
       ahead(w, i, dx, dz, dist, (BIRD.aim + BIRD.hit) * 0.6, 4);
-      E.tx[i] = AT.x;
-      E.tz[i] = AT.z;
-      S.mark(w, drawnOnly(spawnCircle(w, AT.x, AT.z, BIRD.radius, BIRD.aim + BIRD.hit, E.damage[i], C_BEAK, 4), BIRD.top), i, enemyCause(w, i, BOMB_BIRD_CAUSE.beak));
-      w.vfx.push("enemyTelegraph", E.x[i], E.y[i] + E.alt[i] + 0.4, E.z[i], 0.9, 0.5, dx, dz, C_BEAK);
+      E2.tx[i] = AT.x;
+      E2.tz[i] = AT.z;
+      S.mark(w, drawnOnly(spawnCircle(w, AT.x, AT.z, BIRD.radius, BIRD.aim + BIRD.hit, E2.damage[i], C_BEAK, 4), BIRD.top), i, enemyCause(w, i, BOMB_BIRD_CAUSE.beak));
+      w.vfx.push("enemyTelegraph", E2.x[i], E2.y[i] + E2.alt[i] + 0.4, E2.z[i], 0.9, 0.5, dx, dz, C_BEAK);
       out.dvx = 0;
       out.dvz = 0;
       return;
     }
     case 1:
     case 2: {
-      const ox = E.tx[i] - E.x[i], oz = E.tz[i] - E.z[i], l2 = Math.hypot(ox, oz) || 1e-3, ux = ox / l2, uz = oz / l2, beak = BIRD.ahead * BIRD.scale * E.scale[i];
-      E.kx[i] = 0;
-      E.kz[i] = 0;
+      const ox = E2.tx[i] - E2.x[i], oz = E2.tz[i] - E2.z[i], l2 = Math.hypot(ox, oz) || 1e-3, ux = ox / l2, uz = oz / l2, beak = BIRD.ahead * BIRD.scale * E2.scale[i];
+      E2.kx[i] = 0;
+      E2.kz[i] = 0;
       out.direct = true;
-      if (E.st[i] === 1) {
+      if (E2.st[i] === 1) {
         if (l2 > 0.3) out.yaw = yawOf(ux, uz);
         const v = Math.max(-sp, Math.min(sp, (l2 - BIRD.from) * 5));
         out.dvx = ux * v;
         out.dvz = uz * v;
         if (t2 >= BIRD.aim) {
-          E.st[i] = 2;
-          E.stT[i] = 0;
+          E2.st[i] = 2;
+          E2.stT[i] = 0;
           w.ui.push({ kind: "sfx", name: "dash", volume: 0.2, pitch: 0.8 });
         }
         return;
@@ -11743,9 +11744,9 @@ function pecker(w, S, i, dx, dz, dist, ready2, dt, out) {
         out.dvz = 0;
       }
       if (t2 >= BIRD.dive) {
-        E.st[i] = 3;
-        E.stT[i] = 0;
-        w.vfx.push("hit", E.x[i], E.y[i] + 0.2, E.z[i], 1.2, 0, 0, 0, 13148272);
+        E2.st[i] = 3;
+        E2.stT[i] = 0;
+        w.vfx.push("hit", E2.x[i], E2.y[i] + 0.2, E2.z[i], 1.2, 0, 0, 0, 13148272);
         w.ui.push({ kind: "sfx", name: "land", volume: 0.35, pitch: 1.3 });
       }
       return;
@@ -11753,21 +11754,21 @@ function pecker(w, S, i, dx, dz, dist, ready2, dt, out) {
     case 3:
       out.rooted = true;
       if (t2 >= BIRD.stuck) {
-        E.st[i] = 4;
-        E.stT[i] = 0;
+        E2.st[i] = 4;
+        E2.stT[i] = 0;
       }
       return;
     default:
       out.rooted = true;
       if (t2 >= BIRD.pullOut) {
-        E.st[i] = 0;
-        E.stT[i] = 0;
-        E.attackCd[i] = (def.attackCooldown ?? 3) * (0.85 + E.phase[i] % 0.3);
+        E2.st[i] = 0;
+        E2.stT[i] = 0;
+        E2.attackCd[i] = (def.attackCooldown ?? 3) * (0.85 + E2.phase[i] % 0.3);
       }
   }
 }
 const AIM_CAMERA = { distance: 6, shoulder: 0.75, pivotHeight: 1.55 };
-const STEP$1 = 0.5, FAR = 60;
+const STEP$2 = 0.5, FAR = 60;
 function eye(w, yaw, pitch, out) {
   const p2 = w.player, cp = Math.cos(pitch), d = AIM_CAMERA.distance;
   out.x = p2.pos.x + Math.sin(yaw) * cp * d + Math.cos(yaw) * AIM_CAMERA.shoulder;
@@ -11777,13 +11778,13 @@ function eye(w, yaw, pitch, out) {
 }
 const ids$7 = new Int32Array(1500), TALLEST = 12;
 function bodyAt(w, x, y, z) {
-  const E = w.enemies, n = E.grid.query(x, z, 1.5, ids$7);
+  const E2 = w.enemies, n = E2.grid.query(x, z, 1.5, ids$7);
   let best = -1, bd = 1e9;
   for (let k = 0; k < n; k++) {
     const e = ids$7[k];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z, r = E.radius[e] + 0.35, d = dx * dx + dz * dz, h2 = (E.types[E.type[e]]?.height ?? 1.8) * (E.elite[e] !== 0 ? 1.4 : 1);
-    if (d < r * r && d < bd && (flyerMid(E, e) > 0 ? birdAt(E, e, y - E.y[e]) : y > E.y[e] - 0.3 && y < E.y[e] + h2 + 0.3)) {
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z, r = E2.radius[e] + 0.35, d = dx * dx + dz * dz, h3 = (E2.types[E2.type[e]]?.height ?? 1.8) * (E2.elite[e] !== 0 ? 1.4 : 1);
+    if (d < r * r && d < bd && (flyerMid(E2, e) > 0 ? birdAt(E2, e, y - E2.y[e]) : y > E2.y[e] - 0.3 && y < E2.y[e] + h3 + 0.3)) {
       bd = d;
       best = e;
     }
@@ -11792,11 +11793,11 @@ function bodyAt(w, x, y, z) {
 }
 const E0 = { x: 0, y: 0, z: 0 };
 function aimPoint(w, range, out) {
-  const p2 = w.player, T = w.terrain, E = w.enemies, yaw = w.input.yaw, pitch = w.input.pitch;
+  const p2 = w.player, T2 = w.terrain, E2 = w.enemies, yaw = w.input.yaw, pitch = w.input.pitch;
   const c = eye(w, yaw, pitch, E0), cp = Math.cos(pitch), fx = -Math.sin(yaw) * cp, fy = Math.sin(pitch), fz = -Math.cos(yaw) * cp;
   let x = p2.pos.x - Math.sin(yaw) * range, z = p2.pos.z - Math.cos(yaw) * range, found = false;
-  for (let t2 = AIM_CAMERA.distance + 0.5; t2 < FAR; t2 += STEP$1) {
-    const rx = c.x + fx * t2, ry = c.y + fy * t2, rz = c.z + fz * t2, g = T.isOnIsland(rx, rz) ? T.rawHeight(rx, rz) : -1e4;
+  for (let t2 = AIM_CAMERA.distance + 0.5; t2 < FAR; t2 += STEP$2) {
+    const rx = c.x + fx * t2, ry = c.y + fy * t2, rz = c.z + fz * t2, g = T2.isOnIsland(rx, rz) ? T2.rawHeight(rx, rz) : -1e4;
     if (ry <= g) {
       x = rx;
       z = rz;
@@ -11806,8 +11807,8 @@ function aimPoint(w, range, out) {
     if (ry - g > TALLEST) continue;
     const e = bodyAt(w, rx, ry, rz);
     if (e >= 0) {
-      x = E.x[e];
-      z = E.z[e];
+      x = E2.x[e];
+      z = E2.z[e];
       found = true;
       break;
     }
@@ -11820,7 +11821,7 @@ function aimPoint(w, range, out) {
   }
   out.x = x;
   out.z = z;
-  out.y = T.isOnIsland(x, z) ? T.rawHeight(x, z) : p2.pos.y;
+  out.y = T2.isOnIsland(x, z) ? T2.rawHeight(x, z) : p2.pos.y;
   return out;
 }
 const SPIN_TAGS$1 = ["physical", "melee", "area", "movement"];
@@ -11861,13 +11862,13 @@ const bladeKit = {
     struck.length = 0;
     if (!a.r) breakJarsAt(w, a.x + a.dirX * reach * 0.5, a.y, a.z + a.dirZ * reach * 0.5, reach * 0.6, 2.5);
     enemiesIn(w, a.x, a.y, a.z, reach, 3 * p2.sizeScale, (ids2, n) => {
-      const E = w.enemies;
+      const E2 = w.enemies;
       for (let k = 0; k < n; k++) {
         const e = ids2[k];
-        if (!E.isAlive(e)) continue;
-        const dx = E.x[e] - a.x, dz = E.z[e] - a.z, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
+        if (!E2.isAlive(e)) continue;
+        const dx = E2.x[e] - a.x, dz = E2.z[e] - a.z, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
         if (d > 1.3 && (dx * a.dirX + dz * a.dirZ) / d < cosHalf) continue;
-        if (a.back > 0) struck.push(E.uid[e]);
+        if (a.back > 0) struck.push(E2.uid[e]);
         attackHit(w, a, e, dx / d, dz / d, "swing");
         hits++;
       }
@@ -11918,21 +11919,21 @@ const ids$6 = new Int32Array(1500);
 function aimBow(w, seek) {
   if (!aim(w, seek)) return false;
   if (w.input.manualAim) return true;
-  const E = w.enemies, p2 = w.player.pos, fx = yawForwardX(w.input.yaw), fz = yawForwardZ(w.input.yaw), n = E.grid.query(p2.x, p2.z, seek + 1.5, ids$6);
+  const E2 = w.enemies, p2 = w.player.pos, fx = yawForwardX(w.input.yaw), fz = yawForwardZ(w.input.yaw), n = E2.grid.query(p2.x, p2.z, seek + 1.5, ids$6);
   let best = -1, bd = seek;
   for (let k = 0; k < n; k++) {
     const e = ids$6[k];
-    if (!E.isAlive(e) || enemyDy(E, e, p2.y) > 5) continue;
-    const dx2 = E.x[e] - p2.x, dz2 = E.z[e] - p2.z, l22 = Math.hypot(dx2, dz2) || 1e-3;
+    if (!E2.isAlive(e) || enemyDy(E2, e, p2.y) > 5) continue;
+    const dx2 = E2.x[e] - p2.x, dz2 = E2.z[e] - p2.z, l22 = Math.hypot(dx2, dz2) || 1e-3;
     if ((dx2 * fx + dz2 * fz) / l22 < BOW.cone) continue;
-    const d = (l22 - E.radius[e]) * (E.ai[e] === AI_SPECIAL ? 0.4 : 1);
+    const d = (l22 - E2.radius[e]) * (E2.ai[e] === AI_SPECIAL ? 0.4 : 1);
     if (d < bd) {
       bd = d;
       best = e;
     }
   }
   if (best < 0) return true;
-  const dx = E.x[best] - p2.x, dz = E.z[best] - p2.z, l2 = Math.hypot(dx, dz) || 1;
+  const dx = E2.x[best] - p2.x, dz = E2.z[best] - p2.z, l2 = Math.hypot(dx, dz) || 1;
   AIM.x = dx / l2;
   AIM.z = dz / l2;
   AIM.target = best;
@@ -11944,8 +11945,8 @@ function landed$2(w, s, hits) {
 function arrow(w, a, ang) {
   const def = a.def, p2 = w.player, st2 = p2.stats, c = Math.cos(ang), n = Math.sin(ang), R = w.relics.engine;
   const speed = BOW.speed * st2.projectileSpeed, own2 = a.x === p2.pos.x && a.z === p2.pos.z;
-  const y0 = own2 ? muzzleY(w, 1.2) : a.y + 1, E = w.enemies, t2 = own2 && !a.r && E.isAlive(AIM.target) ? AIM.target : -1, air = t2 >= 0 ? flyerMid(E, t2) : 0, aimY = t2 >= 0 ? E.y[t2] + (air || 0.9) : y0;
-  const climb = Math.abs(aimY - y0) > (air ? 0.1 : 1) ? Math.abs(aimY - y0) / Math.max(0.03, (Math.hypot(E.x[t2] - a.x, E.z[t2] - a.z) - 0.5) / speed) : 0;
+  const y0 = own2 ? muzzleY(w, 1.2) : a.y + 1, E2 = w.enemies, t2 = own2 && !a.r && E2.isAlive(AIM.target) ? AIM.target : -1, air = t2 >= 0 ? flyerMid(E2, t2) : 0, aimY = t2 >= 0 ? E2.y[t2] + (air || 0.9) : y0;
+  const climb = Math.abs(aimY - y0) > (air ? 0.1 : 1) ? Math.abs(aimY - y0) / Math.max(0.03, (Math.hypot(E2.x[t2] - a.x, E2.z[t2] - a.z) - 0.5) / speed) : 0;
   fireShot(w, {
     kind: "arrow",
     aimY,
@@ -12065,9 +12066,9 @@ const staffKit = {
   seek: (w, reach) => w.weapons[0].def.range * reach + 3,
   aim(w, seek) {
     if (!aim(w, seek)) return false;
-    const p2 = w.player.pos, A = w.relics.aim;
+    const p2 = w.player.pos, A2 = w.relics.aim;
     w.enemies;
-    const dx = A.x - p2.x, dz = A.z - p2.z, d = Math.hypot(dx, dz);
+    const dx = A2.x - p2.x, dz = A2.z - p2.z, d = Math.hypot(dx, dz);
     if (d > 0.3) {
       AIM.x = dx / d;
       AIM.z = dz / d;
@@ -12090,7 +12091,7 @@ const staffKit = {
     return 0;
   },
   special(w, wi) {
-    const p2 = w.player, st2 = p2.stats, A = w.relics.aim, dx = A.x - p2.pos.x, dz = A.z - p2.pos.z, d = Math.hypot(dx, dz);
+    const p2 = w.player, st2 = p2.stats, A2 = w.relics.aim, dx = A2.x - p2.pos.x, dz = A2.z - p2.pos.z, d = Math.hypot(dx, dz);
     const fx = d > 1 ? dx / d : yawForwardX(w.input.yaw), fz = d > 1 ? dz / d : yawForwardZ(w.input.yaw);
     fireShot(w, {
       kind: "bigOrb",
@@ -12202,9 +12203,9 @@ function S0(w) {
 }
 function updateHeroWeapon(w, wi, dt, boost) {
   const kit = S0(w), S = w.relics, at2 = S.st.attack;
-  const A = S.aim;
-  aimPoint(w, wi.def.range * at2.reach(w), A);
-  A.on = true;
+  const A2 = S.aim;
+  aimPoint(w, wi.def.range * at2.reach(w), A2);
+  A2.on = true;
   if (wi.specialCd > 0) wi.specialCd -= dt * w.fx.cdMul;
   const press = w.input.specialPressed && (w.descent.phase === "none" || w.descent.phase === "pit");
   if (press && kit.again?.(w)) ;
@@ -12291,20 +12292,20 @@ function strikePlanned(w, wi, dt) {
 const DASH_TAGS = ["physical", "melee", "movement", "dash"];
 const lengthOf = (w, k, range = w.weapons[0].def.range) => range * k * Math.sqrt(w.player.stats.area * w.player.sizeScale);
 function inStrip(w, x, y, z, dx, dz, length, width, use) {
-  const E = w.enemies;
+  const E2 = w.enemies;
   enemiesIn(w, x + dx * length * 0.5, y, z + dz * length * 0.5, length * 0.5 + width, 3, (list, n) => {
     for (let k = 0; k < n; k++) {
       const e = list[k];
-      if (!E.isAlive(e)) continue;
-      const ox = E.x[e] - x, oz = E.z[e] - z, along2 = ox * dx + oz * dz, r = E.radius[e];
+      if (!E2.isAlive(e)) continue;
+      const ox = E2.x[e] - x, oz = E2.z[e] - z, along2 = ox * dx + oz * dz, r = E2.radius[e];
       if (along2 < -r || along2 > length + r || Math.abs(ox * dz - oz * dx) > width / 2 + r) continue;
       use(e, along2);
     }
   });
 }
 function blinkTo(w, x, z) {
-  const p2 = w.player, T = w.terrain, g = T.groundAt(x, z, p2.pos.y + 6, 0.3, w.scratchB, { id: -1 });
-  if (g === NO_GROUND || !T.isOnIsland(x, z, 0.5)) return false;
+  const p2 = w.player, T2 = w.terrain, g = T2.groundAt(x, z, p2.pos.y + 6, 0.3, w.scratchB, { id: -1 });
+  if (g === NO_GROUND || !T2.isOnIsland(x, z, 0.5)) return false;
   w.vfx.push("dashStart", p2.pos.x, p2.pos.y + 0.9, p2.pos.z, 0, 0, x - p2.pos.x, z - p2.pos.z);
   p2.pos.x = x;
   p2.pos.y = g + 0.02;
@@ -12321,17 +12322,17 @@ function blinkTo(w, x, z) {
   return true;
 }
 function kunaiLands(w, s, hits) {
-  const E = w.enemies, uid = s.hit.length > 0 ? s.hit[s.hit.length - 1] : -1;
+  const E2 = w.enemies, uid = s.hit.length > 0 ? s.hit[s.hit.length - 1] : -1;
   let e = -1;
   if (hits > 0 || uid >= 0) enemiesIn(w, s.x, s.y - 0.9, s.z, 2.5, 4, (list, n) => {
-    for (let k = 0; k < n; k++) if (E.uid[list[k]] === uid) e = list[k];
+    for (let k = 0; k < n; k++) if (E2.uid[list[k]] === uid) e = list[k];
   });
-  const r = e >= 0 ? E.radius[e] + 1.1 : 0, x = (e >= 0 ? E.x[e] : s.x) + s.dx * r, z = (e >= 0 ? E.z[e] : s.z) + s.dz * r;
-  if (!blinkTo(w, x, z) && !(e >= 0 && blinkTo(w, E.x[e] - s.dx * r, E.z[e] - s.dz * r))) return;
+  const r = e >= 0 ? E2.radius[e] + 1.1 : 0, x = (e >= 0 ? E2.x[e] : s.x) + s.dx * r, z = (e >= 0 ? E2.z[e] : s.z) + s.dz * r;
+  if (!blinkTo(w, x, z) && !(e >= 0 && blinkTo(w, E2.x[e] - s.dx * r, E2.z[e] - s.dz * r))) return;
   impact(w, s.x, s.y - 0.9, s.z, hits, 1, s.dx, s.dz);
 }
 function landCuts(w, dt) {
-  const S = w.relics, E = w.enemies, cut = KATANA.dashCut;
+  const S = w.relics, E2 = w.enemies, cut = KATANA.dashCut;
   if (S.cuts.length === 0 || !cut) return;
   const due = [];
   for (let k = S.cuts.length - 1; k >= 0; k--) {
@@ -12346,15 +12347,15 @@ function landCuts(w, dt) {
   const def = w.weapons[0].def, p2 = w.player.pos;
   let hits = 0, kills = 0, mx = 0, my = 0, mz = 0;
   for (const q of due) {
-    if (!E.isAlive(q.e) || E.uid[q.e] !== q.uid) continue;
-    const x = E.x[q.e], y = E.y[q.e], z = E.z[q.e], dx = x - p2.x, dz = z - p2.z, d = Math.hypot(dx, dz) || 1;
+    if (!E2.isAlive(q.e) || E2.uid[q.e] !== q.uid) continue;
+    const x = E2.x[q.e], y = E2.y[q.e], z = E2.z[q.e], dx = x - p2.x, dz = z - p2.z, d = Math.hypot(dx, dz) || 1;
     asBlow(w, "dashCut", x, y, z, 0, cut.coef, null, () => hitEnemy(w, q.e, def.damage * cut.mult, DASH_TAGS, "weapon", dx / d, dz / d, 2, 0, true, true));
     w.vfx.push("slash", x, y + 1, z, 1.6, 0.5, S.dash.dirX, S.dash.dirZ, def.color, hits);
     hits++;
     mx += x;
     my += y;
     mz += z;
-    if (!E.isAlive(q.e) || E.uid[q.e] !== q.uid) kills++;
+    if (!E2.isAlive(q.e) || E2.uid[q.e] !== q.uid) kills++;
   }
   if (hits === 0) return;
   w.fx.sfxSwing += 2;
@@ -12379,11 +12380,11 @@ const katanaKit = {
     let hits = 0;
     if (!a.r) breakJarsAt(w, a.x + a.dirX * len * 0.5, a.y, a.z + a.dirZ * len * 0.5, len * 0.5, 2.5);
     if (a.round) enemiesIn(w, a.x, a.y, a.z, len, 3, (ids2, n) => {
-      const E = w.enemies;
+      const E2 = w.enemies;
       for (let k = 0; k < n; k++) {
         const e = ids2[k];
-        if (!E.isAlive(e)) continue;
-        const dx = E.x[e] - a.x, dz = E.z[e] - a.z, d = Math.hypot(dx, dz) || 1;
+        if (!E2.isAlive(e)) continue;
+        const dx = E2.x[e] - a.x, dz = E2.z[e] - a.z, d = Math.hypot(dx, dz) || 1;
         attackHit(w, a, e, dx / d, dz / d, "cut");
         hits++;
       }
@@ -12406,8 +12407,8 @@ const katanaKit = {
       AIM.x = yawForwardX(w.input.yaw);
       AIM.z = yawForwardZ(w.input.yaw);
     }
-    const E = w.enemies, t2 = AIM.target, air = E.isAlive(t2) ? flyerMid(E, t2) : 0, y0 = muzzleY(w, 1.2), aimY = air > 0 ? E.y[t2] + air : NaN;
-    const climb = air > 0 ? Math.abs(aimY - y0) / Math.max(0.03, (Math.hypot(E.x[t2] - p2.pos.x, E.z[t2] - p2.pos.z) - 0.5) / KATANA.kunaiSpeed) : 0;
+    const E2 = w.enemies, t2 = AIM.target, air = E2.isAlive(t2) ? flyerMid(E2, t2) : 0, y0 = muzzleY(w, 1.2), aimY = air > 0 ? E2.y[t2] + air : NaN;
+    const climb = air > 0 ? Math.abs(aimY - y0) / Math.max(0.03, (Math.hypot(E2.x[t2] - p2.pos.x, E2.z[t2] - p2.pos.z) - 0.5) / KATANA.kunaiSpeed) : 0;
     fireShot(w, {
       kind: "kunai",
       aimY,
@@ -12446,8 +12447,8 @@ const katanaKit = {
 };
 const inDescent = (w) => w.descent.phase === "falling" || w.descent.phase === "landing";
 function overLand(w, x, z, margin = 0) {
-  const T = w.terrain, r = Math.sqrt(x * x + z * z);
-  return !T.voidAll && r < T.edgeAt(x, z) - margin && !T.isCrumbleGone(x, z);
+  const T2 = w.terrain, r = Math.sqrt(x * x + z * z);
+  return !T2.voidAll && r < T2.edgeAt(x, z) - margin && !T2.isCrumbleGone(x, z);
 }
 const LOOK$1 = 0.14, MARGIN = 1.5;
 function guardRim(w) {
@@ -12541,10 +12542,10 @@ class FallState {
   }
   /** Throws a small enemy `height` m up. Heavy ones, elites and bosses stay. */
   toss(w, e, height, every) {
-    const E = w.enemies, d = E.types[E.type[e]], ai = E.ai[e];
-    if (!E.isAlive(e) || E.elite[e] !== 0 || !d || d.knockbackResist > 0.4 || ai === AI_SPECIAL || ai === AI_STATIC || ai === AI_FLYER || ai === AI_HERALD || ai === AI_TANK || ai === AI_AMBUSHER || ai === AI_BIRD || E.alt[e] > 0.5) return false;
-    if (this.isThrown(w, e) || this.tossedUid[e] === E.uid[e] && w.time - this.tossedAt[e] < every) return false;
-    this.air[e] = this.tossedUid[e] = E.uid[e];
+    const E2 = w.enemies, d = E2.types[E2.type[e]], ai = E2.ai[e];
+    if (!E2.isAlive(e) || E2.elite[e] !== 0 || !d || d.knockbackResist > 0.4 || ai === AI_SPECIAL || ai === AI_STATIC || ai === AI_FLYER || ai === AI_HERALD || ai === AI_TANK || ai === AI_AMBUSHER || ai === AI_BIRD || E2.alt[e] > 0.5) return false;
+    if (this.isThrown(w, e) || this.tossedUid[e] === E2.uid[e] && w.time - this.tossedAt[e] < every) return false;
+    this.air[e] = this.tossedUid[e] = E2.uid[e];
     this.tossedAt[e] = w.time;
     this.vy[e] = Math.sqrt(2 * G_THROWN * height);
     this.thrown++;
@@ -12552,27 +12553,27 @@ class FallState {
   }
   /** enemies.ts: moves a thrown enemy instead of its own legs. */
   carry(w, i, dt) {
-    const E = w.enemies;
+    const E2 = w.enemies;
     if (this.air[i] === 0) return false;
-    if (this.air[i] !== E.uid[i]) {
+    if (this.air[i] !== E2.uid[i]) {
       this.air[i] = 0;
       return false;
     }
-    const f2 = Math.exp(-2.5 * dt), x = E.x[i] + E.kx[i] * dt, z = E.z[i] + E.kz[i] * dt;
-    E.kx[i] *= f2;
-    E.kz[i] *= f2;
-    E.vx[i] = E.vz[i] = 0;
+    const f2 = Math.exp(-2.5 * dt), x = E2.x[i] + E2.kx[i] * dt, z = E2.z[i] + E2.kz[i] * dt;
+    E2.kx[i] *= f2;
+    E2.kz[i] *= f2;
+    E2.vx[i] = E2.vz[i] = 0;
     if (w.terrain.isOnIsland(x, z, 1.5)) {
-      E.x[i] = x;
-      E.z[i] = z;
-    } else E.kx[i] = E.kz[i] = 0;
+      E2.x[i] = x;
+      E2.z[i] = z;
+    } else E2.kx[i] = E2.kz[i] = 0;
     this.vy[i] -= G_THROWN * dt;
-    E.y[i] += this.vy[i] * dt;
-    E.yaw[i] += 9 * dt;
-    E.attackCd[i] = Math.max(E.attackCd[i], 0.35);
-    const g = w.terrain.rawHeight(E.x[i], E.z[i]);
-    if (this.vy[i] <= 0 && E.y[i] <= g) {
-      E.y[i] = g;
+    E2.y[i] += this.vy[i] * dt;
+    E2.yaw[i] += 9 * dt;
+    E2.attackCd[i] = Math.max(E2.attackCd[i], 0.35);
+    const g = w.terrain.rawHeight(E2.x[i], E2.z[i]);
+    if (this.vy[i] <= 0 && E2.y[i] <= g) {
+      E2.y[i] = g;
       this.air[i] = 0;
     }
     return true;
@@ -12599,12 +12600,12 @@ class FallState {
   aim(w, seek) {
     const id2 = w.relics.hero.weapon.id, p2 = w.player;
     if (id2 === "ninjaKatana" || p2.onGround || !(this.gliding || id2 === "archerBow" && !w.input.manualAim && w.relics.has("falcon"))) return false;
-    const E = w.enemies, max = id2 === "mageStaff" ? 6 : seek, n = E.grid.query(p2.pos.x, p2.pos.z, max + 1.5, ids$5), fx = yawForwardX(w.input.yaw), fz = yawForwardZ(w.input.yaw);
+    const E2 = w.enemies, max = id2 === "mageStaff" ? 6 : seek, n = E2.grid.query(p2.pos.x, p2.pos.z, max + 1.5, ids$5), fx = yawForwardX(w.input.yaw), fz = yawForwardZ(w.input.yaw);
     let best = -1, bd = 1e9;
     for (let k = 0; k < n; k++) {
       const e = ids$5[k];
-      if (!E.isAlive(e) || E.y[e] > p2.pos.y + 5) continue;
-      const dx2 = E.x[e] - p2.pos.x, dz2 = E.z[e] - p2.pos.z, l22 = Math.hypot(dx2, dz2), d = l22 - E.radius[e];
+      if (!E2.isAlive(e) || E2.y[e] > p2.pos.y + 5) continue;
+      const dx2 = E2.x[e] - p2.pos.x, dz2 = E2.z[e] - p2.pos.z, l22 = Math.hypot(dx2, dz2), d = l22 - E2.radius[e];
       const far = d + (id2 === "archerBow" && dx2 * fx + dz2 * fz < BOW.cone * l22 ? 100 : 0);
       if (d <= max && far < bd) {
         bd = far;
@@ -12612,7 +12613,7 @@ class FallState {
       }
     }
     if (best < 0) return false;
-    const dx = E.x[best] - p2.pos.x, dz = E.z[best] - p2.pos.z, l2 = Math.hypot(dx, dz);
+    const dx = E2.x[best] - p2.pos.x, dz = E2.z[best] - p2.pos.z, l2 = Math.hypot(dx, dz);
     AIM.target = best;
     if (l2 > 0.05) {
       AIM.x = dx / l2;
@@ -12718,19 +12719,19 @@ function hoverMove(w, dt) {
   }
 }
 function hopMove(w, r, dt) {
-  const F = st$3(w), H = F.hop, p2 = w.player, E = w.enemies;
+  const F = st$3(w), H = F.hop, p2 = w.player, E2 = w.enemies;
   if (p2.onGround || p2.slamming || F.gliding || p2.dashTime > 0) {
     H.on = H.want = false;
     return;
   }
   if (H.want && !H.on) {
     H.want = false;
-    const max = r.v("jump"), n = E.grid.query(H.x, H.z, max + 1.5, ids$5);
+    const max = r.v("jump"), n = E2.grid.query(H.x, H.z, max + 1.5, ids$5);
     let best = -1, bd = 1e9;
     for (let k = 0; k < n; k++) {
       const e = ids$5[k];
-      if (!E.isAlive(e) || F.visited.includes(E.uid[e]) || Math.abs(E.y[e] - p2.pos.y) > 6 || !overLand(w, E.x[e], E.z[e], 1)) continue;
-      const d2 = Math.hypot(E.x[e] - H.x, E.z[e] - H.z) - E.radius[e];
+      if (!E2.isAlive(e) || F.visited.includes(E2.uid[e]) || Math.abs(E2.y[e] - p2.pos.y) > 6 || !overLand(w, E2.x[e], E2.z[e], 1)) continue;
+      const d2 = Math.hypot(E2.x[e] - H.x, E2.z[e] - H.z) - E2.radius[e];
       if (d2 <= max && d2 < bd) {
         bd = d2;
         best = e;
@@ -12739,15 +12740,15 @@ function hopMove(w, r, dt) {
     if (best >= 0 && F.hoverUsed < r.v("maxHover")) {
       H.on = true;
       H.e = best;
-      H.uid = E.uid[best];
+      H.uid = E2.uid[best];
       H.t = 0;
-      w.vfx.push("dashStart", p2.pos.x, p2.pos.y + 0.9, p2.pos.z, 0, 0, E.x[best] - p2.pos.x, E.z[best] - p2.pos.z);
+      w.vfx.push("dashStart", p2.pos.x, p2.pos.y + 0.9, p2.pos.z, 0, 0, E2.x[best] - p2.pos.x, E2.z[best] - p2.pos.z);
     }
   }
   if (!H.on) return;
   H.t += dt;
   addAir(w, r, dt);
-  if (!E.isAlive(H.e) || E.uid[H.e] !== H.uid || H.t > 0.4) {
+  if (!E2.isAlive(H.e) || E2.uid[H.e] !== H.uid || H.t > 0.4) {
     H.on = false;
     H.want = H.t <= 0.4;
     p2.vel.x *= 0.2;
@@ -12755,8 +12756,8 @@ function hopMove(w, r, dt) {
     p2.vel.y = Math.min(p2.vel.y, 2);
     return;
   }
-  const dx = E.x[H.e] - p2.pos.x, dz = E.z[H.e] - p2.pos.z, l2 = Math.hypot(dx, dz) || 1e-3, stop = E.radius[H.e] + 1.1, go = Math.max(0, l2 - stop);
-  const up2 = Math.max(E.y[H.e] + 0.7, groundUnder(w) + 0.9) - p2.pos.y, d = Math.hypot(go, up2);
+  const dx = E2.x[H.e] - p2.pos.x, dz = E2.z[H.e] - p2.pos.z, l2 = Math.hypot(dx, dz) || 1e-3, stop = E2.radius[H.e] + 1.1, go = Math.max(0, l2 - stop);
+  const up2 = Math.max(E2.y[H.e] + 0.7, groundUnder(w) + 0.9) - p2.pos.y, d = Math.hypot(go, up2);
   if (d < 0.7) {
     H.on = false;
     p2.vel.x = dx / l2 * 2;
@@ -12795,26 +12796,26 @@ function diveMove(w, dt) {
     return;
   }
   F.diveT += dt;
-  const dx = m.x - p2.pos.x, dz = m.z - p2.pos.z, h2 = p2.pos.y - m.y, l2 = Math.hypot(dx, dz), t2 = Math.max(dt, h2 / MOVE.slamSpeed, l2 / DIVE_SPEED);
-  if (h2 < 0.3 || F.diveT > 1) {
+  const dx = m.x - p2.pos.x, dz = m.z - p2.pos.z, h3 = p2.pos.y - m.y, l2 = Math.hypot(dx, dz), t2 = Math.max(dt, h3 / MOVE.slamSpeed, l2 / DIVE_SPEED);
+  if (h3 < 0.3 || F.diveT > 1) {
     p2.slamVy = 0;
     p2.vel.x = p2.vel.z = 0;
     return;
   }
   p2.vel.x = dx / t2;
   p2.vel.z = dz / t2;
-  p2.slamVy = -Math.max(8, h2 / t2);
+  p2.slamVy = -Math.max(8, h3 / t2);
 }
 function ninjaDive(w, dt) {
-  const F = st$3(w), N2 = F.ninja, p2 = w.player, E = w.enemies;
+  const F = st$3(w), N2 = F.ninja, p2 = w.player, E2 = w.enemies;
   N2.wait -= dt;
   if (N2.phase === 0) {
     if (N2.n >= NINJA.dives || N2.wait > 0) return false;
-    const n = E.grid.query(p2.pos.x, p2.pos.z, NINJA.range + 1.5, ids$5);
+    const n = E2.grid.query(p2.pos.x, p2.pos.z, NINJA.range + 1.5, ids$5);
     let best = -1, bd = NINJA.range;
     for (let k = 0; k < n; k++) {
-      const e = ids$5[k], d = Math.hypot(E.x[e] - p2.pos.x, E.z[e] - p2.pos.z) - E.radius[e];
-      if (E.isAlive(e) && E.y[e] < p2.pos.y + 2 && E.uid[e] !== N2.uid && d < bd && overLand(w, E.x[e], E.z[e], 1)) {
+      const e = ids$5[k], d = Math.hypot(E2.x[e] - p2.pos.x, E2.z[e] - p2.pos.z) - E2.radius[e];
+      if (E2.isAlive(e) && E2.y[e] < p2.pos.y + 2 && E2.uid[e] !== N2.uid && d < bd && overLand(w, E2.x[e], E2.z[e], 1)) {
         bd = d;
         best = e;
       }
@@ -12825,17 +12826,17 @@ function ninjaDive(w, dt) {
     }
     N2.phase = 1;
     N2.e = best;
-    N2.uid = E.uid[best];
+    N2.uid = E2.uid[best];
     N2.y = p2.pos.y;
     N2.t = 0;
     N2.n++;
     N2.wait = NINJA.every;
   }
   N2.t += dt;
-  const alive = E.isAlive(N2.e) && E.uid[N2.e] === N2.uid;
+  const alive = E2.isAlive(N2.e) && E2.uid[N2.e] === N2.uid;
   if (N2.phase === 1) {
-    const tx = alive ? E.x[N2.e] : p2.pos.x, tz = alive ? E.z[N2.e] : p2.pos.z, dx = tx - p2.pos.x, dz = tz - p2.pos.z, l2 = Math.hypot(dx, dz) || 1e-3, go = Math.max(0, l2 - 1.2);
-    const up2 = (alive ? Math.max(E.y[N2.e] + 0.6, groundUnder(w) + 0.9) : p2.pos.y) - p2.pos.y, d = Math.hypot(go, up2);
+    const tx = alive ? E2.x[N2.e] : p2.pos.x, tz = alive ? E2.z[N2.e] : p2.pos.z, dx = tx - p2.pos.x, dz = tz - p2.pos.z, l2 = Math.hypot(dx, dz) || 1e-3, go = Math.max(0, l2 - 1.2);
+    const up2 = (alive ? Math.max(E2.y[N2.e] + 0.6, groundUnder(w) + 0.9) : p2.pos.y) - p2.pos.y, d = Math.hypot(go, up2);
     if (d < 0.7 || N2.t > 0.5) {
       N2.phase = 2;
       N2.t = 0;
@@ -12921,10 +12922,10 @@ const swing = (w, a, e) => {
   AIM.target = e;
 };
 function thrownNear(w, x, z, range) {
-  const F = st$3(w), E = w.enemies, n = E.grid.query(x, z, range, ids$5);
+  const F = st$3(w), E2 = w.enemies, n = E2.grid.query(x, z, range, ids$5);
   let best = -1, bd = range;
   for (let k = 0; k < n; k++) {
-    const e = ids$5[k], d = Math.hypot(E.x[e] - x, E.z[e] - z);
+    const e = ids$5[k], d = Math.hypot(E2.x[e] - x, E2.z[e] - z);
     if (d < bd && F.isThrown(w, e)) {
       bd = d;
       best = e;
@@ -12950,7 +12951,7 @@ const FALL_CODE = {
   },
   hotHorseshoe: {
     on: { slam(w, r, c) {
-      defer(w, r, c, (v, h2, q) => {
+      defer(w, r, c, (v, h3, q) => {
         const bite = (u2, z, e) => {
           const F = u2.relics.st.fall, uid = u2.enemies.uid[e];
           if (F.burnUid[e] === uid && u2.time - F.burnAt[e] < z.every - 1e-3) return;
@@ -12958,15 +12959,15 @@ const FALL_CODE = {
           F.burnAt[e] = u2.time;
           relicStrike(u2, z.r, e, weaponHit(u2) * z.r.v("perSecond") * z.every, { small: 0, knock: 0 });
         };
-        addZone(v, h2, { look: "hot", x: q.x, y: q.y, z: q.z, radius: h2.v("radius") * v.player.stats.area, damage: 0, every: h2.v("every"), seconds: h2.v("seconds") * v.player.stats.duration, coef: 0, color: 16742960, onBite: bite }, h2.v("max"));
+        addZone(v, h3, { look: "hot", x: q.x, y: q.y, z: q.z, radius: h3.v("radius") * v.player.stats.area, damage: 0, every: h3.v("every"), seconds: h3.v("seconds") * v.player.stats.duration, coef: 0, color: 16742960, onBite: bite }, h3.v("max"));
       });
     } }
   },
   tossUp: {
     on: { touchdown(w, r, c) {
       if (!c.slam && c.amount < 2.5) return;
-      defer(w, r, c, (v, h2, q) => landed(v, q.x, q.y, q.z, q.seconds, (e) => {
-        v.relics.st.fall.toss(v, e, h2.v("height"), h2.v("every"));
+      defer(w, r, c, (v, h3, q) => landed(v, q.x, q.y, q.z, q.seconds, (e) => {
+        v.relics.st.fall.toss(v, e, h3.v("height"), h3.v("every"));
       }));
     } },
     targetMul: (w, r, e) => st$3(w).isFlying(w, e) ? 1 + r.v("bonus") : 1,
@@ -13077,15 +13078,15 @@ const FALL_CODE = {
   stoneRain: {
     on: { touchdown(w, r, c) {
       if (!c.slam || c.amount < r.v("minHeight")) return;
-      defer(w, r, c, (v, h2, q) => {
-        const n = h2.v("count"), dmg = weaponHit(v) * h2.v("damage"), mine = v.relics.shots.list.filter((s) => s.r === h2), T = v.terrain;
+      defer(w, r, c, (v, h3, q) => {
+        const n = h3.v("count"), dmg = weaponHit(v) * h3.v("damage"), mine = v.relics.shots.list.filter((s) => s.r === h3), T2 = v.terrain;
         for (let k = 0; k < n; k++) {
-          const a = v.rng.next() * Math.PI * 2, d = 1.5 + v.rng.next() * (h2.v("spread") - 1.5), x = q.x + Math.cos(a) * d, z = q.z + Math.sin(a) * d;
-          if (mine.length >= h2.v("max")) {
+          const a = v.rng.next() * Math.PI * 2, d = 1.5 + v.rng.next() * (h3.v("spread") - 1.5), x = q.x + Math.cos(a) * d, z = q.z + Math.sin(a) * d;
+          if (mine.length >= h3.v("max")) {
             mine[k % mine.length].damage += dmg;
             continue;
           }
-          const s = fireShot(v, { kind: "stone", r: h2, x, y: T.rawHeight(x, z) + 16, z, dx: 1, dz: 0, speed: 0, lob: 0.01, life: 0.5 + k * 0.08, damage: dmg, radius: 0.9, blast: h2.v("radius") * v.player.stats.area, knock: 8, coef: h2.v("small"), color: h2.def.color });
+          const s = fireShot(v, { kind: "stone", r: h3, x, y: T2.rawHeight(x, z) + 16, z, dx: 1, dz: 0, speed: 0, lob: 0.01, life: 0.5 + k * 0.08, damage: dmg, radius: 0.9, blast: h3.v("radius") * v.player.stats.area, knock: 8, coef: h3.v("small"), color: h3.def.color });
           if (s) mine.push(s);
         }
       });
@@ -13109,10 +13110,10 @@ const FALL_CODE = {
           F.diving = false;
           w.player.slamVy = 0;
         }
-        if (r.rank >= 2 && c.slam && !w.relics.part("heavySoles")) defer(w, r, c, (v, h2, q) => {
+        if (r.rank >= 2 && c.slam && !w.relics.part("heavySoles")) defer(w, r, c, (v, h3, q) => {
           const W2 = wave$1(v, q.seconds);
-          v.vfx.push("shockwave", q.x, q.y + 0.2, q.z, W2.radius, 0, 0, 0, h2.def.color);
-          relicArea(v, h2, q.x, q.y, q.z, W2.radius, weaponHit(v) * q.seconds * W2.mult * slamBoost(v, q.amount), { small: 0.5 });
+          v.vfx.push("shockwave", q.x, q.y + 0.2, q.z, W2.radius, 0, 0, 0, h3.def.color);
+          relicArea(v, h3, q.x, q.y, q.z, W2.radius, weaponHit(v) * q.seconds * W2.mult * slamBoost(v, q.amount), { small: 0.5 });
         });
       },
       slam(w) {
@@ -13160,13 +13161,13 @@ class FixedLoop {
   }
   /** Advances the accumulator by frameDt seconds and calls step(SIM_DT) as many times as needed.
    *  Returns interpolation alpha in [0,1). */
-  advance(frameDt, step) {
+  advance(frameDt, step2) {
     if (!Number.isFinite(frameDt) || frameDt < 0) frameDt = 0;
     if (frameDt > MAX_FRAME_DT) frameDt = MAX_FRAME_DT;
     this.acc += frameDt;
     let steps = 0;
     while (this.acc >= SIM_DT && steps < MAX_STEPS) {
-      step(SIM_DT);
+      step2(SIM_DT);
       this.acc -= SIM_DT;
       steps++;
     }
@@ -13222,12 +13223,12 @@ class RushState {
   /** weapons/kit.ts: the archer flies backwards and shoots at those who chase him. */
   aim(w) {
     if (!this.comet || w.relics.hero.weapon.id !== "archerBow") return false;
-    const p2 = w.player, E = w.enemies, R = BOW.speed * 0.5, n = E.grid.query(p2.pos.x, p2.pos.z, R, ids$4);
+    const p2 = w.player, E2 = w.enemies, R = BOW.speed * 0.5, n = E2.grid.query(p2.pos.x, p2.pos.z, R, ids$4);
     let best = -1, bd = R;
     for (let k = 0; k < n; k++) {
       const e = ids$4[k];
-      if (!E.isAlive(e) || Math.abs(E.y[e] - p2.pos.y) > 6) continue;
-      const dx = E.x[e] - p2.pos.x, dz = E.z[e] - p2.pos.z, d = Math.hypot(dx, dz);
+      if (!E2.isAlive(e) || Math.abs(E2.y[e] - p2.pos.y) > 6) continue;
+      const dx = E2.x[e] - p2.pos.x, dz = E2.z[e] - p2.pos.z, d = Math.hypot(dx, dz);
       if (d < bd && dx * p2.dashDirX + dz * p2.dashDirZ < -0.3 * d) {
         bd = d;
         best = e;
@@ -13235,8 +13236,8 @@ class RushState {
     }
     if (best < 0) return false;
     AIM.target = best;
-    AIM.x = (E.x[best] - p2.pos.x) / (bd || 1);
-    AIM.z = (E.z[best] - p2.pos.z) / (bd || 1);
+    AIM.x = (E2.x[best] - p2.pos.x) / (bd || 1);
+    AIM.z = (E2.z[best] - p2.pos.z) / (bd || 1);
     return true;
   }
   gauges(w, out) {
@@ -13258,8 +13259,8 @@ function landLater(w, r, dt) {
       continue;
     }
     if (w.enemies.uid[q.e] !== q.uid || !w.enemies.isAlive(q.e)) continue;
-    const D = w.relics.dash, E = w.enemies;
-    w.vfx.push("slash", E.x[q.e], E.y[q.e] + 1.2, E.z[q.e], 1.8, 0.5, -D.dirZ, D.dirX, r.def.color, k);
+    const D = w.relics.dash, E2 = w.enemies;
+    w.vfx.push("slash", E2.x[q.e], E2.y[q.e] + 1.2, E2.z[q.e], 1.8, 0.5, -D.dirZ, D.dirX, r.def.color, k);
     relicStrike(w, r, q.e, q.amount, { small: q.small, knock: 2, dirX: D.dirX, dirZ: D.dirZ });
   }
   L.length = m;
@@ -13274,44 +13275,44 @@ function aside(w, r, e, amount, dirX, dirZ, knock2, small) {
 }
 const ramHit = (w, r, c, side) => {
   if (!trigger(w, r)) return;
-  defer(w, r, c, (v, h2, q) => {
+  defer(w, r, c, (v, h3, q) => {
     if (!targetAlive(v, q)) return;
-    const dmg = weaponHit(v) * h2.v("damage") * ramSpeed(v);
-    if (side) aside(v, h2, q.target, dmg, q.dirX, q.dirZ, h2.v("aside"), h2.v("small"));
-    else relicStrike(v, h2, q.target, dmg, { small: h2.v("small"), knock: 3, dirX: q.dirX, dirZ: q.dirZ });
-    v.vfx.push("dashTrail", q.x, q.y + 0.9, q.z, 0, 1, q.dirX, q.dirZ, h2.def.color);
+    const dmg = weaponHit(v) * h3.v("damage") * ramSpeed(v);
+    if (side) aside(v, h3, q.target, dmg, q.dirX, q.dirZ, h3.v("aside"), h3.v("small"));
+    else relicStrike(v, h3, q.target, dmg, { small: h3.v("small"), knock: 3, dirX: q.dirX, dirZ: q.dirZ });
+    v.vfx.push("dashTrail", q.x, q.y + 0.9, q.z, 0, 1, q.dirX, q.dirZ, h3.def.color);
   });
 };
 function lineUp(w, r) {
-  const D = w.relics.dash, E = w.enemies, p2 = w.player.pos, fx = -Math.sin(w.input.yaw), fz = -Math.cos(w.input.yaw), max = r.v("lineMax");
+  const D = w.relics.dash, E2 = w.enemies, p2 = w.player.pos, fx = -Math.sin(w.input.yaw), fz = -Math.cos(w.input.yaw), max = r.v("lineMax");
   const list = [];
   for (let k = 0; k < D.e.length; k++) {
     const e = D.e[k];
-    if (E.isAlive(e) && E.uid[e] === D.uid[k] && E.ai[e] !== AI_SPECIAL) list.push({ e, along: (E.x[e] - p2.x) * fx + (E.z[e] - p2.z) * fz });
+    if (E2.isAlive(e) && E2.uid[e] === D.uid[k] && E2.ai[e] !== AI_SPECIAL) list.push({ e, along: (E2.x[e] - p2.x) * fx + (E2.z[e] - p2.z) * fz });
   }
   list.sort((a, b) => a.along - b.along || a.e - b.e);
   list.forEach(({ e }, i) => {
-    const at2 = r.v("lineFrom") + i * r.v("lineGap"), dx = p2.x + fx * at2 - E.x[e], dz = p2.z + fz * at2 - E.z[e], l2 = Math.hypot(dx, dz) || 1;
-    const k = Math.min(1, max / l2) * PER_METRE * (1 - (E.types[E.type[e]]?.knockbackResist ?? 0));
-    E.kx[e] = dx * k;
-    E.kz[e] = dz * k;
+    const at2 = r.v("lineFrom") + i * r.v("lineGap"), dx = p2.x + fx * at2 - E2.x[e], dz = p2.z + fz * at2 - E2.z[e], l2 = Math.hypot(dx, dz) || 1;
+    const k = Math.min(1, max / l2) * PER_METRE * (1 - (E2.types[E2.type[e]]?.knockbackResist ?? 0));
+    E2.kx[e] = dx * k;
+    E2.kz[e] = dz * k;
   });
   if (list.length) w.vfx.push("swordWave", p2.x, p2.y + 0.8, p2.z, 0, 0, fx, fz, r.def.color);
 }
 function ripple(w, r, q) {
   const p2 = w.player, id2 = w.relics.hero.weapon.id, dmg = weaponHit(w) * r.v("damage") * q.amount, R = r.v("radius") * p2.stats.area, o2 = { small: r.v("small"), knock: r.v("knock") };
   if (id2 !== "ninjaKatana") {
-    const A = w.relics.aim, far = id2 === "mageStaff" && A.on, x = far ? A.x : p2.pos.x, z = far ? A.z : p2.pos.z, y = far ? A.y : groundUnder(w);
+    const A2 = w.relics.aim, far = id2 === "mageStaff" && A2.on, x = far ? A2.x : p2.pos.x, z = far ? A2.z : p2.pos.z, y = far ? A2.y : groundUnder(w);
     relicArea(w, r, x, y, z, R, dmg, o2);
     w.vfx.push("shockwave", x, y + 0.15, z, R, 1, 0, 0, r.def.color);
     return;
   }
-  const F = st$2(w), n = Math.min(F.trailN, TRAIL$2, Math.round(r.v("every")) + 1), T = F.trail, hit = /* @__PURE__ */ new Set(), width = r.v("width") * p2.stats.area;
+  const F = st$2(w), n = Math.min(F.trailN, TRAIL$2, Math.round(r.v("every")) + 1), T2 = F.trail, hit = /* @__PURE__ */ new Set(), width = r.v("width") * p2.stats.area;
   let bx = p2.pos.x;
   groundUnder(w);
   let bz = p2.pos.z;
   for (let k = 1; k <= n; k++) {
-    const i = (F.trailN - k) % TRAIL$2 * 3, ax = T[i], ay = T[i + 1], az = T[i + 2], l2 = Math.hypot(bx - ax, bz - az);
+    const i = (F.trailN - k) % TRAIL$2 * 3, ax = T2[i], ay = T2[i + 1], az = T2[i + 2], l2 = Math.hypot(bx - ax, bz - az);
     if (l2 > 0.05) {
       inStrip(w, ax, ay, az, (bx - ax) / l2, (bz - az) / l2, l2, width, (e) => {
         hit.add(e);
@@ -13327,14 +13328,14 @@ function ripple(w, r, q) {
   for (const e of hit) aside(w, r, e, dmg, w.relics.dash.dirX, w.relics.dash.dirZ, o2.knock, o2.small);
 }
 function standAt(w, dx, dz, length) {
-  const p2 = w.player.pos, T = w.terrain, box = w.scratchB, out = { id: -1 };
+  const p2 = w.player.pos, T2 = w.terrain, box = w.scratchB, out = { id: -1 };
   for (let l2 = length; l2 > 1; l2 -= 0.5) {
-    const x = p2.x + dx * l2, z = p2.z + dz * l2, g = T.groundAt(x, z, p2.y + 6, 0.3, box, out);
-    if (g === NO_GROUND || !overLand(w, x, z, 2.5) || !T.isOnIsland(x, z, 0.5)) continue;
+    const x = p2.x + dx * l2, z = p2.z + dz * l2, g = T2.groundAt(x, z, p2.y + 6, 0.3, box, out);
+    if (g === NO_GROUND || !overLand(w, x, z, 2.5) || !T2.isOnIsland(x, z, 0.5)) continue;
     let free = true;
-    const n = T.queryBoxes(x - 0.5, z - 0.5, x + 0.5, z + 0.5, box);
+    const n = T2.queryBoxes(x - 0.5, z - 0.5, x + 0.5, z + 0.5, box);
     for (let k = 0; k < n && free; k++) {
-      const b = T.boxes[box[k]];
+      const b = T2.boxes[box[k]];
       free = b.maxY <= g + 0.4 || b.minY >= g + 1.9 || x + 0.5 <= b.minX || x - 0.5 >= b.maxX || z + 0.5 <= b.minZ || z - 0.5 >= b.maxZ;
     }
     if (free) return l2;
@@ -13445,19 +13446,19 @@ function cometMove(w, r, dt) {
   p2.dashDirX = D.dirX = p2.vel.x / l2;
   p2.dashDirZ = D.dirZ = p2.vel.z / l2;
   if (F.low && !p2.onGround) {
-    const h2 = p2.pos.y - groundUnder(w);
-    if (h2 < 5) p2.pos.y -= Math.min(h2, 20 * dt);
+    const h3 = p2.pos.y - groundUnder(w);
+    if (h3 < 5) p2.pos.y -= Math.min(h3, 20 * dt);
   }
 }
 const cometHit = (w, r) => {
   if (st$2(w).armed) st$2(w).paid += r.v("perEnemy");
 };
 function cometStrike(w, r, wedge) {
-  const F = st$2(w), D = w.relics.dash, E = w.enemies;
+  const F = st$2(w), D = w.relics.dash, E2 = w.enemies;
   if (!F.comet) return;
   for (; F.done < D.e.length; F.done++) {
     const e = D.e[F.done];
-    if (!E.isAlive(e) || E.uid[e] !== D.uid[F.done]) continue;
+    if (!E2.isAlive(e) || E2.uid[e] !== D.uid[F.done]) continue;
     const dmg = weaponHit(w) * r.v("damage");
     if (wedge) aside(w, r, e, dmg, D.dirX, D.dirZ, 15, 0.35);
     else relicStrike(w, r, e, dmg, { small: 0.35, knock: 3, dirX: D.dirX, dirZ: D.dirZ });
@@ -13475,9 +13476,9 @@ const RUSH_CODE = {
         F.stopT = 0;
         F.ramp = Math.min(1, F.ramp + dt / r.v("rampS"));
       } else if (!keep2 && (F.stopT += dt) >= r.v("forgive")) F.ramp = 0;
-      const step = Math.floor(F.ramp * RAMP_STEPS + 1e-6);
-      if (step !== F.step) {
-        F.step = step;
+      const step2 = Math.floor(F.ramp * RAMP_STEPS + 1e-6);
+      if (step2 !== F.step) {
+        F.step = step2;
         w.build.dirty = true;
       }
     },
@@ -13503,16 +13504,16 @@ const RUSH_CODE = {
       archerBow: { on: {
         dashThrough: (w, r, c) => ramHit(w, r, c, false),
         dashEnd(w, r, c) {
-          if (c.raw > 0) defer(w, r, c, (v, h2) => lineUp(v, h2));
+          if (c.raw > 0) defer(w, r, c, (v, h3) => lineUp(v, h3));
         }
       } },
       mageStaff: { on: {
         dashThrough: (w, r, c) => ramHit(w, r, c, false),
         dashEnd(w, r, c) {
-          defer(w, r, c, (v, h2, q) => {
-            const R = h2.v("blast") * v.player.stats.area;
-            relicArea(v, h2, q.x, q.y, q.z, R, weaponHit(v) * h2.v("damage") * h2.v("blastDamage") * ramSpeed(v), { small: h2.v("small"), knock: 6 });
-            v.vfx.push("explosion", q.x, q.y + 0.6, q.z, R, 0, 0, 0, h2.def.color);
+          defer(w, r, c, (v, h3, q) => {
+            const R = h3.v("blast") * v.player.stats.area;
+            relicArea(v, h3, q.x, q.y, q.z, R, weaponHit(v) * h3.v("damage") * h3.v("blastDamage") * ramSpeed(v), { small: h3.v("small"), knock: 6 });
+            v.vfx.push("explosion", q.x, q.y + 0.6, q.z, R, 0, 0, 0, h3.def.color);
           });
         }
       } },
@@ -13671,7 +13672,7 @@ const RUSH_CODE = {
   }
 };
 function dartTo(w, r, kind, x, y, z, e, speed, land2) {
-  const E = w.enemies, uid = birthOf(w, e), dx = E.x[e] - x, dz = E.z[e] - z, d = Math.hypot(dx, dz), life = Math.max(0.08, d / speed);
+  const E2 = w.enemies, uid = birthOf(w, e), dx = E2.x[e] - x, dz = E2.z[e] - z, d = Math.hypot(dx, dz), life = Math.max(0.08, d / speed);
   const arrive = (v) => {
     if (v.enemies.isAlive(e) && birthOf(v, e) === uid) land2(v, r, e);
   };
@@ -13686,15 +13687,15 @@ function dartTo(w, r, kind, x, y, z, e, speed, land2) {
   if (!s) arrive(w);
 }
 function nearestEnemies(w, x, z, range, max, ok) {
-  const E = w.enemies, out = [];
-  for (let k = 0; k < E.count; k++) {
-    const e = E.active[k], d = Math.hypot(E.x[e] - x, E.z[e] - z);
-    if (d - E.radius[e] <= range && (!ok || ok(e))) out.push({ e, d });
+  const E2 = w.enemies, out = [];
+  for (let k = 0; k < E2.count; k++) {
+    const e = E2.active[k], d = Math.hypot(E2.x[e] - x, E2.z[e] - z);
+    if (d - E2.radius[e] <= range && (!ok || ok(e))) out.push({ e, d });
   }
   out.sort((a, b) => a.d - b.d || a.e - b.e);
   return out.slice(0, max).map((q) => q.e);
 }
-const C$5 = 14698602;
+const C$6 = 14698602;
 const RIP_COLOR = 14698603;
 const BITE_TICKS = 15;
 const MAX_STEP = 1.5;
@@ -13761,22 +13762,22 @@ class BloodState {
     const own2 = w.relics.owned;
     if (this.leadFor !== own2.length) {
       this.leadFor = own2.length;
-      this.lead = w.relics.get("jagged") ?? own2.find((h2) => h2.def.group === "blood") ?? (w.relics.countOf("blood") > 0 ? w.relics.part("chalice") : null) ?? null;
+      this.lead = w.relics.get("jagged") ?? own2.find((h3) => h3.def.group === "blood") ?? (w.relics.countOf("blood") > 0 ? w.relics.part("chalice") : null) ?? null;
     }
     return this.lead;
   }
   add(w, e, stacks) {
-    const E = w.enemies;
-    if (!E.isAlive(e) || stacks <= 0) return;
+    const E2 = w.enemies;
+    if (!E2.isAlive(e) || stacks <= 0) return;
     const u2 = birthOf(w, e);
     if (this.uid[e] !== u2 || this.n[e] === 0) {
       this.uid[e] = u2;
       this.n[e] = 0;
       this.owed[e] = 0;
       this.shed[e] = 0;
-      this.pace[e] = E.speed[e];
-      this.px[e] = E.x[e];
-      this.pz[e] = E.z[e];
+      this.pace[e] = E2.speed[e];
+      this.px[e] = E2.x[e];
+      this.pz[e] = E2.z[e];
       if (!this.listed[e]) {
         this.listed[e] = 1;
         this.list[this.count++] = e;
@@ -13792,18 +13793,18 @@ class BloodState {
   }
   /** One tick of every wound. */
   tick(w, dt) {
-    const E = w.enemies, p2 = w.player, S = w.relics, R = S.engine, trail = S.get("bloodTrail"), open = S.form("blood") === 2;
+    const E2 = w.enemies, p2 = w.player, S = w.relics, R = S.engine, trail = S.get("bloodTrail"), open = S.form("blood") === 2;
     const unit = weaponHit(w) * WOUND.perMeter, sure = unit * p2.stats.damage * w.fx.dmgMul, scent = S.get("bloodScent")?.v("radius") ?? 0;
     this.near = 0;
     for (let k = this.count - 1; k >= 0; k--) {
       const e = this.list[k];
-      if (this.n[e] === 0 || !E.isAlive(e) || E.uid[e] !== this.uid[e]) {
+      if (this.n[e] === 0 || !E2.isAlive(e) || E2.uid[e] !== this.uid[e]) {
         this.n[e] = 0;
         this.listed[e] = 0;
         this.list[k] = this.list[--this.count];
         continue;
       }
-      const x = E.x[e], z = E.z[e];
+      const x = E2.x[e], z = E2.z[e];
       let d = Math.hypot(x - this.px[e], z - this.pz[e]);
       if (d > MAX_STEP) d = 0;
       this.px[e] = x;
@@ -13817,15 +13818,15 @@ class BloodState {
       }
       if (!open) this.left[e] -= dt;
       const end2 = this.left[e] <= 0;
-      if (this.owed[e] > 0 && (end2 || (w.tickCount + e) % BITE_TICKS === 0 || this.owed[e] * sure >= E.hp[e])) {
-        const hp = E.hp[e], s = R.set, c = R.coef, amount = unit * this.owed[e];
+      if (this.owed[e] > 0 && (end2 || (w.tickCount + e) % BITE_TICKS === 0 || this.owed[e] * sure >= E2.hp[e])) {
+        const hp = E2.hp[e], s = R.set, c = R.coef, amount = unit * this.owed[e];
         this.owed[e] = 0;
         R.set = R.extend(0, RELIC_INDEX.jagged);
         R.coef = 0;
         R.follow(w, e, amount, RELIC_BY_ID.jagged.tags, 0, 0, 0, true, false);
         R.set = s;
         R.coef = c;
-        if (S.has("redThread")) this.share(e, hp - E.hp[e]);
+        if (S.has("redThread")) this.share(e, hp - E2.hp[e]);
       }
       if (end2) this.heal(e);
     }
@@ -13838,15 +13839,15 @@ class BloodState {
   }
   gauges(w, out) {
     const S = w.relics, scent = S.get("bloodScent"), cup = S.part("chalice");
-    if (scent) out.push({ id: "bloodScent", name: "Раненые рядом", fill: Math.min(1, this.near / 20), value: `+${Math.round(this.near * scent.v("per") * 100)}%`, color: C$5 });
+    if (scent) out.push({ id: "bloodScent", name: "Раненые рядом", fill: Math.min(1, this.near / 20), value: `+${Math.round(this.near * scent.v("per") * 100)}%`, color: C$6 });
     if (cup) {
       const f2 = this.full > 0 ? 1 : Math.min(1, this.cup / (cup.v("capacity") * w.player.stats.maxHp));
-      out.push({ id: "chalice", name: RELIC_BY_ID.chalice.name, fill: f2, value: this.full > 0 ? "полон" : `${Math.round(f2 * 100)}%`, color: C$5 });
+      out.push({ id: "chalice", name: RELIC_BY_ID.chalice.name, fill: f2, value: this.full > 0 ? "полон" : `${Math.round(f2 * 100)}%`, color: C$6 });
     }
   }
   button(w, out) {
     const f2 = w.relics.get("form:blood");
-    if (f2) out.push({ id: f2.def.id, name: f2.def.name, left: Math.max(0, this.cd), total: f2.v("cooldown"), color: C$5 });
+    if (f2) out.push({ id: f2.def.id, name: f2.def.name, left: Math.max(0, this.cd), total: f2.v("cooldown"), color: C$6 });
   }
 }
 const stOf$1 = (w) => w.relics.st.blood;
@@ -13865,9 +13866,9 @@ function woundLeft(w, e) {
   return weaponHit(w) * WOUND.perMeter * (n * S.left[e] * speed + S.owed[e]);
 }
 function rip(w, r, e) {
-  const S = stOf$1(w), E = w.enemies, amount = woundLeft(w, e), u2 = birthOf(w, e);
-  if (!(amount > 0) || !E.isAlive(e)) return false;
-  w.vfx.push("hit", E.x[e], E.y[e] + 1, E.z[e], 1.5, 0, 0, 0, C$5);
+  const S = stOf$1(w), E2 = w.enemies, amount = woundLeft(w, e), u2 = birthOf(w, e);
+  if (!(amount > 0) || !E2.isAlive(e)) return false;
+  w.vfx.push("hit", E2.x[e], E2.y[e] + 1, E2.z[e], 1.5, 0, 0, 0, C$6);
   relicStrike(w, r, e, amount, { small: 0, knock: 0, canCrit: false });
   if (S.uid[e] === u2) S.heal(e);
   return true;
@@ -13903,9 +13904,9 @@ const fang = (w, r, c, mult = 1) => {
   if (woundsOf(w, c.target) > 0) healPlayer(w, r.v("heal") * mult * (c.source === "weapon" ? 1 : w.relics.engine.coef));
 };
 function puddle(w, r, e) {
-  const E = w.enemies;
+  const E2 = w.enemies;
   stOf$1(w).puddles++;
-  const z = addZone(w, r, { look: "blood", x: E.x[e], y: E.y[e], z: E.z[e], radius: r.v("radius"), damage: 0, seconds: r.v("seconds"), every: 0.5, coef: 0, onBite: bitePuddle }, r.v("max"));
+  const z = addZone(w, r, { look: "blood", x: E2.x[e], y: E2.y[e], z: E2.z[e], radius: r.v("radius"), damage: 0, seconds: r.v("seconds"), every: 0.5, coef: 0, onBite: bitePuddle }, r.v("max"));
   z.hit.push(birthOf(w, e));
 }
 function bitePuddle(w, z, e) {
@@ -13925,7 +13926,7 @@ function burst$1(w, r, x, y, z) {
   }
   S.burstN++;
   S.bursts++;
-  w.vfx.push("explosion", x, y + 0.8, z, r.v("radius"), 0, 0, 0, C$5);
+  w.vfx.push("explosion", x, y + 0.8, z, r.v("radius"), 0, 0, 0, C$6);
   relicArea(w, r, x, y, z, r.v("radius"), weaponHit(w) * r.v("damage"), { small: r.v("coef"), knock: 5 });
 }
 const wave = (w, r) => {
@@ -13935,7 +13936,7 @@ const wave = (w, r) => {
   return weaponHit(w) * r.v("damage") * n;
 };
 function waveAt(w, r, x, y, z) {
-  w.vfx.push("shockwave", x, y + 0.4, z, r.v("radius"), 1, 0, 0, C$5);
+  w.vfx.push("shockwave", x, y + 0.4, z, r.v("radius"), 1, 0, 0, C$6);
   relicArea(w, r, x, y, z, r.v("radius"), wave(w, r), { small: r.v("coef"), knock: 9 });
 }
 const chaliceBlast = (w, r) => {
@@ -13946,8 +13947,8 @@ function leechOne(w, r, e) {
   if (rip(w, r, e)) healPlayer(w, w.player.stats.maxHp * r.v("heal"));
 }
 const leechLater = (w, r, c) => {
-  if (woundsOf(w, c.target) > 0) defer(w, r, c, (v, h2, q) => {
-    if (targetAlive(v, q)) leechOne(v, h2, q.target);
+  if (woundsOf(w, c.target) > 0) defer(w, r, c, (v, h3, q) => {
+    if (targetAlive(v, q)) leechOne(v, h3, q.target);
   });
 };
 const leechPass = (w, r, c) => {
@@ -14007,7 +14008,7 @@ const BLOOD_CODE = {
   // BloodState.tick leaves the puddles: it knows the metres
   burstVein: blood({
     on: { kill: (w, r, c) => {
-      if (woundsOf(w, c.target) > 0 && trigger(w, r)) defer(w, r, c, (v, h2, q) => burst$1(v, h2, q.x, q.y, q.z));
+      if (woundsOf(w, c.target) > 0 && trigger(w, r)) defer(w, r, c, (v, h3, q) => burst$1(v, h3, q.x, q.y, q.z));
     } },
     tick: (w, r) => {
       const S = stOf$1(w), R = w.relics.engine, set = R.set;
@@ -14039,7 +14040,7 @@ const BLOOD_CODE = {
         const p2 = w.player.pos, es = nearestEnemies(w, p2.x, p2.z, r.v("range"), r.v("arrows"));
         if (es.length === 0) return;
         const dmg = wave(w, r);
-        for (let k = 0; k < r.v("arrows"); k++) dartTo(w, r, "arrow", p2.x, p2.y + 1.2, p2.z, es[k % es.length], 34, (v, h2, e) => relicStrike(v, h2, e, dmg, { small: h2.v("coef"), knock: 4 }));
+        for (let k = 0; k < r.v("arrows"); k++) dartTo(w, r, "arrow", p2.x, p2.y + 1.2, p2.z, es[k % es.length], 34, (v, h3, e) => relicStrike(v, h3, e, dmg, { small: h3.v("coef"), knock: 4 }));
       } },
       mageStaff: { on: { impact: (w, _r, c) => {
         const S = stOf$1(w);
@@ -14054,12 +14055,12 @@ const BLOOD_CODE = {
         if (stOf$1(w).full === 0 || c.amount < 1) return;
         const x = D.x0, y = D.y0, z = D.z0, dx = c.x - x, dz = c.z - z, l2 = Math.hypot(dx, dz);
         if (l2 < 0.5) return;
-        defer(w, r, c, (v, h2) => {
-          const width = h2.v("side") * 2, dmg = wave(v, h2), ux = dx / l2, uz = dz / l2;
-          for (let s = 1; s < l2 + 1; s += 2.5) v.vfx.push("shockwave", x + ux * s, y + 0.4, z + uz * s, h2.v("side"), 1, 0, 0, C$5);
+        defer(w, r, c, (v, h3) => {
+          const width = h3.v("side") * 2, dmg = wave(v, h3), ux = dx / l2, uz = dz / l2;
+          for (let s = 1; s < l2 + 1; s += 2.5) v.vfx.push("shockwave", x + ux * s, y + 0.4, z + uz * s, h3.v("side"), 1, 0, 0, C$6);
           inStrip(v, x, y, z, ux, uz, l2, width, (e, along2) => {
             const ox = v.enemies.x[e] - x - ux * along2, oz = v.enemies.z[e] - z - uz * along2, o2 = Math.hypot(ox, oz) || 1;
-            relicStrike(v, h2, e, dmg, { small: h2.v("coef"), knock: 8, dirX: ox / o2, dirZ: oz / o2 });
+            relicStrike(v, h3, e, dmg, { small: h3.v("coef"), knock: 8, dirX: ox / o2, dirZ: oz / o2 });
           });
         });
       } } }
@@ -14081,12 +14082,12 @@ const BLOOD_CODE = {
       }, dash: (w, r, c) => {
         const x = c.x, z = c.z, y = c.y;
         const land2 = (v) => asSource(v, r, () => {
-          v.vfx.push("explosion", x, y + 0.6, z, r.v("orb"), 0, 0, 0, C$5);
+          v.vfx.push("explosion", x, y + 0.6, z, r.v("orb"), 0, 0, 0, C$6);
           enemiesIn(v, x, y, z, r.v("orb"), 3, (ids2, n) => {
             for (let k = 0; k < n; k++) leechOne(v, r, ids2[k]);
           });
         });
-        if (!fireShot(w, { kind: "orb", x, y: y + 1, z, dx: 1, dz: 0, speed: 0, lob: 0.8, life: r.v("delay"), damage: 0, radius: 0.5, color: C$5, r, onEnd: land2 })) defer(w, r, c, land2);
+        if (!fireShot(w, { kind: "orb", x, y: y + 1, z, dx: 1, dz: 0, speed: 0, lob: 0.8, life: r.v("delay"), damage: 0, radius: 0.5, color: C$6, r, onEnd: land2 })) defer(w, r, c, land2);
       } } },
       ninjaKatana: { on: { dashThrough: (w, r, c) => {
         if (!KATANA.dashCut) leechPass(w, r, c);
@@ -14100,7 +14101,7 @@ const BLOOD_CODE = {
       if (!w.relics.engine.has(w.relics.engine.set, r.idx) && woundsOf(w, c.target) > 0) stOf$1(w).share(c.target, c.amount);
     } },
     tick: (w, r) => {
-      const S = stOf$1(w), E = w.enemies;
+      const S = stOf$1(w), E2 = w.enemies;
       if (S.pulled.length === 0) return;
       const from = S.pulled, share = r.v("share"), r2 = r.v("radius") ** 2;
       const to = S.shareTo, sum = S.shareSum;
@@ -14108,9 +14109,9 @@ const BLOOD_CODE = {
       sum.length = 0;
       for (let k = 0; k < S.count; k++) {
         const e = S.list[k];
-        if (!E.isAlive(e) || woundsOf(w, e) === 0) continue;
+        if (!E2.isAlive(e) || woundsOf(w, e) === 0) continue;
         let a = 0;
-        for (const f2 of from) if (f2 !== e && (E.x[f2] - E.x[e]) ** 2 + (E.z[f2] - E.z[e]) ** 2 <= r2) a += S.pull[f2];
+        for (const f2 of from) if (f2 !== e && (E2.x[f2] - E2.x[e]) ** 2 + (E2.z[f2] - E2.z[e]) ** 2 <= r2) a += S.pull[f2];
         if (a > 0) {
           to.push(e);
           sum.push(a * share);
@@ -14152,8 +14153,8 @@ const BLOOD_CODE = {
     weapon: {
       archerBow: { use: (w, r) => ready$1(w, r, r.v("range"), (es) => {
         const p2 = w.player.pos;
-        for (const e of es) dartTo(w, r, "arrow", p2.x, p2.y + 1.2, p2.z, e, 40, (v, h2, q) => {
-          rip(v, h2, q);
+        for (const e of es) dartTo(w, r, "arrow", p2.x, p2.y + 1.2, p2.z, e, 40, (v, h3, q) => {
+          rip(v, h3, q);
         });
         w.fx.sfxSwing += 2;
       }) },
@@ -14175,13 +14176,13 @@ function ready$1(w, r, range, go) {
   return true;
 }
 function pop(w, r, e) {
-  const S = stOf$1(w), E = w.enemies, x = E.x[e], y = E.y[e], z = E.z[e];
+  const S = stOf$1(w), E2 = w.enemies, x = E2.x[e], y = E2.y[e], z = E2.z[e];
   if (!rip(w, r, e)) return;
-  w.vfx.push("explosion", x, y + 0.8, z, r.v("splashRadius"), 0, 0, 0, C$5);
+  w.vfx.push("explosion", x, y + 0.8, z, r.v("splashRadius"), 0, 0, 0, C$6);
   enemiesIn(w, x, y, z, r.v("splashRadius"), 3, (ids2, n) => {
     for (let k = 0; k < n; k++) {
       const q = ids2[k], u2 = birthOf(w, q), had = S.splash.get(u2) ?? 0;
-      if (q === e || !E.isAlive(q) || had >= r.v("splashMost")) continue;
+      if (q === e || !E2.isAlive(q) || had >= r.v("splashMost")) continue;
       S.splash.set(u2, had + 1);
       relicStrike(w, r, q, weaponHit(w) * r.v("splash"), { small: 0.2, knock: 3 });
     }
@@ -14190,21 +14191,21 @@ function pop(w, r, e) {
 const OUT = { x: 0, y: 0, z: 0 };
 const ground$1 = (w, x, y, z) => w.terrain.isOnIsland(x, z, 0.5) ? w.terrain.groundAt(x, z, y + 6, 0.3, w.scratchB, { id: -1 }) : NO_GROUND;
 function takeOff(w, r, es, toAim) {
-  const S = stOf$1(w), E = w.enemies, p2 = w.player, stops = [], rest2 = es.slice();
+  const S = stOf$1(w), E2 = w.enemies, p2 = w.player, stops = [], rest2 = es.slice();
   let x = p2.pos.x, z = p2.pos.z;
   while (rest2.length > 0) {
     let b = 0, bd = Infinity;
     for (let k = 0; k < rest2.length; k++) {
-      const d = (E.x[rest2[k]] - x) ** 2 + (E.z[rest2[k]] - z) ** 2;
+      const d = (E2.x[rest2[k]] - x) ** 2 + (E2.z[rest2[k]] - z) ** 2;
       if (d < bd) {
         bd = d;
         b = k;
       }
     }
     const e = rest2.splice(b, 1)[0];
-    x = E.x[e];
-    z = E.z[e];
-    stops.push({ e, uid: birthOf(w, e), x, y: E.y[e], z });
+    x = E2.x[e];
+    z = E2.z[e];
+    stops.push({ e, uid: birthOf(w, e), x, y: E2.y[e], z });
   }
   const last = stops[stops.length - 1], from = stops[stops.length - 2] ?? p2.pos;
   if (toAim) {
@@ -14228,7 +14229,7 @@ function takeOff(w, r, es, toAim) {
   w.fx.sfxSwing += 2;
 }
 function flight(w, _r, dt) {
-  const S = stOf$1(w), F = S.fly, p2 = w.player, E = w.enemies, inp = w.input;
+  const S = stOf$1(w), F = S.fly, p2 = w.player, E2 = w.enemies, inp = w.input;
   if (!F) return;
   F.t += dt;
   while (F.k < F.stops.length && F.t >= F.per) {
@@ -14240,10 +14241,10 @@ function flight(w, _r, dt) {
     if (q2.e >= 0) S.torn.push({ e: q2.e, uid: q2.uid, t: 0 });
   }
   const done2 = F.k >= F.stops.length, q = done2 ? null : F.stops[F.k], u2 = done2 ? 0 : F.t / F.per;
-  if (q && q.e >= 0 && E.isAlive(q.e) && birthOf(w, q.e) === q.uid) {
-    q.x = E.x[q.e];
-    q.y = E.y[q.e];
-    q.z = E.z[q.e];
+  if (q && q.e >= 0 && E2.isAlive(q.e) && birthOf(w, q.e) === q.uid) {
+    q.x = E2.x[q.e];
+    q.y = E2.y[q.e];
+    q.z = E2.z[q.e];
   }
   const x = q ? F.x + (q.x - F.x) * u2 : F.x, z = q ? F.z + (q.z - F.z) * u2 : F.z, y = q ? F.y + (q.y - F.y) * u2 : F.y;
   p2.pos.x = x;
@@ -14258,7 +14259,7 @@ function flight(w, _r, dt) {
   inp.jumpPressed = false;
   inp.slidePressed = false;
   p2.jumpBuffer = 0;
-  w.vfx.push("dashTrail", x, p2.pos.y + 0.9, z, 0, 0, 0, 0, C$5);
+  w.vfx.push("dashTrail", x, p2.pos.y + 0.9, z, 0, 0, 0, 0, C$6);
   if (done2) {
     S.fly = null;
     endPass(w);
@@ -14344,7 +14345,7 @@ class Hazard3Pool {
     });
   }
   clear() {
-    for (const h2 of this.items) h2.active = false;
+    for (const h3 of this.items) h3.active = false;
     this.count = 0;
     this.rootT = 0;
     this.rootCd = 0;
@@ -14354,151 +14355,151 @@ class Hazard3Pool {
   alloc(kind, style, dmg, cause) {
     const it = this.items;
     for (let i = 0; i < it.length; i++) {
-      const h2 = it[i];
-      if (h2.active) continue;
-      h2.active = true;
-      h2.kind = kind;
-      h2.style = style;
-      h2.dmg = dmg;
-      h2.cause = cause;
-      h2.id = ++this.serial;
-      h2.t = 0;
-      h2.vx = h2.vy = h2.vz = 0;
-      h2.angle = 0;
-      h2.len = 0;
-      h2.hw = 0;
-      h2.slope = 0;
-      h2.r = 0;
-      h2.dur = 0;
-      h2.life = 0;
-      h2.speed = 0;
-      h2.knock = 0;
-      h2.hit = false;
-      h2.struck = false;
-      h2.cd = 0;
-      h2.front = 0;
-      h2.poolDmg = 0;
-      h2.poolLife = 0;
-      h2.gapA = 0;
-      h2.gapB = 0;
+      const h3 = it[i];
+      if (h3.active) continue;
+      h3.active = true;
+      h3.kind = kind;
+      h3.style = style;
+      h3.dmg = dmg;
+      h3.cause = cause;
+      h3.id = ++this.serial;
+      h3.t = 0;
+      h3.vx = h3.vy = h3.vz = 0;
+      h3.angle = 0;
+      h3.len = 0;
+      h3.hw = 0;
+      h3.slope = 0;
+      h3.r = 0;
+      h3.dur = 0;
+      h3.life = 0;
+      h3.speed = 0;
+      h3.knock = 0;
+      h3.hit = false;
+      h3.struck = false;
+      h3.cd = 0;
+      h3.front = 0;
+      h3.poolDmg = 0;
+      h3.poolLife = 0;
+      h3.gapA = 0;
+      h3.gapB = 0;
       this.count++;
-      return h2;
+      return h3;
     }
     return null;
   }
 }
 function spawnLane(w, H, style, x, z, angle, len, hw, delay, dmg, cause, speed = 0) {
-  const h2 = H.alloc("lane", style, dmg, cause);
-  if (!h2) return null;
-  h2.x = x;
-  h2.z = z;
-  h2.angle = angle;
-  h2.len = len;
-  h2.hw = hw;
-  h2.dur = delay;
-  h2.speed = speed;
-  h2.gy = h2.y = w.terrain.rawHeight(x, z);
-  h2.knock = style === LANE_AIM ? 0 : 13;
-  return h2;
+  const h3 = H.alloc("lane", style, dmg, cause);
+  if (!h3) return null;
+  h3.x = x;
+  h3.z = z;
+  h3.angle = angle;
+  h3.len = len;
+  h3.hw = hw;
+  h3.dur = delay;
+  h3.speed = speed;
+  h3.gy = h3.y = w.terrain.rawHeight(x, z);
+  h3.knock = style === LANE_AIM ? 0 : 13;
+  return h3;
 }
 function spawnDart(H, style, x, y, z, tx, ty, tz, speed, range, r, dmg, cause) {
-  const h2 = H.alloc("dart", style, dmg, cause);
-  if (!h2) return null;
+  const h3 = H.alloc("dart", style, dmg, cause);
+  if (!h3) return null;
   let dx = tx - x, dy = ty - y, dz = tz - z;
   const d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
   dx /= d;
   dy /= d;
   dz /= d;
-  h2.x = x;
-  h2.y = y;
-  h2.z = z;
-  h2.vx = dx * speed;
-  h2.vy = dy * speed;
-  h2.vz = dz * speed;
-  h2.r = r;
-  h2.speed = speed;
-  h2.life = range / speed;
-  h2.angle = Math.atan2(dz, dx);
-  h2.knock = 4;
-  return h2;
+  h3.x = x;
+  h3.y = y;
+  h3.z = z;
+  h3.vx = dx * speed;
+  h3.vy = dy * speed;
+  h3.vz = dz * speed;
+  h3.r = r;
+  h3.speed = speed;
+  h3.life = range / speed;
+  h3.angle = Math.atan2(dz, dx);
+  h3.knock = 4;
+  return h3;
 }
-function fireLane(H, h2, style, speed, range, r, dmg, cause) {
-  if (!h2 || !h2.active || h2.kind !== "lane" || h2.style !== LANE_AIM) return false;
-  const x = h2.x, y = h2.y, z = h2.z, c = Math.cos(h2.angle) * 10, s = Math.sin(h2.angle) * 10, up2 = h2.slope * 10;
-  h2.active = false;
+function fireLane(H, h3, style, speed, range, r, dmg, cause) {
+  if (!h3 || !h3.active || h3.kind !== "lane" || h3.style !== LANE_AIM) return false;
+  const x = h3.x, y = h3.y, z = h3.z, c = Math.cos(h3.angle) * 10, s = Math.sin(h3.angle) * 10, up2 = h3.slope * 10;
+  h3.active = false;
   return spawnDart(H, style, x, y, z, x + c, y + up2, z + s, speed, range, r, dmg, cause) !== null;
 }
 function spawnLob(w, H, style, x, y, z, tx, tz, flight2, r, dmg, cause, poolDmg = 0, poolLife = 0) {
-  const h2 = H.alloc("lob", style, dmg, cause);
-  if (!h2) return null;
-  h2.sx = x;
-  h2.sy = y;
-  h2.sz = z;
-  h2.ex = tx;
-  h2.ez = tz;
-  h2.x = x;
-  h2.y = y;
-  h2.z = z;
-  h2.gy = style === LOB_ACID ? Math.max(w.terrain.rawHeight(tx, tz), w.terrain.groundAt(tx, tz, w.player.pos.y + 0.5, 0.4, w.scratchB)) : w.terrain.rawHeight(tx, tz);
-  h2.dur = flight2;
-  h2.r = r;
-  h2.poolDmg = poolDmg;
-  h2.poolLife = poolLife;
-  h2.knock = 5;
-  return h2;
+  const h3 = H.alloc("lob", style, dmg, cause);
+  if (!h3) return null;
+  h3.sx = x;
+  h3.sy = y;
+  h3.sz = z;
+  h3.ex = tx;
+  h3.ez = tz;
+  h3.x = x;
+  h3.y = y;
+  h3.z = z;
+  h3.gy = style === LOB_ACID ? Math.max(w.terrain.rawHeight(tx, tz), w.terrain.groundAt(tx, tz, w.player.pos.y + 0.5, 0.4, w.scratchB)) : w.terrain.rawHeight(tx, tz);
+  h3.dur = flight2;
+  h3.r = r;
+  h3.poolDmg = poolDmg;
+  h3.poolLife = poolLife;
+  h3.knock = 5;
+  return h3;
 }
 function spawnPool(w, H, x, z, r, life, dmg, cause, gy = w.terrain.rawHeight(x, z)) {
-  const h2 = H.alloc("pool", 0, dmg, cause);
-  if (!h2) return null;
-  h2.x = x;
-  h2.z = z;
-  h2.gy = h2.y = gy;
-  h2.r = r;
-  h2.life = life;
-  h2.cd = 0.35;
-  return h2;
+  const h3 = H.alloc("pool", 0, dmg, cause);
+  if (!h3) return null;
+  h3.x = x;
+  h3.z = z;
+  h3.gy = h3.y = gy;
+  h3.r = r;
+  h3.life = life;
+  h3.cd = 0.35;
+  return h3;
 }
 function spawnTrap(w, H, x, z, r, arm, life, dmg, cause) {
-  const h2 = H.alloc("trap", 0, dmg, cause);
-  if (!h2) return null;
-  h2.x = x;
-  h2.z = z;
-  h2.gy = h2.y = w.terrain.rawHeight(x, z);
-  h2.r = r;
-  h2.dur = arm;
-  h2.life = life;
-  return h2;
+  const h3 = H.alloc("trap", 0, dmg, cause);
+  if (!h3) return null;
+  h3.x = x;
+  h3.z = z;
+  h3.gy = h3.y = w.terrain.rawHeight(x, z);
+  h3.r = r;
+  h3.dur = arm;
+  h3.life = life;
+  return h3;
 }
 function spawnWall(w, H, x, z, angle, len, life) {
-  const h2 = H.alloc("wall", 0, 0, "");
-  if (!h2) return null;
-  h2.x = x;
-  h2.z = z;
-  h2.angle = angle;
-  h2.len = len;
-  h2.hw = WALL_HALF;
-  h2.life = life;
-  h2.gy = h2.y = w.terrain.rawHeight(x, z);
-  return h2;
+  const h3 = H.alloc("wall", 0, 0, "");
+  if (!h3) return null;
+  h3.x = x;
+  h3.z = z;
+  h3.angle = angle;
+  h3.len = len;
+  h3.hw = WALL_HALF;
+  h3.life = life;
+  h3.gy = h3.y = w.terrain.rawHeight(x, z);
+  return h3;
 }
 function spawnRain(w, H, x, z, angle, half, hw, speed, travel, warn, gapA, gapB, dmg, cause) {
-  const h2 = H.alloc("rain", 0, dmg, cause);
-  if (!h2) return null;
-  h2.x = x;
-  h2.z = z;
-  h2.sx = x;
-  h2.sz = z;
-  h2.angle = angle;
-  h2.len = half;
-  h2.hw = hw;
-  h2.speed = speed;
-  h2.dur = warn;
-  h2.life = warn + travel / speed;
-  h2.gapA = gapA;
-  h2.gapB = gapB;
-  h2.gy = h2.y = w.terrain.rawHeight(x, z);
-  h2.knock = 0;
-  return h2;
+  const h3 = H.alloc("rain", 0, dmg, cause);
+  if (!h3) return null;
+  h3.x = x;
+  h3.z = z;
+  h3.sx = x;
+  h3.sz = z;
+  h3.angle = angle;
+  h3.len = half;
+  h3.hw = hw;
+  h3.speed = speed;
+  h3.dur = warn;
+  h3.life = warn + travel / speed;
+  h3.gapA = gapA;
+  h3.gapB = gapB;
+  h3.gy = h3.y = w.terrain.rawHeight(x, z);
+  h3.knock = 0;
+  return h3;
 }
 const HIT = { landed: false };
 function strike(w, dmg, x, z, cause) {
@@ -14506,26 +14507,26 @@ function strike(w, dmg, x, z, cause) {
   damagePlayer(w, dmg, x, z, cause);
   HIT.landed = p2.hp < hp || p2.shield < sh || w.godMode;
 }
-function hurt(w, h2, fromX, fromZ) {
+function hurt(w, h3, fromX, fromZ) {
   const p2 = w.player;
   HIT.landed = false;
   if (!p2.alive) return false;
   const canHit = p2.iframes <= 0 && p2.hurtCd <= 0;
-  w.relics.st.thorns.shotBy(h2, w.tickCount);
+  w.relics.st.thorns.shotBy(h3, w.tickCount);
   if (!canHit) {
-    if (p2.iframes > 0) damagePlayer(w, h2.dmg, fromX, fromZ, h2.cause);
+    if (p2.iframes > 0) damagePlayer(w, h3.dmg, fromX, fromZ, h3.cause);
     return false;
   }
-  strike(w, h2.dmg, fromX, fromZ, h2.cause);
-  if (h2.knock > 0 && HIT.landed) {
+  strike(w, h3.dmg, fromX, fromZ, h3.cause);
+  if (h3.knock > 0 && HIT.landed) {
     let dx = p2.pos.x - fromX, dz = p2.pos.z - fromZ;
     const d = Math.sqrt(dx * dx + dz * dz) || 1;
     dx /= d;
     dz /= d;
-    p2.vel.x += dx * h2.knock;
-    p2.vel.z += dz * h2.knock;
+    p2.vel.x += dx * h3.knock;
+    p2.vel.z += dz * h3.knock;
     if (p2.onGround) {
-      p2.vel.y = Math.max(p2.vel.y, 4 + h2.knock * 0.25);
+      p2.vel.y = Math.max(p2.vel.y, 4 + h3.knock * 0.25);
       p2.onGround = false;
     }
   }
@@ -14535,14 +14536,14 @@ function low(w, gh, top) {
   const y = w.player.pos.y;
   return y < gh + top && y > gh - 1;
 }
-function base(w, h2, gh) {
-  return h2.gy > w.terrain.rawHeight(h2.kind === "lob" ? h2.ex : h2.x, h2.kind === "lob" ? h2.ez : h2.z) + 1 ? h2.gy : gh;
+function base(w, h3, gh) {
+  return h3.gy > w.terrain.rawHeight(h3.kind === "lob" ? h3.ex : h3.x, h3.kind === "lob" ? h3.ez : h3.z) + 1 ? h3.gy : gh;
 }
 function updateHazards3(w, H, dt) {
-  const p2 = w.player, T = w.terrain;
+  const p2 = w.player, T2 = w.terrain;
   const size = p2.hitSize;
   const pr = PLAYER_RADIUS * size;
-  const gh = T.isOnIsland(p2.pos.x, p2.pos.z) ? T.rawHeight(p2.pos.x, p2.pos.z) : -1e9;
+  const gh = T2.isOnIsland(p2.pos.x, p2.pos.z) ? T2.rawHeight(p2.pos.x, p2.pos.z) : -1e9;
   const px2 = p2.pos.x, pz2 = p2.pos.z, feet = p2.pos.y, head = feet + p2.capsuleHeight * size;
   let active = 0;
   H.eggs = 0;
@@ -14560,115 +14561,115 @@ function updateHazards3(w, H, dt) {
     }
   }
   for (let i = 0; i < H.items.length; i++) {
-    const h2 = H.items[i];
-    if (!h2.active) continue;
-    h2.t += dt;
-    if (h2.cd > 0) h2.cd -= dt;
-    switch (h2.kind) {
+    const h3 = H.items[i];
+    if (!h3.active) continue;
+    h3.t += dt;
+    if (h3.cd > 0) h3.cd -= dt;
+    switch (h3.kind) {
       case "lane": {
-        const c = Math.cos(h2.angle), s = Math.sin(h2.angle);
-        if (h2.style === LANE_AIM) {
-          if (h2.t >= h2.dur + 0.08) h2.active = false;
+        const c = Math.cos(h3.angle), s = Math.sin(h3.angle);
+        if (h3.style === LANE_AIM) {
+          if (h3.t >= h3.dur + 0.08) h3.active = false;
           break;
         }
-        const ox = px2 - h2.x, oz = pz2 - h2.z;
+        const ox = px2 - h3.x, oz = pz2 - h3.z;
         const along2 = ox * c + oz * s, side = -ox * s + oz * c;
-        if (h2.style === LANE_STRIKE) {
-          if (!h2.struck && h2.t >= h2.dur) {
-            h2.struck = true;
-            if (along2 > -pr && along2 < h2.len + pr && Math.abs(side) < h2.hw + pr - 0.05 && low(w, gh, STRIKE_TOP)) {
-              h2.hit = true;
-              hurt(w, h2, px2 + s * Math.sign(side || 1), pz2 - c * Math.sign(side || 1));
+        if (h3.style === LANE_STRIKE) {
+          if (!h3.struck && h3.t >= h3.dur) {
+            h3.struck = true;
+            if (along2 > -pr && along2 < h3.len + pr && Math.abs(side) < h3.hw + pr - 0.05 && low(w, gh, STRIKE_TOP)) {
+              h3.hit = true;
+              hurt(w, h3, px2 + s * Math.sign(side || 1), pz2 - c * Math.sign(side || 1));
             }
           }
-          if (h2.t >= h2.dur + STRUCK_SHOW) h2.active = false;
+          if (h3.t >= h3.dur + STRUCK_SHOW) h3.active = false;
           break;
         }
-        if (h2.t < h2.dur) break;
-        h2.struck = true;
-        const prev = h2.front;
-        h2.front += h2.speed * dt;
-        const tail = h2.style === LANE_SWARM ? SWARM_TAIL : 4;
-        const top = h2.style === LANE_SWARM ? SWARM_TOP : CHARGE_TOP;
-        if (!h2.hit && along2 > prev - tail && along2 < Math.min(h2.len, h2.front) + pr && along2 > -pr && Math.abs(side) < h2.hw + pr - 0.05 && low(w, gh, top)) {
+        if (h3.t < h3.dur) break;
+        h3.struck = true;
+        const prev = h3.front;
+        h3.front += h3.speed * dt;
+        const tail = h3.style === LANE_SWARM ? SWARM_TAIL : 4;
+        const top = h3.style === LANE_SWARM ? SWARM_TOP : CHARGE_TOP;
+        if (!h3.hit && along2 > prev - tail && along2 < Math.min(h3.len, h3.front) + pr && along2 > -pr && Math.abs(side) < h3.hw + pr - 0.05 && low(w, gh, top)) {
           const sd = side >= 0 ? 1 : -1;
-          if (hurt(w, h2, px2 - c * 0.6 + s * sd, pz2 - s * 0.6 - c * sd)) h2.hit = true;
+          if (hurt(w, h3, px2 - c * 0.6 + s * sd, pz2 - s * 0.6 - c * sd)) h3.hit = true;
         }
-        if (h2.front - tail > h2.len) h2.active = false;
+        if (h3.front - tail > h3.len) h3.active = false;
         break;
       }
       case "dart": {
-        const x0 = h2.x, y0 = h2.y, z0 = h2.z;
-        h2.x += h2.vx * dt;
-        h2.y += h2.vy * dt;
-        h2.z += h2.vz * dt;
-        const ex = h2.x - x0, ez = h2.z - z0, l2 = ex * ex + ez * ez;
+        const x0 = h3.x, y0 = h3.y, z0 = h3.z;
+        h3.x += h3.vx * dt;
+        h3.y += h3.vy * dt;
+        h3.z += h3.vz * dt;
+        const ex = h3.x - x0, ez = h3.z - z0, l2 = ex * ex + ez * ez;
         let u2 = l2 > 1e-8 ? ((px2 - x0) * ex + (pz2 - z0) * ez) / l2 : 0;
         u2 = u2 < 0 ? 0 : u2 > 1 ? 1 : u2;
-        const dx = px2 - (x0 + ex * u2), dz = pz2 - (z0 + ez * u2), y = y0 + (h2.y - y0) * u2;
-        const rr = h2.r + pr;
-        if (!h2.hit && dx * dx + dz * dz < rr * rr && y > feet - h2.r && y < head + h2.r) {
-          h2.hit = true;
-          if (hurt(w, h2, px2 - h2.vx * 0.05, pz2 - h2.vz * 0.05)) {
-            if (h2.style === DART_HOOK && HIT.landed) H.hooked = true;
-            h2.active = false;
+        const dx = px2 - (x0 + ex * u2), dz = pz2 - (z0 + ez * u2), y = y0 + (h3.y - y0) * u2;
+        const rr = h3.r + pr;
+        if (!h3.hit && dx * dx + dz * dz < rr * rr && y > feet - h3.r && y < head + h3.r) {
+          h3.hit = true;
+          if (hurt(w, h3, px2 - h3.vx * 0.05, pz2 - h3.vz * 0.05)) {
+            if (h3.style === DART_HOOK && HIT.landed) H.hooked = true;
+            h3.active = false;
             break;
           }
         }
-        if (h2.t >= h2.life || T.isOnIsland(h2.x, h2.z) && h2.y < T.rawHeight(h2.x, h2.z) - 0.2) h2.active = false;
+        if (h3.t >= h3.life || T2.isOnIsland(h3.x, h3.z) && h3.y < T2.rawHeight(h3.x, h3.z) - 0.2) h3.active = false;
         break;
       }
       case "lob": {
-        const u2 = Math.min(1, h2.t / h2.dur);
-        h2.x = h2.sx + (h2.ex - h2.sx) * u2;
-        h2.z = h2.sz + (h2.ez - h2.sz) * u2;
-        h2.y = h2.sy + (h2.gy - h2.sy) * u2 + Math.sin(Math.PI * u2) * (h2.style === LOB_TRAP ? 3 : 7);
+        const u2 = Math.min(1, h3.t / h3.dur);
+        h3.x = h3.sx + (h3.ex - h3.sx) * u2;
+        h3.z = h3.sz + (h3.ez - h3.sz) * u2;
+        h3.y = h3.sy + (h3.gy - h3.sy) * u2 + Math.sin(Math.PI * u2) * (h3.style === LOB_TRAP ? 3 : 7);
         if (u2 >= 1) {
-          h2.active = false;
-          const dx = px2 - h2.ex, dz = pz2 - h2.ez, rr = h2.r + pr - 0.05;
-          if (h2.dmg > 0 && dx * dx + dz * dz < rr * rr && low(w, base(w, h2, gh), SPLASH_TOP)) hurt(w, h2, h2.ex, h2.ez);
-          if (h2.style === LOB_ACID) {
-            w.vfx.push("shockwave", h2.ex, h2.gy + 0.1, h2.ez, h2.r, 1, 0, 0, 13172538);
-            if (h2.poolLife > 0) spawnPool(w, H, h2.ex, h2.ez, h2.r, h2.poolLife, h2.poolDmg, h2.cause, h2.gy);
-          } else if (h2.style === LOB_EGG) {
-            w.vfx.push("land", h2.ex, h2.gy, h2.ez, 14);
+          h3.active = false;
+          const dx = px2 - h3.ex, dz = pz2 - h3.ez, rr = h3.r + pr - 0.05;
+          if (h3.dmg > 0 && dx * dx + dz * dz < rr * rr && low(w, base(w, h3, gh), SPLASH_TOP)) hurt(w, h3, h3.ex, h3.ez);
+          if (h3.style === LOB_ACID) {
+            w.vfx.push("shockwave", h3.ex, h3.gy + 0.1, h3.ez, h3.r, 1, 0, 0, 13172538);
+            if (h3.poolLife > 0) spawnPool(w, H, h3.ex, h3.ez, h3.r, h3.poolLife, h3.poolDmg, h3.cause, h3.gy);
+          } else if (h3.style === LOB_EGG) {
+            w.vfx.push("land", h3.ex, h3.gy, h3.ez, 14);
             if (H.eggs < H.eggX.length) {
-              H.eggX[H.eggs] = h2.ex;
-              H.eggZ[H.eggs++] = h2.ez;
+              H.eggX[H.eggs] = h3.ex;
+              H.eggZ[H.eggs++] = h3.ez;
             }
-          } else spawnTrap(w, H, h2.ex, h2.ez, h2.r, TRAP_ARM, h2.poolLife, h2.poolDmg, h2.cause);
+          } else spawnTrap(w, H, h3.ex, h3.ez, h3.r, TRAP_ARM, h3.poolLife, h3.poolDmg, h3.cause);
         }
         break;
       }
       case "pool": {
-        if (h2.t >= h2.life) {
-          h2.active = false;
+        if (h3.t >= h3.life) {
+          h3.active = false;
           break;
         }
-        if (h2.cd > 0) break;
-        const dx = px2 - h2.x, dz = pz2 - h2.z, rr = h2.r + pr * 0.3;
-        if (dx * dx + dz * dz < rr * rr && low(w, base(w, h2, gh), POOL_TOP)) {
-          hurt(w, h2, h2.x, h2.z);
-          h2.cd = POOL_TICK;
+        if (h3.cd > 0) break;
+        const dx = px2 - h3.x, dz = pz2 - h3.z, rr = h3.r + pr * 0.3;
+        if (dx * dx + dz * dz < rr * rr && low(w, base(w, h3, gh), POOL_TOP)) {
+          hurt(w, h3, h3.x, h3.z);
+          h3.cd = POOL_TICK;
         }
         break;
       }
       case "trap": {
-        if (h2.struck) {
-          if (h2.t > ROOT_TIME + 0.2) h2.active = false;
+        if (h3.struck) {
+          if (h3.t > ROOT_TIME + 0.2) h3.active = false;
           break;
         }
-        if (h2.t >= h2.life) {
-          h2.active = false;
+        if (h3.t >= h3.life) {
+          h3.active = false;
           break;
         }
-        if (h2.t < h2.dur || H.rootCd > 0) break;
-        const dx = px2 - h2.x, dz = pz2 - h2.z, rr = h2.r + pr * 0.4;
+        if (h3.t < h3.dur || H.rootCd > 0) break;
+        const dx = px2 - h3.x, dz = pz2 - h3.z, rr = h3.r + pr * 0.4;
         if (p2.alive && p2.iframes <= 0 && p2.hurtCd <= 0 && dx * dx + dz * dz < rr * rr && low(w, gh, TRAP_TOP)) {
-          h2.struck = true;
-          h2.hit = true;
-          h2.t = 0;
-          strike(w, h2.dmg, h2.x, h2.z, h2.cause);
+          h3.struck = true;
+          h3.hit = true;
+          h3.t = 0;
+          strike(w, h3.dmg, h3.x, h3.z, h3.cause);
           if (HIT.landed) {
             H.rootT = ROOT_TIME;
             H.rootCd = ROOT_TIME + 1.2;
@@ -14676,22 +14677,22 @@ function updateHazards3(w, H, dt) {
             H.rootZ = pz2;
           }
           w.ui.push({ kind: "sfx", name: "chestOpen", volume: 1, pitch: 0.5 });
-          w.vfx.push("shake", h2.x, h2.gy, h2.z, 0.3);
+          w.vfx.push("shake", h3.x, h3.gy, h3.z, 0.3);
         }
         break;
       }
       case "wall": {
-        if (h2.t >= h2.life) {
-          h2.active = false;
+        if (h3.t >= h3.life) {
+          h3.active = false;
           break;
         }
-        if (feet > gh + WALL_HEIGHT * Math.min(1, h2.t / WALL_RISE) - 0.05) break;
-        const c = Math.cos(h2.angle), s = Math.sin(h2.angle);
-        const ox = p2.pos.x - h2.x, oz = p2.pos.z - h2.z;
+        if (feet > gh + WALL_HEIGHT * Math.min(1, h3.t / WALL_RISE) - 0.05) break;
+        const c = Math.cos(h3.angle), s = Math.sin(h3.angle);
+        const ox = p2.pos.x - h3.x, oz = p2.pos.z - h3.z;
         const along2 = ox * c + oz * s, side = -ox * s + oz * c;
-        const lim = h2.hw + pr;
-        if (along2 < -pr || along2 > h2.len + pr || Math.abs(side) >= lim) break;
-        const pside = -(p2.prevPos.x - h2.x) * s + (p2.prevPos.z - h2.z) * c;
+        const lim = h3.hw + pr;
+        if (along2 < -pr || along2 > h3.len + pr || Math.abs(side) >= lim) break;
+        const pside = -(p2.prevPos.x - h3.x) * s + (p2.prevPos.z - h3.z) * c;
         const sg = (Math.abs(pside) > 0.05 ? pside : side) >= 0 ? 1 : -1;
         const push = sg * lim - side;
         p2.pos.x += -s * push;
@@ -14704,42 +14705,42 @@ function updateHazards3(w, H, dt) {
         break;
       }
       case "rain": {
-        if (h2.t >= h2.life) {
-          h2.active = false;
+        if (h3.t >= h3.life) {
+          h3.active = false;
           break;
         }
-        const c = Math.cos(h2.angle), s = Math.sin(h2.angle);
-        if (h2.t >= h2.dur) {
-          h2.front = (h2.t - h2.dur) * h2.speed;
-          h2.x = h2.sx + c * h2.front;
-          h2.z = h2.sz + s * h2.front;
+        const c = Math.cos(h3.angle), s = Math.sin(h3.angle);
+        if (h3.t >= h3.dur) {
+          h3.front = (h3.t - h3.dur) * h3.speed;
+          h3.x = h3.sx + c * h3.front;
+          h3.z = h3.sz + s * h3.front;
         } else break;
-        if (h2.cd > 0) break;
-        const ox = px2 - h2.x, oz = pz2 - h2.z;
+        if (h3.cd > 0) break;
+        const ox = px2 - h3.x, oz = pz2 - h3.z;
         const along2 = ox * c + oz * s, side = -ox * s + oz * c;
-        if (Math.abs(along2) < h2.hw + pr - 0.05 && Math.abs(side) < h2.len && Math.abs(side - h2.gapA) > GAP_HALF - pr && Math.abs(side - h2.gapB) > GAP_HALF - pr) {
-          if (hurt(w, h2, px2 - c, pz2 - s)) {
-            h2.cd = 0.6;
-            h2.hit = true;
+        if (Math.abs(along2) < h3.hw + pr - 0.05 && Math.abs(side) < h3.len && Math.abs(side - h3.gapA) > GAP_HALF - pr && Math.abs(side - h3.gapB) > GAP_HALF - pr) {
+          if (hurt(w, h3, px2 - c, pz2 - s)) {
+            h3.cd = 0.6;
+            h3.hit = true;
           }
         }
         break;
       }
       case "crack": {
-        if (h2.t >= h2.life) {
-          h2.active = false;
+        if (h3.t >= h3.life) {
+          h3.active = false;
           break;
         }
-        if (h2.cd > 0) break;
-        const dx = px2 - h2.x, dz = pz2 - h2.z, rr = h2.r + pr - 0.05;
-        if (dx * dx + dz * dz < rr * rr && low(w, gh, CRACK_TOP) && hurt(w, h2, h2.x, h2.z)) {
-          h2.cd = 0.8;
-          h2.hit = true;
+        if (h3.cd > 0) break;
+        const dx = px2 - h3.x, dz = pz2 - h3.z, rr = h3.r + pr - 0.05;
+        if (dx * dx + dz * dz < rr * rr && low(w, gh, CRACK_TOP) && hurt(w, h3, h3.x, h3.z)) {
+          h3.cd = 0.8;
+          h3.hit = true;
         }
         break;
       }
     }
-    if (h2.active) active++;
+    if (h3.active) active++;
   }
   H.count = active;
 }
@@ -14814,7 +14815,7 @@ function spawnTaxman(w) {
   w.ui.push({ kind: "toast", text: "Сборщик налогов ест упавшее золото и растёт. Убейте его — и он всё вернёт.", tone: "bad" });
 }
 function updateTaxman(w, S, dt) {
-  const M2 = S.tax, E = w.enemies, p2 = w.player;
+  const M2 = S.tax, E2 = w.enemies, p2 = w.player;
   for (let k = 0; k < M2.sealT.length; k++) if (M2.sealT[k] > -1) M2.sealT[k] -= dt;
   if (M2.deadT >= 0) {
     M2.deadT += dt;
@@ -14822,35 +14823,35 @@ function updateTaxman(w, S, dt) {
     return;
   }
   const i = M2.slot;
-  if (i < 0 || !E.isAlive(i)) return;
-  const hp01 = E.hp[i] / E.maxHp[i], rage = hp01 < 0.5;
+  if (i < 0 || !E2.isAlive(i)) return;
+  const hp01 = E2.hp[i] / E2.maxHp[i], rage = hp01 < 0.5;
   keepMiniFlags(w, S, i, rage ? 2 : 1);
   S.hud.name = M2.eaten >= 1 ? `Сборщик налогов · ${Math.floor(M2.eaten)} золота` : "Сборщик налогов";
   eatCoins(w, M2, i, dt);
   const want = 1 + (TX_GROW_MAX - 1) * (1 - Math.exp(-M2.coins / GROW_COINS));
   M2.grow += (want - M2.grow) * Math.min(1, dt * 4);
-  E.radius[i] = E.types[E.type[i]].radius * M2.grow;
-  E.scale[i] = M2.grow;
-  M2.dmg = bossDamage(w, E.types[E.type[i]].damage) * M2.grow;
-  const x = E.x[i], z = E.z[i];
+  E2.radius[i] = E2.types[E2.type[i]].radius * M2.grow;
+  E2.scale[i] = M2.grow;
+  M2.dmg = bossDamage(w, E2.types[E2.type[i]].damage) * M2.grow;
+  const x = E2.x[i], z = E2.z[i];
   const dx = p2.pos.x - x, dz = p2.pos.z - z, dist = Math.sqrt(dx * dx + dz * dz) || 1e-3;
-  if (M2.atk !== TX_LEAP || M2.atkT > LEAP_TIME + 0.1) touchBody(w, i, E.types[E.type[i]].height * M2.grow, M2.dmg * 0.6, C_TBODY);
-  if (E.spawnT[i] < 1.1) return;
+  if (M2.atk !== TX_LEAP || M2.atkT > LEAP_TIME + 0.1) touchBody(w, i, E2.types[E2.type[i]].height * M2.grow, M2.dmg * 0.6, C_TBODY);
+  if (E2.spawnT[i] < 1.1) return;
   let vx = 0, vz = 0;
   if (M2.atk === TX_IDLE) {
     const k = nearestCoin(w, x, z, 26);
     if (k >= 0) {
       const cx = w.coins.x[k] - x, cz = w.coins.z[k] - z, cd = Math.sqrt(cx * cx + cz * cz) || 1;
       if (cd > 1) {
-        vx = cx / cd * E.speed[i] * 1.5;
-        vz = cz / cd * E.speed[i] * 1.5;
+        vx = cx / cd * E2.speed[i] * 1.5;
+        vz = cz / cd * E2.speed[i] * 1.5;
       }
       M2.yaw = turn$1(M2.yaw, x, z, w.coins.x[k], w.coins.z[k], 5, dt);
     } else {
       M2.yaw = turn$1(M2.yaw, x, z, p2.pos.x, p2.pos.z, 3.5, dt);
       if (dist > 9) {
-        vx = dx / dist * E.speed[i];
-        vz = dz / dist * E.speed[i];
+        vx = dx / dist * E2.speed[i];
+        vz = dz / dist * E2.speed[i];
       }
     }
     M2.atkCd -= dist > LOST_DIST$1 ? dt * 3 : dt;
@@ -14884,12 +14885,12 @@ function updateTaxman(w, S, dt) {
     vz = dz / dist * mv;
   }
   if (M2.atk !== TX_LEAP) walk$1(w, i, vx, vz, dt);
-  E.yaw[i] = M2.yaw;
+  E2.yaw[i] = M2.yaw;
 }
 function eatCoins(w, M2, i, dt) {
-  const C2 = w.coins, E = w.enemies;
+  const C2 = w.coins, E2 = w.enemies;
   M2.pulling = 0;
-  const x = E.x[i], y = E.y[i] + 1.2, z = E.z[i];
+  const x = E2.x[i], y = E2.y[i] + 1.2, z = E2.z[i];
   for (let k = 0; k < C2.count; k++) {
     if (C2.state[k] !== 0 || C2.t[k] < 0.35) continue;
     const dx = x - C2.x[k], dz = z - C2.z[k], d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
@@ -14933,8 +14934,8 @@ function finish$1(M2, cd, rage) {
   M2.chain++;
 }
 function run$1(w, S, i, dt, dist, rage) {
-  const M2 = S.tax, E = w.enemies, p2 = w.player, T = w.terrain, H = S.haz;
-  const t2 = M2.atkT, x = E.x[i], z = E.z[i];
+  const M2 = S.tax, E2 = w.enemies, p2 = w.player, T2 = w.terrain, H = S.haz;
+  const t2 = M2.atkT, x = E2.x[i], z = E2.z[i];
   const face = (rate) => {
     M2.yaw = turn$1(M2.yaw, x, z, p2.pos.x, p2.pos.z, rate, dt);
   };
@@ -14947,12 +14948,12 @@ function run$1(w, S, i, dt, dist, rage) {
         M2.n++;
       }
       if (t2 > 0.2 + (total - 1) * STAMP_EVERY + STAMP_DELAY + 0.35) finish$1(M2, 1, rage);
-      return dist > 7 ? E.speed[i] * 0.6 : 0;
+      return dist > 7 ? E2.speed[i] * 0.6 : 0;
     }
     case TX_COINS: {
       const fans = rage ? 2 : 1;
       const fire = FAN_WIND + M2.n * 0.55;
-      const my = E.y[i] + 1.5 * M2.grow, left = fire - t2;
+      const my = E2.y[i] + 1.5 * M2.grow, left = fire - t2;
       face(6);
       if (M2.n < fans) {
         const travel = dist / COIN_SPEED;
@@ -14963,21 +14964,21 @@ function run$1(w, S, i, dt, dist, rage) {
         const slope = (p2.pos.y + 0.9 - my) / ld;
         for (let k = 0; k < FAN_N; k++) {
           const a = M2.aim + (k - (FAN_N - 1) / 2) * FAN_STEP;
-          let h2 = M2.lanes[k];
-          if (!h2 && left > 0) {
-            h2 = spawnLane(w, H, LANE_AIM, mx, mz, a, COIN_RANGE, 0.4, left, 0, C_COINS);
-            M2.lanes[k] = h2;
-            if (h2) {
-              h2.y = my;
-              h2.slope = slope;
+          let h3 = M2.lanes[k];
+          if (!h3 && left > 0) {
+            h3 = spawnLane(w, H, LANE_AIM, mx, mz, a, COIN_RANGE, 0.4, left, 0, C_COINS);
+            M2.lanes[k] = h3;
+            if (h3) {
+              h3.y = my;
+              h3.slope = slope;
             }
           }
-          if (h2 && h2.active && left > 0.25) {
-            h2.x = mx;
-            h2.z = mz;
-            h2.angle = a;
-            h2.y = my;
-            h2.slope = slope;
+          if (h3 && h3.active && left > 0.25) {
+            h3.x = mx;
+            h3.z = mz;
+            h3.angle = a;
+            h3.y = my;
+            h3.slope = slope;
           }
         }
         if (left <= 0) {
@@ -14992,7 +14993,7 @@ function run$1(w, S, i, dt, dist, rage) {
       return 0;
     }
     case TX_SEIZE: {
-      const my = E.y[i] + 1.5 * M2.grow;
+      const my = E2.y[i] + 1.5 * M2.grow;
       if (t2 < HOOK_WIND) {
         face(6);
         const left = HOOK_WIND - t2;
@@ -15000,13 +15001,13 @@ function run$1(w, S, i, dt, dist, rage) {
         lead(w, left + dist / HOOK_SPEED, P$2);
         const a = Math.atan2(P$2.z - mz, P$2.x - mx);
         if (!M2.lanes[0]) M2.lanes[0] = spawnLane(w, H, LANE_AIM, mx, mz, a, HOOK_RANGE, 0.55, HOOK_WIND, 0, C_SEIZE);
-        const h2 = M2.lanes[0];
-        if (h2 && left > 0.25) {
-          h2.x = mx;
-          h2.z = mz;
-          h2.angle = a;
-          h2.y = my;
-          h2.slope = (p2.pos.y + 0.9 - my) / Math.max(4, Math.hypot(P$2.x - mx, P$2.z - mz));
+        const h3 = M2.lanes[0];
+        if (h3 && left > 0.25) {
+          h3.x = mx;
+          h3.z = mz;
+          h3.angle = a;
+          h3.y = my;
+          h3.slope = (p2.pos.y + 0.9 - my) / Math.max(4, Math.hypot(P$2.x - mx, P$2.z - mz));
         }
         return 0;
       }
@@ -15054,25 +15055,25 @@ function run$1(w, S, i, dt, dist, rage) {
           M2.eaten += tax;
           M2.coins += 5;
         }
-        E.hp[i] = Math.min(E.maxHp[i], E.hp[i] + E.maxHp[i] * 0.06);
+        E2.hp[i] = Math.min(E2.maxHp[i], E2.hp[i] + E2.maxHp[i] * 0.06);
         damagePlayer(w, M2.dmg * 0.5, x, z, C_SEIZE);
-        w.vfx.push("heal", x, E.y[i] + 2, z, 1, 1, 0, 0, 16765514);
+        w.vfx.push("heal", x, E2.y[i] + 2, z, 1, 1, 0, 0, 16765514);
         w.ui.push({ kind: "toast", text: tax > 0 ? `Налог взыскан: ${tax} золота.` : "Взыскать нечего, сборщик злится.", tone: "bad" });
         M2.chainT = -1;
         finish$1(M2, 1, rage);
       }
-      return dist > 6 ? E.speed[i] * 0.5 : 0;
+      return dist > 6 ? E2.speed[i] * 0.5 : 0;
     }
     case TX_LEAP: {
       const u2 = Math.min(1, t2 / LEAP_TIME);
-      E.x[i] = M2.fromX + (M2.toX - M2.fromX) * u2;
-      E.z[i] = M2.fromZ + (M2.toZ - M2.fromZ) * u2;
-      E.y[i] = T.rawHeight(E.x[i], E.z[i]);
-      E.vx[i] = 0;
-      E.vz[i] = 0;
+      E2.x[i] = M2.fromX + (M2.toX - M2.fromX) * u2;
+      E2.z[i] = M2.fromZ + (M2.toZ - M2.fromZ) * u2;
+      E2.y[i] = T2.rawHeight(E2.x[i], E2.z[i]);
+      E2.vx[i] = 0;
+      E2.vz[i] = 0;
       M2.alt = Math.sin(Math.PI * u2) * 7;
       if (t2 >= LEAP_TIME && t2 - dt < LEAP_TIME) {
-        const gy = E.y[i];
+        const gy = E2.y[i];
         w.vfx.push("slam", M2.toX, gy, M2.toZ, 5.5, 14, 0, 0, 16765514);
         w.vfx.push("shake", M2.toX, gy, M2.toZ, 0.5);
         w.ui.push({ kind: "sfx", name: "slam", volume: 1.2, intensity: 1 });
@@ -15104,9 +15105,9 @@ function dropSeal(w, M2, delay) {
   M2.sealT[k] = delay;
 }
 function startLeap$2(w, M2, i) {
-  const E = w.enemies, T = w.terrain;
-  M2.fromX = E.x[i];
-  M2.fromZ = E.z[i];
+  const E2 = w.enemies, T2 = w.terrain;
+  M2.fromX = E2.x[i];
+  M2.fromZ = E2.z[i];
   lead(w, LEAP_TIME * 0.95, P$2);
   const dx = P$2.x - M2.fromX, dz = P$2.z - M2.fromZ, d = Math.sqrt(dx * dx + dz * dz);
   const far = Math.hypot(w.player.pos.x - M2.fromX, w.player.pos.z - M2.fromZ) > LOST_DIST$1;
@@ -15114,7 +15115,7 @@ function startLeap$2(w, M2, i) {
     P$2.x = M2.fromX + dx / d * 30;
     P$2.z = M2.fromZ + dz / d * 30;
   }
-  for (let k = 0; k < 5 && (!T.isOnIsland(P$2.x, P$2.z, 3) || insideBox(w, P$2.x, P$2.z, 1.5)); k++) {
+  for (let k = 0; k < 5 && (!T2.isOnIsland(P$2.x, P$2.z, 3) || insideBox(w, P$2.x, P$2.z, 1.5)); k++) {
     P$2.x += (M2.fromX - P$2.x) * 0.25;
     P$2.z += (M2.fromZ - P$2.z) * 0.25;
   }
@@ -15131,7 +15132,7 @@ function onTaxmanKilled(w, x, y, z) {
   M2.deadZ = z;
   M2.chainT = -1;
   M2.alt = 0;
-  for (const h2 of w.hazards.items) if (h2.active && !h2.struck && h2.cause === C_STAMP) h2.active = false;
+  for (const h3 of w.hazards.items) if (h3.active && !h3.struck && h3.cause === C_STAMP) h3.active = false;
   M2.sealT.fill(-9);
   rewardMini(w, x, y, z, M2.eaten >= 1 ? "Сборщик налогов лопнул: золото возвращается с процентами!" : "Сборщик налогов уволен.", M2.eaten * 1.5);
 }
@@ -15199,7 +15200,7 @@ function spawnHunter(w) {
   w.ui.push({ kind: "toast", text: "Охотник целится туда, куда вы бежите. Меняйте направление.", tone: "bad" });
 }
 function updateHunter(w, S, dt) {
-  const M2 = S.hunter, E = w.enemies, p2 = w.player;
+  const M2 = S.hunter, E2 = w.enemies, p2 = w.player;
   if (M2.smokeT > 0) M2.smokeT -= dt;
   if (M2.markT > 0) M2.markT -= dt;
   if (M2.deadT >= 0) {
@@ -15208,20 +15209,20 @@ function updateHunter(w, S, dt) {
     return;
   }
   const i = M2.slot;
-  if (i < 0 || !E.isAlive(i)) return;
-  const hurt2 = E.hp[i] / E.maxHp[i] < 0.5;
+  if (i < 0 || !E2.isAlive(i)) return;
+  const hurt2 = E2.hp[i] / E2.maxHp[i] < 0.5;
   keepMiniFlags(w, S, i, hurt2 ? 2 : 1);
-  M2.dmg = bossDamage(w, E.types[E.type[i]].damage);
-  const x = E.x[i], z = E.z[i];
+  M2.dmg = bossDamage(w, E2.types[E2.type[i]].damage);
+  const x = E2.x[i], z = E2.z[i];
   const dx = p2.pos.x - x, dz = p2.pos.z - z, dist = Math.sqrt(dx * dx + dz * dz) || 1e-3;
   if (M2.alt < 1) touchBody(w, i, 3.6, M2.dmg * 0.5, C_HBODY);
-  if (E.spawnT[i] < 1) return;
+  if (E2.spawnT[i] < 1) return;
   if (M2.leapCd > 0) M2.leapCd -= dt;
   M2.lostT = dist > 34 || M2.stuck ? M2.lostT + dt : 0;
   let vx = 0, vz = 0;
   const canMove = M2.atk !== HU_RELOAD && M2.atk !== HU_LEAP;
   if (canMove) {
-    const k = M2.atk === HU_IDLE ? 1 : 0.45, sp = E.speed[i] * k;
+    const k = M2.atk === HU_IDLE ? 1 : 0.45, sp = E2.speed[i] * k;
     M2.sideT -= dt;
     if (M2.sideT <= 0) {
       M2.sideT = w.rng.range(1.6, 3.2);
@@ -15267,13 +15268,13 @@ function updateHunter(w, S, dt) {
     M2.atkT += dt;
     run(w, S, i, dt, dist, hurt2);
   }
-  const x0 = E.x[i], z0 = E.z[i];
+  const x0 = E2.x[i], z0 = E2.z[i];
   if (M2.atk !== HU_LEAP && !walk$1(w, i, vx, vz, dt)) {
     M2.side = -M2.side;
     M2.sideT = 1.2;
   }
-  M2.stuck = canMove && (vx !== 0 || vz !== 0) && Math.hypot(E.x[i] - x0, E.z[i] - z0) < Math.hypot(vx, vz) * dt * 0.3;
-  E.yaw[i] = M2.yaw;
+  M2.stuck = canMove && (vx !== 0 || vz !== 0) && Math.hypot(E2.x[i] - x0, E2.z[i] - z0) < Math.hypot(vx, vz) * dt * 0.3;
+  E2.yaw[i] = M2.yaw;
 }
 function finish(M2, cd) {
   M2.atk = HU_IDLE;
@@ -15283,37 +15284,37 @@ function finish(M2, cd) {
   M2.lanes.fill(null);
 }
 function aimLane(w, S, i, k, left, spread2, cause) {
-  const M2 = S.hunter, E = w.enemies, p2 = w.player;
-  let h2 = M2.lanes[k];
-  if (h2 && left < LOCK) return;
-  const x = E.x[i], z = E.z[i];
-  const mx = x - Math.sin(M2.yaw) * 1.4, mz = z - Math.cos(M2.yaw) * 1.4, my = E.y[i] + 2.1;
+  const M2 = S.hunter, E2 = w.enemies, p2 = w.player;
+  let h3 = M2.lanes[k];
+  if (h3 && left < LOCK) return;
+  const x = E2.x[i], z = E2.z[i];
+  const mx = x - Math.sin(M2.yaw) * 1.4, mz = z - Math.cos(M2.yaw) * 1.4, my = E2.y[i] + 2.1;
   const d0 = Math.hypot(p2.pos.x - mx, p2.pos.z - mz);
   lead(w, left + d0 / BOLT_SPEED, P$1);
   const d = Math.max(3, Math.hypot(P$1.x - mx, P$1.z - mz));
   const a = Math.atan2(P$1.z - mz, P$1.x - mx) + spread2 / d;
-  if (!h2) {
-    h2 = spawnLane(w, S.haz, LANE_AIM, mx, mz, a, BOLT_RANGE, 0.4, left, 0, cause);
-    M2.lanes[k] = h2;
-    if (!h2) return;
+  if (!h3) {
+    h3 = spawnLane(w, S.haz, LANE_AIM, mx, mz, a, BOLT_RANGE, 0.4, left, 0, cause);
+    M2.lanes[k] = h3;
+    if (!h3) return;
   }
-  h2.x = mx;
-  h2.z = mz;
-  h2.y = my;
-  h2.angle = a;
-  h2.slope = (p2.pos.y + 0.9 - my) / d;
+  h3.x = mx;
+  h3.z = mz;
+  h3.y = my;
+  h3.angle = a;
+  h3.slope = (p2.pos.y + 0.9 - my) / d;
 }
 function shoot(w, S, k, dmg, cause) {
-  const h2 = S.hunter.lanes[k];
+  const h3 = S.hunter.lanes[k];
   S.hunter.lanes[k] = null;
-  if (!h2) return;
-  const x = h2.x, y = h2.y, z = h2.z, a = h2.angle;
-  if (!fireLane(S.haz, h2, DART_BOLT, BOLT_SPEED, BOLT_RANGE, 0.4, dmg, cause)) return;
+  if (!h3) return;
+  const x = h3.x, y = h3.y, z = h3.z, a = h3.angle;
+  if (!fireLane(S.haz, h3, DART_BOLT, BOLT_SPEED, BOLT_RANGE, 0.4, dmg, cause)) return;
   w.ui.push({ kind: "sfx", name: "swing", volume: 0.9, pitch: 1.8 });
   w.vfx.push("hit", x, y, z, 1, 0, Math.cos(a), Math.sin(a), 16765088);
 }
 function run(w, S, i, dt, dist, hurt2) {
-  const M2 = S.hunter, E = w.enemies, T = w.terrain, t2 = M2.atkT, H = S.haz;
+  const M2 = S.hunter, E2 = w.enemies, T2 = w.terrain, t2 = M2.atkT, H = S.haz;
   switch (M2.atk) {
     case HU_BOLT: {
       const total = hurt2 ? 2 : 1;
@@ -15352,8 +15353,8 @@ function run(w, S, i, dt, dist, hurt2) {
             P$1.x += w.rng.range(-2.6, 2.6);
             P$1.z += w.rng.range(-2.6, 2.6);
           }
-          if (!T.isOnIsland(P$1.x, P$1.z, 1)) continue;
-          spawnLob(w, H, LOB_TRAP, E.x[i], E.y[i] + 2, E.z[i], P$1.x, P$1.z, TRAP_FLIGHT, TRAP_R, 0, C_TRAP, M2.dmg * 0.55, TRAP_LIFE);
+          if (!T2.isOnIsland(P$1.x, P$1.z, 1)) continue;
+          spawnLob(w, H, LOB_TRAP, E2.x[i], E2.y[i] + 2, E2.z[i], P$1.x, P$1.z, TRAP_FLIGHT, TRAP_R, 0, C_TRAP, M2.dmg * 0.55, TRAP_LIFE);
         }
         w.ui.push({ kind: "sfx", name: "swing", volume: 0.8, pitch: 0.9 });
       }
@@ -15367,7 +15368,7 @@ function run(w, S, i, dt, dist, hurt2) {
           P$1.x += w.rng.range(-2.2, 2.2);
           P$1.z += w.rng.range(-2.2, 2.2);
         }
-        if (T.isOnIsland(P$1.x, P$1.z, 1)) drawnOnly(withCause(spawnCircle(w, P$1.x, P$1.z, 2.1, MARK_DELAY, M2.dmg * 0.7, BOSS3_COLORS.arrow, 3), C_MARK), 1.6);
+        if (T2.isOnIsland(P$1.x, P$1.z, 1)) drawnOnly(withCause(spawnCircle(w, P$1.x, P$1.z, 2.1, MARK_DELAY, M2.dmg * 0.7, BOSS3_COLORS.arrow, 3), C_MARK), 1.6);
         M2.n++;
       }
       if (t2 > MARK_WIND + MARK_N * MARK_EVERY + 0.3) finish(M2, 0.5);
@@ -15375,13 +15376,13 @@ function run(w, S, i, dt, dist, hurt2) {
     }
     case HU_LEAP: {
       const u2 = Math.min(1, t2 / HLEAP_TIME);
-      E.x[i] = M2.fromX + (M2.toX - M2.fromX) * u2;
-      E.z[i] = M2.fromZ + (M2.toZ - M2.fromZ) * u2;
-      E.y[i] = T.rawHeight(E.x[i], E.z[i]);
-      E.vx[i] = 0;
-      E.vz[i] = 0;
+      E2.x[i] = M2.fromX + (M2.toX - M2.fromX) * u2;
+      E2.z[i] = M2.fromZ + (M2.toZ - M2.fromZ) * u2;
+      E2.y[i] = T2.rawHeight(E2.x[i], E2.z[i]);
+      E2.vx[i] = 0;
+      E2.vz[i] = 0;
       M2.alt = Math.sin(Math.PI * u2) * 3.5;
-      M2.yaw = turn$1(M2.yaw, E.x[i], E.z[i], w.player.pos.x, w.player.pos.z, 9, dt);
+      M2.yaw = turn$1(M2.yaw, E2.x[i], E2.z[i], w.player.pos.x, w.player.pos.z, 9, dt);
       if (t2 >= HLEAP_TIME) finish(M2, 0.1);
       return;
     }
@@ -15392,17 +15393,17 @@ function run(w, S, i, dt, dist, hurt2) {
 function recycleTraps(S, adding) {
   for (; ; ) {
     let n = 0, old = null;
-    for (const h2 of S.haz.items) if (h2.active && h2.kind === "trap") {
+    for (const h3 of S.haz.items) if (h3.active && h3.kind === "trap") {
       n++;
-      if (!h2.struck && (!old || h2.t > old.t)) old = h2;
+      if (!h3.struck && (!old || h3.t > old.t)) old = h3;
     }
     if (n + adding <= TRAP_CAP || !old) return;
     old.active = false;
   }
 }
 function startLeap$1(w, M2, i, hunt) {
-  const E = w.enemies, p2 = w.player, T = w.terrain;
-  const x = E.x[i], z = E.z[i];
+  const E2 = w.enemies, p2 = w.player, T2 = w.terrain;
+  const x = E2.x[i], z = E2.z[i];
   M2.fromX = M2.toX = x;
   M2.fromZ = M2.toZ = z;
   let bx = x, bz = z, a0 = Math.atan2(z - p2.pos.z, x - p2.pos.x), r = 12;
@@ -15416,7 +15417,7 @@ function startLeap$1(w, M2, i, hunt) {
   for (let k = 0; k < 15; k++) {
     const a = a0 + (k & 1 ? 1 : -1) * Math.ceil(k / 2) * 0.44;
     const tx = bx + Math.cos(a) * r, tz = bz + Math.sin(a) * r;
-    if (!T.isOnIsland(tx, tz, 4) || insideBox(w, tx, tz, 1.8)) continue;
+    if (!T2.isOnIsland(tx, tz, 4) || insideBox(w, tx, tz, 1.8)) continue;
     M2.toX = tx;
     M2.toZ = tz;
     break;
@@ -15426,7 +15427,7 @@ function startLeap$1(w, M2, i, hunt) {
   M2.leapCd = 6.5;
   M2.lostT = 0;
   M2.smokeT = 0.5;
-  for (let k = 0; k < 5; k++) w.vfx.push("enemySpawn", x + w.rng.range(-1.2, 1.2), E.y[i] + 0.5 + k * 0.4, z + w.rng.range(-1.2, 1.2));
+  for (let k = 0; k < 5; k++) w.vfx.push("enemySpawn", x + w.rng.range(-1.2, 1.2), E2.y[i] + 0.5 + k * 0.4, z + w.rng.range(-1.2, 1.2));
   w.ui.push({ kind: "sfx", name: "fireball", volume: 0.6, pitch: 0.6 });
   if (!hunt) spawnTrap(w, boss3(w).haz, x, z, TRAP_R, TRAP_ARM, TRAP_LIFE, M2.dmg * 0.55, C_TRAP);
 }
@@ -15439,7 +15440,7 @@ function onHunterKilled(w, x, y, z) {
   M2.alt = 0;
   M2.markT = 0;
   M2.lanes.fill(null);
-  for (const h2 of S.haz.items) if (h2.active && (h2.kind === "trap" || h2.kind === "lane")) h2.active = false;
+  for (const h3 of S.haz.items) if (h3.active && (h3.kind === "trap" || h3.kind === "lane")) h3.active = false;
   rewardMini(w, x, y, z, "Охотник сам стал добычей.");
 }
 function hunterTaken(M2) {
@@ -15506,12 +15507,12 @@ class AlliesState {
   }
 }
 function spawnAlly(w, s) {
-  const A = w.allies;
+  const A2 = w.allies;
   if (!(s.seconds > 0) || !(s.damage > 0) || !Number.isFinite(s.x + s.z) || s.kind < 0 || s.kind > 2) return -1;
   let same = 0, old = -1, left = 1e9;
-  for (let k2 = 0; k2 < A.count; k2++) if (A.kind[k2] === s.kind) {
+  for (let k2 = 0; k2 < A2.count; k2++) if (A2.kind[k2] === s.kind) {
     same++;
-    const l2 = A.life[k2] - A.t[k2];
+    const l2 = A2.life[k2] - A2.t[k2];
     if (l2 < left) {
       left = l2;
       old = k2;
@@ -15519,41 +15520,41 @@ function spawnAlly(w, s) {
   }
   let k;
   if (same >= KIND_CAP[s.kind]) k = old;
-  else if (A.count < ALLY_CAP) k = A.count++;
+  else if (A2.count < ALLY_CAP) k = A2.count++;
   else return -1;
   const sp = w.ruleStacks("summonPower");
   const R = S3_RULES.summon;
-  A.kind[k] = s.kind;
-  A.x[k] = s.x;
-  A.z[k] = s.z;
-  A.y[k] = w.terrain.rawHeight(s.x, s.z);
-  A.yaw[k] = Math.atan2(-w.player.swingDirX, -w.player.swingDirZ);
-  A.t[k] = 0;
-  A.life[k] = s.seconds * (1 + R.life * sp);
-  A.dmg[k] = s.damage * (1 + R.damage * sp);
-  A.vx[k] = 0;
-  A.vz[k] = 0;
-  A.cd[k] = 0.25 + k % 4 * 0.08;
-  A.swing[k] = 9;
-  A.target[k] = -1;
-  A.elite[k] = s.elite ? 1 : 0;
+  A2.kind[k] = s.kind;
+  A2.x[k] = s.x;
+  A2.z[k] = s.z;
+  A2.y[k] = w.terrain.rawHeight(s.x, s.z);
+  A2.yaw[k] = Math.atan2(-w.player.swingDirX, -w.player.swingDirZ);
+  A2.t[k] = 0;
+  A2.life[k] = s.seconds * (1 + R.life * sp);
+  A2.dmg[k] = s.damage * (1 + R.damage * sp);
+  A2.vx[k] = 0;
+  A2.vz[k] = 0;
+  A2.cd[k] = 0.25 + k % 4 * 0.08;
+  A2.swing[k] = 9;
+  A2.target[k] = -1;
+  A2.elite[k] = s.elite ? 1 : 0;
   const def = s.enemyType !== void 0 ? w.enemies.types[s.enemyType] : void 0;
-  A.etype[k] = s.enemyType ?? 0;
-  A.scale[k] = s.kind === ALLY_RISEN ? 1.3 : s.elite ? 1.75 : 1;
-  A.speed[k] = s.kind === ALLY_CLONE ? 9.5 : s.kind === ALLY_BEETLE ? 11.5 : Math.max(7, def ? def.speed * 1.3 : 7);
-  A.blast[k] = (s.blast ?? 0) * (1 + R.damage * sp);
-  A.blastR[k] = s.blastRadius ?? 3;
-  A.spawned++;
-  w.vfx.push("heal", s.x, A.y[k] + 0.8, s.z, 1, 1, 0, 0, colorOf(s.kind));
+  A2.etype[k] = s.enemyType ?? 0;
+  A2.scale[k] = s.kind === ALLY_RISEN ? 1.3 : s.elite ? 1.75 : 1;
+  A2.speed[k] = s.kind === ALLY_CLONE ? 9.5 : s.kind === ALLY_BEETLE ? 11.5 : Math.max(7, def ? def.speed * 1.3 : 7);
+  A2.blast[k] = (s.blast ?? 0) * (1 + R.damage * sp);
+  A2.blastR[k] = s.blastRadius ?? 3;
+  A2.spawned++;
+  w.vfx.push("heal", s.x, A2.y[k] + 0.8, s.z, 1, 1, 0, 0, colorOf(s.kind));
   return k;
 }
 const colorOf = (kind) => kind === ALLY_CLONE ? 11455487 : kind === ALLY_BEETLE ? 3854496 : 8057040;
 function expireOldestClone(w) {
-  const A = w.allies;
+  const A2 = w.allies;
   let old = -1, left = 1e9;
-  for (let k = 0; k < A.count; k++) {
-    const l2 = A.life[k] - A.t[k];
-    if (A.kind[k] === ALLY_CLONE && l2 < left) {
+  for (let k = 0; k < A2.count; k++) {
+    const l2 = A2.life[k] - A2.t[k];
+    if (A2.kind[k] === ALLY_CLONE && l2 < left) {
       left = l2;
       old = k;
     }
@@ -15561,117 +15562,117 @@ function expireOldestClone(w) {
   if (old >= 0) leave(w, old);
 }
 function leave(w, k) {
-  const A = w.allies;
-  const x = A.x[k], y = A.y[k], z = A.z[k], blast = A.blast[k], r = A.blastR[k], kind = A.kind[k];
-  removeAt(A, k);
+  const A2 = w.allies;
+  const x = A2.x[k], y = A2.y[k], z = A2.z[k], blast = A2.blast[k], r = A2.blastR[k], kind = A2.kind[k];
+  removeAt(A2, k);
   if (blast > 0) {
-    A.blasts++;
+    A2.blasts++;
     const rr = r * w.player.stats.area;
     w.vfx.push("explosion", x, y + 0.9, z, rr, 0, 0, 0, 13163775);
     w.fx.sfxExplosion++;
     areaDamage(w, x, y, z, rr, currentWeapon(w).damage * blast, CLONE_BLAST_TAGS, "ability", 9, 3.5, 1, true, true);
   } else w.vfx.push("heal", x, y + 0.6, z, 1, 0, 0, 0, colorOf(kind));
 }
-function removeAt(A, k) {
-  const l2 = --A.count;
+function removeAt(A2, k) {
+  const l2 = --A2.count;
   if (k === l2) return;
-  A.kind[k] = A.kind[l2];
-  A.x[k] = A.x[l2];
-  A.y[k] = A.y[l2];
-  A.z[k] = A.z[l2];
-  A.yaw[k] = A.yaw[l2];
-  A.t[k] = A.t[l2];
-  A.life[k] = A.life[l2];
-  A.vx[k] = A.vx[l2];
-  A.vz[k] = A.vz[l2];
-  A.dmg[k] = A.dmg[l2];
-  A.cd[k] = A.cd[l2];
-  A.swing[k] = A.swing[l2];
-  A.target[k] = A.target[l2];
-  A.scale[k] = A.scale[l2];
-  A.elite[k] = A.elite[l2];
-  A.etype[k] = A.etype[l2];
-  A.speed[k] = A.speed[l2];
-  A.blast[k] = A.blast[l2];
-  A.blastR[k] = A.blastR[l2];
+  A2.kind[k] = A2.kind[l2];
+  A2.x[k] = A2.x[l2];
+  A2.y[k] = A2.y[l2];
+  A2.z[k] = A2.z[l2];
+  A2.yaw[k] = A2.yaw[l2];
+  A2.t[k] = A2.t[l2];
+  A2.life[k] = A2.life[l2];
+  A2.vx[k] = A2.vx[l2];
+  A2.vz[k] = A2.vz[l2];
+  A2.dmg[k] = A2.dmg[l2];
+  A2.cd[k] = A2.cd[l2];
+  A2.swing[k] = A2.swing[l2];
+  A2.target[k] = A2.target[l2];
+  A2.scale[k] = A2.scale[l2];
+  A2.elite[k] = A2.elite[l2];
+  A2.etype[k] = A2.etype[l2];
+  A2.speed[k] = A2.speed[l2];
+  A2.blast[k] = A2.blast[l2];
+  A2.blastR[k] = A2.blastR[l2];
 }
 const LEASH = 17, LOST = 32, SEEK = 13;
 const boxIds = new Int32Array(128);
 function updateAllies$1(w, dt) {
-  const A = w.allies, E = w.enemies, p2 = w.player, st2 = p2.stats, T = w.terrain;
-  if (A.count === 0) return;
+  const A2 = w.allies, E2 = w.enemies, p2 = w.player, st2 = p2.stats, T2 = w.terrain;
+  if (A2.count === 0) return;
   if (w.descent && w.descent.phase === "falling") {
-    A.count = 0;
+    A2.count = 0;
     return;
   }
   const wd = currentWeapon(w);
   const rate = st2.attackSpeed * w.fx.atkMul;
   const steer = Math.min(1, 9 * dt);
-  for (let k = 0; k < A.count; k++) {
-    A.t[k] += dt;
-    A.swing[k] += dt;
-    if (A.t[k] >= A.life[k]) {
+  for (let k = 0; k < A2.count; k++) {
+    A2.t[k] += dt;
+    A2.swing[k] += dt;
+    if (A2.t[k] >= A2.life[k]) {
       leave(w, k);
       k--;
       continue;
     }
-    const kind = A.kind[k], sc = A.scale[k];
-    let x = A.x[k], z = A.z[k];
+    const kind = A2.kind[k], sc = A2.scale[k];
+    let x = A2.x[k], z = A2.z[k];
     const hx = p2.pos.x - x, hz = p2.pos.z - z, hd = Math.sqrt(hx * hx + hz * hz) || 1;
     if (hd > LOST) {
       const a = k * 2.4;
       x = p2.pos.x + Math.cos(a) * 3;
       z = p2.pos.z + Math.sin(a) * 3;
-      A.x[k] = x;
-      A.z[k] = z;
-      A.y[k] = T.rawHeight(x, z);
-      A.target[k] = -1;
-      w.vfx.push("heal", x, A.y[k] + 0.8, z, 1, 0, 0, 0, colorOf(kind));
+      A2.x[k] = x;
+      A2.z[k] = z;
+      A2.y[k] = T2.rawHeight(x, z);
+      A2.target[k] = -1;
+      w.vfx.push("heal", x, A2.y[k] + 0.8, z, 1, 0, 0, 0, colorOf(kind));
       continue;
     }
-    let t2 = A.target[k];
-    if (t2 >= 0 && !E.isAlive(t2)) t2 = -1;
-    if (t2 < 0 || (w.tickCount + k * 5) % 20 === 0) t2 = nearestEnemy(w, x, A.y[k], z, SEEK, 7, true);
+    let t2 = A2.target[k];
+    if (t2 >= 0 && !E2.isAlive(t2)) t2 = -1;
+    if (t2 < 0 || (w.tickCount + k * 5) % 20 === 0) t2 = nearestEnemy(w, x, A2.y[k], z, SEEK, 7, true);
     if (hd > LEASH) t2 = -1;
-    A.target[k] = t2;
+    A2.target[k] = t2;
     const reach = reachOf(kind, sc, wd, st2.area);
     let wx = 0, wz = 0;
     let dist = 1e9, tx = 0, tz = 0;
     if (t2 >= 0) {
-      tx = E.x[t2] - x;
-      tz = E.z[t2] - z;
+      tx = E2.x[t2] - x;
+      tz = E2.z[t2] - z;
       const d = Math.sqrt(tx * tx + tz * tz) || 1;
-      dist = d - E.radius[t2];
+      dist = d - E2.radius[t2];
       tx /= d;
       tz /= d;
       if (dist > reach * 0.8) {
-        wx = tx * A.speed[k];
-        wz = tz * A.speed[k];
+        wx = tx * A2.speed[k];
+        wz = tz * A2.speed[k];
       }
-      A.yaw[k] = Math.atan2(-tx, -tz);
+      A2.yaw[k] = Math.atan2(-tx, -tz);
     } else if (hd > 5) {
-      const v = Math.min(A.speed[k] * 1.4, hd * 1.6);
+      const v = Math.min(A2.speed[k] * 1.4, hd * 1.6);
       wx = hx / hd * v;
       wz = hz / hd * v;
-      A.yaw[k] = Math.atan2(-hx, -hz);
+      A2.yaw[k] = Math.atan2(-hx, -hz);
     }
-    for (let j = 0; j < A.count; j++) {
+    for (let j = 0; j < A2.count; j++) {
       if (j === k) continue;
-      const ox = x - A.x[j], oz = z - A.z[j], d2 = ox * ox + oz * oz, m = 0.55 * (sc + A.scale[j]);
+      const ox = x - A2.x[j], oz = z - A2.z[j], d2 = ox * ox + oz * oz, m = 0.55 * (sc + A2.scale[j]);
       if (d2 < m * m && d2 > 1e-6) {
         const d = Math.sqrt(d2);
         wx += ox / d * 5;
         wz += oz / d * 5;
       }
     }
-    A.vx[k] += (wx - A.vx[k]) * steer;
-    A.vz[k] += (wz - A.vz[k]) * steer;
-    let nx = x + A.vx[k] * dt, nz = z + A.vz[k] * dt;
+    A2.vx[k] += (wx - A2.vx[k]) * steer;
+    A2.vz[k] += (wz - A2.vz[k]) * steer;
+    let nx = x + A2.vx[k] * dt, nz = z + A2.vz[k] * dt;
     if (kind !== ALLY_CLONE) {
-      const r = 0.4 * sc, n = T.queryBoxes(nx - r, nz - r, nx + r, nz + r, boxIds);
+      const r = 0.4 * sc, n = T2.queryBoxes(nx - r, nz - r, nx + r, nz + r, boxIds);
       for (let m = 0; m < n; m++) {
-        const b = T.boxes[boxIds[m]];
-        if (b.maxY < A.y[k] + 0.5) continue;
+        const b = T2.boxes[boxIds[m]];
+        if (b.maxY < A2.y[k] + 0.5) continue;
         const cx = nx < b.minX ? b.minX : nx > b.maxX ? b.maxX : nx, cz = nz < b.minZ ? b.minZ : nz > b.maxZ ? b.maxZ : nz;
         const ox = nx - cx, oz = nz - cz, d2 = ox * ox + oz * oz;
         if (d2 >= r * r || d2 < 1e-8) continue;
@@ -15680,34 +15681,34 @@ function updateAllies$1(w, dt) {
         nz = cz + oz / d * r;
       }
     }
-    if (T.isOnIsland(nx, nz, 1) || !T.isOnIsland(x, z, 1) && T.isOnIsland(nx, nz, 0.1)) {
-      A.x[k] = nx;
-      A.z[k] = nz;
+    if (T2.isOnIsland(nx, nz, 1) || !T2.isOnIsland(x, z, 1) && T2.isOnIsland(nx, nz, 0.1)) {
+      A2.x[k] = nx;
+      A2.z[k] = nz;
     } else {
-      A.vx[k] = 0;
-      A.vz[k] = 0;
+      A2.vx[k] = 0;
+      A2.vz[k] = 0;
     }
-    const g = T.rawHeight(A.x[k], A.z[k]);
-    const gy = kind === ALLY_CLONE && t2 >= 0 && E.y[t2] > g + 1 ? Math.min(E.y[t2], g + 8) : g;
-    A.y[k] += (gy - A.y[k]) * Math.min(1, 12 * dt);
-    A.cd[k] -= dt * (kind === ALLY_CLONE ? rate : 1);
-    if (A.cd[k] > 0 || t2 < 0 || dist > reach) continue;
-    A.swing[k] = 0;
-    A.hits++;
-    const base2 = wd.damage * A.dmg[k];
+    const g = T2.rawHeight(A2.x[k], A2.z[k]);
+    const gy = kind === ALLY_CLONE && t2 >= 0 && E2.y[t2] > g + 1 ? Math.min(E2.y[t2], g + 8) : g;
+    A2.y[k] += (gy - A2.y[k]) * Math.min(1, 12 * dt);
+    A2.cd[k] -= dt * (kind === ALLY_CLONE ? rate : 1);
+    if (A2.cd[k] > 0 || t2 < 0 || dist > reach) continue;
+    A2.swing[k] = 0;
+    A2.hits++;
+    const base2 = wd.damage * A2.dmg[k];
     if (kind === ALLY_CLONE) {
-      A.cd[k] = wd.cooldown;
+      A2.cd[k] = wd.cooldown;
       cloneAttack(w, k, t2, tx, tz, base2, wd, reach);
     } else if (kind === ALLY_BEETLE) {
-      A.cd[k] = 0.5;
-      A.vx[k] = tx * 9;
-      A.vz[k] = tz * 9;
+      A2.cd[k] = 0.5;
+      A2.vx[k] = tx * 9;
+      A2.vz[k] = tz * 9;
       hitEnemy(w, t2, base2, BEETLE_TAGS, "proc", tx, tz, 2, 1, true, true);
     } else {
-      A.cd[k] = 0.85;
-      const ex = A.x[k] + tx * reach * 0.6, ez = A.z[k] + tz * reach * 0.6;
-      areaDamage(w, ex, A.y[k], ez, 1.7, base2, RISEN_TAGS, "proc", 5, 3, 1, true, true);
-      w.vfx.push("slash", A.x[k], A.y[k] + 0.9, A.z[k], reach + 0.8, 2, tx, tz, 8057040, w.tickCount);
+      A2.cd[k] = 0.85;
+      const ex = A2.x[k] + tx * reach * 0.6, ez = A2.z[k] + tz * reach * 0.6;
+      areaDamage(w, ex, A2.y[k], ez, 1.7, base2, RISEN_TAGS, "proc", 5, 3, 1, true, true);
+      w.vfx.push("slash", A2.x[k], A2.y[k] + 0.9, A2.z[k], reach + 0.8, 2, tx, tz, 8057040, w.tickCount);
     }
   }
 }
@@ -15726,8 +15727,8 @@ function reachOf(kind, sc, wd, area2) {
 }
 const arcIds$1 = new Int32Array(1500);
 function cloneAttack(w, k, t2, dx, dz, base2, wd, reach) {
-  const A = w.allies, E = w.enemies, st2 = w.player.stats;
-  const x = A.x[k], y = A.y[k], z = A.z[k], tags = CLONE_TAGS[wd.id] ?? CLONE_ANY, big2 = A.elite[k] === 1;
+  const A2 = w.allies, E2 = w.enemies, st2 = w.player.stats;
+  const x = A2.x[k], y = A2.y[k], z = A2.z[k], tags = CLONE_TAGS[wd.id] ?? CLONE_ANY, big2 = A2.elite[k] === 1;
   switch (wd.pattern) {
     case "projectile":
     case "boomerang": {
@@ -15735,7 +15736,7 @@ function cloneAttack(w, k, t2, dx, dz, base2, wd, reach) {
       spawnVolley(w, {
         kind: ball ? ProjKind.Fireball : ProjKind.Ghost,
         x,
-        y: y + 1.2 * A.scale[k],
+        y: y + 1.2 * A2.scale[k],
         z,
         dirX: dx,
         dirZ: dz,
@@ -15763,7 +15764,7 @@ function cloneAttack(w, k, t2, dx, dz, base2, wd, reach) {
       chainStrike(
         w,
         x + dx * 0.6,
-        y + 1.2 * A.scale[k],
+        y + 1.2 * A2.scale[k],
         z + dz * 0.6,
         -1,
         (wd.bounces ?? 3) + st2.bounces,
@@ -15782,16 +15783,16 @@ function cloneAttack(w, k, t2, dx, dz, base2, wd, reach) {
       return;
     default: {
       const half = (wd.arcDeg ?? (wd.pattern === "heavyChop" ? 70 : 120)) * Math.PI / 360, cos = Math.cos(half);
-      const n = E.grid.query(x, z, reach + 1, arcIds$1);
+      const n = E2.grid.query(x, z, reach + 1, arcIds$1);
       for (let m = 0; m < n; m++) {
         const e = arcIds$1[m];
-        if (!E.isAlive(e)) continue;
-        const ex = E.x[e] - x, ez = E.z[e] - z, d = Math.sqrt(ex * ex + ez * ez) || 1e-3;
-        if (d > reach + E.radius[e] || Math.abs(E.y[e] - y) > 3 + E.radius[e]) continue;
+        if (!E2.isAlive(e)) continue;
+        const ex = E2.x[e] - x, ez = E2.z[e] - z, d = Math.sqrt(ex * ex + ez * ez) || 1e-3;
+        if (d > reach + E2.radius[e] || Math.abs(E2.y[e] - y) > 3 + E2.radius[e]) continue;
         if (d > 1.3 && e !== t2 && (ex * dx + ez * dz) / d < cos) continue;
         hitEnemy(w, e, base2, tags, "ability", ex / d, ez / d, 4, 1, true, true);
       }
-      w.vfx.push("slash", x, y + A.scale[k], z, reach, half * 2, dx, dz, ELEMENT_COLOR.arcane, w.tickCount + k);
+      w.vfx.push("slash", x, y + A2.scale[k], z, reach, half * 2, dx, dz, ELEMENT_COLOR.arcane, w.tickCount + k);
     }
   }
 }
@@ -16004,25 +16005,25 @@ function onPowerEvent(w, ev, ctx) {
       queueSkySword(w);
     }
   } else if (ev === "kill" && P2.has("kingsDominion")) {
-    const E = w.enemies;
-    if (ctx.target !== E.lastRemovedSlot || ctx.target < 0 || !E.lastRemovedElite) return;
-    const def = E.types[E.lastRemovedType];
+    const E2 = w.enemies;
+    if (ctx.target !== E2.lastRemovedSlot || ctx.target < 0 || !E2.lastRemovedElite) return;
+    const def = E2.types[E2.lastRemovedType];
     if (!def || def.ai === "boss" || def.ai === "miniboss") return;
-    P2.queueRise(E.lastRemovedX, E.lastRemovedY, E.lastRemovedZ);
+    P2.queueRise(E2.lastRemovedX, E2.lastRemovedY, E2.lastRemovedZ);
   }
 }
 function queueSkySword(w) {
-  const P2 = w.powers, E = w.enemies, p2 = w.player;
+  const P2 = w.powers, E2 = w.enemies, p2 = w.player;
   let tx = 0, tz = 0, found = false, bestD = 26 * 26;
-  for (let k = 0; k < E.count; k++) {
-    const i = E.active[k];
-    const dx = E.x[i] - p2.pos.x, dz = E.z[i] - p2.pos.z;
+  for (let k = 0; k < E2.count; k++) {
+    const i = E2.active[k];
+    const dx = E2.x[i] - p2.pos.x, dz = E2.z[i] - p2.pos.z;
     let d2 = dx * dx + dz * dz;
-    if (E.ai[i] === AI_SPECIAL) d2 *= 0.3;
+    if (E2.ai[i] === AI_SPECIAL) d2 *= 0.3;
     if (d2 < bestD) {
       bestD = d2;
-      tx = E.x[i];
-      tz = E.z[i];
+      tx = E2.x[i];
+      tz = E2.z[i];
       found = true;
     }
   }
@@ -16057,35 +16058,35 @@ function updatePowers(w, dt) {
   updateAllies(w, dt);
 }
 function updateSwords(w, dt) {
-  const P2 = w.powers, E = w.enemies, T = BOSS_POWER_TUNING.bladeLegacy;
+  const P2 = w.powers, E2 = w.enemies, T2 = BOSS_POWER_TUNING.bladeLegacy;
   const wd = w.weapons[0] ? w.weapons[0].def : null;
   for (const s of P2.swords) {
     if (!s.active) continue;
     s.t += dt;
-    if (!s.struck && s.t >= T.fallTime) {
+    if (!s.struck && s.t >= T2.fallTime) {
       s.struck = true;
-      const base2 = (wd ? wd.damage : 15) * T.weaponMult;
+      const base2 = (wd ? wd.damage : 15) * T2.weaponMult;
       const ids2 = w.scratchC;
-      const n = E.grid.query(s.x, s.z, T.radius + 4.5, ids2);
+      const n = E2.grid.query(s.x, s.z, T2.radius + 4.5, ids2);
       for (let k = 0; k < n; k++) {
         const e = ids2[k];
-        if (!E.isAlive(e)) continue;
-        const dx = E.x[e] - s.x, dz = E.z[e] - s.z;
-        const rr = T.radius + E.radius[e];
+        if (!E2.isAlive(e)) continue;
+        const dx = E2.x[e] - s.x, dz = E2.z[e] - s.z;
+        const rr = T2.radius + E2.radius[e];
         if (dx * dx + dz * dz > rr * rr) continue;
         const d = Math.sqrt(dx * dx + dz * dz) || 1;
-        const boss2 = E.ai[e] === AI_SPECIAL;
-        hitEnemy(w, e, base2 * (boss2 ? T.bossMult : 1), SWORD_TAGS, "proc", dx / d, dz / d, 14, 1);
+        const boss2 = E2.ai[e] === AI_SPECIAL;
+        hitEnemy(w, e, base2 * (boss2 ? T2.bossMult : 1), SWORD_TAGS, "proc", dx / d, dz / d, 14, 1);
       }
-      w.vfx.push("slam", s.x, s.y, s.z, T.radius, 12, 0, 0, 10475775);
+      w.vfx.push("slam", s.x, s.y, s.z, T2.radius, 12, 0, 0, 10475775);
       w.vfx.push("shake", s.x, s.y, s.z, 0.3);
       w.ui.push({ kind: "sfx", name: "slam", volume: 0.9, intensity: 0.8 });
     }
-    if (s.t > T.fallTime + 1.4) s.active = false;
+    if (s.t > T2.fallTime + 1.4) s.active = false;
   }
 }
 function updateAllies(w, dt) {
-  const P2 = w.powers, E = w.enemies, p2 = w.player, T = BOSS_POWER_TUNING.kingsDominion, terr = w.terrain;
+  const P2 = w.powers, E2 = w.enemies, p2 = w.player, T2 = BOSS_POWER_TUNING.kingsDominion, terr = w.terrain;
   const q = P2.takeRiseQueue();
   for (let k = 0; k < q.length; k += 3) {
     let a = P2.allies.find((x) => !x.active);
@@ -16096,7 +16097,7 @@ function updateAllies(w, dt) {
     a.x = q[k];
     a.y = q[k + 1];
     a.z = q[k + 2];
-    a.life = T.allyLife;
+    a.life = T2.allyLife;
     a.age = 0;
     a.atkCd = 0.6;
     a.swingT = 9;
@@ -16107,7 +16108,7 @@ function updateAllies(w, dt) {
     w.vfx.push("enemySpawn", a.x, a.y, a.z);
   }
   const ids2 = w.scratchC;
-  const base2 = T.hitDamage * (1 + (w.floor - 1)) * (1 + S3_RULES.summon.damage * w.ruleStacks("summonPower"));
+  const base2 = T2.hitDamage * (1 + (w.floor - 1)) * (1 + S3_RULES.summon.damage * w.ruleStacks("summonPower"));
   for (const a of P2.allies) {
     if (!a.active) continue;
     a.life -= dt;
@@ -16116,17 +16117,17 @@ function updateAllies(w, dt) {
     a.atkCd -= dt;
     if (a.life <= 0) {
       a.active = false;
-      burst(w, a.x, a.y, a.z, T.hitRadius * 1.6, base2 * T.deathBurst);
+      burst(w, a.x, a.y, a.z, T2.hitRadius * 1.6, base2 * T2.deathBurst);
       w.vfx.push("death", a.x, a.y + 1, a.z, 1.4, 0, 0, 0, 16761402);
       continue;
     }
     if (a.age < 0.6) continue;
     let best = -1, bd = 22 * 22;
-    const n = E.grid.query(a.x, a.z, 22, ids2);
+    const n = E2.grid.query(a.x, a.z, 22, ids2);
     for (let k = 0; k < n; k++) {
       const e = ids2[k];
-      if (!E.isAlive(e)) continue;
-      const dx2 = E.x[e] - a.x, dz2 = E.z[e] - a.z;
+      if (!E2.isAlive(e)) continue;
+      const dx2 = E2.x[e] - a.x, dz2 = E2.z[e] - a.z;
       const d2 = dx2 * dx2 + dz2 * dz2;
       if (d2 < bd) {
         bd = d2;
@@ -16135,9 +16136,9 @@ function updateAllies(w, dt) {
     }
     let tx, tz, stopAt;
     if (best >= 0) {
-      tx = E.x[best];
-      tz = E.z[best];
-      stopAt = E.radius[best] + 1.4;
+      tx = E2.x[best];
+      tz = E2.z[best];
+      stopAt = E2.radius[best] + 1.4;
     } else {
       tx = p2.pos.x;
       tz = p2.pos.z;
@@ -16147,8 +16148,8 @@ function updateAllies(w, dt) {
     const d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
     a.moving = d > stopAt;
     if (a.moving) {
-      const step = Math.min(d - stopAt, T.speed * dt);
-      const nx = a.x + dx / d * step, nz = a.z + dz / d * step;
+      const step2 = Math.min(d - stopAt, T2.speed * dt);
+      const nx = a.x + dx / d * step2, nz = a.z + dz / d * step2;
       if (terr.isOnIsland(nx, nz, 1)) {
         a.x = nx;
         a.z = nz;
@@ -16158,23 +16159,23 @@ function updateAllies(w, dt) {
     a.yaw = Math.atan2(-dx, -dz);
     a.y = terr.rawHeight(a.x, a.z);
     if (best >= 0 && d <= stopAt + 0.9 && a.atkCd <= 0) {
-      a.atkCd = T.hitCooldown;
+      a.atkCd = T2.hitCooldown;
       a.swingT = 0;
       const cx = a.x + dx / d * 1.2, cz = a.z + dz / d * 1.2;
-      burst(w, cx, a.y, cz, T.hitRadius, base2);
+      burst(w, cx, a.y, cz, T2.hitRadius, base2);
     }
   }
 }
 function burst(w, x, y, z, r, base2) {
-  const E = w.enemies, ids2 = w.scratchC;
-  const n = E.grid.query(x, z, r + 4.5, ids2);
+  const E2 = w.enemies, ids2 = w.scratchC;
+  const n = E2.grid.query(x, z, r + 4.5, ids2);
   let hits = 0;
   for (let k = 0; k < n; k++) {
     const e = ids2[k];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z;
-    const rr = r + E.radius[e];
-    if (dx * dx + dz * dz > rr * rr || Math.abs(E.y[e] - y) > 3 + E.radius[e]) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z;
+    const rr = r + E2.radius[e];
+    if (dx * dx + dz * dz > rr * rr || Math.abs(E2.y[e] - y) > 3 + E2.radius[e]) continue;
     const d = Math.sqrt(dx * dx + dz * dz) || 1;
     hitEnemy(w, e, base2, ALLY_TAGS, "proc", dx / d, dz / d, 5, 1);
     if (++hits >= 12) break;
@@ -16200,6 +16201,31 @@ function powersHud(w) {
     return { id: id2, name: d.name, icon: d.icon, color: d.color, text, ready01 };
   });
 }
+const TREASURY = {
+  landing: "Последний король – приземление",
+  sweep: "Последний король – каменный кулак",
+  dual: "Последний король – кулак и сундук",
+  slam: "Последний король – удар кулаком о землю",
+  ring: "Последний король – волна монет",
+  leap: "Последний король – прыжок",
+  sword: "Последний король – брошенный сундук",
+  rain: "Последний король – золотой дождь",
+  lunge: "Последний король – рывок с сундуком",
+  split: "Последний король – раскол земли",
+  grab: "Последний король – золотая лавина",
+  bash: "Последний король – укус сундука",
+  phase2: "Король распахивает сокровищницу!",
+  ramp: "Из сокровищницы хлынуло золото – взбегите по нему к голове короля!"
+};
+const TREASURY_SOUND = {
+  sweep: ["slide", 1.8, 0.55],
+  dual1: ["slide", 1.6, 0.65],
+  dual2: ["jarBreak", 1.3, 0.55],
+  lunge: ["dash", 1.6, 0.5],
+  throw: ["chestOpen", 1.4, 0.7],
+  rain: ["chestOpen", 1.4, 0.85],
+  rampEnd: ["slide", 1.5, 0.8]
+};
 const KING_HEIGHT = 13;
 const ARENA_KEEP = 30;
 const CROWN_HP_FRAC = 0.12;
@@ -16261,6 +16287,27 @@ const C_SWORD = "Последний король — брошенный меч";
 const C_RAIN = "Последний король — дождь мечей";
 const C_NOVA = "Расколотая корона — вспышка";
 const C_EMERGE$1 = "Последний король — из-под земли";
+const SWORD = {
+  landing: C_LANDING,
+  sweep: C_SWEEP,
+  dual: C_DUAL,
+  slam: C_SLAM$1,
+  ring: C_RING$1,
+  leap: C_LEAP,
+  sword: C_SWORD,
+  rain: C_RAIN,
+  lunge: C_LUNGE,
+  split: C_SPLIT,
+  grab: C_GRAB,
+  bash: C_BASH,
+  phase2: "Король ломает меч надвое!",
+  ramp: "Клинок вонзён в землю — взбегите по нему к голове короля!"
+};
+const words = (w) => w.mode === "relics" ? TREASURY : SWORD;
+function sound(w, key, name, volume, pitch) {
+  const S = w.mode === "relics" ? TREASURY_SOUND[key] : null;
+  w.ui.push({ kind: "sfx", name: S ? S[0] : name, volume: S ? S[1] : volume, pitch: S ? S[2] : pitch });
+}
 const KING_WAVE_GAP = 0.9;
 const KING_LEASH = {
   far: 34,
@@ -16367,12 +16414,12 @@ class KingState {
   }
 }
 function spawnKing(w) {
-  const B2 = w.bosses, K = B2.king, T = w.terrain;
+  const B2 = w.bosses, K = B2.king, T2 = w.terrain;
   if (B2.kingSpawned) return;
-  const ax = T.arena.x, az = T.arena.z;
+  const ax = T2.arena.x, az = T2.arena.z;
   const def = w.enemies.types[ET.king];
   const hpMul = FLOOR_SCALING.bossHp(w.floor) * (w.floor === 1 ? F1_HP_MULT : 1) * foeScale(w).bossHp;
-  const e = w.enemies.spawn(ET.king, ax, T.rawHeight(ax, az), az, hpMul, 1, 0);
+  const e = w.enemies.spawn(ET.king, ax, T2.rawHeight(ax, az), az, hpMul, 1, 0);
   if (e < 0) return;
   B2.kingSpawned = true;
   B2.kingActive = true;
@@ -16411,7 +16458,7 @@ function spawnKing(w) {
   K.burrow.reset();
   K.homeX = ax;
   K.homeZ = az;
-  T.ramp.active = false;
+  T2.ramp.active = false;
   const p2 = w.player;
   K.yaw = Math.atan2(-(p2.pos.x - ax), -(p2.pos.z - az));
   w.enemies.yaw[e] = K.yaw;
@@ -16430,7 +16477,7 @@ function fwdAngle(K) {
   return Math.atan2(-Math.cos(K.yaw), -Math.sin(K.yaw));
 }
 function updateKing(w, dt) {
-  const B2 = w.bosses, K = B2.king, E = w.enemies, p2 = w.player, T = w.terrain;
+  const B2 = w.bosses, K = B2.king, E2 = w.enemies, p2 = w.player, T2 = w.terrain;
   if (K.mode === "none") return;
   K.t += dt;
   updateCrown(w, dt);
@@ -16444,9 +16491,9 @@ function updateKing(w, dt) {
     return;
   }
   const i = K.slot;
-  if (!E.isAlive(i)) return;
-  const x0 = E.x[i], z0 = E.z[i];
-  const hp01 = Math.max(0, E.hp[i] / E.maxHp[i]);
+  if (!E2.isAlive(i)) return;
+  const x0 = E2.x[i], z0 = E2.z[i];
+  const hp01 = Math.max(0, E2.hp[i] / E2.maxHp[i]);
   if (w.boss) {
     w.boss.hp01 = hp01;
     w.boss.phase = K.phase;
@@ -16455,17 +16502,17 @@ function updateKing(w, dt) {
   if (K.dmgCap > 0) K.dmgBudget = Math.min(K.dmgCap * 1.5, K.dmgBudget + K.dmgCap * dt);
   updateRamp(w, dt);
   if (K.mode === "intro") {
-    E.hp[i] = E.maxHp[i];
+    E2.hp[i] = E2.maxHp[i];
     const fallT = 2.2;
     const u2 = Math.min(1, K.t / fallT);
     K.alt = 60 * (1 - u2 * u2);
     if (K.t >= fallT && K.t - dt < fallT) {
       K.alt = 0;
-      const gy = T.rawHeight(x0, z0);
+      const gy = T2.rawHeight(x0, z0);
       w.vfx.push("slam", x0, gy, z0, 14, 30, 0, 0, 13154559);
       w.vfx.push("shake", x0, gy, z0, 0.9);
       w.ui.push({ kind: "sfx", name: "slam", volume: 1.4, intensity: 1 });
-      withCause(spawnRing(w, x0, z0, RING_SPEED, 40, K.dmg * 0.5, 0, 11563263, 5), C_LANDING);
+      withCause(spawnRing(w, x0, z0, RING_SPEED, 40, K.dmg * 0.5, 0, 11563263, 5), words(w).landing);
       pushEnemiesAway(w, x0, z0, 14, 22);
       scatterHorde(w);
     }
@@ -16476,13 +16523,14 @@ function updateKing(w, dt) {
     }
     return;
   }
+  if (K.swordOut && K.atk !== "throw" && w.mode === "relics" && !w.hazards.items.some((h3) => h3.active && h3.kind === "sword" && h3.owner === i)) K.swordOut = false;
   const p2At = K.enraged ? ENRAGE.p2 : 0.6, p3At = K.enraged ? ENRAGE.p3 : 0.25;
   const stg = K.enraged ? ENRAGE.stagger : 1;
   if (K.phase === 1 && hp01 < p2At) {
     K.phase = 2;
     enterStagger(w, 1.8 * stg);
     K.phaseOpen = 2;
-    w.ui.push({ kind: "toast", text: "Король ломает меч надвое!", tone: "bad" });
+    w.ui.push({ kind: "toast", text: words(w).phase2, tone: "bad" });
     w.ui.push({ kind: "sfx", name: "bossRoar", volume: 1.2, pitch: 0.9 });
     w.vfx.push("shake", x0, 0, z0, 0.5);
   } else if (K.phase === 2 && hp01 < p3At) {
@@ -16491,8 +16539,8 @@ function updateKing(w, dt) {
     detachCrown(w);
   }
   if (K.mode === "stagger") {
-    E.vx[i] = 0;
-    E.vz[i] = 0;
+    E2.vx[i] = 0;
+    E2.vz[i] = 0;
     if (K.t >= staggerDur) {
       K.mode = "fight";
       K.t = 0;
@@ -16509,8 +16557,8 @@ function updateKing(w, dt) {
       K.homeX = K.burrow.toX;
       K.homeZ = K.burrow.toZ;
     }
-    faceToward(K, p2.pos.x, p2.pos.z, E.x[i], E.z[i], 3, dt);
-    E.yaw[i] = K.yaw;
+    faceToward(K, p2.pos.x, p2.pos.z, E2.x[i], E2.z[i], 3, dt);
+    E2.yaw[i] = K.yaw;
     K.atkCd = Math.max(K.atkCd, 0.6);
     K.underT = 0;
     wardArena(w);
@@ -16523,9 +16571,9 @@ function updateKing(w, dt) {
   let vx = 0, vz = 0;
   K.rampIn -= dt;
   K.laserCd -= dt;
-  if (dist - E.radius[i] < GRAB_NEAR && p2.pos.y < E.y[i] + 4 && K.alt < 2) K.underT += dt;
+  if (dist - E2.radius[i] < GRAB_NEAR && p2.pos.y < E2.y[i] + 4 && K.alt < 2) K.underT += dt;
   else K.underT = Math.max(0, K.underT - 2 * dt);
-  const speed = E.speed[i] * (K.phase >= 2 ? 1.3 : 1);
+  const speed = E2.speed[i] * (K.phase >= 2 ? 1.3 : 1);
   if (K.atk === "none" && K.rampT > 0) {
     K.atk = "planted";
     K.atkT = 0;
@@ -16552,50 +16600,50 @@ function updateKing(w, dt) {
       nx = K.homeX + ax / ar * ARENA_KEEP;
       nz = K.homeZ + az / ar * ARENA_KEEP;
     }
-    if (!T.isOnIsland(nx, nz, E.radius[i])) {
+    if (!T2.isOnIsland(nx, nz, E2.radius[i])) {
       nx = x0;
       nz = z0;
     }
-    E.x[i] = nx;
-    E.z[i] = nz;
-    E.vx[i] = vx;
-    E.vz[i] = vz;
+    E2.x[i] = nx;
+    E2.z[i] = nz;
+    E2.vx[i] = vx;
+    E2.vz[i] = vz;
   }
-  E.y[i] = T.rawHeight(E.x[i], E.z[i]);
-  E.yaw[i] = K.yaw;
-  E.phase[i] += dt * (1 + Math.sqrt(vx * vx + vz * vz) * 0.5);
+  E2.y[i] = T2.rawHeight(E2.x[i], E2.z[i]);
+  E2.yaw[i] = K.yaw;
+  E2.phase[i] += dt * (1 + Math.sqrt(vx * vx + vz * vz) * 0.5);
   bodyContact(w, i);
   royalAura(w, i, dt);
   wardArena(w);
 }
 function royalAura(w, i, dt) {
-  const K = w.bosses.king, E = w.enemies, p2 = w.player;
+  const K = w.bosses.king, E2 = w.enemies, p2 = w.player;
   K.auraT -= dt;
   if (K.auraT > 0) return;
   K.auraT = AURA_PULSE;
   if (K.alt > 2 || !p2.alive) return;
-  const dx = p2.pos.x - E.x[i], dz = p2.pos.z - E.z[i];
-  const surf = Math.sqrt(dx * dx + dz * dz) - E.radius[i];
-  if (surf > AURA_R || p2.pos.y > E.y[i] + KING_HEIGHT * 0.75) return;
+  const dx = p2.pos.x - E2.x[i], dz = p2.pos.z - E2.z[i];
+  const surf = Math.sqrt(dx * dx + dz * dz) - E2.radius[i];
+  if (surf > AURA_R || p2.pos.y > E2.y[i] + KING_HEIGHT * 0.75) return;
   const keep2 = p2.iframes;
   p2.iframes = 0;
   const keepCd = p2.hurtCd;
   p2.hurtCd = 0;
-  damagePlayer(w, K.dmg * AURA_DMG, E.x[i], E.z[i], C_AURA);
+  damagePlayer(w, K.dmg * AURA_DMG, E2.x[i], E2.z[i], C_AURA);
   p2.iframes = Math.max(p2.iframes, keep2);
   p2.hurtCd = Math.max(p2.hurtCd, keepCd);
 }
 function updateRamp(w, dt) {
-  const K = w.bosses.king, T = w.terrain, p2 = w.player, P2 = w.powers;
+  const K = w.bosses.king, T2 = w.terrain, p2 = w.player, P2 = w.powers;
   if (K.headT > 0) K.headT = Math.max(0, K.headT - dt);
   if (K.rampT <= 0) {
-    if (T.ramp.active) T.ramp.active = false;
+    if (T2.ramp.active) T2.ramp.active = false;
     return;
   }
   K.rampT -= dt;
   if (K.rampT <= 0) {
     K.rampT = 0;
-    T.ramp.active = false;
+    T2.ramp.active = false;
     return;
   }
   if (!p2.onGround || p2.groundBox !== RAMP_ID) return;
@@ -16603,7 +16651,7 @@ function updateRamp(w, dt) {
     K.rampStood = true;
     if (P2) P2.rampUses++;
   }
-  if (!K.headUsed && T.rampProgress(p2.pos.x, p2.pos.z) >= 0.9) {
+  if (!K.headUsed && T2.rampProgress(p2.pos.x, p2.pos.z) >= 0.9) {
     K.headUsed = true;
     K.headT = HEAD_T;
     if (P2) P2.headStrikes++;
@@ -16614,16 +16662,16 @@ function updateRamp(w, dt) {
   }
 }
 function plantBlade(w) {
-  const K = w.bosses.king, E = w.enemies, T = w.terrain, i = K.slot;
+  const K = w.bosses.king, E2 = w.enemies, T2 = w.terrain, i = K.slot;
   const fx = -Math.sin(K.yaw), fz = -Math.cos(K.yaw), rx = Math.cos(K.yaw), rz = -Math.sin(K.yaw);
-  const x = E.x[i], z = E.z[i], gy = E.y[i];
+  const x = E2.x[i], z = E2.z[i], gy = E2.y[i];
   const bx = x + fx * RAMP_BOTTOM_D + rx * RAMP_SIDE, bz = z + fz * RAMP_BOTTOM_D + rz * RAMP_SIDE;
   const tx = x + fx * RAMP_TOP_D + rx * RAMP_SIDE, tz = z + fz * RAMP_TOP_D + rz * RAMP_SIDE;
-  if (!T.isOnIsland(bx, bz, 2) || insideBox(w, bx, bz, 1.5)) return false;
-  const R = T.ramp;
+  if (!T2.isOnIsland(bx, bz, 2) || insideBox(w, bx, bz, 1.5)) return false;
+  const R = T2.ramp;
   R.x0 = bx;
   R.z0 = bz;
-  R.y0 = T.rawHeight(bx, bz) - 0.05;
+  R.y0 = T2.rawHeight(bx, bz) - 0.05;
   R.x1 = tx;
   R.z1 = tz;
   R.y1 = gy + RAMP_TOP_H;
@@ -16636,7 +16684,7 @@ function plantBlade(w) {
     P2.rampsOffered++;
     if (!P2.rampHintShown) {
       P2.rampHintShown = true;
-      w.ui.push({ kind: "toast", text: "Клинок вонзён в землю — взбегите по нему к голове короля!", tone: "legendary" });
+      w.ui.push({ kind: "toast", text: words(w).ramp, tone: "legendary" });
     }
   }
   w.vfx.push("slam", bx, R.y0, bz, 3, 6, 0, 0, 16769162);
@@ -16655,17 +16703,17 @@ function enterStagger(w, dur) {
   K.leapsLeft = 0;
 }
 function bodyContact(w, i) {
-  const E = w.enemies, p2 = w.player, K = w.bosses.king;
-  const dx = p2.pos.x - E.x[i], dz = p2.pos.z - E.z[i];
+  const E2 = w.enemies, p2 = w.player, K = w.bosses.king;
+  const dx = p2.pos.x - E2.x[i], dz = p2.pos.z - E2.z[i];
   const d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
-  const r = E.radius[i] + 0.05 + PLAYER_RADIUS * p2.sizeScale;
-  if (K.alt < 2 && d < r && p2.pos.y < E.y[i] + KING_HEIGHT * 0.8) {
-    p2.pos.x = E.x[i] + dx / d * r;
-    p2.pos.z = E.z[i] + dz / d * r;
-    if (E.attackCd[i] <= 0 && p2.pos.y < E.y[i] + 2.5 && K.atk !== "lunge") {
-      E.attackCd[i] = 1;
+  const r = E2.radius[i] + 0.05 + PLAYER_RADIUS * p2.sizeScale;
+  if (K.alt < 2 && d < r && p2.pos.y < E2.y[i] + KING_HEIGHT * 0.8) {
+    p2.pos.x = E2.x[i] + dx / d * r;
+    p2.pos.z = E2.z[i] + dz / d * r;
+    if (E2.attackCd[i] <= 0 && p2.pos.y < E2.y[i] + 2.5 && K.atk !== "lunge") {
+      E2.attackCd[i] = 1;
       const canHit = p2.iframes <= 0 && p2.hurtCd <= 0;
-      damagePlayer(w, K.dmg * 0.4, E.x[i], E.z[i], "Последний король");
+      damagePlayer(w, K.dmg * 0.4, E2.x[i], E2.z[i], "Последний король");
       if (canHit) {
         p2.vel.x += dx / d * 12;
         p2.vel.z += dz / d * 12;
@@ -16680,9 +16728,9 @@ function kw(K, a, base2) {
   KW[a] = (KW[a] ?? 0) + (K.hist0 === a ? base2 * 0.3 : base2);
 }
 function chooseAttack$1(w, dist) {
-  const K = w.bosses.king, E = w.enemies, p2 = w.player, i = K.slot;
+  const K = w.bosses.king, E2 = w.enemies, p2 = w.player, i = K.slot;
   for (const k in KW) delete KW[k];
-  const fa = fwdAngle(K), pa = Math.atan2(p2.pos.z - E.z[i], p2.pos.x - E.x[i]);
+  const fa = fwdAngle(K), pa = Math.atan2(p2.pos.z - E2.z[i], p2.pos.x - E2.x[i]);
   let off = pa - fa;
   while (off > Math.PI) off -= Math.PI * 2;
   while (off < -Math.PI) off += Math.PI * 2;
@@ -16697,7 +16745,7 @@ function chooseAttack$1(w, dist) {
   } else if (K.underT >= GRAB_CAMP_T) a = "grab";
   else if (opening === 2) a = dist < 11 ? "dual" : "leap";
   else if (K.summonCd <= 0 && K.phase >= 2 && w.enemies.count < 360) a = "summon";
-  else if (K.phase >= 3 && K.laserCd <= 0 && K.crownSlot >= 0 && E.isAlive(K.crownSlot)) a = "laser";
+  else if (K.phase >= 3 && K.laserCd <= 0 && K.crownSlot >= 0 && E2.isAlive(K.crownSlot)) a = "laser";
   else {
     if (K.phase === 1) {
       if (dist < 10) {
@@ -16780,7 +16828,7 @@ function startNext(w) {
   return true;
 }
 function predictPlayer(w, t2, maxLead) {
-  const p2 = w.player, T = w.terrain;
+  const p2 = w.player, T2 = w.terrain;
   let lx = p2.vel.x * t2, lz = p2.vel.z * t2;
   const l2 = Math.sqrt(lx * lx + lz * lz);
   if (l2 > maxLead) {
@@ -16789,7 +16837,7 @@ function predictPlayer(w, t2, maxLead) {
   }
   PRED.x = p2.pos.x + lx;
   PRED.z = p2.pos.z + lz;
-  if (!T.isOnIsland(PRED.x, PRED.z, 1)) {
+  if (!T2.isOnIsland(PRED.x, PRED.z, 1)) {
     PRED.x = p2.pos.x;
     PRED.z = p2.pos.z;
   }
@@ -16803,8 +16851,8 @@ function aimAt(K, x, z, tx, tz, maxTurn) {
   K.yaw += Math.max(-maxTurn, Math.min(maxTurn, d));
 }
 function startAttack$2(w, a) {
-  const B2 = w.bosses, K = B2.king, E = w.enemies, i = K.slot, p2 = w.player, T = w.terrain;
-  const x = E.x[i], z = E.z[i];
+  const B2 = w.bosses, K = B2.king, E2 = w.enemies, i = K.slot, p2 = w.player, T2 = w.terrain;
+  const x = E2.x[i], z = E2.z[i];
   K.hist1 = K.hist0;
   K.hist0 = a;
   K.uses[a] = (K.uses[a] ?? 0) + 1;
@@ -16812,25 +16860,25 @@ function startAttack$2(w, a) {
   switch (a) {
     case "sweep": {
       aimAt(K, x, z, p2.pos.x, p2.pos.z, 0.8);
-      withCause(spawnArc(w, x, z, fwdAngle(K), 1.2, 15.5, SWEEP_T * tel, K.dmg), C_SWEEP);
+      withCause(spawnArc(w, x, z, fwdAngle(K), 1.2, 15.5, SWEEP_T * tel, K.dmg), words(w).sweep);
       break;
     }
     case "dual": {
       aimAt(K, x, z, p2.pos.x, p2.pos.z, 0.8);
       const fa = fwdAngle(K);
-      withCause(spawnArc(w, x, z, fa - 0.55, 1, 14.5, DUAL_T1, K.dmg * 0.85), C_DUAL);
-      withCause(spawnArc(w, x, z, fa + 0.55, 1, 14.5, DUAL_T2, K.dmg * 0.85), C_DUAL);
+      withCause(spawnArc(w, x, z, fa - 0.55, 1, 14.5, DUAL_T1, K.dmg * 0.85), words(w).dual);
+      withCause(spawnArc(w, x, z, fa + 0.55, 1, 14.5, DUAL_T2, K.dmg * 0.85), words(w).dual);
       break;
     }
     case "slam": {
       if (K.plantNext) aimAt(K, x, z, p2.pos.x, p2.pos.z, 1.2);
-      withCause(spawnCircle(w, x - Math.sin(K.yaw) * 6, z - Math.cos(K.yaw) * 6, 4.5, 0.85, K.dmg * 1.1, 16722474, 12), C_SLAM$1);
+      withCause(spawnCircle(w, x - Math.sin(K.yaw) * 6, z - Math.cos(K.yaw) * 6, 4.5, 0.85, K.dmg * 1.1, 16722474, 12), words(w).slam);
       break;
     }
     case "bash": {
       aimAt(K, x, z, p2.pos.x, p2.pos.z, 1);
-      const h2 = withCause(spawnArc(w, x, z, fwdAngle(K), BASH_HALF, BASH_RANGE, BASH_T * tel, K.dmg * BASH_DMG, 16738858), C_BASH);
-      if (h2) h2.knock = 28;
+      const h3 = withCause(spawnArc(w, x, z, fwdAngle(K), BASH_HALF, BASH_RANGE, BASH_T * tel, K.dmg * BASH_DMG, 16738858), words(w).bash);
+      if (h3) h3.knock = 28;
       break;
     }
     case "lunge": {
@@ -16847,13 +16895,13 @@ function startAttack$2(w, a) {
         ex = K.homeX + ax / ar * ARENA_KEEP;
         ez = K.homeZ + az / ar * ARENA_KEEP;
       }
-      if (!T.isOnIsland(ex, ez, E.radius[i]) || insideBox(w, ex, ez, 2)) {
+      if (!T2.isOnIsland(ex, ez, E2.radius[i]) || insideBox(w, ex, ez, 2)) {
         ex = x;
         ez = z;
       }
       K.toX = ex;
       K.toZ = ez;
-      withCause(spawnStrip(w, x, z, fa, len, LUNGE_HW, LUNGE_T * tel, K.dmg * LUNGE_DMG), C_LUNGE);
+      withCause(spawnStrip(w, x, z, fa, len, LUNGE_HW, LUNGE_T * tel, K.dmg * LUNGE_DMG), words(w).lunge);
       w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.5, pitch: 1.25 });
       break;
     }
@@ -16868,15 +16916,15 @@ function startAttack$2(w, a) {
         for (let k = 0; k < SPLIT_N; k++) {
           const d = 4.5 + k * SPLIT_STEP;
           const cx = x + c * d, cz = z + s * d;
-          if (!T.isOnIsland(cx, cz, 1)) break;
-          withCause(spawnCircle(w, cx, cz, SPLIT_R, SPLIT_T * tel + k * 0.07, K.dmg * SPLIT_DMG, 16730650, 9), C_SPLIT);
+          if (!T2.isOnIsland(cx, cz, 1)) break;
+          withCause(spawnCircle(w, cx, cz, SPLIT_R, SPLIT_T * tel + k * 0.07, K.dmg * SPLIT_DMG, 16730650, 9), words(w).split);
         }
       }
       break;
     }
     case "grab": {
       K.underT = 0;
-      withCause(spawnCircle(w, x, z, E.radius[i] + GRAB_R, GRAB_T * tel, K.dmg * GRAB_DMG, 16718394, 18), C_GRAB);
+      withCause(spawnCircle(w, x, z, E2.radius[i] + GRAB_R, GRAB_T * tel, K.dmg * GRAB_DMG, 16718394, 18), words(w).grab);
       w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.7, pitch: 0.8 });
       break;
     }
@@ -16899,13 +16947,13 @@ function startAttack$2(w, a) {
         tx = K.homeX + ax / ar * ARENA_KEEP;
         tz = K.homeZ + az / ar * ARENA_KEEP;
       }
-      if (!T.isOnIsland(tx, tz, 5) || insideBox(w, tx, tz, 3)) {
+      if (!T2.isOnIsland(tx, tz, 5) || insideBox(w, tx, tz, 3)) {
         tx = x;
         tz = z;
       }
       K.toX = tx;
       K.toZ = tz;
-      withCause(spawnCircle(w, tx, tz, 7, 1.15, K.dmg * 1.35, 16722474, 16), C_LEAP);
+      withCause(spawnCircle(w, tx, tz, 7, 1.15, K.dmg * 1.35, 16722474, 16), words(w).leap);
       w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.6, pitch: 1.1 });
       break;
     }
@@ -16915,8 +16963,8 @@ function startAttack$2(w, a) {
   }
 }
 function runAttack$2(w, i, dt, dist) {
-  const B2 = w.bosses, K = B2.king, E = w.enemies, p2 = w.player, T = w.terrain;
-  const x = E.x[i], z = E.z[i], gy = E.y[i];
+  const B2 = w.bosses, K = B2.king, E2 = w.enemies, p2 = w.player, T2 = w.terrain;
+  const x = E2.x[i], z = E2.z[i], gy = E2.y[i];
   const t2 = K.atkT, t0 = t2 - dt;
   const at2 = (s) => t2 >= s && t0 < s;
   const cdMul = (K.phase === 1 ? 1 : K.phase === 2 ? 0.85 : 0.75) * (K.enraged ? ENRAGE.cd : 1);
@@ -16931,14 +16979,14 @@ function runAttack$2(w, i, dt, dist) {
     case "sweep":
       if (at2(SWEEP_T * tel)) {
         w.vfx.push("shake", x, gy, z, 0.35);
-        w.ui.push({ kind: "sfx", name: "swing", volume: 1.4, pitch: 0.5 });
+        sound(w, "sweep", "swing", 1.4, 0.5);
       }
       if (t2 > SWEEP_T * tel + 0.55) done2(1.2);
       break;
     case "dual":
       if (at2(DUAL_T1) || at2(DUAL_T2)) {
         w.vfx.push("shake", x, gy, z, 0.3);
-        w.ui.push({ kind: "sfx", name: "swing", volume: 1.3, pitch: 0.6 });
+        sound(w, at2(DUAL_T1) ? "dual1" : "dual2", "swing", 1.3, 0.6);
       }
       if (t2 > DUAL_T2 + 0.5) done2(1);
       break;
@@ -16955,12 +17003,12 @@ function runAttack$2(w, i, dt, dist) {
       const strike2 = LUNGE_T * tel;
       if (t2 >= strike2 && t2 < strike2 + 0.3) {
         const u2 = Math.min(1, (t2 - strike2) / 0.3);
-        E.x[i] = K.fromX + (K.toX - K.fromX) * u2;
-        E.z[i] = K.fromZ + (K.toZ - K.fromZ) * u2;
+        E2.x[i] = K.fromX + (K.toX - K.fromX) * u2;
+        E2.z[i] = K.fromZ + (K.toZ - K.fromZ) * u2;
       }
       if (at2(strike2)) {
         w.vfx.push("shake", x, gy, z, 0.45);
-        w.ui.push({ kind: "sfx", name: "swing", volume: 1.5, pitch: 0.35 });
+        sound(w, "lunge", "swing", 1.5, 0.35);
       }
       if (t2 > strike2 + 0.9) done2(1);
       break;
@@ -16976,7 +17024,7 @@ function runAttack$2(w, i, dt, dist) {
       break;
     case "grab":
       if (at2(GRAB_T * tel)) {
-        w.vfx.push("slam", x, gy, z, E.radius[i] + GRAB_R, 16, 0, 0, 16736384);
+        w.vfx.push("slam", x, gy, z, E2.radius[i] + GRAB_R, 16, 0, 0, 16736384);
         w.vfx.push("shake", x, gy, z, 0.6);
         w.ui.push({ kind: "sfx", name: "slam", volume: 1.4, intensity: 1 });
       }
@@ -16988,10 +17036,10 @@ function runAttack$2(w, i, dt, dist) {
     case "slam": {
       if (at2(0.85)) {
         const sx = x - Math.sin(K.yaw) * 6, sz = z - Math.cos(K.yaw) * 6;
-        w.vfx.push("slam", sx, T.rawHeight(sx, sz), sz, 6, 14, 0, 0, 16769216);
+        w.vfx.push("slam", sx, T2.rawHeight(sx, sz), sz, 6, 14, 0, 0, 16769216);
         w.vfx.push("shake", sx, gy, sz, 0.5);
         w.ui.push({ kind: "sfx", name: "slam", volume: 1.3, intensity: 1 });
-        withCause(spawnRing(w, sx, sz, RING_SPEED, 46, K.dmg * RING_DMG$1, 0, 16726826, 3), C_RING$1);
+        withCause(spawnRing(w, sx, sz, RING_SPEED, 46, K.dmg * RING_DMG$1, 0, 16726826, 3), words(w).ring);
         if (K.phase === 1) K.slams++;
         if (K.plantNext) {
           K.plantNext = false;
@@ -17003,7 +17051,7 @@ function runAttack$2(w, i, dt, dist) {
       for (let k = 1; k < waves; k++) {
         if (!at2(0.85 + k * KING_WAVE_GAP)) continue;
         const sx = x - Math.sin(K.yaw) * 6, sz = z - Math.cos(K.yaw) * 6;
-        withCause(spawnRing(w, sx, sz, k === 2 ? RING_SPEED_FAST : RING_SPEED, 46, K.dmg * RING_DMG$1, k % 2, k % 2 ? 16756778 : 16726826, 3), C_RING$1);
+        withCause(spawnRing(w, sx, sz, k === 2 ? RING_SPEED_FAST : RING_SPEED, 46, K.dmg * RING_DMG$1, k % 2, k % 2 ? 16756778 : 16726826, 3), words(w).ring);
       }
       if (t2 > 0.85 + (waves - 1) * KING_WAVE_GAP + (waves === 1 ? 0.9 : 0.5)) {
         if (K.rampT > 0) {
@@ -17017,7 +17065,7 @@ function runAttack$2(w, i, dt, dist) {
     case "planted":
       if (K.rampT <= 0) {
         w.vfx.push("shake", x, gy, z, 0.25);
-        w.ui.push({ kind: "sfx", name: "swing", volume: 1.2, pitch: 0.45 });
+        sound(w, "rampEnd", "swing", 1.2, 0.45);
         done2(1);
       }
       break;
@@ -17039,14 +17087,14 @@ function runAttack$2(w, i, dt, dist) {
         const ddx = tx - lx, ddz = tz - lz, dd = Math.sqrt(ddx * ddx + ddz * ddz) || 1;
         K.throwX = tx;
         K.throwZ = tz;
-        const h2 = withCause(spawnSword(w, i, lx, gy + 1.4, lz, ddx / dd, ddz / dd, THROW_SPEED, Math.max(14, Math.min(42, dd + 6)), K.dmg * 0.9), C_SWORD);
-        if (h2) h2.variant = w.rng.next() < 0.5 ? 1 : 2;
+        const h3 = withCause(spawnSword(w, i, lx, gy + 1.4, lz, ddx / dd, ddz / dd, THROW_SPEED, Math.max(14, Math.min(42, dd + 6)), K.dmg * 0.9), words(w).sword);
+        if (h3) h3.variant = w.rng.next() < 0.5 ? 1 : 2;
         K.swordOut = true;
-        w.ui.push({ kind: "sfx", name: "swing", volume: 1.4, pitch: 0.4 });
+        sound(w, "throw", "swing", 1.4, 0.4);
       }
       if (t2 > THROW_T + 0.1 && K.swordOut) {
         let out = false;
-        for (const h2 of w.hazards.items) if (h2.active && h2.kind === "sword" && h2.owner === i) {
+        for (const h3 of w.hazards.items) if (h3.active && h3.kind === "sword" && h3.owner === i) {
           out = true;
           break;
         }
@@ -17062,12 +17110,12 @@ function runAttack$2(w, i, dt, dist) {
         for (let k = 0; k < n; k++) {
           const a = k / n * Math.PI * 2 + w.rng.next() * 0.5;
           const sx = x + Math.cos(a) * 8, sz = z + Math.sin(a) * 8;
-          if (!T.isOnIsland(sx, sz, 2) || insideBox(w, sx, sz, 1)) continue;
+          if (!T2.isOnIsland(sx, sz, 2) || insideBox(w, sx, sz, 1)) continue;
           const e = spawnScaled(w, ET.armor, sx, sz, false);
           if (e >= 0) {
             w.vfx.push("enemySpawn", sx, w.enemies.y[e], sz);
             K.knights[K.knightsSummoned % K.knights.length] = e;
-            K.knightHp[K.knightsSummoned % K.knights.length] = E.maxHp[e];
+            K.knightHp[K.knightsSummoned % K.knights.length] = E2.maxHp[e];
             K.knightsSummoned++;
           }
         }
@@ -17081,17 +17129,17 @@ function runAttack$2(w, i, dt, dist) {
     case "leap": {
       const dur = 1.15;
       const u2 = Math.min(1, t2 / dur);
-      E.x[i] = K.fromX + (K.toX - K.fromX) * u2;
-      E.z[i] = K.fromZ + (K.toZ - K.fromZ) * u2;
+      E2.x[i] = K.fromX + (K.toX - K.fromX) * u2;
+      E2.z[i] = K.fromZ + (K.toZ - K.fromZ) * u2;
       K.alt = Math.sin(Math.PI * u2) * 14;
       faceToward(K, K.toX, K.toZ, K.fromX, K.fromZ, 6, dt);
       if (at2(dur)) {
         K.alt = 0;
-        const ly = T.rawHeight(K.toX, K.toZ);
+        const ly = T2.rawHeight(K.toX, K.toZ);
         w.vfx.push("slam", K.toX, ly, K.toZ, 8, 20, 0, 0, 16769216);
         w.vfx.push("shake", K.toX, ly, K.toZ, 0.7);
         w.ui.push({ kind: "sfx", name: "slam", volume: 1.5, intensity: 1 });
-        withCause(spawnRing(w, K.toX, K.toZ, RING_SPEED, 30, K.dmg * 0.7, 0, 16726826, 4.5), C_LEAP);
+        withCause(spawnRing(w, K.toX, K.toZ, RING_SPEED, 30, K.dmg * 0.7, 0, 16726826, 4.5), words(w).leap);
         pushEnemiesAway(w, K.toX, K.toZ, 8, 14);
       }
       if (t2 > 1.9) done2(1.1);
@@ -17104,11 +17152,11 @@ function runAttack$2(w, i, dt, dist) {
         const a = w.rng.range(0, Math.PI * 2), r = K.rainCount === 0 ? 0 : w.rng.range(1.5, 13);
         const bx = K.rainCount === 0 ? PRED.x : p2.pos.x, bz = K.rainCount === 0 ? PRED.z : p2.pos.z;
         const cx = bx + Math.cos(a) * r, cz = bz + Math.sin(a) * r;
-        if (T.isOnIsland(cx, cz, 1)) withCause(spawnCircle(w, cx, cz, 2.6, 0.9 + w.rng.next() * 0.5, K.dmg * 0.85, 16724821, 6), C_RAIN);
+        if (T2.isOnIsland(cx, cz, 1)) withCause(spawnCircle(w, cx, cz, 2.6, 0.9 + w.rng.next() * 0.5, K.dmg * 0.85, 16724821, 6), words(w).rain);
         K.rainCount++;
       }
-      if (at2(0.2)) w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.5, pitch: 1.4 });
-      if (K.enraged && at2(0.5)) withCause(spawnRing(w, x, z, RING_SPEED, 40, K.dmg * RING_DMG$1 * 0.8, 0, 16726826, 4), C_RING$1);
+      if (at2(0.2)) sound(w, "rain", "bossRoar", 0.5, 1.4);
+      if (K.enraged && at2(0.5)) withCause(spawnRing(w, x, z, RING_SPEED, 40, K.dmg * RING_DMG$1 * 0.8, 0, 16726826, 4), words(w).ring);
       if (t2 > 0.25 + total * 0.06 + 0.9) done2(1.2);
       break;
     }
@@ -17119,19 +17167,19 @@ function runAttack$2(w, i, dt, dist) {
 const SCATTER_FRAC = 0.7;
 const ARENA_WARD_R = 24, ARENA_WARD_PUSH = 18;
 function wardArena(w, dt) {
-  const E = w.enemies;
+  const E2 = w.enemies;
   w.terrain;
   const R2 = ARENA_WARD_R * ARENA_WARD_R;
-  const K = w.bosses.king, ax = E.x[K.slot], az = E.z[K.slot], kt = ET.armor;
-  for (let k = 0; k < E.count; k++) {
-    const j = E.active[k];
-    if (E.ai[j] === AI_SPECIAL) continue;
-    const dx = E.x[j] - ax, dz = E.z[j] - az, d2 = dx * dx + dz * dz;
+  const K = w.bosses.king, ax = E2.x[K.slot], az = E2.z[K.slot], kt = ET.armor;
+  for (let k = 0; k < E2.count; k++) {
+    const j = E2.active[k];
+    if (E2.ai[j] === AI_SPECIAL) continue;
+    const dx = E2.x[j] - ax, dz = E2.z[j] - az, d2 = dx * dx + dz * dz;
     if (d2 > R2) continue;
-    if (E.type[j] === kt && isKnight(w, j)) continue;
+    if (E2.type[j] === kt && isKnight(w, j)) continue;
     const d = Math.sqrt(d2) || 1;
-    E.kx[j] = dx / d * ARENA_WARD_PUSH;
-    E.kz[j] = dz / d * ARENA_WARD_PUSH;
+    E2.kx[j] = dx / d * ARENA_WARD_PUSH;
+    E2.kz[j] = dz / d * ARENA_WARD_PUSH;
   }
 }
 function isKnight(w, j) {
@@ -17140,41 +17188,41 @@ function isKnight(w, j) {
   return false;
 }
 function scatterHorde(w) {
-  const E = w.enemies;
+  const E2 = w.enemies;
   let n = 0;
-  for (let k = E.count - 1; k >= 0; k--) {
-    const j = E.active[k];
-    if (E.ai[j] === AI_SPECIAL || E.elite[j]) continue;
+  for (let k = E2.count - 1; k >= 0; k--) {
+    const j = E2.active[k];
+    if (E2.ai[j] === AI_SPECIAL || E2.elite[j]) continue;
     if ((k * 2654435761 >>> 0) / 4294967296 >= SCATTER_FRAC) continue;
-    if (n < 60) w.vfx.push("death", E.x[j], E.y[j] + 0.6, E.z[j], 1, 0, 0, 0, 6969998);
-    E.remove(j);
+    if (n < 60) w.vfx.push("death", E2.x[j], E2.y[j] + 0.6, E2.z[j], 1, 0, 0, 0, 6969998);
+    E2.remove(j);
     n++;
   }
-  E.lastRemovedSlot = -1;
+  E2.lastRemovedSlot = -1;
   if (n > 0) w.ui.push({ kind: "toast", text: "Орда расступается перед королём…", tone: "info" });
 }
 function pushEnemiesAway(w, x, z, r, strength) {
-  const E = w.enemies;
-  for (let k = 0; k < E.count; k++) {
-    const j = E.active[k];
-    if (E.ai[j] === AI_SPECIAL) continue;
-    const dx = E.x[j] - x, dz = E.z[j] - z;
+  const E2 = w.enemies;
+  for (let k = 0; k < E2.count; k++) {
+    const j = E2.active[k];
+    if (E2.ai[j] === AI_SPECIAL) continue;
+    const dx = E2.x[j] - x, dz = E2.z[j] - z;
     const d2 = dx * dx + dz * dz;
     if (d2 > r * r) continue;
     const d = Math.sqrt(d2) || 1;
-    E.kx[j] += dx / d * strength;
-    E.kz[j] += dz / d * strength;
+    E2.kx[j] += dx / d * strength;
+    E2.kz[j] += dz / d * strength;
   }
 }
 function detachCrown(w) {
-  const K = w.bosses.king, E = w.enemies, T = w.terrain;
+  const K = w.bosses.king, E2 = w.enemies, T2 = w.terrain;
   if (K.crownDetached) return;
   K.crownDetached = true;
-  const x = E.x[K.slot], z = E.z[K.slot];
-  const e = E.spawn(ET.crown, x, T.rawHeight(x, z), z, 1, FLOOR_SCALING.damage(w.floor) * foeScale(w).bossDamage, 0);
+  const x = E2.x[K.slot], z = E2.z[K.slot];
+  const e = E2.spawn(ET.crown, x, T2.rawHeight(x, z), z, 1, FLOOR_SCALING.damage(w.floor) * foeScale(w).bossDamage, 0);
   if (e < 0) return;
-  E.hp[e] = E.maxHp[e] = Math.max(1, K.maxHp * CROWN_HP_FRAC);
-  E.alt[e] = KING_HEIGHT + 1.5;
+  E2.hp[e] = E2.maxHp[e] = Math.max(1, K.maxHp * CROWN_HP_FRAC);
+  E2.alt[e] = KING_HEIGHT + 1.5;
   K.crownSlot = e;
   K.crownCast = 2.2;
   K.crownCasts = 0;
@@ -17184,48 +17232,48 @@ function detachCrown(w) {
   w.ui.push({ kind: "sfx", name: "bossRoar", volume: 1, pitch: 1.5 });
 }
 function updateCrown(w, dt) {
-  const K = w.bosses.king, E = w.enemies, p2 = w.player, T = w.terrain;
+  const K = w.bosses.king, E2 = w.enemies, p2 = w.player, T2 = w.terrain;
   if (K.crownFallT >= 0) {
     K.crownFallT += dt;
     K.crownY -= dt * (4 + K.crownFallT * 20);
     return;
   }
   const c = K.crownSlot;
-  if (c < 0 || !E.isAlive(c) || K.mode === "dying" || K.mode === "gone") return;
+  if (c < 0 || !E2.isAlive(c) || K.mode === "dying" || K.mode === "gone") return;
   K.crownAng += dt * 0.45;
   const tx = p2.pos.x + Math.cos(K.crownAng) * 12, tz = p2.pos.z + Math.sin(K.crownAng) * 12;
-  let dx = tx - E.x[c], dz = tz - E.z[c];
+  let dx = tx - E2.x[c], dz = tz - E2.z[c];
   const d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
   const sp = Math.min(d, 9 * dt);
   dx /= d;
   dz /= d;
-  let nx = E.x[c] + dx * sp, nz = E.z[c] + dz * sp;
-  if (!T.isOnIsland(nx, nz, 3)) {
-    nx = E.x[c];
-    nz = E.z[c];
+  let nx = E2.x[c] + dx * sp, nz = E2.z[c] + dz * sp;
+  if (!T2.isOnIsland(nx, nz, 3)) {
+    nx = E2.x[c];
+    nz = E2.z[c];
   }
-  E.x[c] = nx;
-  E.z[c] = nz;
-  E.y[c] = T.rawHeight(nx, nz);
-  E.alt[c] += (CROWN_ALT - E.alt[c]) * Math.min(1, 1.5 * dt);
-  E.phase[c] += dt * 3;
+  E2.x[c] = nx;
+  E2.z[c] = nz;
+  E2.y[c] = T2.rawHeight(nx, nz);
+  E2.alt[c] += (CROWN_ALT - E2.alt[c]) * Math.min(1, 1.5 * dt);
+  E2.phase[c] += dt * 3;
   K.crownYaw += dt * 1.2;
-  E.yaw[c] = K.crownYaw;
+  E2.yaw[c] = K.crownYaw;
   K.crownX = nx;
-  K.crownY = E.y[c] + E.alt[c];
+  K.crownY = E2.y[c] + E2.alt[c];
   K.crownZ = nz;
   K.crownCast -= dt;
   if (K.crownCast <= 0) {
     K.crownCasts++;
-    const cy = E.y[c] + E.alt[c];
+    const cy = E2.y[c] + E2.alt[c];
     if (K.crownCasts % 3 === 1) {
       for (let k = -1; k <= 1; k++) {
         const a = Math.atan2(p2.pos.z - nz, p2.pos.x - nx) + k * 0.9;
-        const h2 = withCause(spawnOrb(w, nx + Math.cos(a) * 1.5, cy, nz + Math.sin(a) * 1.5, ORB_SPEED, K.dmg * ORB_DMG, ORB_LIFE), C_ORB);
-        if (h2) {
-          h2.vx = Math.cos(a) * ORB_SPEED;
-          h2.vz = Math.sin(a) * ORB_SPEED;
-          h2.vy = -1;
+        const h3 = withCause(spawnOrb(w, nx + Math.cos(a) * 1.5, cy, nz + Math.sin(a) * 1.5, ORB_SPEED, K.dmg * ORB_DMG, ORB_LIFE), C_ORB);
+        if (h3) {
+          h3.vx = Math.cos(a) * ORB_SPEED;
+          h3.vz = Math.sin(a) * ORB_SPEED;
+          h3.vy = -1;
         }
       }
     } else if (K.crownCasts % 3 === 0) {
@@ -17261,7 +17309,7 @@ function onCrownKilled(w, x, y, z) {
   if (K.mode === "fight" || K.mode === "stagger") enterStagger(w, 3.5);
 }
 function onKingKilled(w, x, y, z) {
-  const B2 = w.bosses, K = B2.king, E = w.enemies;
+  const B2 = w.bosses, K = B2.king, E2 = w.enemies;
   K.mode = "dying";
   K.t = 0;
   K.atk = "none";
@@ -17277,22 +17325,22 @@ function onKingKilled(w, x, y, z) {
   K.crackR = 0;
   B2.kingDefeated = true;
   if (w.boss) w.boss.hp01 = 0;
-  if (K.crownSlot >= 0 && E.isAlive(K.crownSlot) && !K.crownDead) {
-    K.crownX = E.x[K.crownSlot];
-    K.crownZ = E.z[K.crownSlot];
-    K.crownY = E.y[K.crownSlot] + E.alt[K.crownSlot];
-    E.remove(K.crownSlot);
-    E.lastRemovedSlot = -1;
+  if (K.crownSlot >= 0 && E2.isAlive(K.crownSlot) && !K.crownDead) {
+    K.crownX = E2.x[K.crownSlot];
+    K.crownZ = E2.z[K.crownSlot];
+    K.crownY = E2.y[K.crownSlot] + E2.alt[K.crownSlot];
+    E2.remove(K.crownSlot);
+    E2.lastRemovedSlot = -1;
     K.crownFallT = 0;
     K.crownDead = true;
   }
-  for (const h2 of w.hazards.items) h2.active = false;
+  for (const h3 of w.hazards.items) h3.active = false;
   w.ui.push({ kind: "toast", text: "Последний король пал!", tone: "legendary" });
   w.ui.push({ kind: "sfx", name: "bossRoar", volume: 1.3, pitch: 0.5 });
   w.vfx.push("shake", x, y, z, 0.8);
 }
 function updateDying$1(w, dt) {
-  const B2 = w.bosses, K = B2.king, T = w.terrain;
+  const B2 = w.bosses, K = B2.king, T2 = w.terrain;
   const t2 = K.t, t0 = t2 - dt;
   const at2 = (s) => t2 >= s && t0 < s;
   if (at2(1.2)) {
@@ -17307,17 +17355,17 @@ function updateDying$1(w, dt) {
     w.vfx.push("death", K.deathX + Math.cos(a) * r, K.deathY + 0.2, K.deathZ + Math.sin(a) * r, 1.5, 0, 0, 0, 9077880);
   }
   if (at2(3.4)) {
-    let px2 = K.deathX - T.arena.x, pz2 = K.deathZ - T.arena.z;
-    const pr = Math.sqrt(px2 * px2 + pz2 * pz2), maxR = T.arena.r - 14;
+    let px2 = K.deathX - T2.arena.x, pz2 = K.deathZ - T2.arena.z;
+    const pr = Math.sqrt(px2 * px2 + pz2 * pz2), maxR = T2.arena.r - 14;
     if (pr > maxR) {
       px2 *= maxR / pr;
       pz2 *= maxR / pr;
     }
     clearFloorEnemies(w);
-    openPit(w, T.arena.x + px2, T.arena.z + pz2);
-    spawnGold(w, T.arena.x + px2 + 12, K.deathY + 2, T.arena.z + pz2, 150 * (1 + 0.25 * (w.floor - 1)), 30, 2.2);
-    if (w.relics.on) spawnChestAt(w, "legendary", T.arena.x + px2, T.arena.z + pz2 + 13, true);
-    if (B2.challenge === "king") spawnChestAt(w, "legendary", T.arena.x + px2 - 12, T.arena.z + pz2, true);
+    openPit(w, T2.arena.x + px2, T2.arena.z + pz2);
+    spawnGold(w, T2.arena.x + px2 + 12, K.deathY + 2, T2.arena.z + pz2, 150 * (1 + 0.25 * (w.floor - 1)), 30, 2.2);
+    if (w.relics.on) spawnChestAt(w, "legendary", T2.arena.x + px2, T2.arena.z + pz2 + 13, true);
+    if (B2.challenge === "king") spawnChestAt(w, "legendary", T2.arena.x + px2 - 12, T2.arena.z + pz2, true);
     B2.kingActive = false;
     K.mode = "gone";
     K.t = 0;
@@ -17326,24 +17374,24 @@ function updateDying$1(w, dt) {
   }
 }
 function clearFloorEnemies(w) {
-  const E = w.enemies, B2 = w.bosses;
-  if (B2.minibossActive && E.isAlive(B2.mini.slot)) {
+  const E2 = w.enemies, B2 = w.bosses;
+  if (B2.minibossActive && E2.isAlive(B2.mini.slot)) {
     const m = B2.mini, i = m.slot;
-    m.deadX = E.x[i];
-    m.deadY = E.y[i];
-    m.deadZ = E.z[i];
+    m.deadX = E2.x[i];
+    m.deadY = E2.y[i];
+    m.deadZ = E2.z[i];
     m.deadT = 0;
-    E.remove(i);
+    E2.remove(i);
     B2.minibossActive = false;
     B2.minibossDead = true;
   }
-  for (let k = E.count - 1; k >= 0; k--) {
-    const j = E.active[k];
-    if (E.ai[j] === AI_SPECIAL) continue;
-    if (k < 120) w.vfx.push("death", E.x[j], E.y[j] + 0.6, E.z[j], 1, 0, 0, 0, 6969998);
-    E.remove(j);
+  for (let k = E2.count - 1; k >= 0; k--) {
+    const j = E2.active[k];
+    if (E2.ai[j] === AI_SPECIAL) continue;
+    if (k < 120) w.vfx.push("death", E2.x[j], E2.y[j] + 0.6, E2.z[j], 1, 0, 0, 0, 6969998);
+    E2.remove(j);
   }
-  E.lastRemovedSlot = -1;
+  E2.lastRemovedSlot = -1;
   w.hazards.clear();
 }
 class BossesState {
@@ -17420,11 +17468,11 @@ function goldPerDrop(w) {
 }
 function onWorldEvent(w, ev, ctx) {
   if (ev !== "kill") return;
-  const E = w.enemies, B2 = w.bosses;
-  if (!B2 || ctx.target !== E.lastRemovedSlot || ctx.target < 0) return;
+  const E2 = w.enemies, B2 = w.bosses;
+  if (!B2 || ctx.target !== E2.lastRemovedSlot || ctx.target < 0) return;
   const slot = ctx.target;
-  const type = E.lastRemovedType;
-  const x = E.lastRemovedX, y = E.lastRemovedY, z = E.lastRemovedZ;
+  const type = E2.lastRemovedType;
+  const x = E2.lastRemovedX, y = E2.lastRemovedY, z = E2.lastRemovedZ;
   if (type === ET.bellRinger && slot === B2.mini.slot) {
     onMinibossKilled(w, x, y, z);
     return;
@@ -17438,12 +17486,12 @@ function onWorldEvent(w, ev, ctx) {
     return;
   }
   if (onRosterKill(w, slot, type, x, y, z)) return;
-  const def = E.types[type];
+  const def = E2.types[type];
   if (!def) return;
-  if (def.biomes) onForestKill(w, type, x, y, z, E.lastRemovedElite);
+  if (def.biomes) onForestKill(w, type, x, y, z, E2.lastRemovedElite);
   if (w.relics.on) snailDollKilled(w, type, x, z);
   const mult = rewardMult(w);
-  const elite = E.lastRemovedElite;
+  const elite = E2.lastRemovedElite;
   const loot = w.director.stage.lootMult;
   const goldMul = loot * GOLD_DROP_MULT / w.floor;
   const chance = def.goldChance * (elite ? 3 : 1) * goldMul;
@@ -17570,22 +17618,22 @@ function openPit(w, x, z) {
   D.pitR = 0.5;
   D.hintT = 0;
   D.pitY = w.terrain.rawHeight(x, z);
-  const T = w.terrain;
-  T.pit.x = x;
-  T.pit.z = z;
-  T.pit.r = D.pitR;
+  const T2 = w.terrain;
+  T2.pit.x = x;
+  T2.pit.z = z;
+  T2.pit.r = D.pitR;
   w.ui.push({ kind: "descentHint", text: "Мир рушится — прыгайте в провал" });
   w.ui.push({ kind: "sfx", name: "slam", volume: 1.6, intensity: 1 });
   w.vfx.push("shake", x, D.pitY, z, 1);
   w.vfx.push("slam", x, D.pitY, z, PIT_RADIUS * 1.6, 30, 0, 0, 11563263);
 }
 function updateDescent(w, dt) {
-  const D = w.descent, p2 = w.player, T = w.terrain;
+  const D = w.descent, p2 = w.player, T2 = w.terrain;
   if (D.phase === "none") return;
   D.t += dt;
   if (D.phase === "pit") {
     D.pitR = Math.min(PIT_RADIUS, D.pitR + dt * 6);
-    T.pit.r = D.pitR;
+    T2.pit.r = D.pitR;
     const dx = p2.pos.x - D.pitX, dz = p2.pos.z - D.pitZ;
     if (p2.alive && dx * dx + dz * dz < (D.pitR + 1.5) * (D.pitR + 1.5) && p2.pos.y < D.pitY - 5) startFall(w);
     return;
@@ -17597,7 +17645,7 @@ function updateDescent(w, dt) {
   if (D.phase === "landing") updateLanding(w, dt);
 }
 function startFall(w) {
-  const D = w.descent, p2 = w.player, T = w.terrain;
+  const D = w.descent, p2 = w.player, T2 = w.terrain;
   D.phase = "falling";
   D.t = 0;
   D.depth = 0;
@@ -17615,7 +17663,7 @@ function startFall(w) {
   D.laneTicks = [0, 0, 0];
   D.rockCd = 0;
   D.lane = -1;
-  T.voidAll = true;
+  T2.voidAll = true;
   let xp = 0;
   const G = w.gems;
   for (let k = 0; k < G.count; k++) xp += G.value[k];
@@ -17901,9 +17949,9 @@ function updateFall(w, dt) {
     const ahead2 = f2.depth - D.depth;
     if (ahead2 > 0 && ahead2 < 55) {
       const dx2 = px2 - f2.x, dz2 = pz2 - f2.z, d = Math.sqrt(dx2 * dx2 + dz2 * dz2) || 1;
-      const step = Math.min(d, C2.flyer.home * dt);
-      f2.x += dx2 / d * step;
-      f2.z += dz2 / d * step;
+      const step2 = Math.min(d, C2.flyer.home * dt);
+      f2.x += dx2 / d * step2;
+      f2.z += dz2 / d * step2;
     }
     if (!crossed(f2.depth)) continue;
     const dx = px2 - f2.x, dz = pz2 - f2.z;
@@ -17966,7 +18014,7 @@ function beginLanding(w) {
   w.terrain = D.nextTerrain && D.nextTerrain.seed === seed ? D.nextTerrain : generateTerrain(seed, biomeForFloor(w.floor));
   D.nextTerrain = null;
   w.terrainVersion++;
-  const T = w.terrain;
+  const T2 = w.terrain;
   w.enemies.clear();
   w.hazards.clear();
   w.gems.clear();
@@ -17977,8 +18025,8 @@ function beginLanding(w) {
   resetBossesForFloor(w);
   resetObjectsForFloor(w);
   s3Floor(w);
-  const lx = T.spawn.x, lz = T.spawn.z;
-  const gy = T.rawHeight(lx, lz);
+  const lx = T2.spawn.x, lz = T2.spawn.z;
+  const gy = T2.rawHeight(lx, lz);
   p2.pos.x = lx;
   p2.pos.z = lz;
   p2.pos.y = gy + LAND_HEIGHT;
@@ -18005,7 +18053,7 @@ function beginLanding(w) {
   for (let k = 0; k < n; k++) {
     const a = k / n * Math.PI * 2 + w.rng.next() * 0.3, r = 5 + w.rng.next() * 9;
     const ex = lx + Math.cos(a) * r, ez = lz + Math.sin(a) * r;
-    if (!T.isOnIsland(ex, ez, 2)) continue;
+    if (!T2.isOnIsland(ex, ez, 2)) continue;
     const type = w.forest.active ? pickEnemyType(w) : k < W2.goblins ? ET.goblin : k < W2.goblins + W2.armors ? ET.armor : ET.slinger;
     spawnScaled(w, type, ex, ez, false);
   }
@@ -18080,7 +18128,7 @@ const BURST_WIND = 1, BURST_R = 6;
 const SERIES = 4, SERIES3 = 3, REST_TIME = 2.4;
 const EGG_CAP = 24;
 const SWEEP_TOP = 1.4, STAB_TOP = 2.6;
-const C$4 = {
+const C$5 = {
   stab: "Мать тысячи детей — удар лапой",
   sweep: "Мать тысячи детей — взмах лап",
   spit: "Мать тысячи детей — кислота",
@@ -18189,10 +18237,10 @@ class MotherState {
 const P = { x: 0, z: 0 };
 const WEIGHTS = new Float32Array(ATTACKS);
 function spawnMother(w) {
-  const B2 = w.bosses, S = boss3(w), M2 = S.mother, T = w.terrain, p2 = w.player;
+  const B2 = w.bosses, S = boss3(w), M2 = S.mother, T2 = w.terrain, p2 = w.player;
   if (B2.kingSpawned) return;
-  const ty = types3(w), ax = T.arena.x, az = T.arena.z;
-  const e = w.enemies.spawn(ty.mother, ax, T.rawHeight(ax, az), az, FLOOR_SCALING.bossHp(w.floor) * foeScale(w).bossHp, 1, 0);
+  const ty = types3(w), ax = T2.arena.x, az = T2.arena.z;
+  const e = w.enemies.spawn(ty.mother, ax, T2.rawHeight(ax, az), az, FLOOR_SCALING.bossHp(w.floor) * foeScale(w).bossHp, 1, 0);
   if (e < 0) return;
   B2.kingSpawned = true;
   B2.kingActive = true;
@@ -18216,7 +18264,7 @@ function spawnMother(w) {
 }
 const ground = (w, i) => w.terrain.rawHeight(w.enemies.x[i], w.enemies.z[i]);
 function updateMother(w, S, dt) {
-  const M2 = S.mother, E = w.enemies, p2 = w.player, T = w.terrain;
+  const M2 = S.mother, E2 = w.enemies, p2 = w.player, T2 = w.terrain;
   if (M2.mode === "none") return;
   M2.t += dt;
   updateEggs(w, S, dt);
@@ -18230,14 +18278,14 @@ function updateMother(w, S, dt) {
     return;
   }
   const i = M2.slot;
-  if (!E.isAlive(i)) return;
+  if (!E2.isAlive(i)) return;
   shareHeart(w, M2);
-  if (!E.isAlive(i)) return;
+  if (!E2.isAlive(i)) return;
   for (let k = 0; k < LEGS; k++) if (M2.legT[k] >= 0) {
     M2.legT[k] += dt;
     if (M2.legT[k] > M2.legHold[k]) M2.legT[k] = -1;
   }
-  const hp01 = Math.max(0, E.hp[i] / E.maxHp[i]);
+  const hp01 = Math.max(0, E2.hp[i] / E2.maxHp[i]);
   if (M2.mode !== "intro") M2.phaseT += dt;
   M2.shell = M2.phaseT < MOTHER_TUNING.minPhase && M2.shellT < MOTHER_TUNING.shellMax && M2.mode === "fight" && hp01 < (M2.phase === 1 ? MOTHER_TUNING.phase2 : M2.phase === 2 ? MOTHER_TUNING.phase3 : 0) + MOTHER_TUNING.shellNear;
   if (M2.shell) M2.shellT += dt;
@@ -18261,9 +18309,9 @@ function updateMother(w, S, dt) {
       M2.shaken = 0;
       stagger(w, M2, 2);
       announce(w, i, "Панцирь треснул! Мать уходит под землю.", 0.9);
-      drawnOnly(withCause(spawnCircle(w, E.x[i], E.z[i], BURST_R, BURST_WIND, M2.dmg * 0.5, BOSS3_COLORS.low, 12), C$4.rings), SWEEP_TOP);
+      drawnOnly(withCause(spawnCircle(w, E2.x[i], E2.z[i], BURST_R, BURST_WIND, M2.dmg * 0.5, BOSS3_COLORS.low, 12), C$5.rings), SWEEP_TOP);
       M2.burst = true;
-      pushAway(w, E.x[i], E.z[i], 14, 18);
+      pushAway(w, E2.x[i], E2.z[i], 14, 18);
       M2.usedAt[MO_BURROW] = -60;
     } else if (M2.phase === 2 && hp01 < MOTHER_TUNING.phase3) {
       M2.phase = 3;
@@ -18273,17 +18321,17 @@ function updateMother(w, S, dt) {
       stagger(w, M2, 2.2);
       announce(w, i, "Утроба разорвана! Бейте в сердце выводка за её спиной.", 1.3);
       tearSac(w, M2, i);
-      pushAway(w, E.x[i], E.z[i], 14, 18);
+      pushAway(w, E2.x[i], E2.z[i], 14, 18);
       M2.usedAt[MO_SWARM] = -60;
     }
   }
   if (M2.mode === "stagger") {
-    E.vx[i] = 0;
-    E.vz[i] = 0;
+    E2.vx[i] = 0;
+    E2.vz[i] = 0;
     if (M2.burst && M2.t >= BURST_WIND) {
       M2.burst = false;
-      withCause(spawnRing(w, E.x[i], E.z[i], RING_SPEED, 34, M2.dmg * 0.5, 0, BOSS3_COLORS.low, BURST_R), C$4.rings);
-      w.vfx.push("shake", E.x[i], 0, E.z[i], 0.4);
+      withCause(spawnRing(w, E2.x[i], E2.z[i], RING_SPEED, 34, M2.dmg * 0.5, 0, BOSS3_COLORS.low, BURST_R), C$5.rings);
+      w.vfx.push("shake", E2.x[i], 0, E2.z[i], 0.4);
     }
     if (M2.t >= M2.staggerDur) {
       M2.tired = false;
@@ -18294,10 +18342,10 @@ function updateMother(w, S, dt) {
     finishTick(w, M2, i, dt);
     return;
   }
-  const x = E.x[i], z = E.z[i];
+  const x = E2.x[i], z = E2.z[i];
   const dx = p2.pos.x - x, dz = p2.pos.z - z, dist = Math.sqrt(dx * dx + dz * dz) || 1e-3;
   let vx = 0, vz = 0;
-  const speed = E.speed[i] * (M2.phase === 1 ? 1 : M2.phase === 2 ? 1.2 : 1.4);
+  const speed = E2.speed[i] * (M2.phase === 1 ? 1 : M2.phase === 2 ? 1.2 : 1.4);
   if (M2.atk === MO_IDLE) {
     M2.yaw = turn$1(M2.yaw, x, z, p2.pos.x, p2.pos.z, M2.phase === 3 ? 1.5 : 2.2, dt);
     if (dist > 9) {
@@ -18323,70 +18371,70 @@ function updateMother(w, S, dt) {
   }
   if (M2.atk !== MO_CHARGE && M2.atk !== MO_BURROW && (vx !== 0 || vz !== 0)) {
     const nx = x + vx * dt, nz = z + vz * dt;
-    const r0 = Math.hypot(x - T.arena.x, z - T.arena.z), r12 = Math.hypot(nx - T.arena.x, nz - T.arena.z);
-    if ((r12 < KEEP || r12 < r0) && T.isOnIsland(nx, nz, 4)) {
-      E.x[i] = nx;
-      E.z[i] = nz;
+    const r0 = Math.hypot(x - T2.arena.x, z - T2.arena.z), r12 = Math.hypot(nx - T2.arena.x, nz - T2.arena.z);
+    if ((r12 < KEEP || r12 < r0) && T2.isOnIsland(nx, nz, 4)) {
+      E2.x[i] = nx;
+      E2.z[i] = nz;
     } else {
       vx = 0;
       vz = 0;
     }
   }
   if (M2.atk !== MO_CHARGE) {
-    E.vx[i] = vx;
-    E.vz[i] = vz;
+    E2.vx[i] = vx;
+    E2.vz[i] = vz;
   }
   finishTick(w, M2, i, dt);
 }
 function finishTick(w, M2, i, dt) {
-  const E = w.enemies, p2 = w.player;
+  const E2 = w.enemies, p2 = w.player;
   const g = ground(w, i);
-  E.yaw[i] = M2.yaw;
-  E.phase[i] += dt * (1 + Math.sqrt(E.vx[i] * E.vx[i] + E.vz[i] * E.vz[i]) * 0.5);
-  E.kx[i] = 0;
-  E.kz[i] = 0;
+  E2.yaw[i] = M2.yaw;
+  E2.phase[i] += dt * (1 + Math.sqrt(E2.vx[i] * E2.vx[i] + E2.vz[i] * E2.vz[i]) * 0.5);
+  E2.kx[i] = 0;
+  E2.kz[i] = 0;
   if (!M2.hidden) ride(w, M2, i, g, dt);
   else {
     M2.riding = false;
     M2.onBack = false;
     M2.rideT = 0;
   }
-  E.y[i] = M2.hidden ? DEEP : M2.riding ? Math.max(g, p2.pos.y - 1.2) : g;
+  E2.y[i] = M2.hidden ? DEEP : M2.riding ? Math.max(g, p2.pos.y - 1.2) : g;
   if (!M2.hidden && !M2.riding && M2.atk !== MO_CHARGE && M2.alt < 2 && M2.alt > -2) {
-    if (M2.tired) E.attackCd[i] = Math.max(E.attackCd[i], 1);
-    touchBody(w, i, 4.6, M2.dmg * 0.4, C$4.body, 11);
+    if (M2.tired) E2.attackCd[i] = Math.max(E2.attackCd[i], 1);
+    touchBody(w, i, 4.6, M2.dmg * 0.4, C$5.body, 11);
     pushFromSac(w, M2, i, g);
   }
-  if (M2.heart >= 0 && E.isAlive(M2.heart)) {
-    const h2 = M2.heart;
-    E.x[h2] = E.x[i] + Math.sin(M2.yaw) * HEART_BACK;
-    E.z[h2] = E.z[i] + Math.cos(M2.yaw) * HEART_BACK;
-    E.y[h2] = E.y[i];
-    E.yaw[h2] = M2.yaw;
-    E.kx[h2] = 0;
-    E.kz[h2] = 0;
+  if (M2.heart >= 0 && E2.isAlive(M2.heart)) {
+    const h3 = M2.heart;
+    E2.x[h3] = E2.x[i] + Math.sin(M2.yaw) * HEART_BACK;
+    E2.z[h3] = E2.z[i] + Math.cos(M2.yaw) * HEART_BACK;
+    E2.y[h3] = E2.y[i];
+    E2.yaw[h3] = M2.yaw;
+    E2.kx[h3] = 0;
+    E2.kz[h3] = 0;
   }
-  M2._prev(E.x[i], E.z[i], M2.yaw);
-  M2.lastHp = E.hp[i];
+  M2._prev(E2.x[i], E2.z[i], M2.yaw);
+  M2.lastHp = E2.hp[i];
 }
 function pushFromSac(w, M2, i, g) {
-  const E = w.enemies, p2 = w.player;
-  const cx = E.x[i] + Math.sin(M2.yaw) * HEART_BACK, cz = E.z[i] + Math.cos(M2.yaw) * HEART_BACK;
+  const E2 = w.enemies, p2 = w.player;
+  const cx = E2.x[i] + Math.sin(M2.yaw) * HEART_BACK, cz = E2.z[i] + Math.cos(M2.yaw) * HEART_BACK;
   const dx = p2.pos.x - cx, dz = p2.pos.z - cz, d = Math.sqrt(dx * dx + dz * dz) || 1e-3, r = 2.6 + PLAYER_RADIUS * p2.hitSize;
   if (d >= r || p2.pos.y > g + 4.6) return;
   p2.pos.x = cx + dx / d * r;
   p2.pos.z = cz + dz / d * r;
 }
 function announce(w, i, text, pitch) {
-  const E = w.enemies;
+  const E2 = w.enemies;
   w.ui.push({ kind: "toast", text, tone: "bad" });
   w.ui.push({ kind: "sfx", name: "bossRoar", volume: 1.2, pitch });
-  w.vfx.push("shake", E.x[i], 0, E.z[i], 0.6);
+  w.vfx.push("shake", E2.x[i], 0, E2.z[i], 0.6);
 }
 function stagger(w, M2, dur) {
   if (M2.lane && M2.lane.active && M2.lane.id === M2.laneId) M2.lane.active = false;
   M2.lane = null;
-  for (const h2 of w.hazards.items) if (h2.active && !h2.struck && (h2.kind === "circle" || h2.kind === "arc") && (h2.cause === C$4.stab || h2.cause === C$4.sweep)) h2.active = false;
+  for (const h3 of w.hazards.items) if (h3.active && !h3.struck && (h3.kind === "circle" || h3.kind === "arc") && (h3.cause === C$5.stab || h3.cause === C$5.sweep)) h3.active = false;
   M2.mode = "stagger";
   M2.t = 0;
   M2.staggerDur = dur;
@@ -18399,9 +18447,9 @@ function stagger(w, M2, dur) {
   M2.burst = false;
 }
 function intro(w, M2, i, dt) {
-  const E = w.enemies;
-  E.hp[i] = E.maxHp[i];
-  const x = E.x[i], z = E.z[i], g = ground(w, i);
+  const E2 = w.enemies;
+  E2.hp[i] = E2.maxHp[i];
+  const x = E2.x[i], z = E2.z[i], g = ground(w, i);
   const at2 = (s) => M2.t >= s && M2.t - dt < s;
   if (M2.t < 1.5) {
     if (Math.floor(M2.t * 6) !== Math.floor((M2.t - dt) * 6)) {
@@ -18418,7 +18466,7 @@ function intro(w, M2, i, dt) {
       w.vfx.push("shake", x, g, z, 0.9);
       w.ui.push({ kind: "sfx", name: "slam", volume: 1.4, intensity: 1 });
       w.ui.push({ kind: "sfx", name: "bossRoar", volume: 1.2, pitch: 1.2 });
-      withCause(spawnRing(w, x, z, RING_SPEED, 40, M2.dmg * 0.5, 0, BOSS3_COLORS.low, 5), C$4.erupt);
+      withCause(spawnRing(w, x, z, RING_SPEED, 40, M2.dmg * 0.5, 0, BOSS3_COLORS.low, 5), C$5.erupt);
       pushAway(w, x, z, 14, 22);
     }
   }
@@ -18463,8 +18511,8 @@ function setLeg(M2, k, x, z, hold2) {
   M2.legHold[k] = hold2;
 }
 function bestLeg(w, M2, i, x, z) {
-  const E = w.enemies;
-  const want = Math.atan2(-(x - E.x[i]), -(z - E.z[i]));
+  const E2 = w.enemies;
+  const want = Math.atan2(-(x - E2.x[i]), -(z - E2.z[i]));
   let best = 0, bd = 1e9;
   for (let k = 0; k < LEGS; k++) {
     if (M2.legT[k] >= 0) continue;
@@ -18487,14 +18535,14 @@ function done$1(M2, k = 1) {
   M2.chain++;
 }
 function startAttack$1(w, S, i, dist) {
-  const M2 = S.mother, E = w.enemies, T = w.terrain, H = S.haz;
-  const x = E.x[i], z = E.z[i];
+  const M2 = S.mother, E2 = w.enemies, T2 = w.terrain, H = S.haz;
+  const x = E2.x[i], z = E2.z[i];
   switch (M2.atk) {
     case MO_SWEEP: {
       lead(w, SWEEP_WIND * 0.8, P);
       const a = Math.atan2(P.z - z, P.x - x);
       M2.yaw = turn$1(M2.yaw, x, z, P.x, P.z, 100, 1);
-      drawnOnly(withCause(spawnArc(w, x, z, a, 1.25, 16.5, SWEEP_WIND, M2.dmg * 0.95, BOSS3_COLORS.danger), C$4.sweep), SWEEP_TOP, 4);
+      drawnOnly(withCause(spawnArc(w, x, z, a, 1.25, 16.5, SWEEP_WIND, M2.dmg * 0.95, BOSS3_COLORS.danger), C$5.sweep), SWEEP_TOP, 4);
       break;
     }
     case MO_CHARGE: {
@@ -18505,13 +18553,13 @@ function startAttack$1(w, S, i, dist) {
       let len = Math.max(22, Math.hypot(P.x - x, P.z - z) + 9);
       for (; len > 8; len -= 1.5) {
         const ex = x + Math.cos(a) * len, ez = z + Math.sin(a) * len;
-        if (T.isOnIsland(ex, ez, 6) && Math.hypot(ex - T.arena.x, ez - T.arena.z) < REACH) break;
+        if (T2.isOnIsland(ex, ez, 6) && Math.hypot(ex - T2.arena.x, ez - T2.arena.z) < REACH) break;
       }
       M2.fromX = x;
       M2.fromZ = z;
       M2.toX = x + Math.cos(a) * len;
       M2.toZ = z + Math.sin(a) * len;
-      M2.lane = spawnLane(w, H, LANE_CHARGE, x, z, a, len, CHARGE_HW, CHARGE_WIND, M2.dmg * 1.15, C$4.charge, CHARGE_SPEED);
+      M2.lane = spawnLane(w, H, LANE_CHARGE, x, z, a, len, CHARGE_HW, CHARGE_WIND, M2.dmg * 1.15, C$5.charge, CHARGE_SPEED);
       M2.laneId = M2.lane ? M2.lane.id : 0;
       w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.7, pitch: 1.3 });
       break;
@@ -18528,7 +18576,7 @@ function startAttack$1(w, S, i, dist) {
       const n = M2.phase === 3 ? 4 : 3;
       for (let k = 0; k < n; k++) {
         const b = a + (k === 0 ? 0 : k === 1 ? 0.6 : k === 2 ? -0.6 : Math.PI);
-        spawnLane(w, H, LANE_STRIKE, x + Math.cos(b) * 5, z + Math.sin(b) * 5, b, 34, 1.15, ROOT_WIND, M2.dmg * 0.8, C$4.roots);
+        spawnLane(w, H, LANE_STRIKE, x + Math.cos(b) * 5, z + Math.sin(b) * 5, b, 34, 1.15, ROOT_WIND, M2.dmg * 0.8, C$5.roots);
       }
       M2.crackYaw = a;
       break;
@@ -18542,8 +18590,8 @@ function startAttack$1(w, S, i, dist) {
   }
 }
 function runAttack$1(w, S, i, dt, dist) {
-  const M2 = S.mother, E = w.enemies, p2 = w.player, T = w.terrain, H = S.haz;
-  const x = E.x[i], z = E.z[i], g = ground(w, i), t2 = M2.atkT;
+  const M2 = S.mother, E2 = w.enemies, p2 = w.player, T2 = w.terrain, H = S.haz;
+  const x = E2.x[i], z = E2.z[i], g = ground(w, i), t2 = M2.atkT;
   const at2 = (s) => t2 >= s && t2 - dt < s;
   switch (M2.atk) {
     case MO_STAB: {
@@ -18557,13 +18605,13 @@ function runAttack$1(w, S, i, dt, dist) {
           P.x = x + (P.x - x) / (d || 1) * 5;
           P.z = z + (P.z - z) / (d || 1) * 5;
         }
-        drawnOnly(withCause(spawnCircle(w, P.x, P.z, STAB_R, STAB_WIND, M2.dmg * 0.85, BOSS3_COLORS.danger, 10), C$4.stab), STAB_TOP);
+        drawnOnly(withCause(spawnCircle(w, P.x, P.z, STAB_R, STAB_WIND, M2.dmg * 0.85, BOSS3_COLORS.danger, 10), C$5.stab), STAB_TOP);
         const last = M2.n === total - 1;
         setLeg(M2, bestLeg(w, M2, i, P.x, P.z), P.x, P.z, STAB_WIND + (last ? STUCK_TIME : 0.5));
         M2.n++;
       }
       for (let k = 0; k < LEGS; k++) if (M2.legT[k] >= STAB_WIND && M2.legT[k] - dt < STAB_WIND) {
-        const ly = T.rawHeight(M2.legX[k], M2.legZ[k]);
+        const ly = T2.rawHeight(M2.legX[k], M2.legZ[k]);
         w.vfx.push("slam", M2.legX[k], ly, M2.legZ[k], 3, 6, 0, 0, 16756896);
         w.vfx.push("shake", M2.legX[k], ly, M2.legZ[k], 0.22);
         w.ui.push({ kind: "sfx", name: "slam", volume: 0.8, intensity: 0.5 });
@@ -18576,7 +18624,7 @@ function runAttack$1(w, S, i, dt, dist) {
         M2.n = 1;
         lead(w, 0.6, P);
         const a = Math.atan2(P.z - z, P.x - x);
-        drawnOnly(withCause(spawnArc(w, x, z, a, 1.25, 16.5, 0.75, M2.dmg * 0.85, BOSS3_COLORS.danger), C$4.sweep), SWEEP_TOP, 4);
+        drawnOnly(withCause(spawnArc(w, x, z, a, 1.25, 16.5, 0.75, M2.dmg * 0.85, BOSS3_COLORS.danger), C$5.sweep), SWEEP_TOP, 4);
       }
       if (at2(SWEEP_WIND) || M2.phase >= 2 && at2(SWEEP_WIND2)) {
         w.vfx.push("shake", x, g, z, 0.35);
@@ -18596,8 +18644,8 @@ function runAttack$1(w, S, i, dt, dist) {
           P.x += Math.cos(a) * r;
           P.z += Math.sin(a) * r;
         }
-        if (T.isOnIsland(P.x, P.z, 1)) {
-          spawnLob(w, H, LOB_ACID, x - Math.sin(M2.yaw) * 5, g + 6.5, z - Math.cos(M2.yaw) * 5, P.x, P.z, fl, 2.6, M2.dmg * 0.55, C$4.spit, M2.dmg * 0.2, 4.5);
+        if (T2.isOnIsland(P.x, P.z, 1)) {
+          spawnLob(w, H, LOB_ACID, x - Math.sin(M2.yaw) * 5, g + 6.5, z - Math.cos(M2.yaw) * 5, P.x, P.z, fl, 2.6, M2.dmg * 0.55, C$5.spit, M2.dmg * 0.2, 4.5);
           if (M2.n % 2 === 0) w.ui.push({ kind: "sfx", name: "fireball", volume: 0.5, pitch: 0.7 });
         }
         M2.n++;
@@ -18613,8 +18661,8 @@ function runAttack$1(w, S, i, dt, dist) {
         for (let k = 0; k < MOTHER_TUNING.eggs; k++) {
           const a = off + k / (MOTHER_TUNING.eggs - 1) * Math.PI * 2, r = k === 0 ? 0 : w.rng.range(5, 7.5);
           const ex = cx + Math.cos(a) * r, ez = cz + Math.sin(a) * r;
-          if (!T.isOnIsland(ex, ez, 2) || insideBox(w, ex, ez, 0.8)) continue;
-          spawnLob(w, H, LOB_EGG, x + Math.sin(M2.yaw) * 6, g + 6, z + Math.cos(M2.yaw) * 6, ex, ez, 0.85, 1.9, M2.dmg * 0.5, C$4.eggs);
+          if (!T2.isOnIsland(ex, ez, 2) || insideBox(w, ex, ez, 0.8)) continue;
+          spawnLob(w, H, LOB_EGG, x + Math.sin(M2.yaw) * 6, g + 6, z + Math.cos(M2.yaw) * 6, ex, ez, 0.85, 1.9, M2.dmg * 0.5, C$5.eggs);
         }
       }
       if (t2 > 1) done$1(M2, 0.6);
@@ -18625,19 +18673,19 @@ function runAttack$1(w, S, i, dt, dist) {
       if (t2 > CHARGE_WIND) {
         const f2 = Math.min(len, (t2 - CHARGE_WIND) * CHARGE_SPEED);
         const ux = (M2.toX - M2.fromX) / (len || 1), uz = (M2.toZ - M2.fromZ) / (len || 1);
-        E.x[i] = M2.fromX + ux * f2;
-        E.z[i] = M2.fromZ + uz * f2;
+        E2.x[i] = M2.fromX + ux * f2;
+        E2.z[i] = M2.fromZ + uz * f2;
         const moving = f2 < len;
-        E.vx[i] = moving ? ux * CHARGE_SPEED : 0;
-        E.vz[i] = moving ? uz * CHARGE_SPEED : 0;
+        E2.vx[i] = moving ? ux * CHARGE_SPEED : 0;
+        E2.vz[i] = moving ? uz * CHARGE_SPEED : 0;
         if (moving && Math.floor(t2 * 12) !== Math.floor((t2 - dt) * 12)) {
-          w.vfx.push("land", E.x[i], ground(w, i), E.z[i], 14);
-          w.vfx.push("shake", E.x[i], g, E.z[i], 0.14);
+          w.vfx.push("land", E2.x[i], ground(w, i), E2.z[i], 14);
+          w.vfx.push("shake", E2.x[i], g, E2.z[i], 0.14);
         }
       }
       if (t2 > CHARGE_WIND + len / CHARGE_SPEED + 0.5) {
-        E.vx[i] = 0;
-        E.vz[i] = 0;
+        E2.vx[i] = 0;
+        E2.vz[i] = 0;
         done$1(M2, 0.8);
       }
       break;
@@ -18661,7 +18709,7 @@ function runAttack$1(w, S, i, dt, dist) {
     case MO_RINGS: {
       const total = M2.phase === 3 ? 5 : 4;
       while (M2.n < total && t2 >= 0.7 + M2.n * RING_EVERY) {
-        withCause(spawnRing(w, x, z, RING_SPEED, 50, M2.dmg * 0.7, 0, BOSS3_COLORS.low, 4.5), C$4.rings);
+        withCause(spawnRing(w, x, z, RING_SPEED, 50, M2.dmg * 0.7, 0, BOSS3_COLORS.low, 4.5), C$5.rings);
         w.vfx.push("shake", x, g, z, 0.2);
         w.ui.push({ kind: "sfx", name: "altar", volume: 0.8, pitch: 0.5 });
         M2.n++;
@@ -18679,8 +18727,8 @@ function runAttack$1(w, S, i, dt, dist) {
         const a = M2.crackYaw, c = Math.cos(a), s = Math.sin(a);
         for (let k = -1; k <= 1; k++) {
           const ox = P.x - c * run2 - s * k * SWARM_SPACING, oz = P.z - s * run2 + c * k * SWARM_SPACING;
-          const h2 = spawnLane(w, H, LANE_SWARM, ox, oz, a, 46, SWARM_HW, SWARM_WIND, M2.dmg * 0.75, C$4.swarm, SWARM_SPEED);
-          if (h2) h2.gy = h2.y = T.rawHeight(P.x, P.z);
+          const h3 = spawnLane(w, H, LANE_SWARM, ox, oz, a, 46, SWARM_HW, SWARM_WIND, M2.dmg * 0.75, C$5.swarm, SWARM_SPEED);
+          if (h3) h3.gy = h3.y = T2.rawHeight(P.x, P.z);
         }
         w.ui.push({ kind: "sfx", name: "fireball", volume: 0.7, pitch: 1.5 });
         M2.n++;
@@ -18696,7 +18744,7 @@ function runAttack$1(w, S, i, dt, dist) {
         lead(w, 0.5, P);
         const back = 24, warn = 1;
         const side = w.rng.next() < 0.5 ? 1 : -1;
-        spawnRain(w, H, P.x - Math.cos(a) * back, P.z - Math.sin(a) * back, a, 46, 1.6, 10.5, 62, warn, side * w.rng.range(5.5, 8.5), -side * w.rng.range(11, 17), M2.dmg * 0.7, C$4.rain);
+        spawnRain(w, H, P.x - Math.cos(a) * back, P.z - Math.sin(a) * back, a, 46, 1.6, 10.5, 62, warn, side * w.rng.range(5.5, 8.5), -side * w.rng.range(11, 17), M2.dmg * 0.7, C$5.rain);
       }
       if (t2 > 1) done$1(M2, 0.5);
       break;
@@ -18706,7 +18754,7 @@ function runAttack$1(w, S, i, dt, dist) {
   }
 }
 function burrow(w, S, i, dt) {
-  const M2 = S.mother, E = w.enemies, p2 = w.player, T = w.terrain, H = S.haz;
+  const M2 = S.mother, E2 = w.enemies, p2 = w.player, T2 = w.terrain, H = S.haz;
   M2.subT += dt;
   const st2 = M2.subT;
   switch (M2.sub) {
@@ -18714,62 +18762,62 @@ function burrow(w, S, i, dt) {
       const u2 = Math.min(1, st2 / DIVE_TIME);
       M2.alt = -13 * u2 * u2;
       if (st2 - dt <= 0) {
-        w.vfx.push("slam", E.x[i], ground(w, i), E.z[i], 6, 10, 0, 0, 11569770);
-        w.vfx.push("shake", E.x[i], 0, E.z[i], 0.4);
+        w.vfx.push("slam", E2.x[i], ground(w, i), E2.z[i], 6, 10, 0, 0, 11569770);
+        w.vfx.push("shake", E2.x[i], 0, E2.z[i], 0.4);
       }
       if (u2 > 0.45) M2.hidden = true;
       if (u2 >= 1) {
         M2.sub = 1;
         M2.subT = 0;
-        M2.crackYaw = Math.atan2(p2.pos.z - E.z[i], p2.pos.x - E.x[i]);
-        const h2 = H.alloc("crack", 0, M2.dmg * 0.4, C$4.crack);
-        M2.crack = h2;
-        if (h2) {
-          h2.x = E.x[i];
-          h2.z = E.z[i];
-          h2.gy = h2.y = ground(w, i);
-          h2.r = 1.8;
-          h2.life = 6;
-          h2.cd = 0.25;
-          h2.knock = 5;
+        M2.crackYaw = Math.atan2(p2.pos.z - E2.z[i], p2.pos.x - E2.x[i]);
+        const h3 = H.alloc("crack", 0, M2.dmg * 0.4, C$5.crack);
+        M2.crack = h3;
+        if (h3) {
+          h3.x = E2.x[i];
+          h3.z = E2.z[i];
+          h3.gy = h3.y = ground(w, i);
+          h3.r = 1.8;
+          h3.life = 6;
+          h3.cd = 0.25;
+          h3.knock = 5;
         }
       }
       break;
     }
     case 1: {
-      const h2 = M2.crack, run2 = Math.hypot(S.velX, S.velZ);
-      const dx = p2.pos.x - E.x[i], dz = p2.pos.z - E.z[i], d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
+      const h3 = M2.crack, run2 = Math.hypot(S.velX, S.velZ);
+      const dx = p2.pos.x - E2.x[i], dz = p2.pos.z - E2.z[i], d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
       const sp = Math.max(M2.phase === 3 ? 15 : 13, d > 4 ? run2 + (d - 3) * 1.2 : 0, d > 18 ? d * 1.6 : 0);
       let da = Math.atan2(dz, dx) - M2.crackYaw;
       da = Math.atan2(Math.sin(da), Math.cos(da));
       M2.crackYaw += Math.max(-2.8 * dt, Math.min(2.8 * dt, da));
-      const nx = E.x[i] + Math.cos(M2.crackYaw) * sp * dt, nz = E.z[i] + Math.sin(M2.crackYaw) * sp * dt;
-      if (d > 18 || T.isOnIsland(nx, nz, 4)) {
-        E.x[i] = nx;
-        E.z[i] = nz;
+      const nx = E2.x[i] + Math.cos(M2.crackYaw) * sp * dt, nz = E2.z[i] + Math.sin(M2.crackYaw) * sp * dt;
+      if (d > 18 || T2.isOnIsland(nx, nz, 4)) {
+        E2.x[i] = nx;
+        E2.z[i] = nz;
       }
-      if (h2 && h2.active) {
-        h2.x = E.x[i];
-        h2.z = E.z[i];
-        h2.gy = h2.y = ground(w, i);
-        h2.angle = M2.crackYaw;
+      if (h3 && h3.active) {
+        h3.x = E2.x[i];
+        h3.z = E2.z[i];
+        h3.gy = h3.y = ground(w, i);
+        h3.angle = M2.crackYaw;
       }
       if (Math.floor(st2 * 10) !== Math.floor((st2 - dt) * 10)) {
-        w.vfx.push("land", E.x[i], ground(w, i), E.z[i], 10);
-        if (d < 14) w.vfx.push("shake", E.x[i], 0, E.z[i], 0.08);
+        w.vfx.push("land", E2.x[i], ground(w, i), E2.z[i], 10);
+        if (d < 14) w.vfx.push("shake", E2.x[i], 0, E2.z[i], 0.08);
       }
       if (st2 >= CHASE_MAX || st2 > 0.55 && d < 3.2) {
         lead(w, LOCK_TIME * 0.95, P);
-        clampTo(P, E.x[i], E.z[i], Math.max(13, Math.min(26, run2 * LOCK_TIME + 8)));
-        for (let k = 0; k < 6 && (!T.isOnIsland(P.x, P.z, 5) || insideBox(w, P.x, P.z, 2)); k++) {
-          P.x += (T.arena.x - P.x) * 0.12;
-          P.z += (T.arena.z - P.z) * 0.12;
+        clampTo(P, E2.x[i], E2.z[i], Math.max(13, Math.min(26, run2 * LOCK_TIME + 8)));
+        for (let k = 0; k < 6 && (!T2.isOnIsland(P.x, P.z, 5) || insideBox(w, P.x, P.z, 2)); k++) {
+          P.x += (T2.arena.x - P.x) * 0.12;
+          P.z += (T2.arena.z - P.z) * 0.12;
         }
-        M2.fromX = E.x[i];
-        M2.fromZ = E.z[i];
+        M2.fromX = E2.x[i];
+        M2.fromZ = E2.z[i];
         M2.toX = P.x;
         M2.toZ = P.z;
-        withCause(spawnCircle(w, P.x, P.z, ERUPT_R, LOCK_TIME, M2.dmg * 1.3, BOSS3_COLORS.danger, 18), C$4.erupt);
+        withCause(spawnCircle(w, P.x, P.z, ERUPT_R, LOCK_TIME, M2.dmg * 1.3, BOSS3_COLORS.danger, 18), C$5.erupt);
         M2.sub = 2;
         M2.subT = 0;
       }
@@ -18777,24 +18825,24 @@ function burrow(w, S, i, dt) {
     }
     case 2: {
       const u2 = Math.min(1, st2 / LOCK_TIME), k = Math.min(1, u2 * 1.6);
-      E.x[i] = M2.fromX + (M2.toX - M2.fromX) * k;
-      E.z[i] = M2.fromZ + (M2.toZ - M2.fromZ) * k;
-      const h2 = M2.crack;
-      if (h2 && h2.active) {
-        h2.x = E.x[i];
-        h2.z = E.z[i];
-        h2.gy = h2.y = ground(w, i);
-        h2.r = 1.8 + u2 * 1.2;
-        h2.cd = 1;
+      E2.x[i] = M2.fromX + (M2.toX - M2.fromX) * k;
+      E2.z[i] = M2.fromZ + (M2.toZ - M2.fromZ) * k;
+      const h3 = M2.crack;
+      if (h3 && h3.active) {
+        h3.x = E2.x[i];
+        h3.z = E2.z[i];
+        h3.gy = h3.y = ground(w, i);
+        h3.r = 1.8 + u2 * 1.2;
+        h3.cd = 1;
       }
       if (u2 >= 1) {
-        if (h2) h2.active = false;
+        if (h3) h3.active = false;
         M2.crack = null;
         M2.sub = 3;
         M2.subT = 0;
         M2.hidden = false;
         M2.reps--;
-        const x = E.x[i], z = E.z[i], g = ground(w, i);
+        const x = E2.x[i], z = E2.z[i], g = ground(w, i);
         M2.yaw = Math.atan2(-(p2.pos.x - x), -(p2.pos.z - z));
         w.vfx.push("slam", x, g, z, 8, 24, 0, 0, 16752768);
         w.vfx.push("shake", x, g, z, 0.7);
@@ -18807,8 +18855,8 @@ function burrow(w, S, i, dt) {
       const u2 = Math.min(1, st2 / RISE_TIME);
       M2.alt = -13 * (1 - u2) * (1 - u2) + Math.sin(Math.PI * Math.min(1, st2 / 0.6)) * 2.5;
       if (st2 >= 0.6 && st2 - dt < 0.6) {
-        const x = E.x[i], z = E.z[i];
-        withCause(spawnRing(w, x, z, RING_SPEED, 24, M2.dmg * 0.6, 0, BOSS3_COLORS.low, 5), C$4.erupt);
+        const x = E2.x[i], z = E2.z[i];
+        withCause(spawnRing(w, x, z, RING_SPEED, 24, M2.dmg * 0.6, 0, BOSS3_COLORS.low, 5), C$5.erupt);
         w.vfx.push("slam", x, ground(w, i), z, 6, 8, 0, 0, 16760992);
         w.vfx.push("shake", x, 0, z, 0.35);
       }
@@ -18823,7 +18871,7 @@ function burrow(w, S, i, dt) {
   }
 }
 function updateEggs(w, S, dt) {
-  const M2 = S.mother, E = w.enemies, H = S.haz, T = w.terrain, ty = types3(w);
+  const M2 = S.mother, E2 = w.enemies, H = S.haz, T2 = w.terrain, ty = types3(w);
   if (M2.mode === "fight" || M2.mode === "stagger") for (let q = 0; q < H.eggs; q++) {
     let k = -1;
     for (let j = 0; j < EGG_CAP; j++) if (M2.eggSlot[j] < 0) {
@@ -18833,7 +18881,7 @@ function updateEggs(w, S, dt) {
     if (k < 0) break;
     const e = spawnScaled(w, ty.egg, H.eggX[q], H.eggZ[q], false);
     if (e < 0) break;
-    E.ai[e] = AI_STATIC;
+    E2.ai[e] = AI_STATIC;
     M2.eggSlot[k] = e;
     M2.eggT[k] = 0;
   }
@@ -18841,55 +18889,55 @@ function updateEggs(w, S, dt) {
   for (let k = 0; k < EGG_CAP; k++) {
     const e = M2.eggSlot[k];
     if (e < 0) continue;
-    if (!E.isAlive(e) || E.type[e] !== ty.egg) {
+    if (!E2.isAlive(e) || E2.type[e] !== ty.egg) {
       M2.eggSlot[k] = -1;
       continue;
     }
     const t0 = M2.eggT[k];
     M2.eggT[k] += dt;
-    E.kx[e] = 0;
-    E.kz[e] = 0;
-    if (t0 < MOTHER_TUNING.eggHatch - 0.8 && M2.eggT[k] >= MOTHER_TUNING.eggHatch - 0.8) drawnOnly(withCause(spawnCircle(w, E.x[e], E.z[e], 2.4, 0.8, M2.dmg * 0.4, BOSS3_COLORS.acid, 6), C$4.eggs), SPLASH_TOP);
+    E2.kx[e] = 0;
+    E2.kz[e] = 0;
+    if (t0 < MOTHER_TUNING.eggHatch - 0.8 && M2.eggT[k] >= MOTHER_TUNING.eggHatch - 0.8) drawnOnly(withCause(spawnCircle(w, E2.x[e], E2.z[e], 2.4, 0.8, M2.dmg * 0.4, BOSS3_COLORS.acid, 6), C$5.eggs), SPLASH_TOP);
     if (M2.eggT[k] < MOTHER_TUNING.eggHatch) continue;
-    const x = E.x[e], z = E.z[e];
-    E.remove(e);
-    E.lastRemovedSlot = -1;
+    const x = E2.x[e], z = E2.z[e];
+    E2.remove(e);
+    E2.lastRemovedSlot = -1;
     M2.eggSlot[k] = -1;
     M2.hatched++;
-    w.vfx.push("death", x, T.rawHeight(x, z) + 0.6, z, 1.2, 0, 0, 0, 14200944);
+    w.vfx.push("death", x, T2.rawHeight(x, z) + 0.6, z, 1.2, 0, 0, 0, 14200944);
     for (let b = 0; b < 2; b++) {
       const a = w.rng.range(0, Math.PI * 2);
       const j = spawnScaled(w, ty.beetle, x + Math.cos(a) * 0.7, z + Math.sin(a) * 0.7, false);
-      if (j >= 0) w.vfx.push("enemySpawn", x, E.y[j], z);
+      if (j >= 0) w.vfx.push("enemySpawn", x, E2.y[j], z);
     }
   }
 }
 function tearSac(w, M2, i) {
-  const E = w.enemies;
-  if (M2.heart >= 0 && E.isAlive(M2.heart)) return;
-  const x = E.x[i] + Math.sin(M2.yaw) * HEART_BACK, z = E.z[i] + Math.cos(M2.yaw) * HEART_BACK;
-  const h2 = E.spawn(types3(w).heart, x, ground(w, i), z, 1, 1, 0);
-  if (h2 < 0) return;
-  E.maxHp[h2] = E.maxHp[i];
-  E.hp[h2] = E.hp[i];
-  M2.heart = h2;
-  M2.heartHp = E.hp[h2];
+  const E2 = w.enemies;
+  if (M2.heart >= 0 && E2.isAlive(M2.heart)) return;
+  const x = E2.x[i] + Math.sin(M2.yaw) * HEART_BACK, z = E2.z[i] + Math.cos(M2.yaw) * HEART_BACK;
+  const h3 = E2.spawn(types3(w).heart, x, ground(w, i), z, 1, 1, 0);
+  if (h3 < 0) return;
+  E2.maxHp[h3] = E2.maxHp[i];
+  E2.hp[h3] = E2.hp[i];
+  M2.heart = h3;
+  M2.heartHp = E2.hp[h3];
   w.vfx.push("slam", x, ground(w, i), z, 6, 14, 0, 0, 16742986);
 }
 function shareHeart(w, M2) {
-  const E = w.enemies, i = M2.slot, h2 = M2.heart;
-  if (h2 < 0) return;
-  const alive = E.isAlive(h2);
-  const heartLoss = alive ? Math.max(0, M2.heartHp - E.hp[h2]) : M2.heartHp;
-  const bodyLoss = Math.max(0, M2.lastHp - E.hp[i]);
-  if (heartLoss > bodyLoss) E.hp[i] -= heartLoss - bodyLoss;
+  const E2 = w.enemies, i = M2.slot, h3 = M2.heart;
+  if (h3 < 0) return;
+  const alive = E2.isAlive(h3);
+  const heartLoss = alive ? Math.max(0, M2.heartHp - E2.hp[h3]) : M2.heartHp;
+  const bodyLoss = Math.max(0, M2.lastHp - E2.hp[i]);
+  if (heartLoss > bodyLoss) E2.hp[i] -= heartLoss - bodyLoss;
   if (!alive) M2.heart = -1;
-  if (E.hp[i] <= 0) {
+  if (E2.hp[i] <= 0) {
     killEnemy(w, i, HEART_TAGS, "proc", PROC_MAX_DEPTH);
     return;
   }
   if (alive) {
-    E.hp[h2] = M2.heartHp = E.hp[i];
+    E2.hp[h3] = M2.heartHp = E2.hp[i];
   }
 }
 function motherCap(M2, amount, mul) {
@@ -18912,11 +18960,11 @@ function motherTaken(M2, e) {
 }
 const SURF = { back: false };
 function motherSurface(w, M2, i, x, z) {
-  const E = w.enemies;
+  const E2 = w.enemies;
   SURF.back = false;
   if (M2.hidden || M2.alt < -2 || M2.mode === "none" || M2.mode === "dying" || M2.mode === "gone" || M2.atk === MO_BURROW) return -1e9;
   const g = ground(w, i), top = g + BACK_Y + M2.alt;
-  const ox = x - E.x[i], oz = z - E.z[i];
+  const ox = x - E2.x[i], oz = z - E2.z[i];
   const fx = -Math.sin(M2.yaw), fz = -Math.cos(M2.yaw);
   const al = (ox * fx + oz * fz) / BACK_A, sd = (-ox * fz + oz * fx) / BACK_B;
   const q = al * al + sd * sd;
@@ -18927,7 +18975,7 @@ function motherSurface(w, M2, i, x, z) {
   }
   for (let k = 0; k < LEGS; k++) {
     if (M2.legT[k] < STAB_WIND) continue;
-    const lx = M2.legX[k] - E.x[i], lz = M2.legZ[k] - E.z[i], L = Math.sqrt(lx * lx + lz * lz) || 1;
+    const lx = M2.legX[k] - E2.x[i], lz = M2.legZ[k] - E2.z[i], L = Math.sqrt(lx * lx + lz * lz) || 1;
     const ux = lx / L, uz = lz / L;
     const along2 = ox * ux + oz * uz, side = Math.abs(-ox * uz + oz * ux);
     if (side > RAMP_HALF || along2 > L || along2 < HIP_R - 0.4) continue;
@@ -18942,22 +18990,22 @@ function motherSurface(w, M2, i, x, z) {
   return best;
 }
 function ride(w, M2, i, g, dt) {
-  const E = w.enemies, p2 = w.player;
+  const E2 = w.enemies, p2 = w.player;
   if (M2.rideCd > 0) M2.rideCd -= dt;
   const was = M2.riding;
   if (was && M2.onBack) {
     const ox = p2.pos.x - M2.prevX, oz = p2.pos.z - M2.prevZ;
     const d = M2.yaw - M2.prevYaw, c = Math.cos(d), s = Math.sin(d);
-    p2.pos.x = E.x[i] + ox * c + oz * s;
-    p2.pos.z = E.z[i] - ox * s + oz * c;
+    p2.pos.x = E2.x[i] + ox * c + oz * s;
+    p2.pos.z = E2.z[i] - ox * s + oz * c;
   }
   const sy = motherSurface(w, M2, i, p2.pos.x, p2.pos.z), back = SURF.back;
   const feet = p2.pos.y;
-  const step = 0.95;
-  const on = p2.alive && sy > -1e8 && p2.vel.y <= 0.5 && feet <= sy + (was ? 0.6 : 0.06) && (feet >= sy - step || p2.prevPos.y >= sy - step);
+  const step2 = 0.95;
+  const on = p2.alive && sy > -1e8 && p2.vel.y <= 0.5 && feet <= sy + (was ? 0.6 : 0.06) && (feet >= sy - step2 || p2.prevPos.y >= sy - step2);
   M2.riding = on;
   M2.onBack = on && back;
-  const above = !on && back && feet > sy - step && feet < sy + 8;
+  const above = !on && back && feet > sy - step2 && feet < sy + 8;
   if (!on && !above) {
     M2.rideT = Math.max(0, M2.rideT - dt * 2);
     M2.bucking = 0;
@@ -18998,12 +19046,12 @@ function ride(w, M2, i, g, dt) {
     stagger(w, M2, MOTHER_TUNING.backStagger);
     w.ui.push({ kind: "toast", text: "Вы на спине у Матери: она оглушена, урон выше!", tone: "good" });
     w.ui.push({ kind: "sfx", name: "bossRoar", volume: 1, pitch: 1.6 });
-    w.vfx.push("shake", E.x[i], g, E.z[i], 0.5);
+    w.vfx.push("shake", E2.x[i], g, E2.z[i], 0.5);
   }
   buck(w, M2, i, sy, dt);
 }
 function buck(w, M2, i, sy, dt) {
-  const E = w.enemies, p2 = w.player;
+  const E2 = w.enemies, p2 = w.player;
   if (M2.rideCd <= 0) {
     M2.rideT += dt;
     if (M2.rideT <= MOTHER_TUNING.rideMax) return;
@@ -19012,7 +19060,7 @@ function buck(w, M2, i, sy, dt) {
   M2.bucking += dt;
   if (Math.floor(M2.bucking * 14) !== Math.floor((M2.bucking - dt) * 14)) w.vfx.push("shake", p2.pos.x, sy, p2.pos.z, 0.15);
   if (M2.bucking <= 0.7) return;
-  const dx = p2.pos.x - E.x[i], dz = p2.pos.z - E.z[i], d = Math.sqrt(dx * dx + dz * dz) || 1;
+  const dx = p2.pos.x - E2.x[i], dz = p2.pos.z - E2.z[i], d = Math.sqrt(dx * dx + dz * dz) || 1;
   p2.vel.y = Math.max(p2.vel.y, 15);
   p2.vel.x += dx / d * 13;
   p2.vel.z += dz / d * 13;
@@ -19027,29 +19075,29 @@ function buck(w, M2, i, sy, dt) {
 }
 function backSlam(w, y, from) {
   const p2 = w.player, st2 = p2.stats;
-  const h2 = Math.max(0, from - y) * (1 + w.ruleStacks("heightSlam"));
-  const dmg = (MOVE.slamBaseDamage + MOVE.slamDamagePerMeter * h2) * st2.slamDamage;
-  const r = (MOVE.slamRadius + Math.min(h2 * MOVE.slamRadiusPerMeter, 5.5)) * st2.area;
+  const h3 = Math.max(0, from - y) * (1 + w.ruleStacks("heightSlam"));
+  const dmg = (MOVE.slamBaseDamage + MOVE.slamDamagePerMeter * h3) * st2.slamDamage;
+  const r = (MOVE.slamRadius + Math.min(h3 * MOVE.slamRadiusPerMeter, 5.5)) * st2.area;
   const M2 = boss3(w).mother;
   w.enemies.y[M2.slot] = y - 1;
   const hits = areaDamage(w, p2.pos.x, y, p2.pos.z, r, dmg * 1.5, SLAM_TAGS$1, "slam", 0);
-  w.vfx.push("slam", p2.pos.x, y, p2.pos.z, r, h2, 0, 0, 16773312, hits);
+  w.vfx.push("slam", p2.pos.x, y, p2.pos.z, r, h3, 0, 0, 16773312, hits);
   w.vfx.push("shake", p2.pos.x, y, p2.pos.z, 0.4);
   const c = w.events.begin();
   c.x = p2.pos.x;
   c.y = y;
   c.z = p2.pos.z;
   c.fallSpeed = MOVE.slamSpeed;
-  c.height = h2;
+  c.height = h3;
   c.amount = hits;
   w.events.emit(w, "slam");
-  if (h2 >= MOVE.slamBounceMinHeight) {
-    p2.vel.y = Math.min(5 + h2 * 0.35, 14);
+  if (h3 >= MOVE.slamBounceMinHeight) {
+    p2.vel.y = Math.min(5 + h3 * 0.35, 14);
     p2.onGround = false;
   }
 }
 function onMotherKilled(w, x, z) {
-  const S = boss3(w), M2 = S.mother, B2 = w.bosses, E = w.enemies;
+  const S = boss3(w), M2 = S.mother, B2 = w.bosses, E2 = w.enemies;
   M2.mode = "dying";
   M2.t = 0;
   M2.atk = MO_IDLE;
@@ -19063,19 +19111,19 @@ function onMotherKilled(w, x, z) {
   M2.legT.fill(-1);
   B2.kingDefeated = true;
   if (w.boss) w.boss.hp01 = 0;
-  if (M2.heart >= 0 && E.isAlive(M2.heart)) {
-    E.remove(M2.heart);
-    E.lastRemovedSlot = -1;
+  if (M2.heart >= 0 && E2.isAlive(M2.heart)) {
+    E2.remove(M2.heart);
+    E2.lastRemovedSlot = -1;
   }
   M2.heart = -1;
-  for (const h2 of w.hazards.items) h2.active = false;
+  for (const h3 of w.hazards.items) h3.active = false;
   S.haz.clear();
   w.ui.push({ kind: "toast", text: "Мать тысячи детей мертва!", tone: "legendary" });
   w.ui.push({ kind: "sfx", name: "bossRoar", volume: 1.3, pitch: 0.6 });
   w.vfx.push("shake", x, M2.deathY, z, 0.8);
 }
 function updateDying(w, M2, dt) {
-  const B2 = w.bosses, T = w.terrain, t2 = M2.t;
+  const B2 = w.bosses, T2 = w.terrain, t2 = M2.t;
   const at2 = (s) => t2 >= s && t2 - dt < s;
   if (at2(1.2)) {
     w.vfx.push("slam", M2.deathX, M2.deathY, M2.deathZ, 11, 24, 0, 0, 16752768);
@@ -19089,18 +19137,18 @@ function updateDying(w, M2, dt) {
     w.vfx.push("shake", M2.deathX, M2.deathY, M2.deathZ, 0.15);
   }
   if (at2(3.4)) {
-    let px2 = M2.deathX - T.arena.x, pz2 = M2.deathZ - T.arena.z;
-    const pr = Math.sqrt(px2 * px2 + pz2 * pz2), maxR = T.arena.r - 14;
+    let px2 = M2.deathX - T2.arena.x, pz2 = M2.deathZ - T2.arena.z;
+    const pr = Math.sqrt(px2 * px2 + pz2 * pz2), maxR = T2.arena.r - 14;
     if (pr > maxR) {
       px2 *= maxR / pr;
       pz2 *= maxR / pr;
     }
     clearFloor(w, M2);
-    openPit(w, T.arena.x + px2, T.arena.z + pz2);
+    openPit(w, T2.arena.x + px2, T2.arena.z + pz2);
     offerSoul(w, "mother");
-    spawnGold(w, T.arena.x + px2 + 12, M2.deathY + 2, T.arena.z + pz2, 150 * (1 + 0.25 * (w.floor - 1)), 30, 2.2);
-    if (w.relics.on) spawnChestAt(w, "legendary", T.arena.x + px2, T.arena.z + pz2 + 13, true);
-    if (B2.challenge === "king") spawnChestAt(w, "legendary", T.arena.x + px2 - 12, T.arena.z + pz2, true);
+    spawnGold(w, T2.arena.x + px2 + 12, M2.deathY + 2, T2.arena.z + pz2, 150 * (1 + 0.25 * (w.floor - 1)), 30, 2.2);
+    if (w.relics.on) spawnChestAt(w, "legendary", T2.arena.x + px2, T2.arena.z + pz2 + 13, true);
+    if (B2.challenge === "king") spawnChestAt(w, "legendary", T2.arena.x + px2 - 12, T2.arena.z + pz2, true);
     B2.kingActive = false;
     w.boss = null;
     M2.mode = "gone";
@@ -19108,23 +19156,23 @@ function updateDying(w, M2, dt) {
   }
 }
 function clearFloor(w, M2) {
-  const E = w.enemies, S = boss3(w), B2 = w.bosses;
-  for (const m of [S.tax, S.hunter]) if (m.slot >= 0 && E.isAlive(m.slot) && B2.minibossActive) {
-    m.deadX = E.x[m.slot];
-    m.deadY = E.y[m.slot];
-    m.deadZ = E.z[m.slot];
+  const E2 = w.enemies, S = boss3(w), B2 = w.bosses;
+  for (const m of [S.tax, S.hunter]) if (m.slot >= 0 && E2.isAlive(m.slot) && B2.minibossActive) {
+    m.deadX = E2.x[m.slot];
+    m.deadY = E2.y[m.slot];
+    m.deadZ = E2.z[m.slot];
     m.deadT = 0;
-    E.remove(m.slot);
+    E2.remove(m.slot);
     B2.minibossActive = false;
     B2.minibossDead = true;
   }
-  for (let k = E.count - 1; k >= 0; k--) {
-    const j = E.active[k];
-    if (k < 120) w.vfx.push("death", E.x[j], E.y[j] + 0.6, E.z[j], 1, 0, 0, 0, 9058890);
-    E.remove(j);
+  for (let k = E2.count - 1; k >= 0; k--) {
+    const j = E2.active[k];
+    if (k < 120) w.vfx.push("death", E2.x[j], E2.y[j] + 0.6, E2.z[j], 1, 0, 0, 0, 9058890);
+    E2.remove(j);
   }
   M2.eggSlot.fill(-1);
-  E.lastRemovedSlot = -1;
+  E2.lastRemovedSlot = -1;
   w.hazards.clear();
   S.haz.clear();
 }
@@ -19202,9 +19250,9 @@ function turn$1(yaw, x, z, tx, tz, rate, dt) {
   return yaw + Math.max(-rate * dt, Math.min(rate * dt, d));
 }
 function walk$1(w, i, vx, vz, dt) {
-  const E = w.enemies, T = w.terrain;
-  const x = E.x[i], z = E.z[i], r = E.radius[i];
-  const free = (nx2, nz2) => T.isOnIsland(nx2, nz2, r + 1) && !insideBox(w, nx2, nz2, r * 0.8);
+  const E2 = w.enemies, T2 = w.terrain;
+  const x = E2.x[i], z = E2.z[i], r = E2.radius[i];
+  const free = (nx2, nz2) => T2.isOnIsland(nx2, nz2, r + 1) && !insideBox(w, nx2, nz2, r * 0.8);
   let nx = x + vx * dt, nz = z + vz * dt, ok = true;
   if ((vx !== 0 || vz !== 0) && !free(nx, nz)) {
     ok = false;
@@ -19223,60 +19271,60 @@ function walk$1(w, i, vx, vz, dt) {
       }
     }
   }
-  E.x[i] = nx;
-  E.z[i] = nz;
-  E.vx[i] = vx;
-  E.vz[i] = vz;
-  E.kx[i] = 0;
-  E.kz[i] = 0;
-  E.y[i] = T.rawHeight(nx, nz);
-  E.phase[i] += dt * (1 + Math.sqrt(vx * vx + vz * vz));
+  E2.x[i] = nx;
+  E2.z[i] = nz;
+  E2.vx[i] = vx;
+  E2.vz[i] = vz;
+  E2.kx[i] = 0;
+  E2.kz[i] = 0;
+  E2.y[i] = T2.rawHeight(nx, nz);
+  E2.phase[i] += dt * (1 + Math.sqrt(vx * vx + vz * vz));
   return ok;
 }
 function touchBody(w, i, height, dmg, cause, knock2 = 9) {
-  const E = w.enemies, p2 = w.player;
-  const dx = p2.pos.x - E.x[i], dz = p2.pos.z - E.z[i];
+  const E2 = w.enemies, p2 = w.player;
+  const dx = p2.pos.x - E2.x[i], dz = p2.pos.z - E2.z[i];
   const d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
-  const r = E.radius[i] + PLAYER_RADIUS * p2.hitSize;
-  if (!p2.alive || d >= r || p2.pos.y > E.y[i] + height) return;
-  p2.pos.x = E.x[i] + dx / d * r;
-  p2.pos.z = E.z[i] + dz / d * r;
-  if (E.attackCd[i] > 0) return;
-  E.attackCd[i] = 1;
+  const r = E2.radius[i] + PLAYER_RADIUS * p2.hitSize;
+  if (!p2.alive || d >= r || p2.pos.y > E2.y[i] + height) return;
+  p2.pos.x = E2.x[i] + dx / d * r;
+  p2.pos.z = E2.z[i] + dz / d * r;
+  if (E2.attackCd[i] > 0) return;
+  E2.attackCd[i] = 1;
   const canHit = p2.iframes <= 0 && p2.hurtCd <= 0;
-  damagePlayer(w, dmg, E.x[i], E.z[i], cause);
+  damagePlayer(w, dmg, E2.x[i], E2.z[i], cause);
   if (canHit) {
     p2.vel.x += dx / d * knock2;
     p2.vel.z += dz / d * knock2;
   }
 }
 function pushAway(w, x, z, r, strength) {
-  const E = w.enemies;
-  for (let k = 0; k < E.count; k++) {
-    const j = E.active[k];
-    if (E.ai[j] === AI_SPECIAL) continue;
-    const dx = E.x[j] - x, dz = E.z[j] - z, d2 = dx * dx + dz * dz;
+  const E2 = w.enemies;
+  for (let k = 0; k < E2.count; k++) {
+    const j = E2.active[k];
+    if (E2.ai[j] === AI_SPECIAL) continue;
+    const dx = E2.x[j] - x, dz = E2.z[j] - z, d2 = dx * dx + dz * dz;
     if (d2 > r * r) continue;
     const d = Math.sqrt(d2) || 1;
-    E.kx[j] += dx / d * strength;
-    E.kz[j] += dz / d * strength;
+    E2.kx[j] += dx / d * strength;
+    E2.kz[j] += dz / d * strength;
   }
 }
 function bossDamage(w, base2) {
   return base2 * FLOOR_SCALING.damage(w.floor) * (1 + 0.06 * (w.pressureStage - 1)) * foeScale(w).bossDamage;
 }
 function spawnMini3(w, type, title) {
-  const B2 = w.bosses, p2 = w.player, T = w.terrain, S = boss3(w);
+  const B2 = w.bosses, p2 = w.player, T2 = w.terrain, S = boss3(w);
   let sx = p2.pos.x, sz = p2.pos.z;
   for (let a = 0; a < 32; a++) {
     const ang = w.rng.range(0, Math.PI * 2), r = w.rng.range(18, 26);
     const x = p2.pos.x + Math.cos(ang) * r, z = p2.pos.z + Math.sin(ang) * r;
-    if (!T.isOnIsland(x, z, 5) || insideBox(w, x, z, 2.5)) continue;
+    if (!T2.isOnIsland(x, z, 5) || insideBox(w, x, z, 2.5)) continue;
     sx = x;
     sz = z;
     break;
   }
-  const e = w.enemies.spawn(type, sx, T.rawHeight(sx, sz), sz, FLOOR_SCALING.minibossHp(w.floor) * foeScale(w).guardHp, 1, 0);
+  const e = w.enemies.spawn(type, sx, T2.rawHeight(sx, sz), sz, FLOOR_SCALING.minibossHp(w.floor) * foeScale(w).guardHp, 1, 0);
   if (e < 0) return -1;
   B2.minibossSpawned = true;
   B2.minibossActive = true;
@@ -19287,14 +19335,14 @@ function spawnMini3(w, type, title) {
   w.miniboss = S.hud;
   w.enemies.yaw[e] = Math.atan2(-(p2.pos.x - sx), -(p2.pos.z - sz));
   w.ui.push({ kind: "bossIntro", name: def.name, title });
-  w.vfx.push("enemySpawn", sx, T.rawHeight(sx, sz), sz);
+  w.vfx.push("enemySpawn", sx, T2.rawHeight(sx, sz), sz);
   w.vfx.push("shake", sx, 0, sz, 0.35);
   return e;
 }
 function keepMiniFlags(w, S, i, phase) {
-  const E = w.enemies;
+  const E2 = w.enemies;
   w.bosses.minibossActive = true;
-  S.hud.hp01 = Math.max(0, E.hp[i] / E.maxHp[i]);
+  S.hud.hp01 = Math.max(0, E2.hp[i] / E2.maxHp[i]);
   S.hud.phase = phase;
   w.miniboss = S.hud;
 }
@@ -19326,31 +19374,31 @@ function pickAttack(w, weights, usedAt, last, now) {
   return best;
 }
 const BACK_SPEED = 30;
-function flies(h2) {
-  if (!h2.active) return false;
-  return h2.kind === "shot" ? h2.variant !== 2 : h2.kind === "bolt" || h2.kind === "dart" || h2.kind === "lob" && h2.style === LOB_ACID;
+function flies(h3) {
+  if (!h3.active) return false;
+  return h3.kind === "shot" ? h3.variant !== 2 : h3.kind === "bolt" || h3.kind === "dart" || h3.kind === "lob" && h3.style === LOB_ACID;
 }
-function solid(h2) {
-  return h2.kind === "shot" || h2.kind === "bolt" && h2.variant === 0 || h2.kind === "dart" && h2.style !== DART_HOOK;
+function solid(h3) {
+  return h3.kind === "shot" || h3.kind === "bolt" && h3.variant === 0 || h3.kind === "dart" && h3.style !== DART_HOOK;
 }
 function eachHostile(w, use) {
-  for (const h2 of w.hazards.items) if (h2.active && flies(h2)) use(h2);
-  for (const h2 of boss3(w).haz.items) if (h2.active && flies(h2)) use(h2);
+  for (const h3 of w.hazards.items) if (h3.active && flies(h3)) use(h3);
+  for (const h3 of boss3(w).haz.items) if (h3.active && flies(h3)) use(h3);
 }
-function shooterOf(w, h2) {
-  const E = w.enemies;
-  if ("by" in h2 && h2.owner >= 0) return E.isAlive(h2.owner) && E.uid[h2.owner] === h2.by ? h2.owner : -1;
+function shooterOf(w, h3) {
+  const E2 = w.enemies;
+  if ("by" in h3 && h3.owner >= 0) return E2.isAlive(h3.owner) && E2.uid[h3.owner] === h3.by ? h3.owner : -1;
   return bossNear(w);
 }
 function bossNear(w) {
   const p2 = w.player.pos;
   return nearestEnemies(w, p2.x, p2.z, 80, 1, (e) => w.enemies.ai[e] === AI_SPECIAL)[0] ?? -1;
 }
-const worth = (w, h2) => Math.max(h2.dmg, weaponHit(w));
-function hitBack(w, r, h2, amount, way) {
-  const E = w.enemies, x = h2.x, y = h2.y, z = h2.z, send = solid(h2) && way !== "destroy" && amount > 0;
-  const from = send ? shooterOf(w, h2) : -1;
-  h2.active = false;
+const worth = (w, h3) => Math.max(h3.dmg, weaponHit(w));
+function hitBack(w, r, h3, amount, way) {
+  const E2 = w.enemies, x = h3.x, y = h3.y, z = h3.z, send = solid(h3) && way !== "destroy" && amount > 0;
+  const from = send ? shooterOf(w, h3) : -1;
+  h3.active = false;
   w.vfx.push("hit", x, y, z, 1.2, 0, 0, 0, r.def.color);
   if (!send) return;
   const to = (e, part2) => dartTo(w, r, "stone", x, y, z, e, BACK_SPEED, (v, q, t2) => relicStrike(v, q, t2, amount * part2, { small: 0.35, knock: 6, canCrit: false }));
@@ -19358,25 +19406,25 @@ function hitBack(w, r, h2, amount, way) {
     fireShot(w, { kind: "stone", x, y, z, dx, dz, speed: BACK_SPEED, damage: amount, life: 1.1, radius: 0.5, knock: 6, color: r.def.color, r, coef: 0.35 });
   };
   if (way === "aim") {
-    const A = w.relics.aim, dx = A.x - x, dz = A.z - z, yaw = w.input.yaw;
-    if (A.on && Math.hypot(dx, dz) > 3) free(dx, dz);
+    const A2 = w.relics.aim, dx = A2.x - x, dz = A2.z - z, yaw = w.input.yaw;
+    if (A2.on && Math.hypot(dx, dz) > 3) free(dx, dz);
     else free(-Math.sin(yaw), -Math.cos(yaw));
     return;
   }
   const first = from >= 0 ? from : nearestEnemies(w, x, z, 25, 1)[0] ?? -1;
   if (first < 0) {
-    free(-h2.vx, -h2.vz || 1e-3);
+    free(-h3.vx, -h3.vz || 1e-3);
     return;
   }
   if (way === "shooter") {
     to(first, 1);
     return;
   }
-  const other = nearestEnemies(w, E.x[first], E.z[first], 25, 1, (e) => e !== first)[0] ?? first;
+  const other = nearestEnemies(w, E2.x[first], E2.z[first], 25, 1, (e) => e !== first)[0] ?? first;
   to(first, 0.5);
   to(other, 0.5);
 }
-const C$3 = 12111968;
+const C$4 = 12111968;
 class ThornsState {
   constructor() {
     /** The projectile that is hurting the hero right now (boss/hazards*.ts), else a stale one: `shotTick` tells. */
@@ -19415,8 +19463,8 @@ class ThornsState {
     __publicField(this, "ball", 0);
     __publicField(this, "cd", 0);
   }
-  shotBy(h2, tick) {
-    this.shot = h2;
+  shotBy(h3, tick) {
+    this.shot = h3;
     this.shotTick = tick;
   }
   /** The answer of relic `r` to enemy `e`, at most ANSWER.every. */
@@ -19434,7 +19482,7 @@ class ThornsState {
     }
     this.next[e] = w.time + ANSWER.every - 1e-4;
     this.answers++;
-    const E = w.enemies, p2 = w.player.pos, dx = E.x[e] - p2.x, dz = E.z[e] - p2.z, d = Math.hypot(dx, dz) || 1;
+    const E2 = w.enemies, p2 = w.player.pos, dx = E2.x[e] - p2.x, dz = E2.z[e] - p2.z, d = Math.hypot(dx, dz) || 1;
     relicStrike(w, r, e, amount, { small: 0, knock: 4, canCrit: false, dirX: dx / d, dirZ: dz / d });
   }
   /** Pays what was held back. */
@@ -19454,12 +19502,12 @@ class ThornsState {
   }
   gauges(w, out) {
     const S = w.relics, g = S.get("grudge"), m = S.get("crookedMirror");
-    if (g) out.push({ id: "grudge", name: "Вулкан", fill: Math.min(1, this.grudge / (g.v("cap") * w.player.stats.maxHp)), value: String(Math.round(this.grudge * g.v("share"))), color: C$3 });
-    if (m) out.push({ id: "crookedMirror", name: "Кривое зеркало", fill: 1 - Math.max(0, this.mirrorCd) / m.v("every"), value: this.mirrorCd > 0 ? `${Math.ceil(this.mirrorCd)} с` : "готово", color: C$3 });
+    if (g) out.push({ id: "grudge", name: "Вулкан", fill: Math.min(1, this.grudge / (g.v("cap") * w.player.stats.maxHp)), value: String(Math.round(this.grudge * g.v("share"))), color: C$4 });
+    if (m) out.push({ id: "crookedMirror", name: "Кривое зеркало", fill: 1 - Math.max(0, this.mirrorCd) / m.v("every"), value: this.mirrorCd > 0 ? `${Math.ceil(this.mirrorCd)} с` : "готово", color: C$4 });
   }
   button(w, out) {
     const f2 = w.relics.get("form:thorns");
-    if (f2) out.push({ id: f2.def.id, name: f2.def.name, left: Math.max(0, this.cd), total: f2.v("cooldown"), color: C$3 });
+    if (f2) out.push({ id: f2.def.id, name: f2.def.name, left: Math.max(0, this.cd), total: f2.v("cooldown"), color: C$4 });
   }
 }
 const stOf = (w) => w.relics.st.thorns;
@@ -19471,7 +19519,7 @@ function answerMul(w) {
 const answerTo = (w, raw2, mult) => Math.max(raw2 * mult, weaponHit(w) * ANSWER.floor) * answerMul(w);
 const answerNow = (w) => answerTo(w, stOf(w).last || ANSWER.noBlow, 1);
 function striker(w, x, z) {
-  const S = stOf(w), E = w.enemies;
+  const S = stOf(w), E2 = w.enemies;
   if (S.shot && S.shotTick === w.tickCount) {
     const e = shooterOf(w, S.shot);
     if (e >= 0) return e;
@@ -19480,7 +19528,7 @@ function striker(w, x, z) {
   let best = -1, bd = 1.5;
   enemiesIn(w, x, w.player.pos.y, z, 1.5, 12, (ids2, n) => {
     for (let k = 0; k < n; k++) {
-      const d = Math.hypot(E.x[ids2[k]] - x, E.z[ids2[k]] - z);
+      const d = Math.hypot(E2.x[ids2[k]] - x, E2.z[ids2[k]] - z);
       if (d < bd) {
         bd = d;
         best = ids2[k];
@@ -19500,37 +19548,37 @@ function reply(w, r, c) {
 const replyMissed = (w, r, c) => {
   if (w.relics.form("thorns") === 2) reply(w, r, c);
 };
-const ring = (w, r, _q, amount) => {
+const ring$1 = (w, r, _q, amount) => {
   const p2 = w.player.pos, S = stOf(w);
-  w.vfx.push("shockwave", p2.x, p2.y + 0.8, p2.z, ANSWER.radius, 0, 0, 0, C$3);
+  w.vfx.push("shockwave", p2.x, p2.y + 0.8, p2.z, ANSWER.radius, 0, 0, 0, C$4);
   enemiesIn(w, p2.x, p2.y, p2.z, ANSWER.radius, 3, (ids2, n) => {
     for (let k = 0; k < n; k++) S.answer(w, r, ids2[k], amount);
   });
 };
-const land$1 = (amount) => (v, h2, e) => stOf(v).answer(v, h2, e, amount);
+const land$1 = (amount) => (v, h3, e) => stOf(v).answer(v, h3, e, amount);
 const needles = (w, r, q, amount) => {
-  const p2 = w.player.pos, E = w.enemies, es = nearestEnemies(w, p2.x, p2.z, r.v("range"), r.v("needles") + (q.e >= 0 ? 0 : 1), (e) => e !== q.e);
-  if (q.e >= 0 && Math.hypot(E.x[q.e] - p2.x, E.z[q.e] - p2.z) - E.radius[q.e] <= r.v("striker")) es.unshift(q.e);
+  const p2 = w.player.pos, E2 = w.enemies, es = nearestEnemies(w, p2.x, p2.z, r.v("range"), r.v("needles") + (q.e >= 0 ? 0 : 1), (e) => e !== q.e);
+  if (q.e >= 0 && Math.hypot(E2.x[q.e] - p2.x, E2.z[q.e] - p2.z) - E2.radius[q.e] <= r.v("striker")) es.unshift(q.e);
   for (const e of es) dartTo(w, r, "splinter", p2.x, p2.y + 1.1, p2.z, e, 36, land$1(amount));
 };
 const under = (w, r, q, amount) => {
-  const E = w.enemies, x = q.e >= 0 ? E.x[q.e] : q.x, z = q.e >= 0 ? E.z[q.e] : q.z, y = q.e >= 0 ? E.y[q.e] : w.player.pos.y, S = stOf(w);
-  w.vfx.push("explosion", x, y + 0.6, z, r.v("blast"), 0, 0, 0, C$3);
+  const E2 = w.enemies, x = q.e >= 0 ? E2.x[q.e] : q.x, z = q.e >= 0 ? E2.z[q.e] : q.z, y = q.e >= 0 ? E2.y[q.e] : w.player.pos.y, S = stOf(w);
+  w.vfx.push("explosion", x, y + 0.6, z, r.v("blast"), 0, 0, 0, C$4);
   enemiesIn(w, x, y, z, r.v("blast"), 3, (ids2, n) => {
     for (let k = 0; k < n; k++) S.answer(w, r, ids2[k], amount);
   });
 };
 const line$1 = (w, r, q, amount) => {
-  const E = w.enemies, p2 = w.player.pos, S = stOf(w), dx = (q.e >= 0 ? E.x[q.e] : q.x) - p2.x, dz = (q.e >= 0 ? E.z[q.e] : q.z) - p2.z, d = Math.hypot(dx, dz) || 1, len = d + r.v("behind");
-  w.vfx.push("slash", p2.x, p2.y + 1, p2.z, len, 0.35, dx / d, dz / d, C$3);
+  const E2 = w.enemies, p2 = w.player.pos, S = stOf(w), dx = (q.e >= 0 ? E2.x[q.e] : q.x) - p2.x, dz = (q.e >= 0 ? E2.z[q.e] : q.z) - p2.z, d = Math.hypot(dx, dz) || 1, len = d + r.v("behind");
+  w.vfx.push("slash", p2.x, p2.y + 1, p2.z, len, 0.35, dx / d, dz / d, C$4);
   inStrip(w, p2.x, p2.y, p2.z, dx / d, dz / d, len, r.v("width"), (e) => S.answer(w, r, e, amount));
 };
 const replies = (how, mult) => (w, r) => {
-  const S = stOf(w), E = w.enemies, R = w.relics.engine, set = R.set;
+  const S = stOf(w), E2 = w.enemies, R = w.relics.engine, set = R.set;
   S.settle(w, r);
   if (S.replies.length === 0) return;
   for (const q of S.replies.splice(0)) {
-    if (q.e >= 0 && (!E.isAlive(q.e) || birthOf(w, q.e) !== q.uid)) q.e = -1;
+    if (q.e >= 0 && (!E2.isAlive(q.e) || birthOf(w, q.e) !== q.uid)) q.e = -1;
     R.set = q.set;
     how(w, r, q, answerTo(w, q.raw, mult(r)));
   }
@@ -19562,40 +19610,40 @@ const mirrorTick = (way) => (w, r, dt) => {
     }
   }
   const rr = r.v("radius");
-  eachHostile(w, (h2) => {
-    const dx = h2.x - M2.x, dz = h2.z - M2.z, d = Math.hypot(dx, dz);
-    if (d > rr + h2.r || Math.abs(h2.y - M2.y - 1) > rr) return;
+  eachHostile(w, (h3) => {
+    const dx = h3.x - M2.x, dz = h3.z - M2.z, d = Math.hypot(dx, dz);
+    if (d > rr + h3.r || Math.abs(h3.y - M2.y - 1) > rr) return;
     if (front && dx * fx + dz * fz < d * 0.3) return;
-    hitBack(w, r, h2, worth(w, h2) * r.v("damage"), way);
+    hitBack(w, r, h3, worth(w, h3) * r.v("damage"), way);
   });
 };
-const knock = (w, r, h2, way) => hitBack(w, r, h2, worth(w, h2) * r.v("damage") * r.v("back"), r.v("back") > 0 ? way : "destroy");
+const knock = (w, r, h3, way) => hitBack(w, r, h3, worth(w, h3) * r.v("damage") * r.v("back"), r.v("back") > 0 ? way : "destroy");
 function swingAt(w, r, reach, cos, width, dirX, dirZ) {
-  const A = stOf(w).swing, p2 = w.player.pos;
-  A.t = r.v("window");
-  A.x = p2.x;
-  A.y = p2.y;
-  A.z = p2.z;
-  A.reach = reach;
-  A.cos = cos;
-  A.width = width;
-  A.dirX = dirX;
-  A.dirZ = dirZ;
+  const A2 = stOf(w).swing, p2 = w.player.pos;
+  A2.t = r.v("window");
+  A2.x = p2.x;
+  A2.y = p2.y;
+  A2.z = p2.z;
+  A2.reach = reach;
+  A2.cos = cos;
+  A2.width = width;
+  A2.dirX = dirX;
+  A2.dirZ = dirZ;
 }
 const swingTick = (way) => (w, r, dt) => {
-  const A = stOf(w).swing, p2 = w.player, spin = w.weapons[0].spinT > 0 ? BLADE.spinRadius * p2.stats.area * Math.sqrt(p2.sizeScale) : 0;
-  if (A.t <= 0 && spin <= 0) return;
-  const on = A.t > 0;
-  A.t -= dt;
-  eachHostile(w, (h2) => {
-    const dx = h2.x - p2.pos.x, dz = h2.z - p2.pos.z, d = Math.hypot(dx, dz);
-    if (Math.abs(h2.y - p2.pos.y - 1) > 3 * p2.sizeScale) return;
-    let met = d <= spin + h2.r;
+  const A2 = stOf(w).swing, p2 = w.player, spin = w.weapons[0].spinT > 0 ? BLADE.spinRadius * p2.stats.area * Math.sqrt(p2.sizeScale) : 0;
+  if (A2.t <= 0 && spin <= 0) return;
+  const on = A2.t > 0;
+  A2.t -= dt;
+  eachHostile(w, (h3) => {
+    const dx = h3.x - p2.pos.x, dz = h3.z - p2.pos.z, d = Math.hypot(dx, dz);
+    if (Math.abs(h3.y - p2.pos.y - 1) > 3 * p2.sizeScale) return;
+    let met = d <= spin + h3.r;
     if (!met && on) {
-      const along2 = dx * A.dirX + dz * A.dirZ;
-      met = A.width > 0 ? along2 > -h2.r && along2 < A.reach + h2.r && Math.abs(dx * A.dirZ - dz * A.dirX) < A.width / 2 + h2.r + 0.3 : d <= A.reach + h2.r && (d < 1.3 || along2 / d >= A.cos);
+      const along2 = dx * A2.dirX + dz * A2.dirZ;
+      met = A2.width > 0 ? along2 > -h3.r && along2 < A2.reach + h3.r && Math.abs(dx * A2.dirZ - dz * A2.dirX) < A2.width / 2 + h3.r + 0.3 : d <= A2.reach + h3.r && (d < 1.3 || along2 / d >= A2.cos);
     }
-    if (met) knock(w, r, h2, way);
+    if (met) knock(w, r, h3, way);
   });
 };
 function arrowsMeet(w, r, dt) {
@@ -19606,13 +19654,13 @@ function arrowsMeet(w, r, dt) {
     break;
   }
   if (!any) return;
-  eachHostile(w, (h2) => {
+  eachHostile(w, (h3) => {
     for (const s of L) {
       if (s.r || s.kind !== "arrow") continue;
-      const vx = s.dx * s.speed - h2.vx, vz = s.dz * s.speed - h2.vz, ox = h2.x - s.x, oz = h2.z - s.z, v2 = vx * vx + vz * vz || 1;
+      const vx = s.dx * s.speed - h3.vx, vz = s.dz * s.speed - h3.vz, ox = h3.x - s.x, oz = h3.z - s.z, v2 = vx * vx + vz * vz || 1;
       const t2 = Math.max(-dt, Math.min(0, (ox * vx + oz * vz) / v2));
-      if (Math.hypot(ox - vx * t2, oz - vz * t2) > r.v("near") || Math.abs(h2.y - s.y) > 1.6) continue;
-      knock(w, r, h2, "shooter");
+      if (Math.hypot(ox - vx * t2, oz - vz * t2) > r.v("near") || Math.abs(h3.y - s.y) > 1.6) continue;
+      knock(w, r, h3, "shooter");
       return;
     }
   });
@@ -19644,20 +19692,20 @@ function release(w, r) {
 function outburst(w, r, x, y, z, radius) {
   const a = release(w, r);
   if (a <= 0) return;
-  w.vfx.push("explosion", x, y + 0.8, z, radius, 0, 0, 0, C$3);
+  w.vfx.push("explosion", x, y + 0.8, z, radius, 0, 0, 0, C$4);
   w.vfx.push("shake", x, y, z, 0.2);
   relicArea(w, r, x, y, z, radius, a, { small: 0.2, knock: 12, canCrit: false });
 }
 const burstAround = (w, r, c) => {
-  if (stOf(w).armed && stOf(w).grudge >= r.v("min")) defer(w, r, c, (v, h2) => {
+  if (stOf(w).armed && stOf(w).grudge >= r.v("min")) defer(w, r, c, (v, h3) => {
     const p2 = v.player.pos;
-    outburst(v, h2, p2.x, p2.y, p2.z, h2.v("radius"));
+    outburst(v, h3, p2.x, p2.y, p2.z, h3.v("radius"));
   });
 };
 const THORNS_CODE = {
   hedgehogHide: {
     on: { hurt: reply, dodged: replyMissed },
-    tick: hide(ring),
+    tick: hide(ring$1),
     weapon: { archerBow: { tick: hide(needles) }, mageStaff: { tick: hide(under) }, ninjaKatana: { tick: hide(line$1) } }
   },
   spikyBall: {
@@ -19686,9 +19734,9 @@ const THORNS_CODE = {
           const S = stOf(w), p2 = w.player.pos;
           if (!S.trailOn) return;
           for (let k = 0; k < 8; k++) {
-            const dx = p2.x - S.tx, dz = p2.z - S.tz, d = Math.hypot(dx, dz), step = r.v("step");
-            if (d < step) break;
-            dropNeedles(w, r, S.tx + dx / d * step, S.tz + dz / d * step);
+            const dx = p2.x - S.tx, dz = p2.z - S.tz, d = Math.hypot(dx, dz), step2 = r.v("step");
+            if (d < step2) break;
+            dropNeedles(w, r, S.tx + dx / d * step2, S.tz + dz / d * step2);
           }
         }
       },
@@ -19731,8 +19779,8 @@ const THORNS_CODE = {
       }, tick: arrowsMeet },
       mageStaff: { after: () => {
       }, tick: () => {
-      }, on: { impact: (w, r, c) => eachHostile(w, (h2) => {
-        if (Math.hypot(h2.x - c.x, h2.z - c.z) <= c.raw + h2.r && Math.abs(h2.y - c.y - 0.6) <= Math.max(3, c.raw)) knock(w, r, h2, "shooter");
+      }, on: { impact: (w, r, c) => eachHostile(w, (h3) => {
+        if (Math.hypot(h3.x - c.x, h3.z - c.z) <= c.raw + h3.r && Math.abs(h3.y - c.y - 0.6) <= Math.max(3, c.raw)) knock(w, r, h3, "shooter");
       }) } },
       ninjaKatana: {
         after: (w, r, a) => {
@@ -19760,7 +19808,7 @@ const THORNS_CODE = {
       S.crownT = r.v("every");
       S.pricks++;
       const a = answerNow(w) * r.v("share");
-      w.vfx.push("shockwave", p2.x, p2.y + 0.8, p2.z, r.v("radius"), 0, 0, 0, C$3);
+      w.vfx.push("shockwave", p2.x, p2.y + 0.8, p2.z, r.v("radius"), 0, 0, 0, C$4);
       for (const e of es) relicStrike(w, r, e, a, { small: 0, knock: 1, canCrit: false });
     }
   },
@@ -19784,16 +19832,16 @@ const THORNS_CODE = {
     },
     weapon: {
       archerBow: { on: { attack: (w, r, c) => {
-        if (stOf(w).armed && stOf(w).grudge >= r.v("min")) defer(w, r, c, (v, h2, q) => {
-          const a = release(v, h2), p2 = v.player.pos;
-          if (a > 0) fireShot(v, { kind: "arrow", x: p2.x + q.dirX * 0.5, y: p2.y + 1.1, z: p2.z + q.dirZ * 0.5, dx: q.dirX, dz: q.dirZ, speed: 40, life: 0.75, radius: 1, pierce: 9999, damage: a, knock: 10, color: C$3, r: h2, coef: 0.2 });
+        if (stOf(w).armed && stOf(w).grudge >= r.v("min")) defer(w, r, c, (v, h3, q) => {
+          const a = release(v, h3), p2 = v.player.pos;
+          if (a > 0) fireShot(v, { kind: "arrow", x: p2.x + q.dirX * 0.5, y: p2.y + 1.1, z: p2.z + q.dirZ * 0.5, dx: q.dirX, dz: q.dirZ, speed: 40, life: 0.75, radius: 1, pierce: 9999, damage: a, knock: 10, color: C$4, r: h3, coef: 0.2 });
         });
       } } },
       mageStaff: { on: { attack: () => {
       }, impact: (w, r, c) => {
         if (stOf(w).armed && stOf(w).grudge >= r.v("min")) {
           const wide = c.raw * r.v("wide");
-          defer(w, r, c, (v, h2, q) => outburst(v, h2, q.x, q.y, q.z, wide));
+          defer(w, r, c, (v, h3, q) => outburst(v, h3, q.x, q.y, q.z, wide));
         }
       } } },
       ninjaKatana: { on: {
@@ -19804,12 +19852,12 @@ const THORNS_CODE = {
           if (w.relics.blow.kind === "dashCut") stOf(w).cut.push({ e: c.target, uid: birthOf(w, c.target) });
         },
         dashCut: (w, r, c) => {
-          const S = stOf(w), E = w.enemies, live = S.cut.filter((q) => E.isAlive(q.e) && birthOf(w, q.e) === q.uid);
+          const S = stOf(w), E2 = w.enemies, live = S.cut.filter((q) => E2.isAlive(q.e) && birthOf(w, q.e) === q.uid);
           S.cut = [];
           if (live.length === 0 || S.grudge < r.v("min")) return;
-          defer(w, r, c, (v, h2) => {
-            const a = release(v, h2) / live.length;
-            for (const q of live) if (v.enemies.isAlive(q.e) && birthOf(v, q.e) === q.uid) relicStrike(v, h2, q.e, a, { small: 0.2, knock: 6, canCrit: false });
+          defer(w, r, c, (v, h3) => {
+            const a = release(v, h3) / live.length;
+            for (const q of live) if (v.enemies.isAlive(q.e) && birthOf(v, q.e) === q.uid) relicStrike(v, h3, q.e, a, { small: 0.2, knock: 6, canCrit: false });
           });
         }
       } }
@@ -19823,7 +19871,7 @@ const THORNS_CODE = {
       S.last = raw2;
       const e = striker(w, x, z);
       if (e >= 0) S.paid.push({ e, uid: birthOf(w, e), amount: raw2 * r.v("mult") * answerMul(w) });
-      w.vfx.push("crit", w.player.pos.x, w.player.pos.y + 1.2, w.player.pos.z, 1, 0, 0, 0, C$3);
+      w.vfx.push("crit", w.player.pos.x, w.player.pos.y + 1.2, w.player.pos.z, 1, 0, 0, 0, C$4);
       return true;
     },
     tick: (w, r, dt) => {
@@ -19850,7 +19898,7 @@ const THORNS_CODE = {
       S.cd = r.v("cooldown");
       S.ball = r.v("seconds");
       w.relics.silent = true;
-      w.vfx.push("shockwave", p2.x, p2.y + 0.6, p2.z, r.v("radius"), 0, 0, 0, C$3);
+      w.vfx.push("shockwave", p2.x, p2.y + 0.6, p2.z, r.v("radius"), 0, 0, 0, C$4);
       return true;
     },
     tick: (w, r, dt) => {
@@ -19860,17 +19908,17 @@ const THORNS_CODE = {
       if (S.ball <= 0) return;
       S.ball -= dt;
       w.relics.silent = S.ball > 0;
-      eachHostile(w, (h2) => {
-        if (Math.hypot(h2.x - p2.x, h2.z - p2.z) <= rr + h2.r && Math.abs(h2.y - p2.y - 1) <= rr) hitBack(w, r, h2, worth(w, h2) * r.v("back"), "shooter");
+      eachHostile(w, (h3) => {
+        if (Math.hypot(h3.x - p2.x, h3.z - p2.z) <= rr + h3.r && Math.abs(h3.y - p2.y - 1) <= rr) hitBack(w, r, h3, worth(w, h3) * r.v("back"), "shooter");
       });
     }
   }
 };
-const byForm = replies(ring, () => 1);
+const byForm = replies(ring$1, () => 1);
 const PULL = 6.4;
 const ARC = { out: 6, speed: 22, radius: 1.5 };
 const SHAPE_STEP = { otherHand: 0, spring: 0, crown: 1, drum: 3, fist: 4 };
-const STEP = 2, STEPS = 5;
+const STEP$1 = 2, STEPS = 5;
 class Decoy {
   constructor(x, y, z, r2) {
     __publicField(this, "t", 0);
@@ -19907,18 +19955,18 @@ class AttackState {
   /** Changes the hero's attack that is about to happen, whatever the weapon is. */
   shape(w, a) {
     const act = w.relics.active;
-    let last = STEP;
-    for (const h2 of act) if (h2.code?.shape) last = Math.max(last, SHAPE_STEP[h2.def.id] ?? STEP);
-    for (let s = 0; s <= last && s < STEPS; s++) for (const h2 of act) if (h2.code?.shape && (SHAPE_STEP[h2.def.id] ?? STEP) === s) h2.code.shape(w, h2, a);
+    let last = STEP$1;
+    for (const h3 of act) if (h3.code?.shape) last = Math.max(last, SHAPE_STEP[h3.def.id] ?? STEP$1);
+    for (let s = 0; s <= last && s < STEPS; s++) for (const h3 of act) if (h3.code?.shape && (SHAPE_STEP[h3.def.id] ?? STEP$1) === s) h3.code.shape(w, h3, a);
   }
   reach(w) {
     let m = 1 + w.relics.reachBonus;
-    for (const h2 of w.relics.active) if (h2.code?.reach) m *= h2.code.reach(w, h2);
+    for (const h3 of w.relics.active) if (h3.code?.reach) m *= h3.code.reach(w, h3);
     return m;
   }
   /** The attack has started (a blade has already hit, shots are on their way). */
   after(w, a, hits) {
-    for (const h2 of w.relics.active) h2.code?.after?.(w, h2, a, hits);
+    for (const h3 of w.relics.active) h3.code?.after?.(w, h3, a, hits);
   }
   /** A blow that comes in `t` seconds: a copy in the current branch, or (`again`) the hero's own second blow. */
   plan(w, t2, a, again = false) {
@@ -19966,9 +20014,9 @@ class AttackState {
     R.coef = c;
   }
   gauges(w, out) {
-    const S = w.relics, d = S.get("drum"), h2 = S.get("otherHand"), s = S.get("stoneDouble");
+    const S = w.relics, d = S.get("drum"), h3 = S.get("otherHand"), s = S.get("stoneDouble");
     if (d) out.push({ id: "drum", name: d.def.name, fill: this.drum / (d.v("every") - 1), value: `${this.drum + 1} из ${d.v("every")}`, color: d.def.color });
-    if (h2) out.push({ id: "otherHand", name: h2.def.name, fill: this.hand / (h2.v("every") - 1), value: `${this.hand + 1} из ${h2.v("every")}`, color: h2.def.color });
+    if (h3) out.push({ id: "otherHand", name: h3.def.name, fill: this.hand / (h3.v("every") - 1), value: `${this.hand + 1} из ${h3.v("every")}`, color: h3.def.color });
     if (s) out.push({ id: "stoneDouble", name: s.def.name, fill: 1 - this.shell / s.v("every"), value: this.shell > 0 ? `${Math.ceil(this.shell)} с` : "готов", color: s.def.color });
   }
 }
@@ -19998,25 +20046,25 @@ const fork = {
     sideAttacks(w, r, a);
   }
 };
-function sideAttacks(w, r, a, fan = (sign2, step) => sign2 * (0.35 + 0.95 * step), each) {
+function sideAttacks(w, r, a, fan = (sign2, step2) => sign2 * (0.35 + 0.95 * step2), each) {
   if (a.sides <= 0) return;
   const kit = kitFor(a.def.id), n = a.sides, p2 = w.player, shots = w.relics.shots.list;
   for (let k = 0; k < n; k++) {
-    const c = copy(a, r, a.sideMult, r.v("coef")), sign2 = k % 2 ? -1 : 1, step = Math.floor(k / 2) + 1;
+    const c = copy(a, r, a.sideMult, r.v("coef")), sign2 = k % 2 ? -1 : 1, step2 = Math.floor(k / 2) + 1;
     const turn2 = (ang) => {
       const s = Math.sin(ang), o2 = Math.cos(ang);
       c.dirX = a.dirX * o2 - a.dirZ * s;
       c.dirZ = a.dirX * s + a.dirZ * o2;
     };
     if (a.def.id === "wandererBlade") {
-      turn2(fan(sign2, step));
+      turn2(fan(sign2, step2));
       c.arc = 0.5;
       c.reach *= 0.85;
-    } else if (a.def.id === "archerBow") turn2(sign2 * 0.2 * step);
+    } else if (a.def.id === "archerBow") turn2(sign2 * 0.2 * step2);
     else if (a.def.id === "ninjaKatana") {
       const len = a.def.range * a.reach * Math.sqrt(p2.stats.area * p2.sizeScale), t2 = a.round ? 0 : targetAt(w, a, len);
       const x = a.x + a.dirX * t2, z = a.z + a.dirZ * t2;
-      turn2(sign2 * 0.75 * step);
+      turn2(sign2 * 0.75 * step2);
       c.x = x - c.dirX * len / 2;
       c.z = z - c.dirZ * len / 2;
     } else {
@@ -20031,8 +20079,8 @@ function sideAttacks(w, r, a, fan = (sign2, step) => sign2 * (0.35 + 0.95 * step
   }
 }
 function targetAt(w, a, len) {
-  const E = w.enemies, e = AIM.target;
-  const d = e >= 0 && E.isAlive(e) ? Math.abs((E.x[e] - a.x) * a.dirX + (E.z[e] - a.z) * a.dirZ) : len * 0.6;
+  const E2 = w.enemies, e = AIM.target;
+  const d = e >= 0 && E2.isAlive(e) ? Math.abs((E2.x[e] - a.x) * a.dirX + (E2.z[e] - a.z) * a.dirZ) : len * 0.6;
   return Math.min(len, d);
 }
 const returnTooth = { shape(_w, r, a) {
@@ -20042,11 +20090,11 @@ const returnTooth = { shape(_w, r, a) {
 function nextFor(w, x, y, z, reach, not, self2) {
   let best = -1, near2 = 1e9;
   enemiesIn(w, x, y, z, reach, 4, (ids2, n) => {
-    const E = w.enemies;
+    const E2 = w.enemies;
     for (let k = 0; k < n; k++) {
-      const e = ids2[k], u2 = E.uid[e];
+      const e = ids2[k], u2 = E2.uid[e];
       if (u2 === self2) continue;
-      const dx = E.x[e] - x, dz = E.z[e] - z, d = dx * dx + dz * dz + (not.includes(u2) ? 1e4 : 0);
+      const dx = E2.x[e] - x, dz = E2.z[e] - z, d = dx * dx + dz * dz + (not.includes(u2) ? 1e4 : 0);
       if (d < near2) {
         near2 = d;
         best = e;
@@ -20056,14 +20104,14 @@ function nextFor(w, x, y, z, reach, not, self2) {
   return best;
 }
 function bounceAway(w, r, b) {
-  const E = w.enemies, fist2 = fistShare(w), J = r.v("bounces"), most = fist2 > 0 ? 1 : r.v("arcs");
+  const E2 = w.enemies, fist2 = fistShare(w), J = r.v("bounces"), most = fist2 > 0 ? 1 : r.v("arcs");
   const from = [], to = [];
   for (let k = 0; k < b.e.length && from.length < most; k++) {
     const t2 = nextFor(w, b.x[k], b.y[k], b.z[k], 7, b.all, b.uid[k]);
     if (t2 >= 0) {
       from.push(k);
       to.push(t2);
-      b.all.push(E.uid[t2]);
+      b.all.push(E2.uid[t2]);
     }
   }
   const dmg = from.length ? b.sum * weaponHit(w) * r.v("damage") * (fist2 || 1) / from.length : 0;
@@ -20073,19 +20121,19 @@ function bounceAway(w, r, b) {
       brokenLine(w, r, b.x[k], b.y[k], b.z[k], b.uid[k], t2, J, dmg);
       continue;
     }
-    if (!E.isAlive(t2)) continue;
-    const blade = b.by === "wandererBlade";
+    if (!E2.isAlive(t2)) continue;
+    const blade2 = b.by === "wandererBlade";
     fireShot(w, {
-      kind: blade ? "arc" : "splinter",
+      kind: blade2 ? "arc" : "splinter",
       x: b.x[k],
       y: b.y[k] + 0.9,
       z: b.z[k],
-      dx: E.x[t2] - b.x[k],
-      dz: E.z[t2] - b.z[k],
+      dx: E2.x[t2] - b.x[k],
+      dz: E2.z[t2] - b.z[k],
       speed: 24,
       damage: dmg,
       life: 0.5,
-      radius: (blade ? 0.7 : 0.4) * (fist2 ? 1.6 : 1),
+      radius: (blade2 ? 0.7 : 0.4) * (fist2 ? 1.6 : 1),
       turn: 10,
       jumps: J - 1,
       jumpKeep: 1,
@@ -20097,14 +20145,14 @@ function bounceAway(w, r, b) {
   }
 }
 function brokenLine(w, r, x, y, z, self2, t2, left, dmg) {
-  const E = w.enemies, seen2 = [self2];
-  while (left-- > 0 && t2 >= 0 && E.isAlive(t2)) {
-    const ox = E.x[t2] - x, oz = E.z[t2] - z, d = Math.hypot(ox, oz) || 1e-3, dx = ox / d, dz = oz / d, tx = E.x[t2], ty = E.y[t2], tz = E.z[t2];
+  const E2 = w.enemies, seen2 = [self2];
+  while (left-- > 0 && t2 >= 0 && E2.isAlive(t2)) {
+    const ox = E2.x[t2] - x, oz = E2.z[t2] - z, d = Math.hypot(ox, oz) || 1e-3, dx = ox / d, dz = oz / d, tx = E2.x[t2], ty = E2.y[t2], tz = E2.z[t2];
     w.vfx.push("slash", x, y + 1, z, d + 0.6, 0.3, dx, dz, r.def.color, left);
-    seen2.push(E.uid[t2]);
+    seen2.push(E2.uid[t2]);
     const line2 = [];
     inStrip(w, x, y, z, dx, dz, d + 0.4, 0.9, (e) => {
-      if (E.uid[e] !== self2) line2.push(e);
+      if (E2.uid[e] !== self2) line2.push(e);
     });
     if (!line2.includes(t2)) line2.push(t2);
     for (const e of line2) relicStrike(w, r, e, dmg, { small: r.v("coef"), knock: 2, dirX: dx, dirZ: dz });
@@ -20113,7 +20161,7 @@ function brokenLine(w, r, x, y, z, self2, t2, left, dmg) {
     y = ty;
     z = tz;
     t2 = left > 0 ? nextFor(w, x, y, z, 7, seen2, self2) : -1;
-    if (t2 >= 0 && seen2.includes(E.uid[t2])) t2 = -1;
+    if (t2 >= 0 && seen2.includes(E2.uid[t2])) t2 = -1;
   }
 }
 const chip = {
@@ -20125,35 +20173,35 @@ const chip = {
   },
   on: {
     hit(w, r, c) {
-      const S = w.relics, R = S.engine, b = S.blow, A = st$1(w);
+      const S = w.relics, R = S.engine, b = S.blow, A2 = st$1(w);
       if (b.vol <= 0 || b.by === "archerBow") return;
-      let q = A.bundles.find((v) => v.set === R.set);
+      let q = A2.bundles.find((v) => v.set === R.set);
       if (!q) {
         if (R.set !== 0 && (R.has(R.set, r.idx) || R.size(R.set) >= 4)) return;
-        q = A.spare.pop() ?? { set: 0, by: null, sum: 0, n: 0, e: [], uid: [], x: [], y: [], z: [], all: [] };
+        q = A2.spare.pop() ?? { set: 0, by: null, sum: 0, n: 0, e: [], uid: [], x: [], y: [], z: [], all: [] };
         q.set = R.set;
         q.by = b.by;
         q.sum = 0;
         q.n = 0;
         q.e.length = q.uid.length = q.x.length = q.y.length = q.z.length = q.all.length = 0;
-        A.bundles.push(q);
+        A2.bundles.push(q);
         const mine = q;
-        defer(w, r, c, (v, h2) => {
-          A.bundles.splice(A.bundles.indexOf(mine), 1);
-          bounceAway(v, h2, mine);
-          A.spare.push(mine);
+        defer(w, r, c, (v, h3) => {
+          A2.bundles.splice(A2.bundles.indexOf(mine), 1);
+          bounceAway(v, h3, mine);
+          A2.spare.push(mine);
         });
       }
-      const E = w.enemies, u2 = E.uid[c.target];
+      const E2 = w.enemies, u2 = E2.uid[c.target];
       q.sum += b.power * (q.n === 0 && R.set === 0 ? 1 : R.coef);
       q.n++;
       if (q.all.length < 64) q.all.push(u2);
       if (q.e.length < 12) {
         q.e.push(c.target);
         q.uid.push(u2);
-        q.x.push(E.x[c.target]);
-        q.y.push(E.y[c.target]);
-        q.z.push(E.z[c.target]);
+        q.x.push(E2.x[c.target]);
+        q.y.push(E2.y[c.target]);
+        q.z.push(E2.z[c.target]);
       }
     }
   }
@@ -20161,39 +20209,39 @@ const chip = {
 const splinter = {
   on: {
     hit(w, r, c) {
-      const b = w.relics.blow, A = st$1(w);
-      if (b.vol <= 0 || b.vol === A.burst) return;
+      const b = w.relics.blow, A2 = st$1(w);
+      if (b.vol <= 0 || b.vol === A2.burst) return;
       if (!fires(w, r)) return;
-      A.burst = b.vol;
+      A2.burst = b.vol;
       const by = b.by, fist2 = fistShare(w), shards = r.v("shards"), n = fist2 > 0 ? 1 : shards, dmg = weaponHit(w) * b.power * r.v("damage") * (fist2 > 0 ? shards * fist2 : 1);
       const uid = w.enemies.uid[c.target], y = w.enemies.y[c.target] + 0.9, ex = w.enemies.x[c.target], ez = w.enemies.z[c.target], a0 = Math.atan2(c.dirZ, c.dirX);
-      defer(w, r, c, (v, h2) => {
+      defer(w, r, c, (v, h3) => {
         for (let k = 0; k < n; k++) {
           const u2 = n > 1 ? k / (n - 1) - 0.5 : 0;
           const ang = by === "mageStaff" ? a0 + k / n * Math.PI * 2 : by === "ninjaKatana" ? a0 + (k % 2 ? Math.PI : 0) + u2 * 0.4 : a0 + u2 * (by === "archerBow" ? 2 : 1.1);
-          fireShot(v, { kind: "splinter", x: ex, y, z: ez, dx: Math.cos(ang), dz: Math.sin(ang), speed: 20, damage: dmg, life: 0.35, radius: fist2 > 0 ? 0.8 : 0.3, pierce: fist2 > 0 ? shards - 1 : 0, knock: 1, r: h2, coef: h2.v("coef"), hit: [uid] });
+          fireShot(v, { kind: "splinter", x: ex, y, z: ez, dx: Math.cos(ang), dz: Math.sin(ang), speed: 20, damage: dmg, life: 0.35, radius: fist2 > 0 ? 0.8 : 0.3, pierce: fist2 > 0 ? shards - 1 : 0, knock: 1, r: h3, coef: h3.v("coef"), hit: [uid] });
         }
       });
     }
   }
 };
 function pull$1(w, x, y, z, radius, to) {
-  const E = w.enemies, o2 = { x: 0, z: 0 };
+  const E2 = w.enemies, o2 = { x: 0, z: 0 };
   enemiesIn(w, x, y, z, radius, 3, (ids2, n) => {
     for (let k = 0; k < n; k++) {
       const e = ids2[k];
-      if (E.ai[e] === AI_SPECIAL || E.ai[e] === AI_STATIC) continue;
-      to(E.x[e], E.z[e], o2);
-      const f2 = PULL * (E.elite[e] !== 0 ? 0.4 : 1);
-      E.kx[e] = (o2.x - E.x[e]) * f2;
-      E.kz[e] = (o2.z - E.z[e]) * f2;
+      if (E2.ai[e] === AI_SPECIAL || E2.ai[e] === AI_STATIC) continue;
+      to(E2.x[e], E2.z[e], o2);
+      const f2 = PULL * (E2.elite[e] !== 0 ? 0.4 : 1);
+      E2.kx[e] = (o2.x - E2.x[e]) * f2;
+      E2.kz[e] = (o2.z - E2.z[e]) * f2;
     }
   });
 }
 function ready(w, r) {
-  const A = st$1(w);
-  if (w.time - A.wellAt < r.v("every")) return false;
-  A.wellAt = w.time;
+  const A2 = st$1(w);
+  if (w.time - A2.wellAt < r.v("every")) return false;
+  A2.wellAt = w.time;
   return true;
 }
 const mark = (w, r, x, y, z) => w.vfx.push("shockwave", x, y + 0.15, z, r.v("radius") * 0.6, 0, 0, 0, r.def.color);
@@ -20229,24 +20277,24 @@ const well = {
   on: {
     hit(w, r, c) {
       if (w.relics.blow.vol <= 0 || w.relics.blow.by !== "archerBow" || w.relics.engine.set !== 0 || !ready(w, r)) return;
-      const E = w.enemies, x = E.x[c.target], y = E.y[c.target], z = E.z[c.target];
-      defer(w, r, c, (v, h2) => {
-        pull$1(v, x, y, z, h2.v("radius"), (_x2, _z2, o2) => {
+      const E2 = w.enemies, x = E2.x[c.target], y = E2.y[c.target], z = E2.z[c.target];
+      defer(w, r, c, (v, h3) => {
+        pull$1(v, x, y, z, h3.v("radius"), (_x2, _z2, o2) => {
           o2.x = x;
           o2.z = z;
         });
-        mark(v, h2, x, y, z);
+        mark(v, h3, x, y, z);
       });
     }
   }
 };
 const drum = {
   shape(w, r, a) {
-    const A = st$1(w), every = r.v("every");
-    A.drum += a.fold;
-    const n = Math.floor(A.drum / every);
+    const A2 = st$1(w), every = r.v("every");
+    A2.drum += a.fold;
+    const n = Math.floor(A2.drum / every);
     if (n < 1) return;
-    A.drum -= n * every;
+    A2.drum -= n * every;
     a.mult += a.mult / a.fold * n * (r.v("damage") - 1);
     const id2 = a.def.id;
     if (id2 === "wandererBlade") a.size *= 6 / 3.4;
@@ -20336,16 +20384,16 @@ const fist = {
     kitFor(a.def.id).strike(w, c);
   }
 };
-const HANDS = RELIC_HEROES.map((h2) => h2.weapon);
+const HANDS = RELIC_HEROES.map((h3) => h3.weapon);
 const otherHand = {
   shape(w, r, a) {
-    const A = st$1(w), every = r.v("every"), E = w.enemies, p2 = w.player.pos;
-    A.hand += a.fold;
-    if (A.hand < every) return;
-    A.hand %= every;
+    const A2 = st$1(w), every = r.v("every"), E2 = w.enemies, p2 = w.player.pos;
+    A2.hand += a.fold;
+    if (A2.hand < every) return;
+    A2.hand %= every;
     const list = HANDS.filter((d2) => d2 !== w.relics.hero.weapon), def = list[Math.floor(w.rng.next() * list.length)];
-    const t2 = AIM.target, far = w.relics.hero.weapon.id !== "mageStaff" && t2 >= 0 && E.isAlive(t2);
-    const x = far ? E.x[t2] : w.relics.hero.weapon.id === "mageStaff" ? a.tx : p2.x + a.dirX * 3, z = far ? E.z[t2] : w.relics.hero.weapon.id === "mageStaff" ? a.tz : p2.z + a.dirZ * 3;
+    const t2 = AIM.target, far = w.relics.hero.weapon.id !== "mageStaff" && t2 >= 0 && E2.isAlive(t2);
+    const x = far ? E2.x[t2] : w.relics.hero.weapon.id === "mageStaff" ? a.tx : p2.x + a.dirX * 3, z = far ? E2.z[t2] : w.relics.hero.weapon.id === "mageStaff" ? a.tz : p2.z + a.dirZ * 3;
     const dx = x - p2.x, dz = z - p2.z, d = Math.hypot(dx, dz) || 1e-3;
     a.def = def;
     if (d > 0.3) {
@@ -20379,21 +20427,21 @@ const ATTACK_CODE = {
   // ---------------------------------------------------------------- Каменный двойник
   stoneDouble: {
     block(w, r) {
-      const A = st$1(w), p2 = w.player.pos, y = Math.max(w.terrain.rawHeight(p2.x, p2.z), p2.y - 3);
-      if (A.shell > 0) return false;
-      A.shell = r.v("every");
-      A.decoy = new Decoy(p2.x, y, p2.z, r.v("radius") ** 2);
-      A.decoy.t = r.v("seconds");
+      const A2 = st$1(w), p2 = w.player.pos, y = Math.max(w.terrain.rawHeight(p2.x, p2.z), p2.y - 3);
+      if (A2.shell > 0) return false;
+      A2.shell = r.v("every");
+      A2.decoy = new Decoy(p2.x, y, p2.z, r.v("radius") ** 2);
+      A2.decoy.t = r.v("seconds");
       addZone(w, r, { look: "plain", x: p2.x, y, z: p2.z, radius: 0.8, damage: 0, seconds: r.v("seconds") }, 1);
       w.vfx.push("shockwave", p2.x, p2.y + 0.3, p2.z, 2.5, 0, 0, 0, r.def.color);
       return true;
     },
     tick(w, _r, dt) {
-      const A = st$1(w);
-      if (A.shell > 0) A.shell = Math.max(0, A.shell - dt);
-      if (A.decoy && (A.decoy.t -= dt) <= 0) {
-        w.vfx.push("death", A.decoy.x, A.decoy.y + 0.9, A.decoy.z, 0.6, 0, 0, 0, 11051156);
-        A.decoy = null;
+      const A2 = st$1(w);
+      if (A2.shell > 0) A2.shell = Math.max(0, A2.shell - dt);
+      if (A2.decoy && (A2.decoy.t -= dt) <= 0) {
+        w.vfx.push("death", A2.decoy.x, A2.decoy.y + 0.9, A2.decoy.z, 0.6, 0, 0, 0, 11051156);
+        A2.decoy = null;
       }
     },
     floor(w) {
@@ -20421,41 +20469,41 @@ class ArtifactState {
     this.left = this.total = r.v("cooldown");
   }
   button(w, out) {
-    const h2 = w.relics.artifact;
-    if (h2) out.push({ id: h2.def.id, name: h2.def.name, left: this.left, total: this.total || h2.v("cooldown"), color: h2.def.color });
+    const h3 = w.relics.artifact;
+    if (h3) out.push({ id: h3.def.id, name: h3.def.name, left: this.left, total: this.total || h3.v("cooldown"), color: h3.def.color });
   }
 }
 const st = (w) => w.relics.st.artifact;
 function cool(w, dt) {
-  const A = st(w);
-  if (A.left > 0) A.left = Math.max(0, A.left - dt);
-  if (A.glow > 0) A.glow = Math.max(0, A.glow - dt);
+  const A2 = st(w);
+  if (A2.left > 0) A2.left = Math.max(0, A2.left - dt);
+  if (A2.glow > 0) A2.glow = Math.max(0, A2.glow - dt);
 }
 function fresh(w, r) {
   if (r.rank === 1) {
-    const A = st(w);
-    A.left = 0;
-    A.total = 0;
-    A.phase = "none";
+    const A2 = st(w);
+    A2.left = 0;
+    A2.total = 0;
+    A2.phase = "none";
   }
 }
-function hold(w, A) {
-  const E = w.enemies, p2 = w.player.pos;
-  if (!A.carried || !E.isAlive(A.e) || E.uid[A.e] !== A.uid) return;
-  E.x[A.e] = p2.x;
-  E.z[A.e] = p2.z;
-  E.y[A.e] = p2.y + (A.phase === "drop" ? 0 : THROW.hold) - E.alt[A.e];
-  E.kx[A.e] = E.kz[A.e] = E.vx[A.e] = E.vz[A.e] = 0;
-  E.attackCd[A.e] = Math.max(E.attackCd[A.e], 0.5);
+function hold(w, A2) {
+  const E2 = w.enemies, p2 = w.player.pos;
+  if (!A2.carried || !E2.isAlive(A2.e) || E2.uid[A2.e] !== A2.uid) return;
+  E2.x[A2.e] = p2.x;
+  E2.z[A2.e] = p2.z;
+  E2.y[A2.e] = p2.y + (A2.phase === "drop" ? 0 : THROW.hold) - E2.alt[A2.e];
+  E2.kx[A2.e] = E2.kz[A2.e] = E2.vx[A2.e] = E2.vz[A2.e] = 0;
+  E2.attackCd[A2.e] = Math.max(E2.attackCd[A2.e], 0.5);
 }
 const ARTIFACT_CODE = {
   amber: {
     gained: fresh,
     use(w, r) {
-      const A = st(w), p2 = w.player.pos;
-      if (A.left > 0) return false;
-      A.start(r);
-      A.glow = r.v("seconds");
+      const A2 = st(w), p2 = w.player.pos;
+      if (A2.left > 0) return false;
+      A2.start(r);
+      A2.glow = r.v("seconds");
       grantGuard(w, r.v("seconds"), true);
       w.vfx.push("levelUp", p2.x, p2.y, p2.z, 0, 2, 0, 0, r.def.color);
       w.vfx.push("shockwave", p2.x, p2.y + 0.3, p2.z, 3, 0, 0, 0, r.def.color);
@@ -20466,12 +20514,12 @@ const ARTIFACT_CODE = {
   overthrow: {
     gained: fresh,
     use(w, r) {
-      const A = st(w), h2 = w.player, E = w.enemies, p2 = h2.pos;
-      if (A.left > 0 || A.phase !== "none") return false;
+      const A2 = st(w), h3 = w.player, E2 = w.enemies, p2 = h3.pos;
+      if (A2.left > 0 || A2.phase !== "none") return false;
       let best = -1, near2 = 1e9;
       enemiesIn(w, p2.x, p2.y, p2.z, r.v("grab"), 4, (ids2, n) => {
         for (let k = 0; k < n; k++) {
-          const e = ids2[k], d2 = Math.hypot(E.x[e] - p2.x, E.z[e] - p2.z) - E.radius[e];
+          const e = ids2[k], d2 = Math.hypot(E2.x[e] - p2.x, E2.z[e] - p2.z) - E2.radius[e];
           if (d2 < near2) {
             near2 = d2;
             best = e;
@@ -20479,72 +20527,72 @@ const ARTIFACT_CODE = {
         }
       });
       if (best < 0) return false;
-      const dx = E.x[best] - p2.x, dz = E.z[best] - p2.z, d = Math.hypot(dx, dz);
-      A.start(r);
-      A.phase = "rush";
-      A.e = best;
-      A.uid = E.uid[best];
-      A.t = 0;
-      A.carried = E.ai[best] !== AI_SPECIAL && E.ai[best] !== AI_STATIC;
+      const dx = E2.x[best] - p2.x, dz = E2.z[best] - p2.z, d = Math.hypot(dx, dz);
+      A2.start(r);
+      A2.phase = "rush";
+      A2.e = best;
+      A2.uid = E2.uid[best];
+      A2.t = 0;
+      A2.carried = E2.ai[best] !== AI_SPECIAL && E2.ai[best] !== AI_STATIC;
       if (d > 0.05) {
-        A.dx = dx / d;
-        A.dz = dz / d;
+        A2.dx = dx / d;
+        A2.dz = dz / d;
       }
-      h2.dashDirX = A.dx;
-      h2.dashDirZ = A.dz;
-      h2.dashSpeedOverride = THROW.rush;
-      h2.dashTime = Math.max(0.02, near2 / THROW.rush);
-      h2.dashPreSpeed = 0;
-      h2.sliding = false;
-      h2.slamming = false;
-      beginPass(w, "dash", A.dx, A.dz);
+      h3.dashDirX = A2.dx;
+      h3.dashDirZ = A2.dz;
+      h3.dashSpeedOverride = THROW.rush;
+      h3.dashTime = Math.max(0.02, near2 / THROW.rush);
+      h3.dashPreSpeed = 0;
+      h3.sliding = false;
+      h3.slamming = false;
+      beginPass(w, "dash", A2.dx, A2.dz);
       grantGuard(w, MOVE.dashIframes);
-      w.vfx.push("dashStart", p2.x, p2.y + 0.9, p2.z, 0, 0, A.dx, A.dz);
+      w.vfx.push("dashStart", p2.x, p2.y + 0.9, p2.z, 0, 0, A2.dx, A2.dz);
       return true;
     },
     move(w, r, dt) {
-      const A = st(w), h2 = w.player, E = w.enemies;
-      if (A.phase === "none") return;
-      A.t += dt;
-      if (A.phase === "rush" && h2.dashTime <= 0) {
-        A.phase = "lift";
-        A.t = 0;
-        if (!E.isAlive(A.e) || E.uid[A.e] !== A.uid || Math.hypot(E.x[A.e] - h2.pos.x, E.z[A.e] - h2.pos.z) > E.radius[A.e] + 2.5 || enemyDy(E, A.e, h2.pos.y) > 3) A.carried = false;
-        const safe = w.terrain.isOnIsland(h2.pos.x + A.dx * 4, h2.pos.z + A.dz * 4, 1.5) ? THROW.over : 0;
-        h2.vel.x = A.dx * safe;
-        h2.vel.z = A.dz * safe;
-        h2.vel.y = THROW.up;
-        h2.onGround = false;
-        h2.sliding = false;
-        h2.coyote = 0;
-        h2.airTime = 0;
-        h2.jumpsUsed = Math.max(1, h2.jumpsUsed);
-        w.vfx.push("jump", h2.pos.x, h2.pos.y, h2.pos.z, 10, 2);
-      } else if (A.phase === "lift" && (h2.vel.y <= 0 || A.t > 0.6)) {
-        const top = Math.max(h2.pos.y, w.terrain.rawHeight(h2.pos.x, h2.pos.z) + r.v("height"));
-        A.phase = "drop";
-        A.t = 0;
-        h2.slamming = true;
-        h2.slamStartY = top;
-        h2.dashTime = 0;
-        h2.vel.x *= 0.25;
-        h2.vel.z *= 0.25;
-        h2.vel.y = -45;
+      const A2 = st(w), h3 = w.player, E2 = w.enemies;
+      if (A2.phase === "none") return;
+      A2.t += dt;
+      if (A2.phase === "rush" && h3.dashTime <= 0) {
+        A2.phase = "lift";
+        A2.t = 0;
+        if (!E2.isAlive(A2.e) || E2.uid[A2.e] !== A2.uid || Math.hypot(E2.x[A2.e] - h3.pos.x, E2.z[A2.e] - h3.pos.z) > E2.radius[A2.e] + 2.5 || enemyDy(E2, A2.e, h3.pos.y) > 3) A2.carried = false;
+        const safe = w.terrain.isOnIsland(h3.pos.x + A2.dx * 4, h3.pos.z + A2.dz * 4, 1.5) ? THROW.over : 0;
+        h3.vel.x = A2.dx * safe;
+        h3.vel.z = A2.dz * safe;
+        h3.vel.y = THROW.up;
+        h3.onGround = false;
+        h3.sliding = false;
+        h3.coyote = 0;
+        h3.airTime = 0;
+        h3.jumpsUsed = Math.max(1, h3.jumpsUsed);
+        w.vfx.push("jump", h3.pos.x, h3.pos.y, h3.pos.z, 10, 2);
+      } else if (A2.phase === "lift" && (h3.vel.y <= 0 || A2.t > 0.6)) {
+        const top = Math.max(h3.pos.y, w.terrain.rawHeight(h3.pos.x, h3.pos.z) + r.v("height"));
+        A2.phase = "drop";
+        A2.t = 0;
+        h3.slamming = true;
+        h3.slamStartY = top;
+        h3.dashTime = 0;
+        h3.vel.x *= 0.25;
+        h3.vel.z *= 0.25;
+        h3.vel.y = -45;
         w.relics.peakY = Math.max(w.relics.peakY, top);
       }
-      hold(w, A);
+      hold(w, A2);
     },
     tick(w, r, dt) {
-      const A = st(w), p2 = w.player.pos;
+      const A2 = st(w), p2 = w.player.pos;
       cool(w, dt);
-      if (A.phase === "drop" && (!w.player.slamming || A.t > 2)) {
-        A.phase = "none";
+      if (A2.phase === "drop" && (!w.player.slamming || A2.t > 2)) {
+        A2.phase = "none";
         const y = Math.max(w.terrain.rawHeight(p2.x, p2.z), p2.y - 3);
         asSource(w, r, () => relicArea(w, r, p2.x, y, p2.z, r.v("radius"), weaponHit(w) * r.v("damage"), { small: r.v("coef"), knock: 9 }), r.v("coef"));
         w.vfx.push("slam", p2.x, y, p2.z, r.v("radius"), r.v("height"), 0, 0, r.def.color, 1);
         w.vfx.push("shake", p2.x, y, p2.z, 0.35);
-        A.carried = false;
-      } else if (A.phase !== "none") hold(w, A);
+        A2.carried = false;
+      } else if (A2.phase !== "none") hold(w, A2);
     },
     floor(w) {
       st(w).phase = "none";
@@ -20557,11 +20605,11 @@ function relicXpNeed(level) {
 }
 function growable(w) {
   const S = w.relics;
-  const list = [...S.owned, ...S.artifact ? [S.artifact] : []].filter((h2) => h2.rank < maxRank(h2.def) && !S.blocked.has(h2.def.id));
-  const star = S.stars.filter((id2) => list.some((h2) => h2.def.id === id2));
+  const list = [...S.owned, ...S.artifact ? [S.artifact] : []].filter((h3) => h3.rank < maxRank(h3.def) && !S.blocked.has(h3.def.id));
+  const star = S.stars.filter((id2) => list.some((h3) => h3.def.id === id2));
   const first = star.length ? star[S.starTurn % star.length] : null;
   const order = (id2) => id2 === first ? -2 : S.shownAt.get(id2) ?? -1;
-  return list.map((h2, i) => ({ h: h2, i })).sort((a, b) => order(a.h.def.id) - order(b.h.def.id) || a.i - b.i).map((x) => x.h.def);
+  return list.map((h3, i) => ({ h: h3, i })).sort((a, b) => order(a.h.def.id) - order(b.h.def.id) || a.i - b.i).map((x) => x.h.def);
 }
 function randomStats(w, n, not) {
   const S = w.relics, list = STAT_CARDS.filter((c) => !S.blocked.has(c.id) && !not.has(c.id));
@@ -20668,6 +20716,8 @@ function relicReroll(w) {
 }
 function toggleStar(w, id2) {
   const S = w.relics;
+  const grows = (s) => [...S.owned, S.artifact].some((h3) => h3 && h3.def.id === s && h3.rank < maxRank(h3.def));
+  S.stars = S.stars.filter((s) => s === id2 || grows(s));
   if (S.stars.includes(id2)) S.stars = S.stars.filter((s) => s !== id2);
   else if (S.has(id2) && !S.blocked.has(id2)) S.stars = [...S.stars, id2].slice(-2);
 }
@@ -20780,18 +20830,18 @@ const CURSED_CODE = {
   }
 };
 function runAway(w, r, dt) {
-  const p2 = w.player.pos, see = r.v("see"), step = r.v("speed") * MOVE.walkSpeed * w.player.stats.moveSpeed * dt, T = w.terrain;
+  const p2 = w.player.pos, see = r.v("see"), step2 = r.v("speed") * MOVE.walkSpeed * w.player.stats.moveSpeed * dt, T2 = w.terrain;
   for (const o2 of w.objects.list) {
     if (o2.kind !== "chest" || o2.uses <= 0 || o2.goneT >= 0) continue;
     const dx = o2.x - p2.x, dz = o2.z - p2.z, d = Math.hypot(dx, dz);
     if (d > see) continue;
     const a = d > 0.01 ? Math.atan2(dz, dx) : 0;
     for (const turn2 of [0, 0.7, -0.7, 1.4, -1.4]) {
-      const x = o2.x + Math.cos(a + turn2) * step, z = o2.z + Math.sin(a + turn2) * step;
-      if (!T.isOnIsland(x, z, 4) || insideBox(w, x, z)) continue;
+      const x = o2.x + Math.cos(a + turn2) * step2, z = o2.z + Math.sin(a + turn2) * step2;
+      if (!T2.isOnIsland(x, z, 4) || insideBox(w, x, z)) continue;
       o2.x = x;
       o2.z = z;
-      o2.y = T.rawHeight(x, z);
+      o2.y = T2.rawHeight(x, z);
       o2.run = w.time;
       break;
     }
@@ -20839,14 +20889,14 @@ const CURSE_CODE = {
     on: {
       kill(w, r, c) {
         if (!trigger(w, r)) return;
-        defer(w, r, c, (u2, h2, q) => {
+        defer(w, r, c, (u2, h3, q) => {
           const st2 = u2.relics.st.curse, R = u2.relics.engine;
           if (st2.fuses.length >= FUSES) {
             st2.fuses[st2.fuses.length - 1].n++;
             return;
           }
-          st2.fuses.push({ x: q.x, y: q.y, z: q.z, t: h2.v("fuse"), set: R.set, coef: R.coef, n: 1 });
-          addZone(u2, h2, { look: "hot", x: q.x, y: q.y, z: q.z, radius: h2.v("radius"), damage: 0, seconds: h2.v("fuse"), color: 16742954 });
+          st2.fuses.push({ x: q.x, y: q.y, z: q.z, t: h3.v("fuse"), set: R.set, coef: R.coef, n: 1 });
+          addZone(u2, h3, { look: "hot", x: q.x, y: q.y, z: q.z, radius: h3.v("radius"), damage: 0, seconds: h3.v("fuse"), color: 16742954 });
         });
       }
     },
@@ -20884,13 +20934,13 @@ const CURSE_CODE = {
       st2.toss = 0;
     },
     move(w, r, dt) {
-      const st2 = w.relics.st.curse, p2 = w.player, E = w.enemies;
+      const st2 = w.relics.st.curse, p2 = w.player, E2 = w.enemies;
       if (st2.toss > 0) {
         st2.toss = Math.max(0, st2.toss - dt);
         const u2 = 1 - st2.toss / TOSS_S;
-        for (let k = 0; k < E.count; k++) {
-          const e = E.active[k];
-          if (E.ai[e] <= AI_BOMBER) E.alt[e] = TOSS_H * 4 * u2 * (1 - u2);
+        for (let k = 0; k < E2.count; k++) {
+          const e = E2.active[k];
+          if (E2.ai[e] <= AI_BOMBER) E2.alt[e] = TOSS_H * 4 * u2 * (1 - u2);
         }
       }
       if (w.descent.phase === "falling" || w.descent.phase === "landing") {
@@ -20903,9 +20953,9 @@ const CURSE_CODE = {
       if (st2.quake < every) return;
       st2.quake = 0;
       st2.toss = TOSS_S;
-      for (let k = 0; k < E.count; k++) {
-        const e = E.active[k];
-        if (E.ai[e] !== AI_SPECIAL && E.ai[e] !== AI_STATIC) applyStun(w, e, r.v("stun"));
+      for (let k = 0; k < E2.count; k++) {
+        const e = E2.active[k];
+        if (E2.ai[e] !== AI_SPECIAL && E2.ai[e] !== AI_STATIC) applyStun(w, e, r.v("stun"));
       }
       w.vfx.push("shockwave", p2.pos.x, p2.pos.y + 0.2, p2.pos.z, 20, 1, 0, 0, r.def.color);
       w.vfx.push("shake", p2.pos.x, p2.pos.y, p2.pos.z, 0.5);
@@ -21082,17 +21132,17 @@ class SupportState {
     __publicField(this, "waited", 0);
   }
   gauges(w, out) {
-    const S = w.relics, pick = S.get("copperPick"), button = S.get("spareButton");
-    if (pick) {
-      const n = pick.v("every");
-      out.push({ id: "copperPick", name: pick.def.name, fill: Math.min(1, this.picked / (n - 1)), value: this.picked >= n - 1 ? "следующий даром" : `${this.picked}/${n - 1}`, color: pick.def.color });
+    const S = w.relics, pick2 = S.get("copperPick"), button = S.get("spareButton");
+    if (pick2) {
+      const n = pick2.v("every");
+      out.push({ id: "copperPick", name: pick2.def.name, fill: Math.min(1, this.picked / (n - 1)), value: this.picked >= n - 1 ? "следующий даром" : `${this.picked}/${n - 1}`, color: pick2.def.color });
     }
     if (button) out.push({ id: "spareButton", name: button.def.name, fill: this.blowsLeft / button.v("blows"), value: String(this.blowsLeft), color: button.def.color });
   }
 }
 function pickReady(w) {
-  const h2 = w.relics.get("copperPick");
-  return !!h2 && w.relics.st.support.picked >= h2.v("every") - 1;
+  const h3 = w.relics.get("copperPick");
+  return !!h3 && w.relics.st.support.picked >= h3.v("every") - 1;
 }
 const SUPPORT_CODE = {
   cleanSlate: {
@@ -21123,7 +21173,7 @@ const SUPPORT_CODE = {
   ragBag: {
     build(w, r, ctx) {
       let n = 0;
-      for (const h2 of w.relics.owned) if (h2.def.tier === "simple") n++;
+      for (const h3 of w.relics.owned) if (h3.def.tier === "simple") n++;
       ctx.mods.push({ stat: "damage", pct: n * r.v("perSimple") });
     }
   },
@@ -21213,9 +21263,9 @@ function fused(table2, parts, own2) {
 const NONE$1 = [];
 const end = (shot, x = 0, y = 0, z = 0) => ({ shot, x, y, z, way: 0 });
 function string(w, r, a, p2, q, seconds, alone = 0) {
-  const T = w.relics.st.fusion.threads;
-  if (T.length >= THREAD_CAP) T.shift();
-  T.push({ a: p2, b: q, vol: a.vol, t: seconds, alone, damage: a.def.damage * a.mult * r.v("thread"), r, on: false, ax: 0, ay: 0, az: 0, bx: 0, by: 0, bz: 0, hit: [] });
+  const T2 = w.relics.st.fusion.threads;
+  if (T2.length >= THREAD_CAP) T2.shift();
+  T2.push({ a: p2, b: q, vol: a.vol, t: seconds, alone, damage: a.def.damage * a.mult * r.v("thread"), r, on: false, ax: 0, ay: 0, az: 0, bx: 0, by: 0, bz: 0, hit: [] });
 }
 const tip = (w, c) => {
   const l2 = c.def.range * c.reach * Math.sqrt(w.player.stats.area * w.player.sizeScale);
@@ -21233,67 +21283,67 @@ function scissors(w, r, a) {
   }
   const last = id2 === "mageStaff" ? a.round ? [0, n - 1] : [0, n >> 1] : [n - 2, n - 1];
   const ends = [];
-  sideAttacks(w, fork2, a, (sign2, step) => sign2 * (r.v("fan") + r.v("fanStep") * (step - 1)), (c, k, shot) => {
+  sideAttacks(w, fork2, a, (sign2, step2) => sign2 * (r.v("fan") + r.v("fanStep") * (step2 - 1)), (c, k, shot) => {
     if (!last.includes(k)) return;
     if (id2 === "ninjaKatana") ends.push(tip(w, c));
     else if (shot) ends.push(end(shot));
   });
   if (ends.length === 2) string(w, r, a, ends[0], ends[1], id2 === "ninjaKatana" ? r.v("seconds") : 0);
 }
-function follow(w, T, e) {
-  const s = e.shot, h2 = w.player.pos;
+function follow(w, T2, e) {
+  const s = e.shot, h3 = w.player.pos;
   if (!s) {
     e.way = 1;
     return;
   }
-  if (e.way < 2 && !s.ending && s.vol === T.vol) {
+  if (e.way < 2 && !s.ending && s.vol === T2.vol) {
     e.x = s.x;
     e.y = s.y;
     e.z = s.z;
     e.way = s.returning ? 1 : 0;
   } else {
     e.way = 2;
-    e.x = h2.x;
-    e.y = h2.y + 1;
-    e.z = h2.z;
+    e.x = h3.x;
+    e.y = h3.y + 1;
+    e.z = h3.z;
   }
 }
 function threads(w, dt) {
-  const L = w.relics.st.fusion.threads, E = w.enemies;
+  const L = w.relics.st.fusion.threads, E2 = w.enemies;
   for (let k = L.length - 1; k >= 0; k--) {
-    const T = L[k], hangs = T.t > 0;
-    follow(w, T, T.a);
-    follow(w, T, T.b);
-    if (hangs ? (T.t -= dt) <= 0 : T.a.way === 2 && T.b.way === 2) {
+    const T2 = L[k], hangs = T2.t > 0;
+    follow(w, T2, T2.a);
+    follow(w, T2, T2.b);
+    if (hangs ? (T2.t -= dt) <= 0 : T2.a.way === 2 && T2.b.way === 2) {
       L.splice(k, 1);
       continue;
     }
-    const was = T.on, x0 = T.ax, z0 = T.az, x1 = T.bx, z1 = T.bz;
-    T.on = T.a.way > 0 && T.b.way > 0;
-    if (!T.on) continue;
-    T.ax = T.a.x;
-    T.ay = T.a.y;
-    T.az = T.a.z;
-    T.bx = T.b.x;
-    T.by = T.b.y;
-    T.bz = T.b.z;
-    if (T.alone > 0 && T.a.shot) {
-      const s = T.a.shot;
-      T.ax += s.dz * T.alone;
-      T.az -= s.dx * T.alone;
-      T.bx -= s.dz * T.alone;
-      T.bz += s.dx * T.alone;
+    const was = T2.on, x0 = T2.ax, z0 = T2.az, x1 = T2.bx, z1 = T2.bz;
+    T2.on = T2.a.way > 0 && T2.b.way > 0;
+    if (!T2.on) continue;
+    T2.ax = T2.a.x;
+    T2.ay = T2.a.y;
+    T2.az = T2.a.z;
+    T2.bx = T2.b.x;
+    T2.by = T2.b.y;
+    T2.bz = T2.b.z;
+    if (T2.alone > 0 && T2.a.shot) {
+      const s = T2.a.shot;
+      T2.ax += s.dz * T2.alone;
+      T2.az -= s.dx * T2.alone;
+      T2.bx -= s.dz * T2.alone;
+      T2.bz += s.dx * T2.alone;
     }
-    const px2 = was ? (T.ax + x0) / 2 : T.ax, pz2 = was ? (T.az + z0) / 2 : T.az, qx = was ? (T.bx + x1) / 2 : T.bx, qz = was ? (T.bz + z1) / 2 : T.bz;
-    const step = was ? Math.max(Math.hypot(T.ax - x0, T.az - z0), Math.hypot(T.bx - x1, T.bz - z1)) : 0, wide = 0.35 + step / 2, dx = qx - px2, dz = qz - pz2, l2 = dx * dx + dz * dz || 1e-6, l3 = Math.sqrt(l2);
-    asSource(w, T.r, () => enemiesIn(w, (px2 + qx) / 2, (T.ay + T.by) / 2 - 0.9, (pz2 + qz) / 2, l3 / 2 + wide, 3, (ids2, n) => {
+    const px2 = was ? (T2.ax + x0) / 2 : T2.ax, pz2 = was ? (T2.az + z0) / 2 : T2.az, qx = was ? (T2.bx + x1) / 2 : T2.bx, qz = was ? (T2.bz + z1) / 2 : T2.bz;
+    const step2 = was ? Math.max(Math.hypot(T2.ax - x0, T2.az - z0), Math.hypot(T2.bx - x1, T2.bz - z1)) : 0, wide = 0.35 + step2 / 2, dx = qx - px2, dz = qz - pz2, l2 = dx * dx + dz * dz || 1e-6, l3 = Math.sqrt(l2);
+    asSource(w, T2.r, () => enemiesIn(w, (px2 + qx) / 2, (T2.ay + T2.by) / 2 - 0.9, (pz2 + qz) / 2, l3 / 2 + wide, 3, (ids2, n) => {
       for (let j = 0; j < n; j++) {
         const e = ids2[j];
-        if (!E.isAlive(e)) continue;
-        const t2 = Math.max(0, Math.min(1, ((E.x[e] - px2) * dx + (E.z[e] - pz2) * dz) / l2)), ox = E.x[e] - px2 - dx * t2, oz = E.z[e] - pz2 - dz * t2, rr = wide + E.radius[e], u2 = birthOf(w, e);
-        if (ox * ox + oz * oz > rr * rr || T.hit.includes(u2)) continue;
-        T.hit.push(u2);
-        relicStrike(w, T.r, e, T.damage, { small: 0, knock: 1, dirX: -dz / l3, dirZ: dx / l3 });
+        if (!E2.isAlive(e)) continue;
+        const t2 = Math.max(0, Math.min(1, ((E2.x[e] - px2) * dx + (E2.z[e] - pz2) * dz) / l2)), ox = E2.x[e] - px2 - dx * t2, oz = E2.z[e] - pz2 - dz * t2, rr = wide + E2.radius[e], u2 = birthOf(w, e);
+        if (ox * ox + oz * oz > rr * rr || T2.hit.includes(u2)) continue;
+        T2.hit.push(u2);
+        relicStrike(w, T2.r, e, T2.damage, { small: 0, knock: 1, dirX: -dz / l3, dirZ: dx / l3 });
       }
     }));
   }
@@ -21458,7 +21508,7 @@ class RelicsState {
   handlers(ev) {
     let l2 = this.events.get(ev);
     if (!l2) {
-      l2 = this.active.filter((h2) => h2.code?.on?.[ev]);
+      l2 = this.active.filter((h3) => h3.code?.on?.[ev]);
       this.events.set(ev, l2);
     }
     return l2;
@@ -21474,7 +21524,7 @@ class RelicsState {
   }
   countOf(g) {
     let n = 0;
-    for (const h2 of this.owned) n += inGroup(h2.def, g);
+    for (const h3 of this.owned) n += inGroup(h3.def, g);
     return n;
   }
   /** Relic `id`, or its share in a fusion (always rank III). */
@@ -21491,36 +21541,36 @@ class RelicsState {
     this.events.clear();
   }
   _add(def, idx2 = RELIC_INDEX[def.id], code = CODE[def.id] ?? null) {
-    const h2 = new Handle(def, idx2, code, this.hero.weapon.id);
-    this.byId.set(def.id, h2);
+    const h3 = new Handle(def, idx2, code, this.hero.weapon.id);
+    this.byId.set(def.id, h3);
     if (def.slot === "artifact") {
       if (this.artifact) {
         this.byId.delete(this.artifact.def.id);
         this.dropped.add(this.artifact.def.id);
       }
-      this.artifact = h2;
-    } else if (def.slot === "curse") this.curses.push(h2);
-    else if (def.slot === "form") this.forms.push(h2);
-    else this.owned.push(h2);
+      this.artifact = h3;
+    } else if (def.slot === "curse") this.curses.push(h3);
+    else if (def.slot === "form") this.forms.push(h3);
+    else this.owned.push(h3);
     this._changed();
-    return h2;
+    return h3;
   }
   /** Internal: a fusion takes the place of its base, both parts leave for good (fusion.ts). */
   _fuse(def) {
-    const f2 = def.fusion, weapon = this.hero.weapon.id, h2 = new Handle(def, RELIC_INDEX[def.id], CODE[def.id] ?? null, weapon);
-    this.owned = this.owned.map((x) => x.def.id === f2.base ? h2 : x).filter((x) => x.def.id !== f2.second);
+    const f2 = def.fusion, weapon = this.hero.weapon.id, h3 = new Handle(def, RELIC_INDEX[def.id], CODE[def.id] ?? null, weapon);
+    this.owned = this.owned.map((x) => x.def.id === f2.base ? h3 : x).filter((x) => x.def.id !== f2.second);
     for (const id2 of [f2.base, f2.second]) {
-      const d = RELIC_BY_ID[id2], p2 = new Handle({ ...d, tags: def.tags, color: def.color }, h2.idx, CODE[id2] ?? null, weapon);
+      const d = RELIC_BY_ID[id2], p2 = new Handle({ ...d, tags: def.tags, color: def.color }, h3.idx, CODE[id2] ?? null, weapon);
       p2.rank = 3;
       this.st.fusion.parts.set(id2, p2);
       this.byId.delete(id2);
       this.dropped.add(id2);
       this.stars = this.stars.filter((s) => s !== id2);
     }
-    this.byId.set(def.id, h2);
+    this.byId.set(def.id, h3);
     this.st.blood.forget();
     this._changed();
-    return h2;
+    return h3;
   }
   reset(mode, seed) {
     this.on = mode === "relics";
@@ -21607,10 +21657,10 @@ function note(w, kind, id2, rank, from) {
 function gainRelic(w, id2, from = "chest", chest) {
   const S = w.relics, def = RELIC_BY_ID[id2];
   if (!def || def.slot === "curse" || def.slot === "form" || S.has(id2)) return false;
-  const h2 = S._add(def);
+  const h3 = S._add(def);
   note(w, "find", id2, 1, from);
   w.ui.push(chest ? { kind: "relic", id: id2, rank: 1, chest } : { kind: "relic", id: id2, rank: 1 });
-  h2.code?.gained?.(w, h2);
+  h3.code?.gained?.(w, h3);
   if (def.group) updateForm(w, def.group);
   rebuildBuild(w);
   const p2 = w.player.pos;
@@ -21618,21 +21668,21 @@ function gainRelic(w, id2, from = "chest", chest) {
   return true;
 }
 function rankUp(w, id2, from = "level") {
-  const h2 = w.relics.get(id2);
-  if (!h2 || h2.rank >= maxRank(h2.def) || h2.def.slot === "form" || h2.def.slot === "curse") return false;
-  h2.rank++;
-  note(w, "rank", id2, h2.rank, from);
-  h2.code?.gained?.(w, h2);
+  const h3 = w.relics.get(id2);
+  if (!h3 || h3.rank >= maxRank(h3.def) || h3.def.slot === "form" || h3.def.slot === "curse") return false;
+  h3.rank++;
+  note(w, "rank", id2, h3.rank, from);
+  h3.code?.gained?.(w, h3);
   rebuildBuild(w);
   return true;
 }
 function gainCurse(w, id2, from = "chest") {
   const S = w.relics, def = RELIC_BY_ID[id2];
   if (!def || def.slot !== "curse" || S.has(id2)) return false;
-  const h2 = S._add(def);
+  const h3 = S._add(def);
   note(w, "curse", id2, 1, from);
   w.ui.push({ kind: "relic", id: id2, rank: 1 });
-  h2.code?.gained?.(w, h2);
+  h3.code?.gained?.(w, h3);
   rebuildBuild(w);
   return true;
 }
@@ -21640,11 +21690,11 @@ function updateForm(w, g) {
   const S = w.relics, n = S.countOf(g), rank = n >= FORM_NEED[1] ? 2 : n >= FORM_NEED[0] ? 1 : 0;
   const def = formOf(g);
   if (!def || rank <= S.form(g)) return;
-  const h2 = S.get(def.id) ?? S._add(def);
-  h2.rank = rank;
+  const h3 = S.get(def.id) ?? S._add(def);
+  h3.rank = rank;
   note(w, "form", def.id, rank, "group");
   w.ui.push({ kind: "form", group: g, rank });
-  h2.code?.gained?.(w, h2);
+  h3.code?.gained?.(w, h3);
   const p2 = w.player.pos, c = RELIC_GROUP_BY_ID[g].color;
   w.vfx.push("levelUp", p2.x, p2.y, p2.z, 0, 3, 0, 0, c);
   w.vfx.push("shockwave", p2.x, p2.y + 0.3, p2.z, 12, 2, 0, 0, c);
@@ -21654,7 +21704,7 @@ function candidates(S, tier, only) {
   return S.pool.filter((d) => d.tier === tier && !S.has(d.id) && !S.dropped.has(d.id) && (!only || only(d)));
 }
 function missingHalf(S, d) {
-  if (S.owned.filter((h2) => h2.def.fusion).length >= FUSION_RULES.max) return false;
+  if (S.owned.filter((h3) => h3.def.fusion).length >= FUSION_RULES.max) return false;
   return FUSIONS.some(({ fusion: f2 }) => f2 && (f2.base === d.id && S.has(f2.second) || f2.second === d.id && S.has(f2.base)));
 }
 function dropWeight(S, d) {
@@ -21702,15 +21752,15 @@ function relicTexts(w, d) {
   const o2 = d.weapon?.[w.relics.hero.weapon.id];
   return { text: o2?.text ?? d.text, ranks: o2?.ranks ?? d.ranks };
 }
-function relicView(w, h2) {
-  const S = w.relics, d = h2.def, max = maxRank(d), { text, ranks } = relicTexts(w, d);
+function relicView(w, h3) {
+  const S = w.relics, d = h3.def, max = maxRank(d), { text, ranks } = relicTexts(w, d);
   return {
     ranks,
     id: d.id,
     no: d.no,
     name: d.name,
     short: d.short,
-    rank: h2.rank,
+    rank: h3.rank,
     maxRank: max,
     tier: d.tier,
     slot: d.slot,
@@ -21719,8 +21769,8 @@ function relicView(w, h2) {
     glyph: d.glyph,
     color: d.color,
     text,
-    now: ranks[h2.rank - 1] ?? "",
-    next: h2.rank < max ? ranks[h2.rank] ?? null : null,
+    now: ranks[h3.rank - 1] ?? "",
+    next: h3.rank < max ? ranks[h3.rank] ?? null : null,
     price: d.price ?? null,
     star: S.stars.includes(d.id),
     blocked: S.blocked.has(d.id)
@@ -21739,8 +21789,8 @@ function relicsHud(w) {
     s.button?.(w, button);
   }
   return {
-    relics: S.owned.map((h2) => relicView(w, h2)),
-    curses: S.curses.map((h2) => relicView(w, h2)),
+    relics: S.owned.map((h3) => relicView(w, h3)),
+    curses: S.curses.map((h3) => relicView(w, h3)),
     artifact: S.artifact ? relicView(w, S.artifact) : null,
     special: { name: S.hero.weapon.special.name, cd01: wi ? Math.max(0, Math.min(1, specialCooldown01(wi))) : 0, color: S.hero.weapon.color },
     groups: S.groups.map((id2) => groupView(w, id2)),
@@ -21757,7 +21807,7 @@ const countOf = (n, of) => n > of ? String(n) : `${n} из ${of}`;
 function relicFound(w, id2, rank = 1) {
   const def = RELIC_BY_ID[id2];
   if (!def) return null;
-  const g = def.slot === "form" ? void 0 : def.group, own2 = w.relics.owned, count = g ? own2.slice(0, own2.findIndex((h2) => h2.def.id === id2) + 1).reduce((n, h2) => n + inGroup(h2.def, g), 0) : 0;
+  const g = def.slot === "form" ? void 0 : def.group, own2 = w.relics.owned, count = g ? own2.slice(0, own2.findIndex((h3) => h3.def.id === id2) + 1).reduce((n, h3) => n + inGroup(h3.def, g), 0) : 0;
   return { relic: relicView(w, { def, rank }), group: g ? groupView(w, g) : null, count, of: count <= FORM_NEED[0] ? FORM_NEED[0] : FORM_NEED[1] };
 }
 const shareOf = (left, total) => total > 0 ? Math.max(0, Math.min(1, left / total)) : 0;
@@ -21780,19 +21830,19 @@ function fightView(w) {
     form: f2 ? { id: f2.id, left: f2.left, cd01: shareOf(f2.left, f2.total) } : null,
     artifact: a ? { relic: a.def, left: ab?.left ?? 0, cd01: ab ? shareOf(ab.left, ab.total) : 0 } : null,
     boss: b ? { name: b.name, hp01: Math.max(0, Math.min(1, b.hp01)) } : null,
-    items: S.owned.map((h2) => h2.def)
+    items: S.owned.map((h3) => h3.def)
   };
 }
 const calm = (w) => w.state === "playing" && !w.boss && !w.miniboss && w.descent.phase !== "falling" && w.descent.phase !== "landing";
 function mapView(w) {
-  const D = w.descent, E = w.enemies, V2 = w.victory, p2 = w.player;
+  const D = w.descent, E2 = w.enemies, V2 = w.victory, p2 = w.player;
   if (D.phase === "falling") return null;
   let boss2 = null, most = 0;
-  if (w.boss || w.miniboss) for (let k = 0; k < E.count; k++) {
-    const e = E.active[k];
-    if (E.ai[e] === AI_SPECIAL && E.maxHp[e] > most) {
-      most = E.maxHp[e];
-      boss2 = { x: E.x[e], z: E.z[e] };
+  if (w.boss || w.miniboss) for (let k = 0; k < E2.count; k++) {
+    const e = E2.active[k];
+    if (E2.ai[e] === AI_SPECIAL && E2.maxHp[e] > most) {
+      most = E2.maxHp[e];
+      boss2 = { x: E2.x[e], z: E2.z[e] };
     }
   }
   const v = p2.vel, run2 = Math.hypot(v.x, v.z) > 1, dx = run2 ? v.x : -Math.sin(w.input.yaw), dz = run2 ? v.z : -Math.cos(w.input.yaw);
@@ -21804,16 +21854,16 @@ function mapView(w) {
   };
 }
 function mapIsland(w) {
-  const T = w.terrain, R = T.edgeRadius, N2 = 72, trees = [];
-  for (const d of T.decorations) if ((d.kind === "tree" || d.kind === "pine") && trees.length < 9 && trees.every((t2) => Math.hypot(t2.x - d.x, t2.z - d.z) > 34)) trees.push({ x: d.x, z: d.z });
+  const T2 = w.terrain, R = T2.edgeRadius, N2 = 72, trees = [];
+  for (const d of T2.decorations) if ((d.kind === "tree" || d.kind === "pine") && trees.length < 9 && trees.every((t2) => Math.hypot(t2.x - d.x, t2.z - d.z) > 34)) trees.push({ x: d.x, z: d.z });
   return {
     rim: Array.from({ length: N2 }, (_, k) => {
       const i = Math.round(k / N2 * R.length) % R.length, a = i / R.length * Math.PI * 2;
       return { x: Math.cos(a) * R[i], z: Math.sin(a) * R[i] };
     }),
-    arena: { ...T.arena },
+    arena: { ...T2.arena },
     trees,
-    biome: T.biome
+    biome: T2.biome
   };
 }
 function rankRows(text, ref) {
@@ -21857,7 +21907,7 @@ function hudStatCards(w) {
 }
 function canFuse(w, d) {
   const S = w.relics, f2 = d.fusion;
-  return !!f2 && !S.has(d.id) && S.rank(f2.base) >= f2.baseRank && S.has(f2.second) && S.owned.filter((h2) => h2.def.fusion).length < FUSION_RULES.max;
+  return !!f2 && !S.has(d.id) && S.rank(f2.base) >= f2.baseRank && S.has(f2.second) && S.owned.filter((h3) => h3.def.fusion).length < FUSION_RULES.max;
 }
 const possibleFusions = (w) => FUSIONS.filter((d) => canFuse(w, d));
 function offerFusions(w, again = false) {
@@ -21920,7 +21970,7 @@ function relicsFloor(w) {
   S.dash.reset();
   S.cuts.length = 0;
   S.snailDoll.clear();
-  for (const h2 of S.active) h2.code?.floor?.(w, h2);
+  for (const h3 of S.active) h3.code?.floor?.(w, h3);
 }
 function relicsWeapon(w) {
   return w.relics.on ? w.relics.hero.weapon : null;
@@ -21933,10 +21983,10 @@ function relicsBuild(w, ctx) {
   if (H.speed !== MOVE.walkSpeed) ctx.mods.push({ stat: "moveSpeed", add: H.speed / MOVE.walkSpeed - 1 });
   if (H.dashes !== 1) ctx.mods.push({ stat: "dashCharges", add: H.dashes - 1 });
   for (const m of S.statMods) ctx.mods.push(m);
-  for (const h2 of S.active) {
-    const mods = h2.def.mods;
-    if (mods && mods.length) for (const m of mods[Math.min(mods.length - 1, h2.rank - 1)]) ctx.mods.push(m);
-    h2.code?.build?.(w, h2, ctx);
+  for (const h3 of S.active) {
+    const mods = h3.def.mods;
+    if (mods && mods.length) for (const m of mods[Math.min(mods.length - 1, h3.rank - 1)]) ctx.mods.push(m);
+    h3.code?.build?.(w, h3, ctx);
   }
 }
 function relicsAfterStats(w) {
@@ -21949,14 +21999,14 @@ function relicsAfterStats(w) {
 function relicsDamageMul(w) {
   let m = 1;
   if (w.relics.on) {
-    for (const h2 of w.relics.active) if (h2.code?.damageMul) m *= h2.code.damageMul(w, h2);
+    for (const h3 of w.relics.active) if (h3.code?.damageMul) m *= h3.code.damageMul(w, h3);
   }
   return m;
 }
 function relicsAttackMul(w) {
   let m = 1;
   if (w.relics.on) {
-    for (const h2 of w.relics.active) if (h2.code?.attackMul) m *= h2.code.attackMul(w, h2);
+    for (const h3 of w.relics.active) if (h3.code?.attackMul) m *= h3.code.attackMul(w, h3);
   }
   return m;
 }
@@ -21965,21 +22015,21 @@ function relicsTargetMul(w, e, tags) {
   if (!S.on) return 1;
   let m = 1;
   if (S.eliteBonus > 0 && (w.enemies.elite[e] !== 0 || w.enemies.ai[e] === AI_SPECIAL)) m += S.eliteBonus;
-  for (const h2 of S.active) if (h2.code?.targetMul) m *= h2.code.targetMul(w, h2, e, tags);
+  for (const h3 of S.active) if (h3.code?.targetMul) m *= h3.code.targetMul(w, h3, e, tags);
   return m;
 }
 function relicsTakenMul(w) {
   let m = 1;
   if (w.relics.on) {
-    for (const h2 of w.relics.active) if (h2.code?.takenMul) m *= h2.code.takenMul(w, h2);
+    for (const h3 of w.relics.active) if (h3.code?.takenMul) m *= h3.code.takenMul(w, h3);
   }
   return m;
 }
 function relicsBlock(w, raw2, x, z) {
   const S = w.relics;
   if (!S.on) return false;
-  for (const h2 of S.active) {
-    if (!h2.code?.block || !h2.code.block(w, h2, raw2, x, z)) continue;
+  for (const h3 of S.active) {
+    if (!h3.code?.block || !h3.code.block(w, h3, raw2, x, z)) continue;
     emitRelic(w, "blocked", (c) => {
       c.raw = raw2;
       c.x = x;
@@ -22027,25 +22077,25 @@ function relicsMove(w, dt) {
   if (w.input.artifactPressed) relicsArtifact(w);
   if (S.dashBonus > 0 && p2.dashCharges < p2.stats.dashCharges) p2.dashRecharge += dt * S.dashBonus;
   if (S.dashBonus > 0 && p2.dashTime > 0 && p2.dashSpeedOverride <= 0) p2.dashSpeedOverride = MOVE.dashSpeed * (1 + S.dashBonus);
-  for (const h2 of S.active) h2.code?.move?.(w, h2, dt);
+  for (const h3 of S.active) h3.code?.move?.(w, h3, dt);
 }
 function relicsDashGuard(w) {
   const S = w.relics;
   if (!S.on) return true;
   beginPass(w, "dash", w.player.dashDirX, w.player.dashDirZ);
   let s = MOVE.dashIframes;
-  for (const h2 of S.active) if (h2.code?.dashGuard) s = Math.max(s, h2.code.dashGuard(w, h2));
+  for (const h3 of S.active) if (h3.code?.dashGuard) s = Math.max(s, h3.code.dashGuard(w, h3));
   grantGuard(w, s);
   return false;
 }
 function relicsForm(w) {
   let used = false;
-  for (const h2 of w.relics.forms) if (h2.code?.use?.(w, h2)) used = true;
+  for (const h3 of w.relics.forms) if (h3.code?.use?.(w, h3)) used = true;
   return used;
 }
 function relicsArtifact(w) {
-  const h2 = w.relics.artifact;
-  return !!h2 && !!h2.code?.use?.(w, h2);
+  const h3 = w.relics.artifact;
+  return !!h3 && !!h3.code?.use?.(w, h3);
 }
 function relicsTick(w, dt) {
   const S = w.relics, p2 = w.player;
@@ -22094,48 +22144,48 @@ const SICKLE_CAP = 48;
 const CRACK_CAP = 12;
 const SICKLE_OUT = 0, SICKLE_BACK = 1, SICKLE_STORM = 2;
 const CRACK_FADE = 0.55;
-const f$1 = (n) => new Float32Array(n);
+const f$2 = (n) => new Float32Array(n);
 const NO_TAGS$1 = [];
 class Weapons3State {
   constructor() {
     // ---- sickles (slots, not packed: a slot owns a row of hit stamps)
     __publicField(this, "sAlive", new Uint8Array(SICKLE_CAP));
     __publicField(this, "sMode", new Uint8Array(SICKLE_CAP));
-    __publicField(this, "sx", f$1(SICKLE_CAP));
-    __publicField(this, "sy", f$1(SICKLE_CAP));
-    __publicField(this, "sz", f$1(SICKLE_CAP));
+    __publicField(this, "sx", f$2(SICKLE_CAP));
+    __publicField(this, "sy", f$2(SICKLE_CAP));
+    __publicField(this, "sz", f$2(SICKLE_CAP));
     /** Flight direction (unit XZ). */
-    __publicField(this, "sdx", f$1(SICKLE_CAP));
-    __publicField(this, "sdz", f$1(SICKLE_CAP));
+    __publicField(this, "sdx", f$2(SICKLE_CAP));
+    __publicField(this, "sdz", f$2(SICKLE_CAP));
     /** Metres flown on the way out / time in the current mode. */
-    __publicField(this, "sd", f$1(SICKLE_CAP));
-    __publicField(this, "st", f$1(SICKLE_CAP));
-    __publicField(this, "sRange", f$1(SICKLE_CAP));
-    __publicField(this, "sSpeed", f$1(SICKLE_CAP));
-    __publicField(this, "sDmg", f$1(SICKLE_CAP));
-    __publicField(this, "sR", f$1(SICKLE_CAP));
+    __publicField(this, "sd", f$2(SICKLE_CAP));
+    __publicField(this, "st", f$2(SICKLE_CAP));
+    __publicField(this, "sRange", f$2(SICKLE_CAP));
+    __publicField(this, "sSpeed", f$2(SICKLE_CAP));
+    __publicField(this, "sDmg", f$2(SICKLE_CAP));
+    __publicField(this, "sR", f$2(SICKLE_CAP));
     __publicField(this, "sLaps", new Int32Array(SICKLE_CAP));
     __publicField(this, "sPass", new Int32Array(SICKLE_CAP));
     /** Storm: angle, end radius, duration, time until the same enemy can be hit again. */
-    __publicField(this, "sAng", f$1(SICKLE_CAP));
-    __publicField(this, "sEnd", f$1(SICKLE_CAP));
-    __publicField(this, "sLife", f$1(SICKLE_CAP));
-    __publicField(this, "sRehit", f$1(SICKLE_CAP));
+    __publicField(this, "sAng", f$2(SICKLE_CAP));
+    __publicField(this, "sEnd", f$2(SICKLE_CAP));
+    __publicField(this, "sLife", f$2(SICKLE_CAP));
+    __publicField(this, "sRehit", f$2(SICKLE_CAP));
     __publicField(this, "sTags", new Array(SICKLE_CAP).fill(NO_TAGS$1));
     __publicField(this, "sickles", 0);
     __publicField(this, "sStamp", new Int32Array(SICKLE_CAP * ENEMY_CAPACITY));
     // ---- ground cracks
     __publicField(this, "cAlive", new Uint8Array(CRACK_CAP));
-    __publicField(this, "cx", f$1(CRACK_CAP));
-    __publicField(this, "cy", f$1(CRACK_CAP));
-    __publicField(this, "cz", f$1(CRACK_CAP));
-    __publicField(this, "cdx", f$1(CRACK_CAP));
-    __publicField(this, "cdz", f$1(CRACK_CAP));
-    __publicField(this, "cLen", f$1(CRACK_CAP));
-    __publicField(this, "cFront", f$1(CRACK_CAP));
-    __publicField(this, "cWidth", f$1(CRACK_CAP));
-    __publicField(this, "cT", f$1(CRACK_CAP));
-    __publicField(this, "cDmg", f$1(CRACK_CAP));
+    __publicField(this, "cx", f$2(CRACK_CAP));
+    __publicField(this, "cy", f$2(CRACK_CAP));
+    __publicField(this, "cz", f$2(CRACK_CAP));
+    __publicField(this, "cdx", f$2(CRACK_CAP));
+    __publicField(this, "cdz", f$2(CRACK_CAP));
+    __publicField(this, "cLen", f$2(CRACK_CAP));
+    __publicField(this, "cFront", f$2(CRACK_CAP));
+    __publicField(this, "cWidth", f$2(CRACK_CAP));
+    __publicField(this, "cT", f$2(CRACK_CAP));
+    __publicField(this, "cDmg", f$2(CRACK_CAP));
     __publicField(this, "cPass", new Int32Array(CRACK_CAP));
     __publicField(this, "cTags", new Array(CRACK_CAP).fill(NO_TAGS$1));
     __publicField(this, "cStamp", new Int32Array(CRACK_CAP * ENEMY_CAPACITY));
@@ -22240,15 +22290,15 @@ function startChop(w, wi) {
   return true;
 }
 function landChop(w, wi) {
-  const S = w.hero.w3, p2 = w.player, E = w.enemies, st2 = p2.stats, def = wi.def, C2 = WEAPON3_TUNING.chop;
+  const S = w.hero.w3, p2 = w.player, E2 = w.enemies, st2 = p2.stats, def = wi.def, C2 = WEAPON3_TUNING.chop;
   S.chopT = 0;
   if (def.pattern !== "heavyChop") return;
   const size = Math.sqrt(p2.sizeScale);
   const reach = def.range * st2.area * size;
   const px2 = p2.pos.x, py2 = p2.pos.y, pz2 = p2.pos.z;
   const t2 = S.chopTarget;
-  if (!w.input.manualAim && t2 >= 0 && E.isAlive(t2)) {
-    const dx = E.x[t2] - px2, dz = E.z[t2] - pz2, d = Math.sqrt(dx * dx + dz * dz);
+  if (!w.input.manualAim && t2 >= 0 && E2.isAlive(t2)) {
+    const dx = E2.x[t2] - px2, dz = E2.z[t2] - pz2, d = Math.sqrt(dx * dx + dz * dz);
     if (d > 0.05 && d < reach + 6) {
       S.chopDirX = dx / d;
       S.chopDirZ = dz / d;
@@ -22282,15 +22332,15 @@ function landChop(w, wi) {
     }
   }
   const cosHalf = Math.cos((def.arcDeg ?? 70) * Math.PI / 360);
-  const n = E.grid.query(px2, pz2, reach + 1.2, ids$3);
+  const n = E2.grid.query(px2, pz2, reach + 1.2, ids$3);
   let hits = 0;
   for (let m = 0; m < n; m++) {
     const e = ids$3[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - px2, dz = E.z[e] - pz2, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
-    if (d - E.radius[e] > reach || enemyDy(E, e, py2) > 3 * p2.sizeScale + (E.radius[e] > 2 ? E.radius[e] : 0)) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - px2, dz = E2.z[e] - pz2, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
+    if (d - E2.radius[e] > reach || enemyDy(E2, e, py2) > 3 * p2.sizeScale + (E2.radius[e] > 2 ? E2.radius[e] : 0)) continue;
     const dot2 = (dx * dirX + dz * dirZ) / d;
-    if (d > E.radius[e] + 0.9 && dot2 < cosHalf && Math.acos(Math.max(-1, Math.min(1, dot2))) - Math.asin(Math.min(1, E.radius[e] / d)) > Math.acos(cosHalf)) continue;
+    if (d > E2.radius[e] + 0.9 && dot2 < cosHalf && Math.acos(Math.max(-1, Math.min(1, dot2))) - Math.asin(Math.min(1, E2.radius[e] / d)) > Math.acos(cosHalf)) continue;
     for (let k = 0; k < S.newCracks; k++) S.stampCrack(S.newCrack[k], e);
     hitEnemy(w, e, def.damage, def.tags, "weapon", dx / d, dz / d, C2.knock, 0, true, true);
     hits++;
@@ -22334,7 +22384,7 @@ function spawnCrack(w, x, z, dx, dz, from, len, width, dmg, tags) {
   return k;
 }
 function updateCracks(w, dt) {
-  const S = w.hero.w3, E = w.enemies;
+  const S = w.hero.w3, E2 = w.enemies;
   for (let k = 0; k < CRACK_CAP; k++) {
     if (!S.cAlive[k]) continue;
     S.cT[k] += dt;
@@ -22351,25 +22401,25 @@ function updateCracks(w, dt) {
     const dx = S.cdx[k], dz = S.cdz[k], half = S.cWidth[k] / 2;
     const mx = S.cx[k] + dx * (from + to) / 2, mz = S.cz[k] + dz * (from + to) / 2;
     breakJarsAt(w, mx, S.cy[k], mz, half, 2.4, dx * 5, dz * 5);
-    const n = E.grid.query(mx, mz, half + 1.8, ids$3);
+    const n = E2.grid.query(mx, mz, half + 1.8, ids$3);
     for (let m = 0; m < n; m++) {
       const e = ids$3[m];
-      if (!E.isAlive(e)) continue;
-      const ox = E.x[e] - S.cx[k], oz = E.z[e] - S.cz[k];
-      const along2 = ox * dx + oz * dz, side = Math.abs(ox * dz - oz * dx), r = E.radius[e];
+      if (!E2.isAlive(e)) continue;
+      const ox = E2.x[e] - S.cx[k], oz = E2.z[e] - S.cz[k];
+      const along2 = ox * dx + oz * dz, side = Math.abs(ox * dz - oz * dx), r = E2.radius[e];
       if (along2 < from - 0.8 - r || along2 > to + r || side > half + r) continue;
-      if (Math.abs(E.y[e] - w.terrain.rawHeight(E.x[e], E.z[e])) > 2.4 + r) continue;
+      if (Math.abs(E2.y[e] - w.terrain.rawHeight(E2.x[e], E2.z[e])) > 2.4 + r) continue;
       if (!S.stampCrack(k, e)) continue;
       hitEnemy(w, e, S.cDmg[k], S.cTags[k], "weapon", dx, dz, 5, 0, true, true);
     }
   }
 }
 function startLeap(w, wi) {
-  const S = w.hero.w3, p2 = w.player, E = w.enemies, L = WEAPON3_TUNING.leap;
+  const S = w.hero.w3, p2 = w.player, E2 = w.enemies, L = WEAPON3_TUNING.leap;
   let dist = L.distance;
   if (aim(w, L.distance + 2) && AIM.target >= 0) {
-    const dx = E.x[AIM.target] - p2.pos.x, dz = E.z[AIM.target] - p2.pos.z;
-    if (!w.input.manualAim) dist = Math.min(L.distance, Math.max(0, Math.sqrt(dx * dx + dz * dz) - E.radius[AIM.target] * 0.6));
+    const dx = E2.x[AIM.target] - p2.pos.x, dz = E2.z[AIM.target] - p2.pos.z;
+    if (!w.input.manualAim) dist = Math.min(L.distance, Math.max(0, Math.sqrt(dx * dx + dz * dz) - E2.radius[AIM.target] * 0.6));
     else if (dx * AIM.x + dz * AIM.z > 0.8 * Math.sqrt(dx * dx + dz * dz)) dist = Math.min(L.distance, dx * AIM.x + dz * AIM.z);
   } else {
     AIM.x = yawForwardX(w.input.yaw);
@@ -22429,13 +22479,13 @@ function updateLeap(w, wi, dt) {
   p2.vel.z *= 0.35;
   p2.swingT = 0;
   p2.swingCount++;
-  const E = w.enemies, inner = L.innerRadius * st2.area * size, n = E.grid.query(x, z, r + 1.2, ids$3);
+  const E2 = w.enemies, inner = L.innerRadius * st2.area * size, n = E2.grid.query(x, z, r + 1.2, ids$3);
   let hits = 0;
   for (let m = 0; m < n; m++) {
     const e = ids$3[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z, d = Math.sqrt(dx * dx + dz * dz) || 1e-3, gap = Math.max(0, d - E.radius[e]);
-    if (gap > r || enemyDy(E, e, y) > 3 + E.radius[e]) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z, d = Math.sqrt(dx * dx + dz * dz) || 1e-3, gap = Math.max(0, d - E2.radius[e]);
+    if (gap > r || enemyDy(E2, e, y) > 3 + E2.radius[e]) continue;
     hitEnemy(w, e, wi.def.damage * (gap <= inner ? L.damage : L.edgeDamage), wi.def.tags, "weapon", dx / d, dz / d, L.knock * (1.2 - 0.5 * gap / r), 0, true, true);
     hits++;
   }
@@ -22510,7 +22560,7 @@ function startStorm(w, wi) {
   w.fx.sfxSwing += 2;
 }
 function updateSickles(w, dt) {
-  const S = w.hero.w3, p2 = w.player, E = w.enemies;
+  const S = w.hero.w3, p2 = w.player, E2 = w.enemies;
   const hx = p2.pos.x, hy = p2.pos.y + 1.05 * p2.sizeScale, hz = p2.pos.z;
   for (let k = 0; k < SICKLE_CAP; k++) {
     if (!S.sAlive[k]) continue;
@@ -22572,12 +22622,12 @@ function updateSickles(w, dt) {
     const r = S.sR[k], y = S.sy[k];
     breakJarsAt(w, x, y - 0.6, z, r, 1.5, S.sdx[k] * 6, S.sdz[k] * 6);
     if (S.sMode[k] === SICKLE_STORM && w.forest.active) forestBlast(w, x, y, z, r, S.sTags[k]);
-    const n = E.grid.query(x, z, r + 1.2, ids$3);
+    const n = E2.grid.query(x, z, r + 1.2, ids$3);
     for (let m = 0; m < n; m++) {
       const e = ids$3[m];
-      if (!E.isAlive(e)) continue;
-      const dx = E.x[e] - x, dz = E.z[e] - z, rr = r + E.radius[e];
-      if (dx * dx + dz * dz > rr * rr || Math.abs(E.y[e] + 0.6 - y) > 2.6 + (E.radius[e] > 2 ? E.radius[e] : 0)) continue;
+      if (!E2.isAlive(e)) continue;
+      const dx = E2.x[e] - x, dz = E2.z[e] - z, rr = r + E2.radius[e];
+      if (dx * dx + dz * dz > rr * rr || Math.abs(E2.y[e] + 0.6 - y) > 2.6 + (E2.radius[e] > 2 ? E2.radius[e] : 0)) continue;
       if (!S.stampSickle(k, e)) continue;
       hitEnemy(w, e, S.sDmg[k], S.sTags[k], "weapon", S.sdx[k], S.sdz[k], WEAPON3_TUNING.sickle.knock, 0, true, true);
     }
@@ -22618,29 +22668,29 @@ function createWeapon(def) {
 }
 const AUTO_SEEK = 16;
 const MUZZLE_SIZE_CAP = 1.35;
-function muzzleY(w, h2) {
+function muzzleY(w, h3) {
   const p2 = w.player;
-  return p2.pos.y + h2 * Math.min(MUZZLE_SIZE_CAP, Math.max(1, p2.sizeScale));
+  return p2.pos.y + h3 * Math.min(MUZZLE_SIZE_CAP, Math.max(1, p2.sizeScale));
 }
 const nearIds = new Int32Array(1500);
 const BOSS_PREFER_ADD_D = 3;
 const BOSS_PREFER_ADD_D_CHAIN = 6;
 function nearestEnemy(w, x, y, z, maxD, maxDy = 4, preferBoss = false, addD = BOSS_PREFER_ADD_D) {
-  const E = w.enemies, ids2 = nearIds;
-  const n = E.grid.query(x, z, maxD + 1.5, ids2);
+  const E2 = w.enemies, ids2 = nearIds;
+  const n = E2.grid.query(x, z, maxD + 1.5, ids2);
   let best = -1, bestD = maxD;
   let boss2 = -1, bossD = maxD;
   for (let k = 0; k < n; k++) {
     const e = ids2[k];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z;
-    const d = Math.sqrt(dx * dx + dz * dz) - E.radius[e];
-    if (enemyDy(E, e, y) >= maxDy + (E.radius[e] > 2 ? E.radius[e] : 0)) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z;
+    const d = Math.sqrt(dx * dx + dz * dz) - E2.radius[e];
+    if (enemyDy(E2, e, y) >= maxDy + (E2.radius[e] > 2 ? E2.radius[e] : 0)) continue;
     if (d < bestD) {
       bestD = d;
       best = e;
     }
-    if (preferBoss && E.ai[e] === AI_SPECIAL && d < bossD) {
+    if (preferBoss && E2.ai[e] === AI_SPECIAL && d < bossD) {
       bossD = d;
       boss2 = e;
     }
@@ -22744,24 +22794,24 @@ function fireMeleeArc(w, wi) {
   const dirX = AIM.x, dirZ = AIM.z;
   const halfArc = (def.arcDeg ?? 120) * Math.PI / 360;
   const cosHalf = Math.cos(halfArc);
-  const E = w.enemies;
-  const n = E.grid.query(px2, pz2, reach + 1, arcIds);
+  const E2 = w.enemies;
+  const n = E2.grid.query(px2, pz2, reach + 1, arcIds);
   let hn = 0;
   for (let k = 0; k < n; k++) {
     const e = arcIds[k];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - px2, dz = E.z[e] - pz2;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - px2, dz = E2.z[e] - pz2;
     const d2 = dx * dx + dz * dz;
-    const rr = reach + E.radius[e];
-    if (d2 > rr * rr || enemyDy(E, e, py2) > 2.5 * p2.sizeScale) continue;
+    const rr = reach + E2.radius[e];
+    if (d2 > rr * rr || enemyDy(E2, e, py2) > 2.5 * p2.sizeScale) continue;
     const d = Math.sqrt(d2) || 1e-3;
     if (d > 1.3 && (dx * dirX + dz * dirZ) / d < cosHalf) continue;
     if (hn < arcHits.length) arcHits[hn++] = e;
   }
   for (let k = 0; k < hn; k++) {
     const e = arcHits[k];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - px2, dz = E.z[e] - pz2;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - px2, dz = E2.z[e] - pz2;
     const d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
     hitEnemy(w, e, def.damage, def.tags, "weapon", dx / d, dz / d, 7, 0, true, true);
   }
@@ -22943,7 +22993,7 @@ const thunderStamp = new Int32Array(1500);
 let thunderSeq = 0;
 const spIds = new Int32Array(1500);
 function updateSpecial(w, wi, dt) {
-  const p2 = w.player, st2 = p2.stats, def = wi.def, E = w.enemies;
+  const p2 = w.player, st2 = p2.stats, def = wi.def, E2 = w.enemies;
   p2.spinT = wi.spinT;
   if (wi.spinT > 0) {
     wi.spinT -= dt;
@@ -22963,19 +23013,19 @@ function updateSpecial(w, wi, dt) {
   if (wi.thunderT > 0) {
     wi.thunderT -= dt;
     const r = 2.2 * Math.sqrt(st2.area);
-    const n = E.grid.query(p2.pos.x, p2.pos.z, r + 1, spIds);
+    const n = E2.grid.query(p2.pos.x, p2.pos.z, r + 1, spIds);
     for (let m = 0; m < n; m++) {
       const e = spIds[m];
-      if (!E.isAlive(e) || thunderStamp[e] === wi.thunderId) continue;
-      const dx = E.x[e] - p2.pos.x, dz = E.z[e] - p2.pos.z;
-      const rr = r + E.radius[e];
-      if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, p2.pos.y) > 3) continue;
+      if (!E2.isAlive(e) || thunderStamp[e] === wi.thunderId) continue;
+      const dx = E2.x[e] - p2.pos.x, dz = E2.z[e] - p2.pos.z;
+      const rr = r + E2.radius[e];
+      if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, p2.pos.y) > 3) continue;
       thunderStamp[e] = wi.thunderId;
       const d = Math.sqrt(dx * dx + dz * dz) || 1;
-      const def2 = E.types[E.type[e]];
-      w.vfx.push("lightning", p2.pos.x, p2.pos.y + 1, p2.pos.z, E.y[e] + (def2 ? def2.height * 0.6 : 0.8), 0.6, E.x[e], E.z[e], def.color);
+      const def2 = E2.types[E2.type[e]];
+      w.vfx.push("lightning", p2.pos.x, p2.pos.y + 1, p2.pos.z, E2.y[e] + (def2 ? def2.height * 0.6 : 0.8), 0.6, E2.x[e], E2.z[e], def.color);
       hitEnemy(w, e, def.damage * 2.5, THUNDER_TAGS, "weapon", dx / d, dz / d, 6, 0, true, true);
-      if (E.isAlive(e)) applyStun(w, e, 0.5);
+      if (E2.isAlive(e)) applyStun(w, e, 0.5);
     }
     w.vfx.push("dashTrail", p2.pos.x, p2.pos.y + 1, p2.pos.z, 0, 0, p2.dashDirX, p2.dashDirZ, def.color);
   }
@@ -23098,11 +23148,11 @@ function resetHero(w) {
     }
     S.attackFlags++;
     if (id2 === "wanderer" && ++S.attacks % HERO_TUNING.wanderer.waveEvery === 0 && S.waveQ < S.atkX.length) {
-      const E = world.enemies, t2 = AIM.target, p2 = world.player, q = S.waveQ++;
+      const E2 = world.enemies, t2 = AIM.target, p2 = world.player, q = S.waveQ++;
       if (t2 >= 0) {
-        S.atkX[q] = E.x[t2];
-        S.atkY[q] = E.y[t2];
-        S.atkZ[q] = E.z[t2];
+        S.atkX[q] = E2.x[t2];
+        S.atkY[q] = E2.y[t2];
+        S.atkZ[q] = E2.z[t2];
       } else {
         S.atkX[q] = p2.pos.x + c.dirX * 2.2;
         S.atkY[q] = p2.pos.y;
@@ -23112,9 +23162,9 @@ function resetHero(w) {
   });
 }
 function heroBuild(w, ctx) {
-  const h2 = HERO_BY_ID[w.loadout.hero] ?? HERO_BY_ID.wanderer;
-  for (const m of h2.mods) ctx.mods.push(m);
-  if (h2.id === "spark") {
+  const h3 = HERO_BY_ID[w.loadout.hero] ?? HERO_BY_ID.wanderer;
+  for (const m of h3.mods) ctx.mods.push(m);
+  if (h3.id === "spark") {
     ctx.tags.add("lightning");
     ctx.tags.add("movement");
     if (w.madness.active) for (const m of SPARK_FORM_MODS) ctx.mods.push(m);
@@ -23168,20 +23218,20 @@ function heroFrenzy(w, on) {
   } else if (id2 === "executioner" && p2.alive) lastStand(w);
 }
 function heroExecutes(w, e, sourceKind) {
-  const E = w.enemies;
-  if (E.ai[e] === AI_SPECIAL) return false;
-  const exec = w.loadout.hero === "executioner", elite = E.elite[e] !== 0;
+  const E2 = w.enemies;
+  if (E2.ai[e] === AI_SPECIAL) return false;
+  const exec = w.loadout.hero === "executioner", elite = E2.elite[e] !== 0;
   let limit = exec ? elite ? HERO_TUNING.executioner.executeElite : HERO_TUNING.executioner.execute : 0;
   if (sourceKind === "weapon" && !elite) limit += currentWeapon(w).execute ?? 0;
-  if (limit <= 0 || E.hp[e] >= E.maxHp[e] * limit) return false;
+  if (limit <= 0 || E2.hp[e] >= E2.maxHp[e] * limit) return false;
   if (exec) {
     const S = w.hero, max = w.player.stats.maxHp;
     S.executions++;
     const heal = Math.min(S.healBudget, max * HERO_TUNING.executioner.executeHeal);
     if (heal > 0) S.healBudget -= healPlayer(w, heal) / healMult(w);
     if (w.fx.hitVfxThisTick < 40) {
-      const def = E.types[E.type[e]];
-      w.vfx.push("slash", E.x[e], E.y[e] + (def ? def.height * 0.6 : 0.8), E.z[e], 1.5, 1, 1, 0, COL_BLOOD, S.executions);
+      const def = E2.types[E2.type[e]];
+      w.vfx.push("slash", E2.x[e], E2.y[e] + (def ? def.height * 0.6 : 0.8), E2.z[e], 1.5, 1, 1, 0, COL_BLOOD, S.executions);
     }
   }
   return true;
@@ -23196,17 +23246,17 @@ function heroPreventDeath(w) {
 }
 const ids$2 = new Int32Array(ENEMY_CAPACITY);
 function updateWanderer(w, dt) {
-  const S = w.hero, p2 = w.player, T = HERO_TUNING.wanderer;
+  const S = w.hero, p2 = w.player, T2 = HERO_TUNING.wanderer;
   for (let q = 0; q < S.waveQ; q++) {
-    const r = T.waveRadius * p2.stats.area;
+    const r = T2.waveRadius * p2.stats.area;
     S.waves++;
-    areaDamage(w, S.atkX[q], S.atkY[q], S.atkZ[q], r, currentWeapon(w).damage * T.waveDamage, WAVE_TAGS, "proc", T.waveKnock, 3, 1, true, true);
+    areaDamage(w, S.atkX[q], S.atkY[q], S.atkZ[q], r, currentWeapon(w).damage * T2.waveDamage, WAVE_TAGS, "proc", T2.waveKnock, 3, 1, true, true);
     w.vfx.push("shockwave", S.atkX[q], S.atkY[q], S.atkZ[q], r, 0, 0, 0, COL_WAVE);
   }
   if (!S.frenzy) return;
   S.phantomT -= dt;
   while (S.phantomT <= 0) {
-    S.phantomT += T.phantomEvery;
+    S.phantomT += T2.phantomEvery;
     if (!phantomStrike(w)) {
       S.phantomT = 0.05;
       break;
@@ -23214,21 +23264,21 @@ function updateWanderer(w, dt) {
   }
 }
 function phantomStrike(w) {
-  const S = w.hero, p2 = w.player, E = w.enemies, T = HERO_TUNING.wanderer;
-  const n = E.grid.query(p2.pos.x, p2.pos.z, T.phantomRange, ids$2);
+  const S = w.hero, p2 = w.player, E2 = w.enemies, T2 = HERO_TUNING.wanderer;
+  const n = E2.grid.query(p2.pos.x, p2.pos.z, T2.phantomRange, ids$2);
   if (n === 0) return false;
   let e = -1;
   for (let k = 0, at2 = Math.floor(w.rng.next() * n); k < n; k++) {
     const c = ids$2[(at2 + k) % n];
-    if (!E.isAlive(c)) continue;
-    const dx2 = E.x[c] - p2.pos.x, dz2 = E.z[c] - p2.pos.z, rr = T.phantomRange + E.radius[c];
-    if (dx2 * dx2 + dz2 * dz2 > rr * rr || Math.abs(E.y[c] - p2.pos.y) > 12) continue;
+    if (!E2.isAlive(c)) continue;
+    const dx2 = E2.x[c] - p2.pos.x, dz2 = E2.z[c] - p2.pos.z, rr = T2.phantomRange + E2.radius[c];
+    if (dx2 * dx2 + dz2 * dz2 > rr * rr || Math.abs(E2.y[c] - p2.pos.y) > 12) continue;
     e = c;
     break;
   }
   if (e < 0) return false;
   const a = w.rng.next() * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a);
-  const x = E.x[e], y = E.y[e], z = E.z[e], stand = E.radius[e] + 1;
+  const x = E2.x[e], y = E2.y[e], z = E2.z[e], stand = E2.radius[e] + 1;
   const q = S.phNext;
   S.phNext = (q + 1) % PHANTOM_CAP;
   S.phX[q] = x - dx * stand;
@@ -23236,17 +23286,17 @@ function phantomStrike(w) {
   S.phY[q] = y;
   S.phYaw[q] = Math.atan2(-dx, -dz);
   S.phAt[q] = w.time;
-  const dmg = heroWeaponBase(w) * T.phantomDamage;
+  const dmg = heroWeaponBase(w) * T2.phantomDamage;
   w.vfx.push("slash", S.phX[q], y + 1, S.phZ[q], stand + 1.4, 1.6, dx, dz, COL_PHANTOM, q);
   hitEnemy(w, e, dmg, PHANTOM_TAGS, "proc", dx, dz, 4, 1, true, true);
   let hits = 1;
-  const cl = T.phantomCleave * Math.sqrt(p2.stats.area);
-  const m = E.grid.query(x, z, cl + 0.8, ids$2);
-  for (let k = 0; k < m && hits < T.phantomMaxTargets; k++) {
+  const cl = T2.phantomCleave * Math.sqrt(p2.stats.area);
+  const m = E2.grid.query(x, z, cl + 0.8, ids$2);
+  for (let k = 0; k < m && hits < T2.phantomMaxTargets; k++) {
     const c = ids$2[k];
-    if (c === e || !E.isAlive(c)) continue;
-    const ox = E.x[c] - x, oz = E.z[c] - z, rr = cl + E.radius[c];
-    if (ox * ox + oz * oz > rr * rr || Math.abs(E.y[c] - y) > 3) continue;
+    if (c === e || !E2.isAlive(c)) continue;
+    const ox = E2.x[c] - x, oz = E2.z[c] - z, rr = cl + E2.radius[c];
+    if (ox * ox + oz * oz > rr * rr || Math.abs(E2.y[c] - y) > 3) continue;
     hitEnemy(w, c, dmg, PHANTOM_TAGS, "proc", dx, dz, 4, 1, true, true);
     hits++;
   }
@@ -23255,13 +23305,13 @@ function phantomStrike(w) {
   return true;
 }
 function updateSpark(w, dt) {
-  const S = w.hero, p2 = w.player, T = HERO_TUNING.spark, full = S.charge >= 100;
+  const S = w.hero, p2 = w.player, T2 = HERO_TUNING.spark, full = S.charge >= 100;
   const walk2 = MOVE.walkSpeed;
-  S.speedBonus = Math.max(0, Math.min(T.bonusCap, (p2.speedH / walk2 - 1) * T.bonusPerSpeed));
-  const perMeter = 100 / (T.runSecondsToFull * walk2 * 1.1);
+  S.speedBonus = Math.max(0, Math.min(T2.bonusCap, (p2.speedH / walk2 - 1) * T2.bonusPerSpeed));
+  const perMeter = 100 / (T2.runSecondsToFull * walk2 * 1.1);
   const falling = w.descent.phase === "falling";
   if (!falling) S.charge += Math.min(p2.speedH, 45) * dt * perMeter;
-  S.charge += S.dashFlags * T.dashCharge;
+  S.charge += S.dashFlags * T2.dashCharge;
   if (S.charge > 100) S.charge = 100;
   if (full && (S.attackFlags > 0 || S.dashFlags > 0) && discharge(w)) S.charge = 0;
   S.meter01 = S.charge / 100;
@@ -23269,7 +23319,7 @@ function updateSpark(w, dt) {
   if (S.frenzy) livingLightning(w);
 }
 function discharge(w) {
-  const S = w.hero, p2 = w.player, st2 = p2.stats, T = HERO_TUNING.spark;
+  const S = w.hero, p2 = w.player, st2 = p2.stats, T2 = HERO_TUNING.spark;
   const x = p2.pos.x, y = p2.pos.y + 1.1 * p2.sizeScale, z = p2.pos.z;
   const first = S.attackFlags > 0 ? AIM.target : -1;
   const hits = chainStrike(
@@ -23278,16 +23328,16 @@ function discharge(w) {
     y,
     z,
     -1,
-    T.dischargeTargets - 1 + st2.bounces,
-    T.dischargeRange * Math.sqrt(st2.area),
-    heroWeaponBase(w) * T.dischargeDamage,
+    T2.dischargeTargets - 1 + st2.bounces,
+    T2.dischargeRange * Math.sqrt(st2.area),
+    heroWeaponBase(w) * T2.dischargeDamage,
     DISCHARGE_TAGS,
     "proc",
     1,
     true,
     true,
     0,
-    T.dischargeFirstRange,
+    T2.dischargeFirstRange,
     COL_SPARK,
     first
   );
@@ -23299,23 +23349,23 @@ function discharge(w) {
   return true;
 }
 function livingLightning(w) {
-  const S = w.hero, p2 = w.player, E = w.enemies, T = HERO_TUNING.spark;
-  const size = Math.sqrt(p2.sizeScale), r = T.formRadius * Math.sqrt(p2.stats.area) * size;
+  const S = w.hero, p2 = w.player, E2 = w.enemies, T2 = HERO_TUNING.spark;
+  const size = Math.sqrt(p2.sizeScale), r = T2.formRadius * Math.sqrt(p2.stats.area) * size;
   const x = p2.pos.x, y = p2.pos.y, z = p2.pos.z;
   if (w.tickCount % 3 === 0) {
     const bx = x - p2.vel.x * 0.06, bz = z - p2.vel.z * 0.06;
     if (p2.speedH > 2) w.vfx.push("lightning", bx, y + 0.9 * size, bz, y + (0.6 + w.rng.next() * 0.8) * size, 0.7, x, z, COL_SPARK);
   }
-  const n = E.grid.query(x, z, r + 1.2, ids$2), dmg = heroWeaponBase(w) * T.formDamage;
+  const n = E2.grid.query(x, z, r + 1.2, ids$2), dmg = heroWeaponBase(w) * T2.formDamage;
   const sp = p2.speedH || 1, kx = p2.vel.x / sp, kz = p2.vel.z / sp;
   let hits = 0;
-  for (let k = 0; k < n && hits < T.formMaxHitsPerTick; k++) {
+  for (let k = 0; k < n && hits < T2.formMaxHitsPerTick; k++) {
     const e = ids$2[k];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z, rr = r + E.radius[e];
-    if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, y + 0.8 * size - 0.6) > 2.2 * size + (E.radius[e] > 2 ? E.radius[e] : 0)) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z, rr = r + E2.radius[e];
+    if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, y + 0.8 * size - 0.6) > 2.2 * size + (E2.radius[e] > 2 ? E2.radius[e] : 0)) continue;
     if (!S.formReady(e, w.time)) continue;
-    if (hits < 6) w.vfx.push("lightning", x, y + 1, z, E.y[e] + 0.7, 0.45, E.x[e], E.z[e], COL_SPARK);
+    if (hits < 6) w.vfx.push("lightning", x, y + 1, z, E2.y[e] + 0.7, 0.45, E2.x[e], E2.z[e], COL_SPARK);
     hitEnemy(w, e, dmg, FORM_TAGS, "proc", kx, kz, 3, 1, true, true);
     hits++;
   }
@@ -23328,12 +23378,12 @@ function storeCap(w) {
   return heroWeaponBase(w) * HERO_TUNING.executioner.blastCapWeapons * w.player.stats.damage * w.fx.dmgMul;
 }
 function updateExecutioner(w, dt) {
-  const S = w.hero, p2 = w.player, T = HERO_TUNING.executioner, max = p2.stats.maxHp;
-  const heal = max * T.executeHealPerSecond;
+  const S = w.hero, p2 = w.player, T2 = HERO_TUNING.executioner, max = p2.stats.maxHp;
+  const heal = max * T2.executeHealPerSecond;
   S.healBudget = Math.min(heal, S.healBudget + heal * dt);
   if (!w.godMode) for (let k = 0; k < S.attackFlags; k++) {
-    if (p2.hp <= max * T.costAbove) break;
-    const cost = p2.hp * T.cost;
+    if (p2.hp <= max * T2.costAbove) break;
+    const cost = p2.hp * T2.cost;
     p2.hp -= cost;
     S.bloodPaid += cost;
   }
@@ -23349,14 +23399,14 @@ function updateExecutioner(w, dt) {
   }
 }
 function lastStand(w) {
-  const S = w.hero, p2 = w.player, T = HERO_TUNING.executioner;
+  const S = w.hero, p2 = w.player, T2 = HERO_TUNING.executioner;
   const dmg = Math.min(S.stored, Math.max(S.storedCap, storeCap(w)));
-  const r = T.blastRadius * Math.sqrt(p2.stats.area), x = p2.pos.x, y = p2.pos.y, z = p2.pos.z;
+  const r = T2.blastRadius * Math.sqrt(p2.stats.area), x = p2.pos.x, y = p2.pos.y, z = p2.pos.z;
   S.lastBlast = dmg;
   S.stored = 0;
   S.meter01 = 0;
   S.meterLabel = "";
-  p2.iframes = Math.max(p2.iframes, T.blastGraceSeconds);
+  p2.iframes = Math.max(p2.iframes, T2.blastGraceSeconds);
   if (!(dmg > 0)) return;
   areaDamage(w, x, y, z, r, dmg, BLAST_TAGS$1, "proc", 22, 5, 1, false, false);
   w.vfx.push("explosion", x, y + 1, z, r, 1, 0, 0, COL_BLOOD);
@@ -23431,10 +23481,10 @@ function onEvent$1(w, ev, c) {
   }
   if (ev === "eliteKill") {
     const n = w.ruleStacks("deadCrown");
-    const E = w.enemies, def = E.types[E.lastRemovedType];
+    const E2 = w.enemies, def = E2.types[E2.lastRemovedType];
     if (n > 0 && def && def.ai !== "boss" && def.ai !== "miniboss" && w.allies.countOf(ALLY_RISEN) < S3_RULES.deadCrown.max) {
       const R = S3_RULES.deadCrown;
-      if (spawnAlly(w, { kind: ALLY_RISEN, x: c.x, z: c.z, seconds: R.seconds, damage: R.damage + R.perStack * (n - 1), enemyType: E.lastRemovedType, elite: true }) >= 0) S.raised++;
+      if (spawnAlly(w, { kind: ALLY_RISEN, x: c.x, z: c.z, seconds: R.seconds, damage: R.damage + R.perStack * (n - 1), enemyType: E2.lastRemovedType, elite: true }) >= 0) S.raised++;
     }
   }
 }
@@ -23442,7 +23492,7 @@ function rulesDamageMul(w) {
   return 1 + (w.ruleStacks("endlessHunger") > 0 ? w.itemRules.hunger : 0);
 }
 function inSight(w, e) {
-  const S = w.itemRules, E = w.enemies, p2 = w.player;
+  const S = w.itemRules, E2 = w.enemies, p2 = w.player;
   if (S.eyeTick !== w.tickCount) {
     S.eyeTick = w.tickCount;
     const yaw = w.input.yaw, pitch = w.input.pitch, cp = Math.cos(pitch), size = Math.max(1, Math.min(3, p2.sizeScale || 1));
@@ -23454,13 +23504,13 @@ function inSight(w, e) {
     S.ey = p2.pos.y + 1.55 * size - S.fy * arm;
     S.ez = p2.pos.z - S.fz * arm - Math.sin(yaw) * 0.75;
   }
-  const def = E.types[E.type[e]];
-  const dx = E.x[e] - S.ex, dy = E.y[e] + (def ? def.height * 0.5 : 0.6) - S.ey, dz = E.z[e] - S.ez;
+  const def = E2.types[E2.type[e]];
+  const dx = E2.x[e] - S.ex, dy = E2.y[e] + (def ? def.height * 0.5 : 0.6) - S.ey, dz = E2.z[e] - S.ez;
   const along2 = dx * S.fx + dy * S.fy + dz * S.fz;
   const R = S3_RULES.watcherEye;
   if (along2 <= 0 || along2 > R.range) return false;
   const perp = Math.sqrt(Math.max(0, dx * dx + dy * dy + dz * dz - along2 * along2));
-  return perp <= along2 * (Math.sqrt(1 - R.cosAngle * R.cosAngle) / R.cosAngle) + E.radius[e];
+  return perp <= along2 * (Math.sqrt(1 - R.cosAngle * R.cosAngle) / R.cosAngle) + E2.radius[e];
 }
 function rulesTargetMul(w, e) {
   let m = 1;
@@ -23577,17 +23627,17 @@ function updateVictory(w, dt) {
   w.state = "won";
 }
 function placePortal(w) {
-  const T = w.terrain, D = w.descent, V2 = w.victory, p2 = w.player;
+  const T2 = w.terrain, D = w.descent, V2 = w.victory, p2 = w.player;
   const R = PIT_RADIUS + PORTAL_GAP;
   let best = -Infinity;
   for (let k = 0; k < 32; k++) {
     const a = k / 32 * Math.PI * 2;
     const x = D.pitX + Math.cos(a) * R, z = D.pitZ + Math.sin(a) * R;
     let s = 0;
-    if (!T.isOnIsland(x, z, 6)) s -= 1e3;
-    if (blocked(T, x, z, PORTAL_RADIUS + 0.6)) s -= 300;
-    s -= Math.abs(T.rawHeight(x, z) - D.pitY) * 12 + unevenness(T, x, z) * 40;
-    const out = Math.hypot(x - T.arena.x, z - T.arena.z) - (T.arena.r - 4);
+    if (!T2.isOnIsland(x, z, 6)) s -= 1e3;
+    if (blocked(T2, x, z, PORTAL_RADIUS + 0.6)) s -= 300;
+    s -= Math.abs(T2.rawHeight(x, z) - D.pitY) * 12 + unevenness(T2, x, z) * 40;
+    const out = Math.hypot(x - T2.arena.x, z - T2.arena.z) - (T2.arena.r - 4);
     if (out > 0) s -= 20 + out * 4;
     for (const o2 of w.objects.list) if (Math.hypot(o2.x - x, o2.z - z) < 6) s -= 80;
     s -= Math.hypot(p2.pos.x - x, p2.pos.z - z) * 0.2;
@@ -23597,15 +23647,15 @@ function placePortal(w) {
       V2.z = z;
     }
   }
-  V2.y = T.rawHeight(V2.x, V2.z);
+  V2.y = T2.rawHeight(V2.x, V2.z);
 }
-function blocked(T, x, z, r) {
-  for (const b of T.boxes) if (x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r) return true;
+function blocked(T2, x, z, r) {
+  for (const b of T2.boxes) if (x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r) return true;
   return false;
 }
-function unevenness(T, x, z) {
-  const h2 = T.rawHeight(x, z);
-  return Math.max(Math.abs(T.rawHeight(x + 2, z) - h2), Math.abs(T.rawHeight(x - 2, z) - h2), Math.abs(T.rawHeight(x, z + 2) - h2), Math.abs(T.rawHeight(x, z - 2) - h2));
+function unevenness(T2, x, z) {
+  const h3 = T2.rawHeight(x, z);
+  return Math.max(Math.abs(T2.rawHeight(x + 2, z) - h3), Math.abs(T2.rawHeight(x - 2, z) - h3), Math.abs(T2.rawHeight(x, z + 2) - h3), Math.abs(T2.rawHeight(x, z - 2) - h3));
 }
 const NONE = /* @__PURE__ */ new Set();
 function emptyLoadout() {
@@ -23978,9 +24028,9 @@ function resetObjectsForFloor(w) {
   placeObjects(w);
 }
 function placeObjects(w) {
-  const T = w.terrain, O = w.objects;
-  const spots = T.objectSpots.slice();
-  let s = T.seed * 2654435761 >>> 0 || 1;
+  const T2 = w.terrain, O = w.objects;
+  const spots = T2.objectSpots.slice();
+  let s = T2.seed * 2654435761 >>> 0 || 1;
   const rnd = () => {
     s = s * 1664525 + 1013904223 >>> 0;
     return s / 4294967296;
@@ -24020,15 +24070,15 @@ function makeObj(kind, chest, altar, x, y, z, rot, uses, free) {
 }
 function spawnChestAt(w, kind, x, z, free) {
   if (w.relics.on) free = true;
-  const T = w.terrain;
+  const T2 = w.terrain;
   let cx = x, cz = z;
   for (let a = 0; a < 12; a++) {
-    if (T.isOnIsland(cx, cz, 3)) break;
+    if (T2.isOnIsland(cx, cz, 3)) break;
     const ang = a / 12 * Math.PI * 2, r = 3 + a;
     cx = x + Math.cos(ang) * r;
     cz = z + Math.sin(ang) * r;
   }
-  const o2 = makeObj("chest", kind, "blood", cx, T.rawHeight(cx, cz), cz, w.rng.range(0, Math.PI * 2), 1, free);
+  const o2 = makeObj("chest", kind, "blood", cx, T2.rawHeight(cx, cz), cz, w.rng.range(0, Math.PI * 2), 1, free);
   o2.age = 0;
   w.objects.list.push(o2);
 }
@@ -24037,8 +24087,8 @@ function chestPrice(w, kind) {
 }
 const respawnRules = (w) => w.relics.on ? relicRules.respawn : CHEST_RESPAWN;
 function respawnChest(w) {
-  const T = w.terrain, O = w.objects, p2 = w.player, R = respawnRules(w);
-  const spots = T.objectSpots;
+  const T2 = w.terrain, O = w.objects, p2 = w.player, R = respawnRules(w);
+  const spots = T2.objectSpots;
   if (spots.length === 0) return null;
   const start2 = Math.floor(w.rng.next() * spots.length);
   for (let n = 0; n < spots.length; n++) {
@@ -24046,7 +24096,7 @@ function respawnChest(w) {
     const dx = sp.x - p2.pos.x, dz = sp.z - p2.pos.z;
     const d2 = dx * dx + dz * dz;
     if (d2 < R.minDist * R.minDist || d2 > R.maxDist * R.maxDist) continue;
-    if (!T.isOnIsland(sp.x, sp.z, 4)) continue;
+    if (!T2.isOnIsland(sp.x, sp.z, 4)) continue;
     let blocked2 = false, reuse = -1;
     for (let i = 0; i < O.list.length; i++) {
       const o22 = O.list[i];
@@ -24072,7 +24122,7 @@ function respawnChest(w) {
     }
     const relic = w.relics.on ? relicRespawnKind(w) : void 0;
     if (relic) kind = relic.look;
-    const o2 = makeObj("chest", kind, "blood", sp.x, T.rawHeight(sp.x, sp.z), sp.z, w.rng.range(0, Math.PI * 2), 1, false);
+    const o2 = makeObj("chest", kind, "blood", sp.x, T2.rawHeight(sp.x, sp.z), sp.z, w.rng.range(0, Math.PI * 2), 1, false);
     o2.age = 0;
     o2.respawned = true;
     if (relic) o2.relic = relic.kind;
@@ -24443,19 +24493,19 @@ class MinibossState {
   }
 }
 function spawnMiniboss(w) {
-  const B2 = w.bosses, M2 = B2.mini, p2 = w.player, T = w.terrain;
+  const B2 = w.bosses, M2 = B2.mini, p2 = w.player, T2 = w.terrain;
   if (B2.minibossSpawned) return;
   let sx = p2.pos.x, sz = p2.pos.z;
   for (let a = 0; a < 24; a++) {
     const ang = w.rng.range(0, Math.PI * 2), r = w.rng.range(18, 26);
     const x = p2.pos.x + Math.cos(ang) * r, z = p2.pos.z + Math.sin(ang) * r;
-    if (!T.isOnIsland(x, z, 5) || insideBox(w, x, z, 2.5)) continue;
+    if (!T2.isOnIsland(x, z, 5) || insideBox(w, x, z, 2.5)) continue;
     sx = x;
     sz = z;
     break;
   }
   const def = w.enemies.types[ET.bellRinger];
-  const e = w.enemies.spawn(ET.bellRinger, sx, T.rawHeight(sx, sz), sz, FLOOR_SCALING.minibossHp(w.floor) * foeScale(w).guardHp, 1, 0);
+  const e = w.enemies.spawn(ET.bellRinger, sx, T2.rawHeight(sx, sz), sz, FLOOR_SCALING.minibossHp(w.floor) * foeScale(w).guardHp, 1, 0);
   if (e < 0) return;
   B2.minibossSpawned = true;
   B2.minibossActive = true;
@@ -24479,7 +24529,7 @@ function spawnMiniboss(w) {
   w.enemies.yaw[e] = M2.yaw;
   w.miniboss = { name: def.name, hp01: 1, phase: 1 };
   w.ui.push({ kind: "bossIntro", name: def.name, title: BOSS_TITLES.bellRinger });
-  w.vfx.push("enemySpawn", sx, T.rawHeight(sx, sz), sz);
+  w.vfx.push("enemySpawn", sx, T2.rawHeight(sx, sz), sz);
   w.vfx.push("shake", sx, 0, sz, 0.35);
 }
 function predict(w, t2, maxLead, out) {
@@ -24495,7 +24545,7 @@ function predict(w, t2, maxLead, out) {
 }
 const tmp$1 = { x: 0, z: 0 };
 function updateMiniboss(w, dt) {
-  const B2 = w.bosses, M2 = B2.mini, E = w.enemies, p2 = w.player;
+  const B2 = w.bosses, M2 = B2.mini, E2 = w.enemies, p2 = w.player;
   if (M2.deadT >= 0) {
     if (M2.deadT === 0) removeAdds(w);
     M2.deadT += dt;
@@ -24504,27 +24554,27 @@ function updateMiniboss(w, dt) {
   }
   if (!B2.minibossActive) return;
   const i = M2.slot;
-  if (!E.isAlive(i)) {
+  if (!E2.isAlive(i)) {
     B2.minibossActive = false;
     w.miniboss = null;
     return;
   }
-  const T = w.terrain;
-  const hp01 = Math.max(0, E.hp[i] / E.maxHp[i]);
+  const T2 = w.terrain;
+  const hp01 = Math.max(0, E2.hp[i] / E2.maxHp[i]);
   const enraged = hp01 < 0.5;
-  w.miniboss = w.miniboss ?? { name: E.types[ET.bellRinger].name, hp01, phase: 1 };
+  w.miniboss = w.miniboss ?? { name: E2.types[ET.bellRinger].name, hp01, phase: 1 };
   w.miniboss.hp01 = hp01;
   w.miniboss.phase = enraged ? 2 : 1;
-  const emerging = E.spawnT[i] < 1.2;
+  const emerging = E2.spawnT[i] < 1.2;
   M2.burrow.shockDmg = M2.dmg * EMERGE_DMG;
   if (updateBossLeash(w, i, M2.burrow, MB_LEASH, M2.atk === MB_IDLE && M2.alt < 1 && !emerging, dt)) {
-    M2.yaw = Math.atan2(-(p2.pos.x - E.x[i]), -(p2.pos.z - E.z[i]));
-    E.yaw[i] = M2.yaw;
+    M2.yaw = Math.atan2(-(p2.pos.x - E2.x[i]), -(p2.pos.z - E2.z[i]));
+    E2.yaw[i] = M2.yaw;
     M2.atkCd = Math.max(M2.atkCd, 0.6);
     updateAdds(w, dt);
     return;
   }
-  const x = E.x[i], z = E.z[i];
+  const x = E2.x[i], z = E2.z[i];
   let dx = p2.pos.x - x, dz = p2.pos.z - z;
   const dist = Math.sqrt(dx * dx + dz * dz) || 1e-3;
   dx /= dist;
@@ -24537,31 +24587,31 @@ function updateMiniboss(w, dt) {
     while (d < -Math.PI) d += Math.PI * 2;
     M2.yaw += Math.max(-2.6 * dt, Math.min(2.6 * dt, d));
   }
-  E.yaw[i] = M2.yaw;
+  E2.yaw[i] = M2.yaw;
   let vx = 0, vz = 0, nx = x, nz = z;
   if (M2.atk !== MB_DROP) {
     if (!emerging && M2.atk === MB_IDLE && dist > 8) {
-      vx = dx * E.speed[i] * (enraged ? 1.15 : 1);
-      vz = dz * E.speed[i] * (enraged ? 1.15 : 1);
+      vx = dx * E2.speed[i] * (enraged ? 1.15 : 1);
+      vz = dz * E2.speed[i] * (enraged ? 1.15 : 1);
     }
     const kd = Math.exp(-7 * dt);
-    E.kx[i] *= kd;
-    E.kz[i] *= kd;
+    E2.kx[i] *= kd;
+    E2.kz[i] *= kd;
     nx = x + vx * dt;
     nz = z + vz * dt;
-    if (!T.isOnIsland(nx, nz, E.radius[i] + 1) || insideBox(w, nx, nz, E.radius[i])) {
+    if (!T2.isOnIsland(nx, nz, E2.radius[i] + 1) || insideBox(w, nx, nz, E2.radius[i])) {
       nx = x;
       nz = z;
     }
-    E.x[i] = nx;
-    E.z[i] = nz;
-    E.vx[i] = vx;
-    E.vz[i] = vz;
-    E.y[i] = T.rawHeight(nx, nz);
+    E2.x[i] = nx;
+    E2.z[i] = nz;
+    E2.vx[i] = vx;
+    E2.vz[i] = vz;
+    E2.y[i] = T2.rawHeight(nx, nz);
   }
-  E.phase[i] += dt * (1 + Math.sqrt(vx * vx + vz * vz));
-  if (p2.alive && M2.alt < 1 && dist < E.radius[i] + 0.35 + PLAYER_RADIUS * p2.hitSize && Math.abs(p2.pos.y - E.y[i]) < 3 && E.attackCd[i] <= 0) {
-    E.attackCd[i] = 1;
+  E2.phase[i] += dt * (1 + Math.sqrt(vx * vx + vz * vz));
+  if (p2.alive && M2.alt < 1 && dist < E2.radius[i] + 0.35 + PLAYER_RADIUS * p2.hitSize && Math.abs(p2.pos.y - E2.y[i]) < 3 && E2.attackCd[i] <= 0) {
+    E2.attackCd[i] = 1;
     damagePlayer(w, M2.dmg * 0.6, x, z, "Колокольщик");
   }
   updateAdds(w, dt);
@@ -24636,8 +24686,8 @@ function chooseAttack(w, dist, enraged) {
   startAttack(w, a, enraged);
 }
 function startAttack(w, a, enraged) {
-  const M2 = w.bosses.mini, E = w.enemies, i = M2.slot, T = w.terrain, p2 = w.player;
-  const x = E.x[i], z = E.z[i];
+  const M2 = w.bosses.mini, E2 = w.enemies, i = M2.slot, T2 = w.terrain, p2 = w.player;
+  const x = E2.x[i], z = E2.z[i];
   M2.hist1 = M2.hist0;
   M2.hist0 = a;
   M2.atk = a;
@@ -24663,11 +24713,11 @@ function startAttack(w, a, enraged) {
         tx = x + ddx / dd * DROP_MAX;
         tz = z + ddz / dd * DROP_MAX;
       }
-      if (!T.isOnIsland(tx, tz, 4) || insideBox(w, tx, tz, 2)) {
+      if (!T2.isOnIsland(tx, tz, 4) || insideBox(w, tx, tz, 2)) {
         tx = p2.pos.x;
         tz = p2.pos.z;
       }
-      if (!T.isOnIsland(tx, tz, 4) || insideBox(w, tx, tz, 2)) {
+      if (!T2.isOnIsland(tx, tz, 4) || insideBox(w, tx, tz, 2)) {
         tx = x;
         tz = z;
       }
@@ -24710,9 +24760,9 @@ function endAttack(w, enraged) {
     M2.atkT = 0;
     M2.dazeT = enraged ? DAZE_T_ENRAGED : DAZE_T;
     M2.dazes++;
-    const E = w.enemies, i = M2.slot;
+    const E2 = w.enemies, i = M2.slot;
     w.ui.push({ kind: "sfx", name: "altar", volume: 0.8, pitch: 0.2 });
-    w.vfx.push("shockwave", E.x[i], E.y[i] + 3.2, E.z[i], 2.5, 0, 0, 0, 16773280);
+    w.vfx.push("shockwave", E2.x[i], E2.y[i] + 3.2, E2.z[i], 2.5, 0, 0, 0, 16773280);
     if (!M2.dazeHint) {
       M2.dazeHint = true;
       w.ui.push({ kind: "toast", text: "Колокол гудит — Колокольщик оглушён! Бейте: урон ×1,5", tone: "good" });
@@ -24724,10 +24774,10 @@ function endAttack(w, enraged) {
   M2.atkCd = enraged ? 1.25 : 1.9;
 }
 function updateDaze(w, i, dt, enraged) {
-  const M2 = w.bosses.mini, E = w.enemies;
+  const M2 = w.bosses.mini, E2 = w.enemies;
   M2.atkT += dt;
   M2.dazeT -= dt;
-  if (Math.floor(M2.atkT * 2.5) !== Math.floor((M2.atkT - dt) * 2.5)) w.vfx.push("shockwave", E.x[i], E.y[i] + 3.2, E.z[i], 1.6, 0, 0, 0, 16765040);
+  if (Math.floor(M2.atkT * 2.5) !== Math.floor((M2.atkT - dt) * 2.5)) w.vfx.push("shockwave", E2.x[i], E2.y[i] + 3.2, E2.z[i], 1.6, 0, 0, 0, 16765040);
   if (M2.dazeT <= 0) {
     M2.dazeT = 0;
     M2.atk = MB_IDLE;
@@ -24736,8 +24786,8 @@ function updateDaze(w, i, dt, enraged) {
   }
 }
 function runAttack(w, i, dt, enraged) {
-  const M2 = w.bosses.mini, E = w.enemies, T = w.terrain;
-  const nx = E.x[i], nz = E.z[i];
+  const M2 = w.bosses.mini, E2 = w.enemies, T2 = w.terrain;
+  const nx = E2.x[i], nz = E2.z[i];
   const t2 = M2.atkT, t0 = t2 - dt;
   const at2 = (s) => t2 >= s && t0 < s;
   const sp = enraged ? 0.85 : 1;
@@ -24748,11 +24798,11 @@ function runAttack(w, i, dt, enraged) {
       const strikeAt = wind + M2.ringsFired * gap;
       if (M2.ringsFired < rings && t2 >= strikeAt) {
         const high = enraged && M2.ringsFired === 1 ? 1 : 0;
-        withCause(spawnRing(w, nx, nz, enraged ? RING_SPEED_FAST : RING_SPEED, 40, M2.dmg * RING_DMG, high, high ? 16756778 : 16726826, E.radius[i] + 0.5), C_RING);
+        withCause(spawnRing(w, nx, nz, enraged ? RING_SPEED_FAST : RING_SPEED, 40, M2.dmg * RING_DMG, high, high ? 16756778 : 16726826, E2.radius[i] + 0.5), C_RING);
         M2.ringsFired++;
         w.ui.push({ kind: "sfx", name: "altar", volume: 0.8, pitch: 0.45 + M2.ringsFired * 0.05 });
-        w.vfx.push("shockwave", nx, E.y[i] + 0.3, nz, 5, 0, 0, 0, 14196816);
-        w.vfx.push("shake", nx, E.y[i], nz, 0.12);
+        w.vfx.push("shockwave", nx, E2.y[i] + 0.3, nz, 5, 0, 0, 0, 14196816);
+        w.vfx.push("shake", nx, E2.y[i], nz, 0.12);
       }
       if (t2 > wind + (rings - 1) * gap + 0.6) endAttack(w, enraged);
       break;
@@ -24762,11 +24812,11 @@ function runAttack(w, i, dt, enraged) {
       const n = TOCSIN_HEIGHTS.length;
       if (M2.ringsFired < n && t2 >= wind + M2.ringsFired * gap) {
         const high = TOCSIN_HEIGHTS[M2.ringsFired];
-        withCause(spawnRing(w, nx, nz, enraged ? RING_SPEED_FAST : RING_SPEED, 42, M2.dmg * TOCSIN_DMG, high, high ? 16756778 : 16726826, E.radius[i] + 0.5), C_TOCSIN);
+        withCause(spawnRing(w, nx, nz, enraged ? RING_SPEED_FAST : RING_SPEED, 42, M2.dmg * TOCSIN_DMG, high, high ? 16756778 : 16726826, E2.radius[i] + 0.5), C_TOCSIN);
         M2.ringsFired++;
         w.ui.push({ kind: "sfx", name: "altar", volume: 1, pitch: high ? 0.7 : 0.4 });
-        w.vfx.push("shockwave", nx, E.y[i] + (high ? 2 : 0.3), nz, 6, 0, 0, 0, high ? 16756778 : 14196816);
-        w.vfx.push("shake", nx, E.y[i], nz, 0.15);
+        w.vfx.push("shockwave", nx, E2.y[i] + (high ? 2 : 0.3), nz, 6, 0, 0, 0, high ? 16756778 : 14196816);
+        w.vfx.push("shake", nx, E2.y[i], nz, 0.15);
       }
       if (t2 > wind + (n - 1) * gap + 0.5) endAttack(w, enraged);
       break;
@@ -24774,7 +24824,7 @@ function runAttack(w, i, dt, enraged) {
     case MB_SLAM: {
       const hit = 1 * sp;
       if (at2(hit)) {
-        w.vfx.push("slam", M2.slamX, T.rawHeight(M2.slamX, M2.slamZ), M2.slamZ, 5, 8, 0, 0, 14196816);
+        w.vfx.push("slam", M2.slamX, T2.rawHeight(M2.slamX, M2.slamZ), M2.slamZ, 5, 8, 0, 0, 14196816);
         w.vfx.push("shake", M2.slamX, 0, M2.slamZ, 0.3);
         w.ui.push({ kind: "sfx", name: "slam", volume: 1, intensity: 0.9 });
       }
@@ -24786,17 +24836,17 @@ function runAttack(w, i, dt, enraged) {
       if (t2 >= crouch) {
         const u2 = Math.min(1, (t2 - crouch) / air);
         const ex = M2.fromX + (M2.toX - M2.fromX) * u2, ez = M2.fromZ + (M2.toZ - M2.fromZ) * u2;
-        E.x[i] = ex;
-        E.z[i] = ez;
-        E.y[i] = T.rawHeight(ex, ez);
-        E.vx[i] = (M2.toX - M2.fromX) / air;
-        E.vz[i] = (M2.toZ - M2.fromZ) / air;
+        E2.x[i] = ex;
+        E2.z[i] = ez;
+        E2.y[i] = T2.rawHeight(ex, ez);
+        E2.vx[i] = (M2.toX - M2.fromX) / air;
+        E2.vz[i] = (M2.toZ - M2.fromZ) / air;
         M2.alt = Math.sin(Math.PI * u2) * DROP_ALT;
       }
       if (at2(land2)) {
         M2.alt = 0;
-        E.vx[i] = E.vz[i] = 0;
-        const gy = T.rawHeight(M2.toX, M2.toZ);
+        E2.vx[i] = E2.vz[i] = 0;
+        const gy = T2.rawHeight(M2.toX, M2.toZ);
         w.vfx.push("slam", M2.toX, gy, M2.toZ, DROP_R, 14, 0, 0, 14196816);
         w.vfx.push("shake", M2.toX, gy, M2.toZ, 0.5);
         w.ui.push({ kind: "sfx", name: "slam", volume: 1.3, intensity: 1 });
@@ -24816,7 +24866,7 @@ function runAttack(w, i, dt, enraged) {
         const sx = nx + M2.echoX * 1.8, sz = nz + M2.echoZ * 1.8;
         withCause(spawnWave(w, sx, sz, M2.echoX, M2.echoZ, ECHO_SPEED, ECHO_LEN, ECHO_HW, M2.dmg * ECHO_DMG), C_ECHO);
         w.ui.push({ kind: "sfx", name: "altar", volume: 0.7, pitch: 0.8 + k * 0.08 });
-        w.vfx.push("shockwave", sx, E.y[i] + 0.3, sz, 2.5, 0, 0, 0, 16756810);
+        w.vfx.push("shockwave", sx, E2.y[i] + 0.3, sz, 2.5, 0, 0, 0, 16756810);
       }
       if (t2 > wind + n * ECHO_GAP + 0.3) endAttack(w, enraged);
       break;
@@ -24829,15 +24879,15 @@ function runAttack(w, i, dt, enraged) {
           if (M2.adds[k] >= 0) continue;
           const a = M2.yaw + (k === 0 ? Math.PI / 2 : -Math.PI / 2);
           const sx = nx - Math.sin(a) * 5, sz = nz - Math.cos(a) * 5;
-          if (!T.isOnIsland(sx, sz, 2) || insideBox(w, sx, sz, 1)) continue;
+          if (!T2.isOnIsland(sx, sz, 2) || insideBox(w, sx, sz, 1)) continue;
           const e = spawnScaled(w, ET.goblin, sx, sz, false);
           if (e < 0) continue;
-          E.hp[e] *= ADD_HP;
-          E.maxHp[e] *= ADD_HP;
-          E.speed[e] *= ADD_SPEED;
+          E2.hp[e] *= ADD_HP;
+          E2.maxHp[e] *= ADD_HP;
+          E2.speed[e] *= ADD_SPEED;
           M2.adds[k] = e;
-          M2.addHp[k] = E.maxHp[e];
-          w.vfx.push("enemySpawn", sx, E.y[e], sz);
+          M2.addHp[k] = E2.maxHp[e];
+          w.vfx.push("enemySpawn", sx, E2.y[e], sz);
           made++;
         }
         w.ui.push({ kind: "sfx", name: "altar", volume: 0.6, pitch: 0.3 });
@@ -24858,36 +24908,36 @@ function runAttack(w, i, dt, enraged) {
   }
 }
 function updateAdds(w, dt) {
-  const M2 = w.bosses.mini, E = w.enemies;
+  const M2 = w.bosses.mini, E2 = w.enemies;
   for (let k = 0; k < ADDS; k++) {
     const e = M2.adds[k];
     if (e < 0) continue;
-    if (!E.isAlive(e) || E.type[e] !== ET.goblin || E.maxHp[e] !== M2.addHp[k]) {
+    if (!E2.isAlive(e) || E2.type[e] !== ET.goblin || E2.maxHp[e] !== M2.addHp[k]) {
       M2.adds[k] = -1;
       continue;
     }
     const ph0 = (M2.addClock + k * ADD_RING_T / ADDS) % ADD_RING_T, ph1 = ph0 + dt;
     M2.addRing[k] = ADD_RING_T - ph1;
     if (ph1 >= ADD_RING_T) {
-      withCause(spawnRing(w, E.x[e], E.z[e], ADD_RING_SPEED, ADD_RING_R, M2.dmg * ADD_RING_DMG, 0, 16742970, 0.8), C_ADD);
+      withCause(spawnRing(w, E2.x[e], E2.z[e], ADD_RING_SPEED, ADD_RING_R, M2.dmg * ADD_RING_DMG, 0, 16742970, 0.8), C_ADD);
       w.ui.push({ kind: "sfx", name: "altar", volume: 0.35, pitch: 1.3 });
     }
   }
   M2.addClock = (M2.addClock + dt) % ADD_RING_T;
 }
 function removeAdds(w) {
-  const M2 = w.bosses.mini, E = w.enemies;
+  const M2 = w.bosses.mini, E2 = w.enemies;
   let any = false;
   for (let k = 0; k < ADDS; k++) {
     const e = M2.adds[k];
-    if (e >= 0 && E.isAlive(e) && E.type[e] === ET.goblin && E.maxHp[e] === M2.addHp[k]) {
-      w.vfx.push("death", E.x[e], E.y[e] + 0.6, E.z[e], 1, 0, 0, 0, 14196816);
-      E.remove(e);
+    if (e >= 0 && E2.isAlive(e) && E2.type[e] === ET.goblin && E2.maxHp[e] === M2.addHp[k]) {
+      w.vfx.push("death", E2.x[e], E2.y[e] + 0.6, E2.z[e], 1, 0, 0, 0, 14196816);
+      E2.remove(e);
       any = true;
     }
     M2.adds[k] = -1;
   }
-  if (any) E.lastRemovedSlot = -1;
+  if (any) E2.lastRemovedSlot = -1;
 }
 function onMinibossKilled(w, x, y, z) {
   const B2 = w.bosses, M2 = B2.mini;
@@ -24966,13 +25016,13 @@ function updateRoster(w, dt) {
   updateMother(w, S, dt);
   if (w.bosses.kingDefeated && w.terrain.pit.r > 0) {
     for (const m of [S.tax, S.hunter]) if (m.slot >= 0 && m.deadT < 0 && w.enemies.isAlive(m.slot)) {
-      const E = w.enemies, i = m.slot;
-      m.deadX = E.x[i];
-      m.deadY = E.y[i];
-      m.deadZ = E.z[i];
+      const E2 = w.enemies, i = m.slot;
+      m.deadX = E2.x[i];
+      m.deadY = E2.y[i];
+      m.deadZ = E2.z[i];
       m.deadT = 0;
-      E.remove(i);
-      E.lastRemovedSlot = -1;
+      E2.remove(i);
+      E2.lastRemovedSlot = -1;
       w.bosses.minibossActive = false;
       w.bosses.minibossDead = true;
       S.haz.clear();
@@ -25040,65 +25090,65 @@ function crumbleSpeed() {
   return (CRUMBLE_START_R - CRUMBLE_END_R) / ENDGAME.crumbleSeconds;
 }
 function updateEndgame(w, dt) {
-  const D = w.descent, B2 = w.bosses, T = w.terrain;
+  const D = w.descent, B2 = w.bosses, T2 = w.terrain;
   if (!D || !B2) return;
-  const E = D.end;
+  const E2 = D.end;
   const ph = D.phase;
   if (ph === "falling" || ph === "landing") return;
-  let want = E.mode;
+  let want = E2.mode;
   if (ph === "pit") want = "collapse";
   else if (w.pressureStage >= 8 && !B2.kingDefeated) want = "pressure";
-  if (want !== E.mode) enterMode(w, want);
-  if (E.mode === "off") return;
-  E.t += dt;
-  E.totalT += dt;
-  const C2 = T.crumble;
+  if (want !== E2.mode) enterMode(w, want);
+  if (E2.mode === "off") return;
+  E2.t += dt;
+  E2.totalT += dt;
+  const C2 = T2.crumble;
   C2.speed = crumbleSpeed();
   if (!C2.active) {
     C2.active = true;
     C2.r = CRUMBLE_START_R;
   }
   C2.r = Math.max(CRUMBLE_END_R, C2.r - C2.speed * dt);
-  E.debrisT -= dt;
-  if (E.debrisT <= 0) {
-    E.debrisT = 0.15;
+  E2.debrisT -= dt;
+  if (E2.debrisT <= 0) {
+    E2.debrisT = 0.15;
     debris(w);
   }
-  E.scanT -= dt;
-  if (E.scanT <= 0) {
-    E.scanT = SCAN_EVERY;
+  E2.scanT -= dt;
+  if (E2.scanT <= 0) {
+    E2.scanT = SCAN_EVERY;
     scan(w);
   }
-  const collapse = E.mode === "collapse";
-  E.spawnDmgMul = Math.pow(collapse ? ENDGAME.spawnDmgGrowth10s : ENDGAME.pressureDmgGrowth10s, E.t / 10);
+  const collapse = E2.mode === "collapse";
+  E2.spawnDmgMul = Math.pow(collapse ? ENDGAME.spawnDmgGrowth10s : ENDGAME.pressureDmgGrowth10s, E2.t / 10);
   const p2 = w.player;
-  if (p2.alive && E.t >= (collapse ? ENDGAME.spawnDelay : ENDGAME.pressureDelay)) {
-    const ramp = Math.min(1, Math.max(0, (E.t - ENDGAME.spawnDelay) / ENDGAME.minAliveRampS));
+  if (p2.alive && E2.t >= (collapse ? ENDGAME.spawnDelay : ENDGAME.pressureDelay)) {
+    const ramp = Math.min(1, Math.max(0, (E2.t - ENDGAME.spawnDelay) / ENDGAME.minAliveRampS));
     const minAlive = collapse ? ENDGAME.minAliveFrom + (ENDGAME.minAliveTo - ENDGAME.minAliveFrom) * ramp : ENDGAME.pressureMinAlive;
     const maxAlive = collapse ? ENDGAME.maxAlive : ENDGAME.pressureMaxAlive;
-    E.spawnAcc = Math.min(3, E.spawnAcc + ENDGAME.streamPerS * (collapse ? 1 : 0.3) * dt);
+    E2.spawnAcc = Math.min(3, E2.spawnAcc + ENDGAME.streamPerS * (collapse ? 1 : 0.3) * dt);
     let budget = SPAWNS_PER_TICK;
-    while (budget-- > 0 && E.alive < maxAlive) {
-      const need = E.alive < minAlive;
-      if (!need && E.spawnAcc < 1) break;
-      if (!need) E.spawnAcc -= 1;
+    while (budget-- > 0 && E2.alive < maxAlive) {
+      const need = E2.alive < minAlive;
+      if (!need && E2.spawnAcc < 1) break;
+      if (!need) E2.spawnAcc -= 1;
       if (!spawnEndgameEnemy(w)) break;
-      E.alive++;
+      E2.alive++;
     }
   }
-  if (collapse && E.t >= ENDGAME.voidFrom && p2.alive) {
-    E.voidPct = ENDGAME.voidPctBase + ENDGAME.voidPctPerS * (E.t - ENDGAME.voidFrom);
-    if (!E.voidWarned) {
-      E.voidWarned = true;
+  if (collapse && E2.t >= ENDGAME.voidFrom && p2.alive) {
+    E2.voidPct = ENDGAME.voidPctBase + ENDGAME.voidPctPerS * (E2.t - ENDGAME.voidFrom);
+    if (!E2.voidWarned) {
+      E2.voidWarned = true;
       w.ui.push({ kind: "toast", text: w.floor >= FINAL_FLOOR ? "Пустота пожирает остров: в портал или в провал!" : "Пустота пожирает остров — прыгайте в провал!", tone: "bad" });
       w.ui.push({ kind: "descentHint", text: hintText(w) });
     }
-    damagePlayerRaw(w, p2.stats.maxHp * E.voidPct * dt, "Пустота — конец времён");
-    if (Math.floor(E.t * 3) !== Math.floor((E.t - dt) * 3)) w.vfx.push("hit", p2.pos.x, p2.pos.y + 1.1, p2.pos.z, 0, 1, 0, 0, 10502399);
-  } else E.voidPct = 0;
-  E.hintT += dt;
-  if (E.hintT > 15) {
-    E.hintT = 0;
+    damagePlayerRaw(w, p2.stats.maxHp * E2.voidPct * dt, "Пустота — конец времён");
+    if (Math.floor(E2.t * 3) !== Math.floor((E2.t - dt) * 3)) w.vfx.push("hit", p2.pos.x, p2.pos.y + 1.1, p2.pos.z, 0, 1, 0, 0, 10502399);
+  } else E2.voidPct = 0;
+  E2.hintT += dt;
+  if (E2.hintT > 15) {
+    E2.hintT = 0;
     w.ui.push({ kind: "descentHint", text: hintText(w) });
   }
 }
@@ -25106,18 +25156,18 @@ function bossName(w) {
   return w.terrain.biome === "forest" ? "Мать тысячи детей" : "короля";
 }
 function hintText(w) {
-  const E = w.descent.end;
-  if (E.mode === "pressure") return `Мир рушится — сразите ${bossName(w)}`;
-  if (w.floor >= FINAL_FLOOR) return E.voidPct > 0 ? "Пустота жжёт — в портал или в провал!" : "Мир рушится — портал ведёт домой, провал глубже";
-  return E.voidPct > 0 ? "Пустота жжёт — прыгайте в провал!" : "Мир рушится — прыгайте в провал";
+  const E2 = w.descent.end;
+  if (E2.mode === "pressure") return `Мир рушится — сразите ${bossName(w)}`;
+  if (w.floor >= FINAL_FLOOR) return E2.voidPct > 0 ? "Пустота жжёт — в портал или в провал!" : "Мир рушится — портал ведёт домой, провал глубже";
+  return E2.voidPct > 0 ? "Пустота жжёт — прыгайте в провал!" : "Мир рушится — прыгайте в провал";
 }
 function enterMode(w, mode) {
-  const E = w.descent.end, B2 = w.bosses;
-  const prev = E.mode;
-  E.mode = mode;
-  E.t = 0;
-  E.hintT = 0;
-  E.spawnAcc = 0;
+  const E2 = w.descent.end, B2 = w.bosses;
+  const prev = E2.mode;
+  E2.mode = mode;
+  E2.t = 0;
+  E2.hintT = 0;
+  E2.spawnAcc = 0;
   if (mode === "off") return;
   if (mode === "pressure") {
     w.ui.push({ kind: "toast", text: `Конец времён: остров рушится! Сразите ${bossName(w)}, пока есть земля.`, tone: "legendary" });
@@ -25141,71 +25191,71 @@ function pickEndgameType(w) {
   return ET.doomHerald;
 }
 function spawnEndgameEnemy(w, typeIdx = pickEndgameType(w)) {
-  const p2 = w.player, T = w.terrain, E = w.enemies, S = w.descent.end;
+  const p2 = w.player, T2 = w.terrain, E2 = w.enemies, S = w.descent.end;
   for (let attempt = 0; attempt < 10; attempt++) {
     const a = w.rng.range(0, Math.PI * 2), r = w.rng.range(16, 30);
     const x = p2.pos.x + Math.cos(a) * r, z = p2.pos.z + Math.sin(a) * r;
-    if (!T.isOnIsland(x, z, 3) || insideBox(w, x, z, 1.2)) continue;
+    if (!T2.isOnIsland(x, z, 3) || insideBox(w, x, z, 1.2)) continue;
     const e = spawnScaled(w, typeIdx, x, z, false);
     if (e < 0) return false;
     const hpMul = 1 + S.t / ENDGAME.hpRampS;
-    E.hp[e] *= hpMul;
-    E.maxHp[e] *= hpMul;
-    E.damage[e] *= S.spawnDmgMul;
-    E.rage[e] = S.spawnDmgMul;
-    E.scale[e] = Math.min(1.35, 1 + 0.04 * Math.log2(Math.max(1, S.spawnDmgMul)));
+    E2.hp[e] *= hpMul;
+    E2.maxHp[e] *= hpMul;
+    E2.damage[e] *= S.spawnDmgMul;
+    E2.rage[e] = S.spawnDmgMul;
+    E2.scale[e] = Math.min(1.35, 1 + 0.04 * Math.log2(Math.max(1, S.spawnDmgMul)));
     S.spawned++;
-    w.vfx.push("enemySpawn", x, E.y[e], z);
-    w.vfx.push("shockwave", x, E.y[e] + 0.2, z, 3, 0, 0, 0, 10502399);
+    w.vfx.push("enemySpawn", x, E2.y[e], z);
+    w.vfx.push("shockwave", x, E2.y[e] + 0.2, z, 3, 0, 0, 0, 10502399);
     return true;
   }
   return false;
 }
 function scan(w) {
-  const T = w.terrain, E = w.enemies, S = w.descent.end;
+  const T2 = w.terrain, E2 = w.enemies, S = w.descent.end;
   let alive = 0;
-  for (let k = E.count - 1; k >= 0; k--) {
-    const i = E.active[k];
-    if (E.ai[i] === AI_SPECIAL) continue;
-    if (T.isCrumbleGone(E.x[i], E.z[i])) {
-      w.vfx.push("death", E.x[i], E.y[i] + 0.5, E.z[i], 1.2, 0, 0, 0, 6971504);
-      E.remove(i);
-      E.lastRemovedSlot = -1;
+  for (let k = E2.count - 1; k >= 0; k--) {
+    const i = E2.active[k];
+    if (E2.ai[i] === AI_SPECIAL) continue;
+    if (T2.isCrumbleGone(E2.x[i], E2.z[i])) {
+      w.vfx.push("death", E2.x[i], E2.y[i] + 0.5, E2.z[i], 1.2, 0, 0, 0, 6971504);
+      E2.remove(i);
+      E2.lastRemovedSlot = -1;
       S.fellEnemies++;
       continue;
     }
-    if (E.ai[i] >= AI_HUNTER && E.ai[i] <= AI_HERALD) alive++;
+    if (E2.ai[i] >= AI_HUNTER && E2.ai[i] <= AI_HERALD) alive++;
   }
   S.alive = alive;
   const Cn = w.coins;
-  for (let k = Cn.count - 1; k >= 0; k--) if (T.isCrumbleGone(Cn.x[k], Cn.z[k])) Cn.removeAt(k);
+  for (let k = Cn.count - 1; k >= 0; k--) if (T2.isCrumbleGone(Cn.x[k], Cn.z[k])) Cn.removeAt(k);
   const G = w.gems;
-  for (let k = G.count - 1; k >= 0; k--) if (T.isCrumbleGone(G.x[k], G.z[k])) G._remove(k);
+  for (let k = G.count - 1; k >= 0; k--) if (T2.isCrumbleGone(G.x[k], G.z[k])) G._remove(k);
   for (const o2 of w.objects.list) {
-    if (o2.goneT >= 0 || !T.isCrumbleGone(o2.x, o2.z)) continue;
+    if (o2.goneT >= 0 || !T2.isCrumbleGone(o2.x, o2.z)) continue;
     o2.goneT = 0;
     o2.uses = 0;
     S.fellObjects++;
   }
   const p2 = w.player, s = p2.lastSafe;
-  if (!T.isOnIsland(s.x, s.z, 4)) {
+  if (!T2.isOnIsland(s.x, s.z, 4)) {
     const r = Math.sqrt(s.x * s.x + s.z * s.z) || 1;
-    const nr = Math.min(r, Math.max(SAFE_R, T.crumble.r - 20));
+    const nr = Math.min(r, Math.max(SAFE_R, T2.crumble.r - 20));
     s.x *= nr / r;
     s.z *= nr / r;
-    s.y = T.rawHeight(s.x, s.z);
+    s.y = T2.rawHeight(s.x, s.z);
   }
 }
 function debris(w) {
-  const T = w.terrain, p2 = w.player;
+  const T2 = w.terrain, p2 = w.player;
   const pa = Math.atan2(p2.pos.z, p2.pos.x);
   for (let n = 0; n < 2; n++) {
     const a = pa + w.rng.range(-1.1, 1.1);
     const cx = Math.cos(a), cz = Math.sin(a);
-    const edge = T.edgeAt(cx * 100, cz * 100);
-    const r = Math.min(edge - 2, T.crumble.r - w.rng.range(0, 10));
+    const edge = T2.edgeAt(cx * 100, cz * 100);
+    const r = Math.min(edge - 2, T2.crumble.r - w.rng.range(0, 10));
     if (r < CRUMBLE_END_R) continue;
-    const x = cx * r, z = cz * r, y = T.rawHeight(x, z);
+    const x = cx * r, z = cz * r, y = T2.rawHeight(x, z);
     w.vfx.push("death", x, y + 0.3, z, 2.4, 0, 0, 0, 8024168);
     const dx = x - p2.pos.x, dz = z - p2.pos.z;
     if (dx * dx + dz * dz < 30 * 30 && w.rng.next() < 0.3) w.vfx.push("shake", x, y, z, 0.12);
@@ -25365,8 +25415,8 @@ function pickEnemyType(w, biome = w.terrain.biome) {
   return 0;
 }
 function spawnScaled(w, typeIdx, x, z, eliteRoll = true) {
-  const T = w.terrain, D = w.director;
-  const y = T.rawHeight(x, z);
+  const T2 = w.terrain, D = w.director;
+  const y = T2.rawHeight(x, z);
   const e = w.enemies.spawn(typeIdx, x, y, z, enemyHpMul(w), enemyDmgMul(w), w.rng.next() * 10);
   if (e < 0) return -1;
   w.enemies.speed[e] *= D.stage.enemySpeed * onboardSpeed(w);
@@ -25386,7 +25436,7 @@ function spawnType(w, n, typeIdx) {
   return typeIdx < 0 ? 0 : spawnAround(w, n, true, typeIdx);
 }
 function spawnAround(w, n, clustered, forcedType) {
-  const p2 = w.player, T = w.terrain, rng = w.rng;
+  const p2 = w.player, T2 = w.terrain, rng = w.rng;
   const camYaw = w.input.yaw;
   const bx = -yawForwardX(camYaw), bz = -yawForwardZ(camYaw);
   const backA = Math.atan2(bz, bx);
@@ -25398,7 +25448,7 @@ function spawnAround(w, n, clustered, forcedType) {
       const a = attempt < 5 ? center + rng.range(-spreadA, spreadA) : rng.range(0, Math.PI * 2);
       const r = rng.range(SPAWN_R_MIN, SPAWN_R_MAX);
       const x = p2.pos.x + Math.cos(a) * r, z = p2.pos.z + Math.sin(a) * r;
-      if (!T.isOnIsland(x, z, 3)) continue;
+      if (!T2.isOnIsland(x, z, 3)) continue;
       if (insideBox(w, x, z)) continue;
       const type = forcedType >= 0 ? forcedType : pickEnemyType(w);
       const e = spawnScaled(w, type, x, z, forcedType < 0);
@@ -25412,10 +25462,10 @@ function spawnAround(w, n, clustered, forcedType) {
   return spawned;
 }
 function insideBox(w, x, z, pad = 0.8) {
-  const T = w.terrain, ids2 = w.scratchB;
-  const n = T.queryBoxes(x - pad, z - pad, x + pad, z + pad, ids2);
+  const T2 = w.terrain, ids2 = w.scratchB;
+  const n = T2.queryBoxes(x - pad, z - pad, x + pad, z + pad, ids2);
   for (let k = 0; k < n; k++) {
-    const b = T.boxes[ids2[k]];
+    const b = T2.boxes[ids2[k]];
     if (x > b.minX - pad && x < b.maxX + pad && z > b.minZ - pad && z < b.maxZ + pad) return true;
   }
   return false;
@@ -25467,10 +25517,10 @@ const AI_HUNTER = 6, AI_KNIGHT = 7, AI_HERALD = 8;
 const POUNCE_SPEED = 26, POUNCE_T = 0.42;
 const AI_STATIC = 9;
 const KING_BODY_H = 10;
-function enemyDy(E, e, y) {
-  const ey = E.y[e];
-  if (E.ai[e] === AI_BIRD) return birdDy(E, e, y);
-  if (E.ai[e] === AI_SPECIAL && E.type[e] === ET.king) {
+function enemyDy(E2, e, y) {
+  const ey = E2.y[e];
+  if (E2.ai[e] === AI_BIRD) return birdDy(E2, e, y);
+  if (E2.ai[e] === AI_SPECIAL && E2.type[e] === ET.king) {
     const top = ey + KING_BODY_H;
     return y < ey ? ey - y : y > top ? y - top : 0;
   }
@@ -25696,29 +25746,29 @@ class EnemyPool {
   }
 }
 function makeElite(w, i, mod) {
-  const E = w.enemies;
-  if (!E.isAlive(i)) return;
-  E.elite[i] = mod;
-  E.hp[i] *= ELITE.hpMult;
-  E.maxHp[i] *= ELITE.hpMult;
-  E.damage[i] *= ELITE.damageMult;
-  E.radius[i] *= ELITE.sizeMult;
-  E.scale[i] = ELITE.sizeMult;
-  if (mod === ELITE_FAST) E.speed[i] *= 1.45;
-  E.aux[i] = 3 + E.phase[i] % 3;
+  const E2 = w.enemies;
+  if (!E2.isAlive(i)) return;
+  E2.elite[i] = mod;
+  E2.hp[i] *= ELITE.hpMult;
+  E2.maxHp[i] *= ELITE.hpMult;
+  E2.damage[i] *= ELITE.damageMult;
+  E2.radius[i] *= ELITE.sizeMult;
+  E2.scale[i] = ELITE.sizeMult;
+  if (mod === ELITE_FAST) E2.speed[i] *= 1.45;
+  E2.aux[i] = 3 + E2.phase[i] % 3;
 }
 function enemyCause(w, i, attack = "") {
-  const E = w.enemies;
-  const def = E.types[E.type[i]];
+  const E2 = w.enemies;
+  const def = E2.types[E2.type[i]];
   let s = def ? def.name : "Орды Бездны";
   if (attack) s += ` — ${attack}`;
-  if (E.elite[i]) s += " (элита)";
+  if (E2.elite[i]) s += " (элита)";
   return s;
 }
 const pendingBlast = new Int32Array(64);
 let pendingCount = 0;
 function updateEnemies(w, dt) {
-  const E = w.enemies, p2 = w.player, T = w.terrain;
+  const E2 = w.enemies, p2 = w.player, T2 = w.terrain;
   const decoy = w.relics.st.attack.decoy;
   const size = p2.hitSize;
   const pr = PLAYER_RADIUS * size, ph = 1.4 * size;
@@ -25727,25 +25777,25 @@ function updateEnemies(w, dt) {
   const knockDecay = Math.exp(-7 * dt);
   const playerAlive = w.state === "playing" && p2.alive;
   pendingCount = 0;
-  for (let k = 0; k < E.count; k++) {
-    const i = E.active[k];
-    E.spawnT[i] += dt;
-    if (E.flash[i] > 0) E.flash[i] -= dt;
-    if (E.attackCd[i] > 0) E.attackCd[i] -= dt;
-    E.stT[i] += dt;
-    const ai = E.ai[i];
+  for (let k = 0; k < E2.count; k++) {
+    const i = E2.active[k];
+    E2.spawnT[i] += dt;
+    if (E2.flash[i] > 0) E2.flash[i] -= dt;
+    if (E2.attackCd[i] > 0) E2.attackCd[i] -= dt;
+    E2.stT[i] += dt;
+    const ai = E2.ai[i];
     if (ai === AI_SPECIAL || ai === AI_STATIC) continue;
     if (w.relics.on && w.relics.st.fall.carry(w, i, dt)) continue;
-    const x = E.x[i], z = E.z[i], r = E.radius[i];
-    const def = E.types[E.type[i]];
+    const x = E2.x[i], z = E2.z[i], r = E2.radius[i];
+    const def = E2.types[E2.type[i]];
     if (ai >= AI_HUNTER && ai <= AI_HERALD) {
-      E.rageT[i] += dt;
-      if (E.rageT[i] >= ENDGAME.rageStep) {
-        E.rageT[i] -= ENDGAME.rageStep;
-        if (E.rage[i] < ENDGAME.rageMax) {
-          E.rage[i] *= ENDGAME.rageMult;
-          E.damage[i] *= ENDGAME.rageMult;
-          if (E.scale[i] < 1.7) E.scale[i] = Math.min(1.7, E.scale[i] * 1.05);
+      E2.rageT[i] += dt;
+      if (E2.rageT[i] >= ENDGAME.rageStep) {
+        E2.rageT[i] -= ENDGAME.rageStep;
+        if (E2.rage[i] < ENDGAME.rageMax) {
+          E2.rage[i] *= ENDGAME.rageMult;
+          E2.damage[i] *= ENDGAME.rageMult;
+          if (E2.scale[i] < 1.7) E2.scale[i] = Math.min(1.7, E2.scale[i] * 1.05);
         }
       }
     }
@@ -25754,8 +25804,8 @@ function updateEnemies(w, dt) {
     const dist = Math.sqrt(dx * dx + dz * dz) || 1e-4;
     dx /= dist;
     dz /= dist;
-    const emerging = E.spawnT[i] < 0.45;
-    const sp = emerging ? 0 : E.speed[i];
+    const emerging = E2.spawnT[i] < 0.45;
+    const sp = emerging ? 0 : E2.speed[i];
     let dvx = dx * sp, dvz = dz * sp;
     let direct = false;
     let contact = playerAlive && !emerging && !lured;
@@ -25763,34 +25813,34 @@ function updateEnemies(w, dt) {
     let contactKnock = 0;
     switch (ai) {
       case AI_TANK: {
-        const st2 = E.st[i];
+        const st2 = E2.st[i];
         if (st2 === 0) {
-          if (!emerging && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 9) && playerAlive) {
-            E.st[i] = 1;
-            E.stT[i] = 0;
-            E.tx[i] = dx;
-            E.tz[i] = dz;
-            w.vfx.push("enemyTelegraph", x, E.y[i] + 1.4, z, 1.2, 0.6, dx, dz, 16724016);
+          if (!emerging && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 9) && playerAlive) {
+            E2.st[i] = 1;
+            E2.stT[i] = 0;
+            E2.tx[i] = dx;
+            E2.tz[i] = dz;
+            w.vfx.push("enemyTelegraph", x, E2.y[i] + 1.4, z, 1.2, 0.6, dx, dz, 16724016);
           }
         } else if (st2 === 1) {
           dvx = 0;
           dvz = 0;
-          E.tx[i] = dx;
-          E.tz[i] = dz;
-          if (E.stT[i] >= 0.6) {
-            E.st[i] = 2;
-            E.stT[i] = 0;
+          E2.tx[i] = dx;
+          E2.tz[i] = dz;
+          if (E2.stT[i] >= 0.6) {
+            E2.st[i] = 2;
+            E2.stT[i] = 0;
           }
         } else {
-          dvx = E.tx[i] * sp * 4.4;
-          dvz = E.tz[i] * sp * 4.4;
+          dvx = E2.tx[i] * sp * 4.4;
+          dvz = E2.tz[i] * sp * 4.4;
           direct = true;
           contactMul = 1.3;
           contactKnock = 14;
-          if (E.stT[i] >= 0.75) {
-            E.st[i] = 0;
-            E.stT[i] = 0;
-            E.attackCd[i] = def.attackCooldown ?? 5;
+          if (E2.stT[i] >= 0.75) {
+            E2.st[i] = 0;
+            E2.stT[i] = 0;
+            E2.attackCd[i] = def.attackCooldown ?? 5;
           }
         }
         break;
@@ -25806,51 +25856,51 @@ function updateEnemies(w, dt) {
           dvx = -dz * side * sp * 0.6;
           dvz = dx * side * sp * 0.6;
         }
-        if (E.st[i] === 0) {
-          if (!emerging && playerAlive && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 16) + 6) {
-            E.st[i] = 1;
-            E.stT[i] = 0;
+        if (E2.st[i] === 0) {
+          if (!emerging && playerAlive && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 16) + 6) {
+            E2.st[i] = 1;
+            E2.stT[i] = 0;
           }
         } else {
           dvx *= 0.2;
           dvz *= 0.2;
-          if (E.stT[i] >= 0.4) {
+          if (E2.stT[i] >= 0.4) {
             const spd = def.projectileSpeed ?? 14;
             const lead2 = Math.min(1.2, dist / spd) * 0.5;
-            const shot = spawnShot(w, x, E.y[i] + 1.3, z, px2 + p2.vel.x * lead2, py2 + 0.9 * size, pz2 + p2.vel.z * lead2, spd, E.damage[i]);
+            const shot = spawnShot(w, x, E2.y[i] + 1.3, z, px2 + p2.vel.x * lead2, py2 + 0.9 * size, pz2 + p2.vel.z * lead2, spd, E2.damage[i]);
             if (shot) {
               shot.cause = enemyCause(w, i, "камень");
               shot.owner = i;
-              shot.by = E.uid[i];
+              shot.by = E2.uid[i];
             }
-            E.st[i] = 0;
-            E.stT[i] = 0;
-            E.attackCd[i] = (def.attackCooldown ?? 2.2) * (0.85 + E.phase[i] % 0.3) * (E.elite[i] === ELITE_FAST ? 0.6 : 1);
+            E2.st[i] = 0;
+            E2.stT[i] = 0;
+            E2.attackCd[i] = (def.attackCooldown ?? 2.2) * (0.85 + E2.phase[i] % 0.3) * (E2.elite[i] === ELITE_FAST ? 0.6 : 1);
           }
         }
         break;
       }
       case AI_BOMBER: {
         contact = false;
-        if (E.st[i] === 0) {
-          if (!emerging && playerAlive && dist < (def.attackRange ?? 3) && Math.abs(py2 - E.y[i]) < 3) {
-            E.st[i] = 1;
-            E.stT[i] = 0;
+        if (E2.st[i] === 0) {
+          if (!emerging && playerAlive && dist < (def.attackRange ?? 3) && Math.abs(py2 - E2.y[i]) < 3) {
+            E2.st[i] = 1;
+            E2.stT[i] = 0;
           }
         } else {
           dvx = 0;
           dvz = 0;
-          if (E.stT[i] >= Math.max(0.8, def.attackCooldown ?? 0.8) && pendingCount < pendingBlast.length) {
+          if (E2.stT[i] >= Math.max(0.8, def.attackCooldown ?? 0.8) && pendingCount < pendingBlast.length) {
             pendingBlast[pendingCount++] = i;
-            E.st[i] = 2;
+            E2.st[i] = 2;
           }
         }
         break;
       }
       case AI_FLYER: {
         contact = false;
-        const st2 = E.st[i];
-        let altT = 5.5 + Math.sin(E.phase[i] * 0.7) * 1.2;
+        const st2 = E2.st[i];
+        let altT = 5.5 + Math.sin(E2.phase[i] * 0.7) * 1.2;
         if (st2 === 0) {
           const side = i & 1 ? 1 : -1;
           const radial = (dist - 9) * 0.6;
@@ -25860,92 +25910,92 @@ function updateEnemies(w, dt) {
             dvx = dx * sp;
             dvz = dz * sp;
           }
-          if (!emerging && playerAlive && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 10) + 4) {
-            E.st[i] = 1;
-            E.stT[i] = 0;
-            w.vfx.push("enemyTelegraph", x, E.y[i] + E.alt[i], z, 0.8, 0.5, dx, dz, 12577023);
+          if (!emerging && playerAlive && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 10) + 4) {
+            E2.st[i] = 1;
+            E2.stT[i] = 0;
+            w.vfx.push("enemyTelegraph", x, E2.y[i] + E2.alt[i], z, 0.8, 0.5, dx, dz, 12577023);
           }
         } else if (st2 === 1) {
           dvx = 0;
           dvz = 0;
-          E.tx[i] = px2;
-          E.tz[i] = pz2;
-          if (E.stT[i] >= 0.5) {
-            E.st[i] = 2;
-            E.stT[i] = 0;
+          E2.tx[i] = px2;
+          E2.tz[i] = pz2;
+          if (E2.stT[i] >= 0.5) {
+            E2.st[i] = 2;
+            E2.stT[i] = 0;
           }
         } else if (st2 === 2) {
-          const ddx = E.tx[i] - x, ddz = E.tz[i] - z;
+          const ddx = E2.tx[i] - x, ddz = E2.tz[i] - z;
           const dd = Math.sqrt(ddx * ddx + ddz * ddz) || 1e-3;
           const v = 22;
           dvx = ddx / dd * v;
           dvz = ddz / dd * v;
           direct = true;
           altT = 0.6;
-          const vyTop = E.y[i] + E.alt[i];
+          const vyTop = E2.y[i] + E2.alt[i];
           const ex = px2 - x, ez = pz2 - z, ey = py2 + 0.9 * size - vyTop;
           const hitR = 1.25 + pr;
-          if (playerAlive && !lured && !w.hero.ghost && ex * ex + ez * ez + ey * ey < hitR * hitR && E.attackCd[i] <= 0) {
-            damagePlayer(w, E.damage[i], x, z, enemyCause(w, i, "пике"));
-            E.attackCd[i] = 0.6;
+          if (playerAlive && !lured && !w.hero.ghost && ex * ex + ez * ez + ey * ey < hitR * hitR && E2.attackCd[i] <= 0) {
+            damagePlayer(w, E2.damage[i], x, z, enemyCause(w, i, "пике"));
+            E2.attackCd[i] = 0.6;
           }
-          if (dd < 1.2 || E.stT[i] > 1.4) {
-            E.st[i] = 3;
-            E.stT[i] = 0;
+          if (dd < 1.2 || E2.stT[i] > 1.4) {
+            E2.st[i] = 3;
+            E2.stT[i] = 0;
           }
         } else {
           dvx = -dx * sp * 0.6;
           dvz = -dz * sp * 0.6;
-          if (E.stT[i] > 1.2) {
-            E.st[i] = 0;
-            E.stT[i] = 0;
-            E.attackCd[i] = (def.attackCooldown ?? 3) * (E.elite[i] === ELITE_FAST ? 0.6 : 1);
+          if (E2.stT[i] > 1.2) {
+            E2.st[i] = 0;
+            E2.stT[i] = 0;
+            E2.attackCd[i] = (def.attackCooldown ?? 3) * (E2.elite[i] === ELITE_FAST ? 0.6 : 1);
           }
         }
-        const curAlt = E.alt[i] + 0;
+        const curAlt = E2.alt[i] + 0;
         const tgt = Math.max(0, altT - 1.8);
         const rate = st2 === 2 ? 14 : 4;
-        E.alt[i] = curAlt + Math.max(-rate * dt, Math.min(rate * dt, tgt - curAlt));
+        E2.alt[i] = curAlt + Math.max(-rate * dt, Math.min(rate * dt, tgt - curAlt));
         break;
       }
       case AI_HUNTER: {
-        const st2 = E.st[i];
+        const st2 = E2.st[i];
         if (st2 === 0) {
-          if (!emerging && playerAlive && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 9) && Math.abs(py2 - E.y[i]) < 4) {
-            E.st[i] = 1;
-            E.stT[i] = 0;
-            w.vfx.push("enemyTelegraph", x, E.y[i] + 1.2, z, 1.4, 0.35, dx, dz, 13660415);
+          if (!emerging && playerAlive && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 9) && Math.abs(py2 - E2.y[i]) < 4) {
+            E2.st[i] = 1;
+            E2.stT[i] = 0;
+            w.vfx.push("enemyTelegraph", x, E2.y[i] + 1.2, z, 1.4, 0.35, dx, dz, 13660415);
           }
         } else if (st2 === 1) {
           dvx = 0;
           dvz = 0;
-          E.tx[i] = px2 + p2.vel.x * 0.3;
-          E.tz[i] = pz2 + p2.vel.z * 0.3;
-          if (E.stT[i] >= 0.35) {
-            const ddx = E.tx[i] - x, ddz = E.tz[i] - z;
+          E2.tx[i] = px2 + p2.vel.x * 0.3;
+          E2.tz[i] = pz2 + p2.vel.z * 0.3;
+          if (E2.stT[i] >= 0.35) {
+            const ddx = E2.tx[i] - x, ddz = E2.tz[i] - z;
             const dd = Math.sqrt(ddx * ddx + ddz * ddz) || 1;
-            E.tx[i] = ddx / dd;
-            E.tz[i] = ddz / dd;
-            E.st[i] = 2;
-            E.stT[i] = 0;
+            E2.tx[i] = ddx / dd;
+            E2.tz[i] = ddz / dd;
+            E2.st[i] = 2;
+            E2.stT[i] = 0;
           }
         } else if (st2 === 2) {
-          dvx = E.tx[i] * POUNCE_SPEED;
-          dvz = E.tz[i] * POUNCE_SPEED;
+          dvx = E2.tx[i] * POUNCE_SPEED;
+          dvz = E2.tz[i] * POUNCE_SPEED;
           direct = true;
           contactMul = 1.6;
           contactKnock = 12;
-          if (E.stT[i] >= POUNCE_T) {
-            E.st[i] = 3;
-            E.stT[i] = 0;
+          if (E2.stT[i] >= POUNCE_T) {
+            E2.st[i] = 3;
+            E2.stT[i] = 0;
           }
         } else {
           dvx *= 0.3;
           dvz *= 0.3;
-          if (E.stT[i] >= 0.5) {
-            E.st[i] = 0;
-            E.stT[i] = 0;
-            E.attackCd[i] = (def.attackCooldown ?? 2.4) * (0.85 + E.phase[i] % 0.3);
+          if (E2.stT[i] >= 0.5) {
+            E2.st[i] = 0;
+            E2.stT[i] = 0;
+            E2.attackCd[i] = (def.attackCooldown ?? 2.4) * (0.85 + E2.phase[i] % 0.3);
           }
         }
         break;
@@ -25960,31 +26010,31 @@ function updateEnemies(w, dt) {
           dvx = -dz * side * sp * 0.5;
           dvz = dx * side * sp * 0.5;
         }
-        if (E.st[i] === 0) {
-          if (!emerging && playerAlive && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 28)) {
-            E.st[i] = 1;
-            E.stT[i] = 0;
-            w.vfx.push("enemyTelegraph", x, E.y[i] + 2.2, z, 1, 0.6, dx, dz, 10502399);
+        if (E2.st[i] === 0) {
+          if (!emerging && playerAlive && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 28)) {
+            E2.st[i] = 1;
+            E2.stT[i] = 0;
+            w.vfx.push("enemyTelegraph", x, E2.y[i] + 2.2, z, 1, 0.6, dx, dz, 10502399);
           }
         } else {
           dvx *= 0.1;
           dvz *= 0.1;
-          if (E.stT[i] >= 0.6) {
+          if (E2.stT[i] >= 0.6) {
             const spd = def.projectileSpeed ?? 15;
             const base2 = Math.atan2(dz, dx);
             const cause = enemyCause(w, i, "болт пустоты");
             for (let b = -1; b <= 1; b++) {
               const a = base2 + b * 0.28;
-              const shot = spawnShot(w, x, E.y[i] + 2, z, x + Math.cos(a) * dist, py2 + 0.9 * size, z + Math.sin(a) * dist, spd, E.damage[i], 10502399, "bolt");
+              const shot = spawnShot(w, x, E2.y[i] + 2, z, x + Math.cos(a) * dist, py2 + 0.9 * size, z + Math.sin(a) * dist, spd, E2.damage[i], 10502399, "bolt");
               if (shot) {
                 shot.cause = cause;
                 shot.owner = i;
-                shot.by = E.uid[i];
+                shot.by = E2.uid[i];
               }
             }
-            E.st[i] = 0;
-            E.stT[i] = 0;
-            E.attackCd[i] = (def.attackCooldown ?? 2.8) * (0.9 + E.phase[i] % 0.2);
+            E2.st[i] = 0;
+            E2.stT[i] = 0;
+            E2.attackCd[i] = (def.attackCooldown ?? 2.8) * (0.9 + E2.phase[i] % 0.2);
           }
         }
         break;
@@ -25999,30 +26049,30 @@ function updateEnemies(w, dt) {
           dvx = dx * sp;
           dvz = dz * sp;
         }
-        if (E.st[i] === 0) {
-          if (!emerging && playerAlive && E.attackCd[i] <= 0 && dist < (def.attackRange ?? 14) + 6) {
-            E.st[i] = 1;
-            E.stT[i] = 0;
-            w.vfx.push("enemyTelegraph", x, E.y[i] + E.alt[i], z, 0.9, 0.5, dx, dz, 10109183);
+        if (E2.st[i] === 0) {
+          if (!emerging && playerAlive && E2.attackCd[i] <= 0 && dist < (def.attackRange ?? 14) + 6) {
+            E2.st[i] = 1;
+            E2.stT[i] = 0;
+            w.vfx.push("enemyTelegraph", x, E2.y[i] + E2.alt[i], z, 0.9, 0.5, dx, dz, 10109183);
           }
         } else {
           dvx *= 0.2;
           dvz *= 0.2;
-          if (E.stT[i] >= 0.5) {
+          if (E2.stT[i] >= 0.5) {
             let tx = px2 + p2.vel.x * 0.6, tz = pz2 + p2.vel.z * 0.6;
-            if (!T.isOnIsland(tx, tz, 1)) {
+            if (!T2.isOnIsland(tx, tz, 1)) {
               tx = px2;
               tz = pz2;
             }
-            const pool = spawnPool$1(w, tx, tz, 3.2, 0.9, 4.5, E.damage[i] * 0.6);
+            const pool = spawnPool$1(w, tx, tz, 3.2, 0.9, 4.5, E2.damage[i] * 0.6);
             if (pool) pool.cause = enemyCause(w, i, "зона пустоты");
-            E.st[i] = 0;
-            E.stT[i] = 0;
-            E.attackCd[i] = (def.attackCooldown ?? 3.2) * (0.85 + E.phase[i] % 0.3);
+            E2.st[i] = 0;
+            E2.stT[i] = 0;
+            E2.attackCd[i] = (def.attackCooldown ?? 3.2) * (0.85 + E2.phase[i] % 0.3);
           }
         }
-        const tgt = Math.max(0, 6.5 + Math.sin(E.phase[i] * 0.5) * 0.8 - 1.8);
-        E.alt[i] += Math.max(-4 * dt, Math.min(4 * dt, tgt - E.alt[i]));
+        const tgt = Math.max(0, 6.5 + Math.sin(E2.phase[i] * 0.5) * 0.8 - 1.8);
+        E2.alt[i] += Math.max(-4 * dt, Math.min(4 * dt, tgt - E2.alt[i]));
         break;
       }
       default: {
@@ -26037,7 +26087,7 @@ function updateEnemies(w, dt) {
           S3I.contactMul = 1;
           S3I.contactKnock = 0;
           (ai >= AI_SHOE ? snailDollIntent : ai === AI_BOMB || ai === AI_BIRD ? bombBirdIntent : forestIntent)(w, i, dt, dx, dz, dist, emerging, playerAlive, S3I);
-          if (!E.isAlive(i) || E.x[i] !== x) continue;
+          if (!E2.isAlive(i) || E2.x[i] !== x) continue;
           dvx = S3I.dvx;
           dvz = S3I.dvz;
           direct = S3I.direct;
@@ -26048,19 +26098,19 @@ function updateEnemies(w, dt) {
         break;
       }
     }
-    if (E.elite[i] === ELITE_TELEPORT && !emerging) {
-      E.aux[i] -= dt;
-      if (E.aux[i] <= 0 && !(E.ai[i] >= AI_STAGE3 && E.st[i] === 3)) {
-        E.aux[i] = 4 + E.phase[i] * 1.7 % 2.5;
+    if (E2.elite[i] === ELITE_TELEPORT && !emerging) {
+      E2.aux[i] -= dt;
+      if (E2.aux[i] <= 0 && !(E2.ai[i] >= AI_STAGE3 && E2.st[i] === 3)) {
+        E2.aux[i] = 4 + E2.phase[i] * 1.7 % 2.5;
         if (dist > 8 && playerAlive) {
           const a = w.rng.range(0, Math.PI * 2), rr = w.rng.range(4.5, 6.5);
           const nx2 = px2 + Math.cos(a) * rr, nz2 = pz2 + Math.sin(a) * rr;
-          if (T.isOnIsland(nx2, nz2, 2) && !(E.ai[i] >= AI_STAGE3 && insideBox(w, nx2, nz2))) {
-            w.vfx.push("enemySpawn", x, E.y[i], z);
-            E.x[i] = nx2;
-            E.z[i] = nz2;
-            E.y[i] = T.rawHeight(nx2, nz2);
-            w.vfx.push("enemySpawn", nx2, E.y[i], nz2);
+          if (T2.isOnIsland(nx2, nz2, 2) && !(E2.ai[i] >= AI_STAGE3 && insideBox(w, nx2, nz2))) {
+            w.vfx.push("enemySpawn", x, E2.y[i], z);
+            E2.x[i] = nx2;
+            E2.z[i] = nz2;
+            E2.y[i] = T2.rawHeight(nx2, nz2);
+            w.vfx.push("enemySpawn", nx2, E2.y[i], nz2);
             continue;
           }
         }
@@ -26072,12 +26122,12 @@ function updateEnemies(w, dt) {
       dvz *= m;
     }
     let sx = 0, sz = 0;
-    const n = E.grid.query(x, z, SEP_RADIUS, nb);
+    const n = E2.grid.query(x, z, SEP_RADIUS, nb);
     for (let m = 0; m < n; m++) {
       const j = nb[m];
       if (j === i) continue;
-      const ox = x - E.x[j], oz = z - E.z[j];
-      const minD = r + E.radius[j];
+      const ox = x - E2.x[j], oz = z - E2.z[j];
+      const minD = r + E2.radius[j];
       const d2 = ox * ox + oz * oz;
       if (d2 >= minD * minD) continue;
       if (d2 < 1e-6) {
@@ -26096,8 +26146,8 @@ function updateEnemies(w, dt) {
     }
     let vx, vz;
     if (ai >= AI_STAGE3 && S3I.rooted) {
-      E.kx[i] = 0;
-      E.kz[i] = 0;
+      E2.kx[i] = 0;
+      E2.kz[i] = 0;
       dvx = 0;
       dvz = 0;
       direct = true;
@@ -26106,33 +26156,33 @@ function updateEnemies(w, dt) {
       vx = dvx;
       vz = dvz;
     } else {
-      vx = E.vx[i] + (dvx - E.vx[i]) * steer;
-      vz = E.vz[i] + (dvz - E.vz[i]) * steer;
+      vx = E2.vx[i] + (dvx - E2.vx[i]) * steer;
+      vz = E2.vz[i] + (dvz - E2.vz[i]) * steer;
     }
-    E.vx[i] = vx;
-    E.vz[i] = vz;
-    const kx = E.kx[i] * knockDecay, kz = E.kz[i] * knockDecay;
-    E.kx[i] = kx;
-    E.kz[i] = kz;
+    E2.vx[i] = vx;
+    E2.vz[i] = vz;
+    const kx = E2.kx[i] * knockDecay, kz = E2.kz[i] * knockDecay;
+    E2.kx[i] = kx;
+    E2.kz[i] = kz;
     let nx = x + (vx + kx) * dt;
     let nz = z + (vz + kz) * dt;
-    const flyingHigh = (ai === AI_FLYER || ai === AI_HERALD) && E.alt[i] > 2.5 || ai >= AI_STAGE3 && (S3I.rooted || E.alt[i] > 1.2 || ai === AI_BIRD);
+    const flyingHigh = (ai === AI_FLYER || ai === AI_HERALD) && E2.alt[i] > 2.5 || ai >= AI_STAGE3 && (S3I.rooted || E2.alt[i] > 1.2 || ai === AI_BIRD);
     if (!flyingHigh && !w.hero.ghost) {
       const ox = nx - px2, oz = nz - pz2;
       const minD = r + pr;
       const d2 = ox * ox + oz * oz;
-      if (d2 < minD * minD && Math.abs(py2 - E.y[i]) < 1.6 * size) {
+      if (d2 < minD * minD && Math.abs(py2 - E2.y[i]) < 1.6 * size) {
         const d = Math.sqrt(d2) || 1e-4;
         nx = px2 + ox / d * minD;
         nz = pz2 + oz / d * minD;
       }
     }
     if (!flyingHigh) {
-      const nbx = T.queryBoxes(nx - r, nz - r, nx + r, nz + r, boxIds2);
+      const nbx = T2.queryBoxes(nx - r, nz - r, nx + r, nz + r, boxIds2);
       for (let m = 0; m < nbx; m++) {
-        const b = T.boxes[boxIds2[m]];
-        if (b.maxY < E.y[i] + 0.5) continue;
-        if (b.minY > E.y[i] + 2.4) continue;
+        const b = T2.boxes[boxIds2[m]];
+        if (b.maxY < E2.y[i] + 0.5) continue;
+        if (b.minY > E2.y[i] + 2.4) continue;
         const cx = nx < b.minX ? b.minX : nx > b.maxX ? b.maxX : nx;
         const cz = nz < b.minZ ? b.minZ : nz > b.maxZ ? b.maxZ : nz;
         const ox = nx - cx, oz = nz - cz;
@@ -26150,44 +26200,44 @@ function updateEnemies(w, dt) {
           else if (mn === f2) nz = b.minZ - r;
           else nz = b.maxZ + r;
         }
-        if (ai === AI_TANK && E.st[i] === 2) {
-          E.st[i] = 0;
-          E.stT[i] = 0;
-          E.attackCd[i] = def.attackCooldown ?? 5;
+        if (ai === AI_TANK && E2.st[i] === 2) {
+          E2.st[i] = 0;
+          E2.stT[i] = 0;
+          E2.attackCd[i] = def.attackCooldown ?? 5;
         }
       }
     }
-    if (!T.isOnIsland(nx, nz, 1.5)) {
+    if (!T2.isOnIsland(nx, nz, 1.5)) {
       nx = x;
       nz = z;
-      E.vx[i] *= -0.3;
-      E.vz[i] *= -0.3;
+      E2.vx[i] *= -0.3;
+      E2.vz[i] *= -0.3;
     }
     if (!Number.isFinite(nx) || !Number.isFinite(nz)) {
       nx = x;
       nz = z;
-      E.vx[i] = 0;
-      E.vz[i] = 0;
-      E.kx[i] = 0;
-      E.kz[i] = 0;
+      E2.vx[i] = 0;
+      E2.vz[i] = 0;
+      E2.kx[i] = 0;
+      E2.kz[i] = 0;
     }
-    E.x[i] = nx;
-    E.z[i] = nz;
-    const gy = T.rawHeight(nx, nz);
+    E2.x[i] = nx;
+    E2.z[i] = nz;
+    const gy = T2.rawHeight(nx, nz);
     const hoverY = ai === AI_FLYER || ai === AI_HERALD ? Math.min(1.8, 5.5) : 0;
-    E.y[i] += (gy + hoverY - E.y[i]) * Math.min(1, 20 * dt);
-    if (!Number.isFinite(E.y[i])) E.y[i] = gy;
-    if (ai === AI_TANK && E.st[i] >= 1) E.yaw[i] = Math.atan2(-E.tx[i], -E.tz[i]);
-    else if (ai === AI_HUNTER && E.st[i] === 2) E.yaw[i] = Math.atan2(-E.tx[i], -E.tz[i]);
-    else if (ai === AI_RANGED || ai === AI_KNIGHT || ai === AI_BOMBER && E.st[i] > 0) E.yaw[i] = Math.atan2(-dx, -dz);
-    else if (Math.abs(vx) + Math.abs(vz) > 0.3) E.yaw[i] = Math.atan2(-vx, -vz);
-    if (ai >= AI_STAGE3 && S3I.yaw < 1e8) E.yaw[i] = S3I.yaw;
-    E.phase[i] += dt * (2 + Math.sqrt(vx * vx + vz * vz) * 1.6);
-    if (contact && !w.hero.ghost && E.attackCd[i] <= 0 && dist < r + pr + 0.35 && Math.abs(py2 - E.y[i]) < ph) {
-      const charging = (ai === AI_TANK || ai === AI_HUNTER) && E.st[i] === 2;
-      E.attackCd[i] = Math.max(E.attackCd[i], charging ? 0.8 : 1);
+    E2.y[i] += (gy + hoverY - E2.y[i]) * Math.min(1, 20 * dt);
+    if (!Number.isFinite(E2.y[i])) E2.y[i] = gy;
+    if (ai === AI_TANK && E2.st[i] >= 1) E2.yaw[i] = Math.atan2(-E2.tx[i], -E2.tz[i]);
+    else if (ai === AI_HUNTER && E2.st[i] === 2) E2.yaw[i] = Math.atan2(-E2.tx[i], -E2.tz[i]);
+    else if (ai === AI_RANGED || ai === AI_KNIGHT || ai === AI_BOMBER && E2.st[i] > 0) E2.yaw[i] = Math.atan2(-dx, -dz);
+    else if (Math.abs(vx) + Math.abs(vz) > 0.3) E2.yaw[i] = Math.atan2(-vx, -vz);
+    if (ai >= AI_STAGE3 && S3I.yaw < 1e8) E2.yaw[i] = S3I.yaw;
+    E2.phase[i] += dt * (2 + Math.sqrt(vx * vx + vz * vz) * 1.6);
+    if (contact && !w.hero.ghost && E2.attackCd[i] <= 0 && dist < r + pr + 0.35 && Math.abs(py2 - E2.y[i]) < ph) {
+      const charging = (ai === AI_TANK || ai === AI_HUNTER) && E2.st[i] === 2;
+      E2.attackCd[i] = Math.max(E2.attackCd[i], charging ? 0.8 : 1);
       const canHit = p2.iframes <= 0 && p2.hurtCd <= 0;
-      damagePlayer(w, E.damage[i] * contactMul, E.x[i], E.z[i], enemyCause(w, i, charging ? ai === AI_HUNTER ? "прыжок" : "таран" : ai >= AI_STAGE3 ? S3I.attack : ""));
+      damagePlayer(w, E2.damage[i] * contactMul, E2.x[i], E2.z[i], enemyCause(w, i, charging ? ai === AI_HUNTER ? "прыжок" : "таран" : ai >= AI_STAGE3 ? S3I.attack : ""));
       if (contactKnock > 0 && canHit) {
         p2.vel.x += dx * contactKnock;
         p2.vel.z += dz * contactKnock;
@@ -26200,18 +26250,18 @@ function updateEnemies(w, dt) {
   }
   for (let q = 0; q < pendingCount; q++) {
     const i = pendingBlast[q];
-    if (E.isAlive(i) && E.ai[i] === AI_BOMBER) explodeImp(w, i);
+    if (E2.isAlive(i) && E2.ai[i] === AI_BOMBER) explodeImp(w, i);
   }
   pendingCount = 0;
 }
 function explodeImp(w, i) {
-  const E = w.enemies, p2 = w.player;
-  const x = E.x[i], y = E.y[i], z = E.z[i];
-  const R = 3.2 * (E.elite[i] ? 1.3 : 1);
-  const dmg = E.damage[i];
+  const E2 = w.enemies, p2 = w.player;
+  const x = E2.x[i], y = E2.y[i], z = E2.z[i];
+  const R = 3.2 * (E2.elite[i] ? 1.3 : 1);
+  const dmg = E2.damage[i];
   const cause = enemyCause(w, i, "взрыв");
-  E.remove(i);
-  E.lastRemovedSlot = -1;
+  E2.remove(i);
+  E2.lastRemovedSlot = -1;
   w.vfx.push("explosion", x, y + 0.6, z, R, 0, 0, 0, 16742954);
   w.vfx.push("shockwave", x, y + 0.2, z, R, 0, 0, 0, 16751168);
   w.vfx.push("death", x, y + 0.5, z, 1.5, 0, 0, 0, 3813424);
@@ -26233,19 +26283,19 @@ function explodeImp(w, i) {
     }
   }
   const ids2 = w.scratchC;
-  const n = E.grid.query(x, z, R + 1, ids2);
+  const n = E2.grid.query(x, z, R + 1, ids2);
   for (let m = 0; m < n; m++) {
     const j = ids2[m];
-    if (!E.isAlive(j) || E.ai[j] === AI_SPECIAL) continue;
-    const ox = E.x[j] - x, oz = E.z[j] - z;
-    const rr = R + E.radius[j];
+    if (!E2.isAlive(j) || E2.ai[j] === AI_SPECIAL) continue;
+    const ox = E2.x[j] - x, oz = E2.z[j] - z;
+    const rr = R + E2.radius[j];
     if (ox * ox + oz * oz > rr * rr) continue;
-    E.hp[j] -= dmg * 0.6;
-    E.flash[j] = 0.12;
+    E2.hp[j] -= dmg * 0.6;
+    E2.flash[j] = 0.12;
     const d = Math.sqrt(ox * ox + oz * oz) || 1;
-    E.kx[j] += ox / d * 8;
-    E.kz[j] += oz / d * 8;
-    if (E.hp[j] <= 0) killEnemy(w, j, BLAST_TAGS, "proc", PROC_MAX_DEPTH);
+    E2.kx[j] += ox / d * 8;
+    E2.kz[j] += oz / d * 8;
+    if (E2.hp[j] <= 0) killEnemy(w, j, BLAST_TAGS, "proc", PROC_MAX_DEPTH);
   }
 }
 const BLAST_TAGS = ["explosion", "fire", "area"];
@@ -26577,15 +26627,15 @@ function onEvent(w, ev, c) {
 const idsA = new Int32Array(1500), idsB = new Int32Array(1500);
 const near = new Int32Array(16), nearD = new Float32Array(16);
 function nearestK(w, x, y, z, r, k, maxDy = 5) {
-  const E = w.enemies;
-  const n = E.grid.query(x, z, r + 1, idsA);
+  const E2 = w.enemies;
+  const n = E2.grid.query(x, z, r + 1, idsA);
   let c = 0;
   for (let m = 0; m < n; m++) {
     const e = idsA[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z;
-    const d = Math.sqrt(dx * dx + dz * dz) - E.radius[e];
-    if (d > r || enemyDy(E, e, y) > maxDy + E.radius[e]) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z;
+    const d = Math.sqrt(dx * dx + dz * dz) - E2.radius[e];
+    if (d > r || enemyDy(E2, e, y) > maxDy + E2.radius[e]) continue;
     if (c === k && d >= nearD[c - 1]) continue;
     let i = c < k ? c++ : c - 1;
     while (i > 0 && nearD[i - 1] > d) {
@@ -26600,8 +26650,8 @@ function nearestK(w, x, y, z, r, k, maxDy = 5) {
 }
 const SPOT = { x: 0, y: 0, z: 0, e: -1, score: 0 };
 function densest(w, range, radius, avoidX = 1e9, avoidZ = 1e9) {
-  const E = w.enemies, p2 = w.player;
-  const n = E.grid.query(p2.pos.x, p2.pos.z, range, idsA);
+  const E2 = w.enemies, p2 = w.player;
+  const n = E2.grid.query(p2.pos.x, p2.pos.z, range, idsA);
   if (n === 0) return false;
   SPOT.e = -1;
   SPOT.score = 0;
@@ -26609,17 +26659,17 @@ function densest(w, range, radius, avoidX = 1e9, avoidZ = 1e9) {
   const tries = Math.min(n, 11);
   for (let s = 0; s < tries; s++) {
     const e = idsA[s === 0 ? 0 : Math.floor(w.rng.next() * n)];
-    if (!E.isAlive(e)) continue;
-    const ex = E.x[e], ez = E.z[e];
+    if (!E2.isAlive(e)) continue;
+    const ex = E2.x[e], ez = E2.z[e];
     const px2 = ex - p2.pos.x, pz2 = ez - p2.pos.z;
-    const reach = range + E.radius[e];
-    if (px2 * px2 + pz2 * pz2 > reach * reach || enemyDy(E, e, p2.pos.y) > 12) continue;
-    const m = E.grid.query(ex, ez, radius, idsB);
+    const reach = range + E2.radius[e];
+    if (px2 * px2 + pz2 * pz2 > reach * reach || enemyDy(E2, e, p2.pos.y) > 12) continue;
+    const m = E2.grid.query(ex, ez, radius, idsB);
     let score = 0;
     for (let q = 0; q < m; q++) {
       const o2 = idsB[q];
-      const dx = E.x[o2] - ex, dz = E.z[o2] - ez;
-      if (dx * dx + dz * dz < r2) score += E.ai[o2] === AI_SPECIAL ? 4 : 1;
+      const dx = E2.x[o2] - ex, dz = E2.z[o2] - ez;
+      if (dx * dx + dz * dz < r2) score += E2.ai[o2] === AI_SPECIAL ? 4 : 1;
     }
     const ax = ex - avoidX, az = ez - avoidZ;
     if (ax * ax + az * az < avoid2) score *= 0.25;
@@ -26629,36 +26679,36 @@ function densest(w, range, radius, avoidX = 1e9, avoidZ = 1e9) {
     }
   }
   if (SPOT.e < 0) return false;
-  SPOT.x = E.x[SPOT.e];
-  SPOT.y = w.terrain.rawHeight(E.x[SPOT.e], E.z[SPOT.e]);
-  SPOT.z = E.z[SPOT.e];
+  SPOT.x = E2.x[SPOT.e];
+  SPOT.y = w.terrain.rawHeight(E2.x[SPOT.e], E2.z[SPOT.e]);
+  SPOT.z = E2.z[SPOT.e];
   return true;
 }
 function pull(w, x, y, z, r, speed, dt) {
-  const E = w.enemies;
-  const n = E.grid.query(x, z, r, idsA);
+  const E2 = w.enemies;
+  const n = E2.grid.query(x, z, r, idsA);
   const k = speed * 7 * dt;
   for (let m = 0; m < n; m++) {
     const e = idsA[m];
-    if (!E.isAlive(e) || E.ai[e] === AI_SPECIAL) continue;
-    const dx = x - E.x[e], dz = z - E.z[e];
+    if (!E2.isAlive(e) || E2.ai[e] === AI_SPECIAL) continue;
+    const dx = x - E2.x[e], dz = z - E2.z[e];
     const d2 = dx * dx + dz * dz;
-    if (d2 > r * r || enemyDy(E, e, y) > 6) continue;
+    if (d2 > r * r || enemyDy(E2, e, y) > 6) continue;
     const d = Math.sqrt(d2);
     if (d < 0.7) {
-      E.kx[e] *= 0.8;
-      E.kz[e] *= 0.8;
+      E2.kx[e] *= 0.8;
+      E2.kz[e] *= 0.8;
       continue;
     }
-    const def = E.types[E.type[e]];
+    const def = E2.types[E2.type[e]];
     const f2 = k * (1.15 - 0.45 * (d / r)) * (1 - 0.65 * (def ? def.knockbackResist : 0)) / d;
-    E.kx[e] += dx * f2;
-    E.kz[e] += dz * f2;
+    E2.kx[e] += dx * f2;
+    E2.kz[e] += dz * f2;
   }
 }
 function midY(w, e) {
-  const E = w.enemies, d = E.types[E.type[e]];
-  return E.y[e] + (d ? Math.min(6, d.height * 0.6) : 0.8);
+  const E2 = w.enemies, d = E2.types[E2.type[e]];
+  return E2.y[e] + (d ? Math.min(6, d.height * 0.6) : 0.8);
 }
 function castStage3(w, a, prm) {
   if (!a.evo) {
@@ -26732,7 +26782,7 @@ function updateAbilities3(w, dt) {
 }
 const pullIvl = 3;
 function updateOrbs(w, a, prm, dt) {
-  const S = w.abil3, p2 = w.player, st2 = p2.stats, E = w.enemies;
+  const S = w.abil3, p2 = w.player, st2 = p2.stats, E2 = w.enemies;
   const evo = a.evo !== null, tags = tagsOf(a), ex = prm.extra;
   const want = Math.min(ORB_CAP, ex.orbs ?? 1);
   while (S.orbs < want) {
@@ -26780,9 +26830,9 @@ function updateOrbs(w, a, prm, dt) {
       const dmg = prm.damage * (dash ? ex.dashMul ?? 2 : 1);
       for (let m = 0; m < n; m++) {
         const e = near[m];
-        if (!E.isAlive(e)) continue;
-        const dx = E.x[e] - S.ox[k], dz = E.z[e] - S.oz[k], d = Math.sqrt(dx * dx + dz * dz) || 1;
-        w.vfx.push("lightning", S.ox[k], S.oy[k], S.oz[k], midY(w, e), dash ? 0.9 : 0.4, E.x[e], E.z[e], a.evo ? a.evo.color : a.def.color);
+        if (!E2.isAlive(e)) continue;
+        const dx = E2.x[e] - S.ox[k], dz = E2.z[e] - S.oz[k], d = Math.sqrt(dx * dx + dz * dz) || 1;
+        w.vfx.push("lightning", S.ox[k], S.oy[k], S.oz[k], midY(w, e), dash ? 0.9 : 0.4, E2.x[e], E2.z[e], a.evo ? a.evo.color : a.def.color);
         hitEnemy(w, e, dmg, tags, "ability", dx / d, dz / d, evo ? 0 : 1.5, 0, true, true);
       }
       if (w.ruleStacks("unstableCore") > 0) w.build.heat += 0.04;
@@ -26829,7 +26879,7 @@ function castClouds(w, a, prm) {
 const CLOUD_TICK = 0.5;
 const SEED_CLOUD_LIMIT = CLOUD_CAP - 6;
 function updateClouds(w, dt) {
-  const S = w.abil3, st2 = w.player.stats, E = w.enemies;
+  const S = w.abil3, st2 = w.player.stats, E2 = w.enemies;
   if (S.seedQ > 0) {
     const b = evoInst(w, "bloom");
     if (b) {
@@ -26869,13 +26919,13 @@ function updateClouds(w, dt) {
     const x = S.cx[k], y = S.cy[k], z = S.cz[k], r = S.cr[k], tags = S.ctags[k];
     const gen = S.cgen[k], depth = Math.min(gen, 2);
     const pdps = S.cdmg[k] * S.cpoison[k] * st2.damage * w.fx.dmgMul, psec = S.cpsec[k];
-    const n = E.grid.query(x, z, r + 1, idsA);
+    const n = E2.grid.query(x, z, r + 1, idsA);
     let sx = 0, sz = 0, c = 0;
     for (let m = 0; m < n; m++) {
       const e = idsA[m];
-      if (!E.isAlive(e)) continue;
-      const dx = E.x[e] - x, dz = E.z[e] - z, rr = r + E.radius[e];
-      if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, y) > 4) continue;
+      if (!E2.isAlive(e)) continue;
+      const dx = E2.x[e] - x, dz = E2.z[e] - z, rr = r + E2.radius[e];
+      if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, y) > 4) continue;
       sx += dx;
       sz += dz;
       c++;
@@ -26987,12 +27037,12 @@ function castWell(w, a, prm) {
 const WELL_CORE = 0.6;
 const WELL_TICK = 0.25;
 function updateWells(w, dt) {
-  const S = w.abil3, E = w.enemies;
+  const S = w.abil3, E2 = w.enemies;
   for (let k = 0; k < S.wells; k++) {
     S.wt[k] += dt;
     const b = S.wtarget[k];
-    if (b >= 0 && E.isAlive(b) && E.ai[b] === AI_SPECIAL) {
-      const bx = E.x[b] - S.wx[k], bz = E.z[b] - S.wz[k], bd = Math.sqrt(bx * bx + bz * bz), v = Math.min(bd, 6 * dt);
+    if (b >= 0 && E2.isAlive(b) && E2.ai[b] === AI_SPECIAL) {
+      const bx = E2.x[b] - S.wx[k], bz = E2.z[b] - S.wz[k], bd = Math.sqrt(bx * bx + bz * bz), v = Math.min(bd, 6 * dt);
       if (bd > 0.1) {
         S.wx[k] += bx / bd * v;
         S.wz[k] += bz / bd * v;
@@ -27025,12 +27075,12 @@ function updateWells(w, dt) {
     if (S.wacc[k] < WELL_TICK) continue;
     S.wacc[k] -= WELL_TICK;
     const core = r * WELL_CORE, dmg = S.wdps[k] * WELL_TICK;
-    const n = E.grid.query(x, z, core + 1, idsA);
+    const n = E2.grid.query(x, z, core + 1, idsA);
     for (let m = 0; m < n; m++) {
       const e = idsA[m];
-      if (!E.isAlive(e)) continue;
-      const dx = E.x[e] - x, dz = E.z[e] - z, rr = core + E.radius[e];
-      if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, y) > 5 + E.radius[e]) continue;
+      if (!E2.isAlive(e)) continue;
+      const dx = E2.x[e] - x, dz = E2.z[e] - z, rr = core + E2.radius[e];
+      if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, y) > 5 + E2.radius[e]) continue;
       hitEnemy(w, e, dmg, tags, "ability", 0, 0, 0, 0, true, true);
     }
   }
@@ -27054,7 +27104,7 @@ function removeWell(S, k) {
   S.wtarget[k] = S.wtarget[l2];
 }
 function updateStorm(w, a, prm, dt) {
-  const S = w.abil3, A = w.abil, p2 = w.player, st2 = p2.stats, E = w.enemies, ex = prm.extra;
+  const S = w.abil3, A2 = w.abil, p2 = w.player, st2 = p2.stats, E2 = w.enemies, ex = prm.extra;
   const speed = w.fx.atkMul * Math.sqrt(st2.attackSpeed);
   const every = ex.flingEvery ?? 3;
   S.stormT += dt;
@@ -27081,13 +27131,13 @@ function updateStorm(w, a, prm, dt) {
     S.bx[b] = x;
     S.by[b] = y;
     S.bz[b] = z;
-    const n = E.grid.query(x, z, hitR + 1, idsA);
+    const n = E2.grid.query(x, z, hitR + 1, idsA);
     for (let m = 0; m < n; m++) {
       const e = idsA[m];
-      if (!E.isAlive(e) || w.time - A.orbitHitAt[e] < interval) continue;
-      const dx = E.x[e] - x, dz = E.z[e] - z, rr = hitR + E.radius[e];
-      if (dx * dx + dz * dz > rr * rr || Math.abs(E.y[e] + 0.6 - y) > 2.5 + E.radius[e]) continue;
-      A.orbitHitAt[e] = w.time;
+      if (!E2.isAlive(e) || w.time - A2.orbitHitAt[e] < interval) continue;
+      const dx = E2.x[e] - x, dz = E2.z[e] - z, rr = hitR + E2.radius[e];
+      if (dx * dx + dz * dz > rr * rr || Math.abs(E2.y[e] + 0.6 - y) > 2.5 + E2.radius[e]) continue;
+      A2.orbitHitAt[e] = w.time;
       hitEnemy(w, e, prm.damage, EVO_TAGS.bladeStorm, "ability", Math.cos(ang), Math.sin(ang), u2 > 0 ? 7 : 2.5, 0, true, true);
     }
   }
@@ -27095,25 +27145,25 @@ function updateStorm(w, a, prm, dt) {
 }
 const SUN_BUFF = [{ stat: "moveSpeed", pct: 0.2 }];
 function updateSunRoad(w, a, prm, dt) {
-  const S = w.abil3, A = w.abil, p2 = w.player, st2 = p2.stats, ex = prm.extra;
-  if (!A.trailInit) {
-    A.lastTrailX = p2.pos.x;
-    A.lastTrailZ = p2.pos.z;
-    A.trailInit = true;
+  const S = w.abil3, A2 = w.abil, p2 = w.player, st2 = p2.stats, ex = prm.extra;
+  if (!A2.trailInit) {
+    A2.lastTrailX = p2.pos.x;
+    A2.lastTrailZ = p2.pos.z;
+    A2.trailInit = true;
   }
-  const dx = p2.pos.x - A.lastTrailX, dz = p2.pos.z - A.lastTrailZ;
-  A.lastTrailX = p2.pos.x;
-  A.lastTrailZ = p2.pos.z;
+  const dx = p2.pos.x - A2.lastTrailX, dz = p2.pos.z - A2.lastTrailZ;
+  A2.lastTrailX = p2.pos.x;
+  A2.lastTrailZ = p2.pos.z;
   const d = Math.sqrt(dx * dx + dz * dz);
   if (d < 6) a.trailAcc += d;
   const groundY = w.terrain.rawHeight(p2.pos.x, p2.pos.z);
   const nearGround = p2.pos.y - groundY < 3 && !(w.descent && w.descent.phase === "falling");
-  const pillar = (ex.pillar ?? 60) * asc(a);
+  const pillar2 = (ex.pillar ?? 60) * asc(a);
   if (a.trailAcc >= (ex.dropEvery ?? 1.8)) {
     a.trailAcc = 0;
-    if (nearGround) addPatch(w, p2.pos.x, groundY, p2.pos.z, prm.radius * st2.area, prm, pillar);
+    if (nearGround) addPatch(w, p2.pos.x, groundY, p2.pos.z, prm.radius * st2.area, prm, pillar2);
   }
-  if (A.wasDashing && p2.dashTime <= 0 && nearGround) addPatch(w, p2.pos.x, groundY, p2.pos.z, prm.radius * 1.7 * st2.area, prm, pillar * 1.5);
+  if (A2.wasDashing && p2.dashTime <= 0 && nearGround) addPatch(w, p2.pos.x, groundY, p2.pos.z, prm.radius * 1.7 * st2.area, prm, pillar2 * 1.5);
   let on = false;
   if (nearGround) for (let k = 0; k < S.patches; k++) {
     const qx = S.px[k] - p2.pos.x, qz = S.pz[k] - p2.pos.z;
@@ -27125,7 +27175,7 @@ function updateSunRoad(w, a, prm, dt) {
   S.onSunRoad = on;
   if (on) addBuff(w, "sunRoad", SUN_BUFF, 0.35, 1);
 }
-function addPatch(w, x, y, z, r, prm, pillar) {
+function addPatch(w, x, y, z, r, prm, pillar2) {
   const S = w.abil3, life = prm.duration * w.player.stats.duration;
   addZone$1(w, { x, y, z, radius: r, dps: prm.damage, seconds: life, tags: EVO_TAGS.sunRoad, kind: "fireZone", depth: 0, scaled: true, igniteSeconds: prm.extra.igniteSeconds ?? 0 });
   if (S.patches >= PATCH_CAP) return;
@@ -27136,7 +27186,7 @@ function addPatch(w, x, y, z, r, prm, pillar) {
   S.pr[k] = r;
   S.pt[k] = 0;
   S.plife[k] = life;
-  S.pdmg[k] = pillar;
+  S.pdmg[k] = pillar2;
 }
 const PILLAR_REHIT = 0.5, PILLAR_BOSS = 0.5;
 function updatePatches(w, dt) {
@@ -27157,15 +27207,15 @@ function updatePatches(w, dt) {
     S.eruptions++;
     S.addPillar(x, y, z, r);
     if ((S.eruptions & 1) === 0) w.fx.sfxExplosion++;
-    const E = w.enemies, rr0 = r * 1.1, n = E.grid.query(x, z, rr0 + 1, idsA);
+    const E2 = w.enemies, rr0 = r * 1.1, n = E2.grid.query(x, z, rr0 + 1, idsA);
     for (let m = 0; m < n; m++) {
       const e = idsA[m];
-      if (!E.isAlive(e) || w.time - S.pillarAt[e] < PILLAR_REHIT) continue;
-      const dx = E.x[e] - x, dz = E.z[e] - z, rr = rr0 + E.radius[e], d2 = dx * dx + dz * dz;
-      if (d2 > rr * rr || enemyDy(E, e, y) > 5 + E.radius[e]) continue;
+      if (!E2.isAlive(e) || w.time - S.pillarAt[e] < PILLAR_REHIT) continue;
+      const dx = E2.x[e] - x, dz = E2.z[e] - z, rr = rr0 + E2.radius[e], d2 = dx * dx + dz * dz;
+      if (d2 > rr * rr || enemyDy(E2, e, y) > 5 + E2.radius[e]) continue;
       S.pillarAt[e] = w.time;
       const d = Math.sqrt(d2) || 1;
-      hitEnemy(w, e, dmg * (E.ai[e] === AI_SPECIAL ? PILLAR_BOSS : 1), EVO_TAGS.sunRoad, "ability", dx / d, dz / d, 6, 0, true, true);
+      hitEnemy(w, e, dmg * (E2.ai[e] === AI_SPECIAL ? PILLAR_BOSS : 1), EVO_TAGS.sunRoad, "ability", dx / d, dz / d, 6, 0, true, true);
     }
   }
 }
@@ -27190,14 +27240,14 @@ function castComet(w, a, prm) {
   return true;
 }
 function updateComets(w, dt) {
-  const S = w.abil3, E = w.enemies;
+  const S = w.abil3, E2 = w.enemies;
   for (let k = 0; k < S.comets; k++) {
     S.mt[k] += dt;
     const t2 = S.mtarget[k];
-    if (t2 >= 0 && E.isAlive(t2) && E.ai[t2] === AI_SPECIAL) {
+    if (t2 >= 0 && E2.isAlive(t2) && E2.ai[t2] === AI_SPECIAL) {
       const g = Math.min(1, 3 * dt);
-      S.mx[k] += (E.x[t2] - S.mx[k]) * g;
-      S.mz[k] += (E.z[t2] - S.mz[k]) * g;
+      S.mx[k] += (E2.x[t2] - S.mx[k]) * g;
+      S.mz[k] += (E2.z[t2] - S.mz[k]) * g;
       S.my[k] = w.terrain.rawHeight(S.mx[k], S.mz[k]);
     }
     const x = S.mx[k], y = S.my[k], z = S.mz[k], r = S.mr[k];
@@ -27222,16 +27272,16 @@ function updateComets(w, dt) {
   }
 }
 function castWrath(w, prm) {
-  const S = w.abil3, p2 = w.player, E = w.enemies;
+  const S = w.abil3, p2 = w.player, E2 = w.enemies;
   if (S.strikes >= STRIKE_CAP) return false;
-  const n = E.grid.query(p2.pos.x, p2.pos.z, 20, idsA);
+  const n = E2.grid.query(p2.pos.x, p2.pos.z, 20, idsA);
   let best = -1, bestV = 0;
   for (let m = 0; m < n; m++) {
     const e = idsA[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - p2.pos.x, dz = E.z[e] - p2.pos.z, rr = 20 + E.radius[e];
-    if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, p2.pos.y) > 12) continue;
-    const v = E.hp[e] * (E.ai[e] === AI_SPECIAL ? 1e4 : 1);
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - p2.pos.x, dz = E2.z[e] - p2.pos.z, rr = 20 + E2.radius[e];
+    if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, p2.pos.y) > 12) continue;
+    const v = E2.hp[e] * (E2.ai[e] === AI_SPECIAL ? 1e4 : 1);
     if (v > bestV) {
       bestV = v;
       best = e;
@@ -27239,9 +27289,9 @@ function castWrath(w, prm) {
   }
   if (best < 0) return false;
   const k = S.strikes++;
-  S.sx[k] = E.x[best];
-  S.sy[k] = E.y[best];
-  S.sz[k] = E.z[best];
+  S.sx[k] = E2.x[best];
+  S.sy[k] = E2.y[best];
+  S.sz[k] = E2.z[best];
   S.sr[k] = prm.radius * p2.stats.area;
   S.st[k] = 0;
   S.sdelay[k] = prm.extra.delay ?? 0.7;
@@ -27253,28 +27303,28 @@ function castWrath(w, prm) {
 }
 const STRIKE_AFTER = 0.35;
 function updateStrikes(w, dt) {
-  const S = w.abil3, E = w.enemies;
+  const S = w.abil3, E2 = w.enemies;
   for (let k = 0; k < S.strikes; k++) {
     S.st[k] += dt;
     const t2 = S.starget[k];
     if (!S.sdone[k] && t2 >= 0) {
-      const jump2 = Math.abs(E.x[t2] - S.sx[k]) + Math.abs(E.z[t2] - S.sz[k]) > 3;
-      if (E.isAlive(t2) && !jump2) {
-        S.sx[k] = E.x[t2];
-        S.sy[k] = E.y[t2];
-        S.sz[k] = E.z[t2];
+      const jump2 = Math.abs(E2.x[t2] - S.sx[k]) + Math.abs(E2.z[t2] - S.sz[k]) > 3;
+      if (E2.isAlive(t2) && !jump2) {
+        S.sx[k] = E2.x[t2];
+        S.sy[k] = E2.y[t2];
+        S.sz[k] = E2.z[t2];
       } else S.starget[k] = -1;
     }
     if (!S.sdone[k] && S.st[k] >= S.sdelay[k]) {
       S.sdone[k] = 1;
       const x = S.sx[k], y = S.sy[k], z = S.sz[k], r = S.sr[k], tags = EVO_TAGS.wrathOfHeaven;
-      const n = E.grid.query(x, z, r + 1, idsA);
+      const n = E2.grid.query(x, z, r + 1, idsA);
       let c = 0;
       for (let m = 0; m < n; m++) {
         const e = idsA[m];
-        if (!E.isAlive(e)) continue;
-        const dx = E.x[e] - x, dz = E.z[e] - z, rr = r + E.radius[e];
-        if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, y) > 5 + E.radius[e]) continue;
+        if (!E2.isAlive(e)) continue;
+        const dx = E2.x[e] - x, dz = E2.z[e] - z, rr = r + E2.radius[e];
+        if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, y) > 5 + E2.radius[e]) continue;
         idsA[c++] = e;
       }
       S.lastStrikeHits = c;
@@ -27289,7 +27339,7 @@ function updateStrikes(w, dt) {
       w.fx.sfxExplosion++;
       for (let m = 0; m < c; m++) {
         const e = idsA[m];
-        const dx = E.x[e] - x, dz = E.z[e] - z, d = Math.sqrt(dx * dx + dz * dz) || 1;
+        const dx = E2.x[e] - x, dz = E2.z[e] - z, d = Math.sqrt(dx * dx + dz * dz) || 1;
         hitEnemy(w, e, S.sdmg[k] * mul, tags, "ability", dx / d, dz / d, 8, 0, true, true);
       }
     }
@@ -27305,15 +27355,15 @@ function updateStrikes(w, dt) {
   }
 }
 function castChain(w, a, prm) {
-  const S = w.abil3, p2 = w.player, E = w.enemies, st2 = p2.stats, ex = prm.extra;
+  const S = w.abil3, p2 = w.player, E2 = w.enemies, st2 = p2.stats, ex = prm.extra;
   if (S.chains >= CHAIN_CAP) return false;
   const t2 = nearestEnemy(w, p2.pos.x, p2.pos.y, p2.pos.z, 18, 8, true);
   if (t2 < 0) return false;
   const k = S.chains++;
   const y = midY(w, t2);
-  S.nx[k] = E.x[t2];
+  S.nx[k] = E2.x[t2];
   S.ny[k] = y + 16;
-  S.nz[k] = E.z[t2];
+  S.nz[k] = E2.z[t2];
   S.nt[k] = 0;
   S.nstep[k] = ex.step ?? 0.05;
   S.ndmg[k] = prm.damage;
@@ -27326,12 +27376,12 @@ function castChain(w, a, prm) {
   S.nprev[k] = -1;
   S.nid[k] = ++S.chainId;
   S.lastChainHits = 0;
-  w.vfx.push("shake", E.x[t2], E.y[t2], E.z[t2], 0.06);
+  w.vfx.push("shake", E2.x[t2], E2.y[t2], E2.z[t2], 0.06);
   w.fx.sfxLightning++;
   return true;
 }
 function updateChains(w, dt) {
-  const S = w.abil3, E = w.enemies, color = 10480895;
+  const S = w.abil3, E2 = w.enemies, color = 10480895;
   for (let k = 0; k < S.chains; k++) {
     S.nt[k] -= dt;
     let done2 = false;
@@ -27339,12 +27389,12 @@ function updateChains(w, dt) {
       S.nt[k] += S.nstep[k];
       let next = S.ncur[k];
       if (S.njump[k] > 0) next = nextInChain(w, k);
-      else if (!E.isAlive(next)) next = nextInChain(w, k);
+      else if (!E2.isAlive(next)) next = nextInChain(w, k);
       if (next < 0) {
         done2 = true;
         break;
       }
-      const x = E.x[next], y = midY(w, next), z = E.z[next];
+      const x = E2.x[next], y = midY(w, next), z = E2.z[next];
       const dx = x - S.nx[k], dz = z - S.nz[k], d = Math.sqrt(dx * dx + dz * dz) || 1;
       const again = next === S.ncur[k] && S.njump[k] > 0;
       w.vfx.push("lightning", again ? x + 1 : S.nx[k], again ? y + 7 : S.ny[k], again ? z : S.nz[k], y, 0.55 + S.njump[k] * 0.03, x, z, color);
@@ -27373,15 +27423,15 @@ function updateChains(w, dt) {
   }
 }
 function nextInChain(w, k) {
-  const S = w.abil3, E = w.enemies;
+  const S = w.abil3, E2 = w.enemies;
   const x = S.nx[k], z = S.nz[k], r = S.nrange[k], cur = S.ncur[k], prev = S.nprev[k], id2 = S.nid[k];
-  const n = E.grid.query(x, z, r, idsA);
+  const n = E2.grid.query(x, z, r, idsA);
   let best = -1, bestV = 1e9;
   for (let m = 0; m < n; m++) {
     const e = idsA[m];
-    if (e === cur || !E.isAlive(e) || Math.abs(E.y[e] - w.terrain.rawHeight(x, z)) > 8) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z;
-    const d = Math.max(0, Math.sqrt(dx * dx + dz * dz) - E.radius[e]);
+    if (e === cur || !E2.isAlive(e) || Math.abs(E2.y[e] - w.terrain.rawHeight(x, z)) > 8) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z;
+    const d = Math.max(0, Math.sqrt(dx * dx + dz * dz) - E2.radius[e]);
     if (d > r) continue;
     const v = d + (S.chainStamp[e] === id2 ? r * 0.6 : 0) + (e === prev ? r : 0);
     if (v < bestV) {
@@ -27389,26 +27439,26 @@ function nextInChain(w, k) {
       best = e;
     }
   }
-  if (best < 0 && S.nself[k] > 0 && E.isAlive(cur)) {
+  if (best < 0 && S.nself[k] > 0 && E2.isAlive(cur)) {
     S.nself[k]--;
     best = cur;
   }
   return best;
 }
 function castZero(w, prm) {
-  const S = w.abil3, p2 = w.player, E = w.enemies, ex = prm.extra;
+  const S = w.abil3, p2 = w.player, E2 = w.enemies, ex = prm.extra;
   const r = prm.radius * p2.stats.area, x = p2.pos.x, y = p2.pos.y, z = p2.pos.z;
   if (nearestEnemy(w, x, y, z, r, 5) < 0) return false;
-  const n = E.grid.query(x, z, r + 1, idsB);
+  const n = E2.grid.query(x, z, r + 1, idsB);
   const f0 = w.status.freezes;
   for (let m = 0; m < n; m++) {
     const e = idsB[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z, d2 = dx * dx + dz * dz, rr = r + E.radius[e];
-    if (d2 > rr * rr || enemyDy(E, e, y) > 5 + E.radius[e]) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z, d2 = dx * dx + dz * dz, rr = r + E2.radius[e];
+    if (d2 > rr * rr || enemyDy(E2, e, y) > 5 + E2.radius[e]) continue;
     applyChill(w, e, ex.slow ?? 0.6, ex.slowSeconds ?? 3, 1);
     const d = Math.sqrt(d2) || 1;
-    hitEnemy(w, e, prm.damage * (E.ai[e] === AI_SPECIAL ? ex.bossMul ?? 1 : 1), EVO_TAGS.absoluteZero, "ability", dx / d, dz / d, 2, 0, true, true);
+    hitEnemy(w, e, prm.damage * (E2.ai[e] === AI_SPECIAL ? ex.bossMul ?? 1 : 1), EVO_TAGS.absoluteZero, "ability", dx / d, dz / d, 2, 0, true, true);
   }
   S.frozen += w.status.freezes - f0;
   breakJarsAt(w, x, y, z, r, 3);
@@ -27450,7 +27500,7 @@ function runShatters(w) {
 }
 const VORTEX_KEEP = 6, VORTEX_FADE = 2.5;
 function updateVortex(w, prm, dt) {
-  const S = w.abil3, p2 = w.player, st2 = p2.stats, E = w.enemies, ex = prm.extra;
+  const S = w.abil3, p2 = w.player, st2 = p2.stats, E2 = w.enemies, ex = prm.extra;
   const base2 = Math.min(DAGGER_CAP, prm.count + st2.projectileCount);
   const cap2 = Math.min(DAGGER_CAP, Math.max(base2, (ex.cap ?? 14) + st2.projectileCount));
   while (S.daggers < base2) addDagger(S, p2.pos.x, p2.pos.y + 1.2, p2.pos.z);
@@ -27470,7 +27520,7 @@ function updateVortex(w, prm, dt) {
   for (let k = 0; k < nDag; k++) {
     S.dcd[k] -= dt;
     let t2 = S.dtarget[k];
-    if (t2 >= 0 && !E.isAlive(t2)) t2 = S.dtarget[k] = -1;
+    if (t2 >= 0 && !E2.isAlive(t2)) t2 = S.dtarget[k] = -1;
     if (t2 < 0 && S.dcd[k] <= 0 && S.vortexLaunch <= 0 && !falling) {
       if (targets < 0) targets = nearestK(w, p2.pos.x, p2.pos.y, p2.pos.z, seek, 12, 6);
       if (targets > 0) {
@@ -27479,26 +27529,26 @@ function updateVortex(w, prm, dt) {
       }
     }
     if (t2 >= 0) {
-      const dx = E.x[t2] - S.dx[k], dz = E.z[t2] - S.dz[k], dy = midY(w, t2) - S.dy[k];
+      const dx = E2.x[t2] - S.dx[k], dz = E2.z[t2] - S.dz[k], dy = midY(w, t2) - S.dy[k];
       const d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
       const hx = dx / d, hz = dz / d, g = Math.min(1, 14 * dt);
       S.dvx[k] += (hx * speed - S.dvx[k]) * g;
       S.dvz[k] += (hz * speed - S.dvz[k]) * g;
       S.dvy[k] += (dy * 7 - S.dvy[k]) * g;
-      if (d < E.radius[t2] + 0.7) {
+      if (d < E2.radius[t2] + 0.7) {
         hitEnemy(w, t2, prm.damage, EVO_TAGS.soulVortex, "ability", hx, hz, 2, 0, true, true);
         S.dtarget[k] = -1;
         S.dcd[k] = rehit;
-        let killed = E.isAlive(t2) ? 0 : 1;
-        const n = E.grid.query(S.dx[k], S.dz[k], 1.6, idsB);
+        let killed = E2.isAlive(t2) ? 0 : 1;
+        const n = E2.grid.query(S.dx[k], S.dz[k], 1.6, idsB);
         for (let m = 0, c = 0; m < n && c < (ex.cleave ?? 0); m++) {
           const e = idsB[m];
-          if (e === t2 || !E.isAlive(e)) continue;
-          const ox = E.x[e] - S.dx[k], oz = E.z[e] - S.dz[k], rr = 1 + E.radius[e];
-          if (ox * ox + oz * oz > rr * rr || Math.abs(E.y[e] + 0.8 - S.dy[k]) > 2.5) continue;
+          if (e === t2 || !E2.isAlive(e)) continue;
+          const ox = E2.x[e] - S.dx[k], oz = E2.z[e] - S.dz[k], rr = 1 + E2.radius[e];
+          if (ox * ox + oz * oz > rr * rr || Math.abs(E2.y[e] + 0.8 - S.dy[k]) > 2.5) continue;
           c++;
           hitEnemy(w, e, prm.damage, EVO_TAGS.soulVortex, "ability", hx, hz, 2, 0, true, true);
-          if (!E.isAlive(e)) killed++;
+          if (!E2.isAlive(e)) killed++;
         }
         for (; killed > 0; killed--) {
           S.vortexKills++;
@@ -27655,9 +27705,9 @@ function abilityCooldown01(a) {
   return a.cdTotal > 0 ? Math.max(0, Math.min(1, a.cd / a.cdTotal)) : 0;
 }
 function updateAbilities(w, dt) {
-  const A = w.abil, p2 = w.player, st2 = p2.stats;
+  const A2 = w.abil, p2 = w.player, st2 = p2.stats;
   if (!p2.alive) return;
-  for (const a of A.list) {
+  for (const a of A2.list) {
     const prm = abilityParams(a);
     if (prm.cooldown <= 0) {
       if (isStage3Cast(a)) persistStage3(w, a, prm, dt);
@@ -27671,41 +27721,41 @@ function updateAbilities(w, dt) {
       a.cd = eff;
       a.cdTotal = eff;
       a.casts++;
-      A.totalCasts++;
+      A2.totalCasts++;
       const echo = w.ruleStacks("echoMirror");
-      if (echo > 0 && a.casts % Math.max(2, 5 - echo) === 0) A.echoes.push({ inst: a, t: 0.25 });
+      if (echo > 0 && a.casts % Math.max(2, 5 - echo) === 0) A2.echoes.push({ inst: a, t: 0.25 });
       if (w.ruleStacks("unstableCore") > 0) w.build.heat += 0.12 * (1 + prm.cooldown / 3);
     } else a.cd = 0.15;
   }
-  for (let i = 0; i < A.echoes.length; i++) {
-    const e = A.echoes[i];
+  for (let i = 0; i < A2.echoes.length; i++) {
+    const e = A2.echoes[i];
     e.t -= dt;
     if (e.t <= 0) {
       cast(w, e.inst, abilityParams(e.inst));
       w.vfx.push("levelUp", p2.pos.x, p2.pos.y, p2.pos.z, 0, 3, 0, 0, 12640511);
-      A.echoes.splice(i, 1);
+      A2.echoes.splice(i, 1);
       i--;
     }
   }
   updatePocketSun(w, dt);
-  A.wasDashing = p2.dashTime > 0;
+  A2.wasDashing = p2.dashTime > 0;
 }
 function cast(w, a, prm) {
-  const p2 = w.player, st2 = p2.stats, E = w.enemies;
+  const p2 = w.player, st2 = p2.stats, E2 = w.enemies;
   const tags = a.def.tags;
   if (isStage3Cast(a)) return castStage3(w, a, prm);
   switch (a.def.id) {
     case "chainLightning": {
       const t2 = nearestEnemy(w, p2.pos.x, p2.pos.y, p2.pos.z, 18, 8);
       if (t2 < 0) return false;
-      const def = E.types[E.type[t2]];
-      const ty = E.y[t2] + (def ? def.height * 0.6 : 0.8);
-      w.vfx.push("lightning", E.x[t2] + 1.5, ty + 16, E.z[t2] - 1, ty, 1.2, E.x[t2], E.z[t2], a.def.color);
+      const def = E2.types[E2.type[t2]];
+      const ty = E2.y[t2] + (def ? def.height * 0.6 : 0.8);
+      w.vfx.push("lightning", E2.x[t2] + 1.5, ty + 16, E2.z[t2] - 1, ty, 1.2, E2.x[t2], E2.z[t2], a.def.color);
       chainStrike(
         w,
-        E.x[t2],
+        E2.x[t2],
         ty + 16,
-        E.z[t2],
+        E2.z[t2],
         -1,
         prm.count - 1 + st2.bounces,
         prm.radius * Math.sqrt(st2.area),
@@ -27720,7 +27770,7 @@ function cast(w, a, prm) {
         a.def.color,
         t2
       );
-      w.vfx.push("shake", E.x[t2], E.y[t2], E.z[t2], 0.06);
+      w.vfx.push("shake", E2.x[t2], E2.y[t2], E2.z[t2], 0.06);
       return true;
     }
     case "frostNova": {
@@ -27752,7 +27802,7 @@ function cast(w, a, prm) {
     case "spectralDaggers": {
       const t2 = nearestEnemy(w, p2.pos.x, p2.pos.y, p2.pos.z, 22, 8);
       if (t2 < 0) return false;
-      const dx = E.x[t2] - p2.pos.x, dz = E.z[t2] - p2.pos.z;
+      const dx = E2.x[t2] - p2.pos.x, dz = E2.z[t2] - p2.pos.z;
       spawnVolley(w, {
         kind: ProjKind.Dagger,
         x: p2.pos.x,
@@ -27787,21 +27837,21 @@ function cast(w, a, prm) {
 }
 const novaIds = new Int32Array(1500);
 function frostNova(w, r, prm, tags) {
-  const p2 = w.player, E = w.enemies, S = w.status;
-  const n = E.grid.query(p2.pos.x, p2.pos.z, r + 1, novaIds);
+  const p2 = w.player, E2 = w.enemies, S = w.status;
+  const n = E2.grid.query(p2.pos.x, p2.pos.z, r + 1, novaIds);
   const slow = prm.extra.slow ?? 0.35, slowS = prm.extra.slowSeconds ?? 2, freezeAt = prm.extra.freezeAt ?? 0;
   const shatter = (prm.extra.shatter ?? 0) > 0;
   for (let m = 0; m < n; m++) {
     const e = novaIds[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - p2.pos.x, dz = E.z[e] - p2.pos.z;
-    const d2 = dx * dx + dz * dz, rr = r + E.radius[e];
-    if (d2 > rr * rr || enemyDy(E, e, p2.pos.y) > 4) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - p2.pos.x, dz = E2.z[e] - p2.pos.z;
+    const d2 = dx * dx + dz * dz, rr = r + E2.radius[e];
+    if (d2 > rr * rr || enemyDy(E2, e, p2.pos.y) > 4) continue;
     const d = Math.sqrt(d2) || 1;
     const wasFrozen = S.isFrozen(e);
-    const ex = E.x[e], ey = E.y[e], ez = E.z[e];
+    const ex = E2.x[e], ey = E2.y[e], ez = E2.z[e];
     hitEnemy(w, e, prm.damage, tags, "ability", dx / d, dz / d, 5, 0, true, true);
-    if (E.isAlive(e)) applyChill(w, e, slow, slowS, freezeAt);
+    if (E2.isAlive(e)) applyChill(w, e, slow, slowS, freezeAt);
     if (shatter && wasFrozen) {
       areaDamage(w, ex, ey, ez, 2.6 * Math.sqrt(p2.stats.area), prm.damage * 0.6, SHATTER_TAGS, "ability", 6, 3, 1, true, true);
       w.vfx.push("iceBurst", ex, ey + 0.8, ez, 2.6, 1, 0, 0, ELEMENT_COLOR.ice);
@@ -27814,7 +27864,7 @@ function frostNova(w, r, prm, tags) {
 const SHATTER_TAGS = ["ice", "area", "explosion"];
 const orbIds = new Int32Array(1500);
 function persistent(w, a, prm, dt) {
-  const p2 = w.player, st2 = p2.stats, E = w.enemies, A = w.abil;
+  const p2 = w.player, st2 = p2.stats, E2 = w.enemies, A2 = w.abil;
   if (a.def.id === "orbitBlades") {
     const rps = (prm.extra.rps ?? 0.8) * w.fx.atkMul * Math.sqrt(st2.attackSpeed);
     a.angle = (a.angle + rps * Math.PI * 2 * dt) % (Math.PI * 2);
@@ -27822,13 +27872,13 @@ function persistent(w, a, prm, dt) {
     const bladeR = 0.9 * Math.sqrt(st2.area);
     const interval = (prm.extra.hitInterval ?? 0.45) / Math.max(0.5, w.fx.atkMul);
     const count = Math.max(1, prm.count);
-    const n = E.grid.query(p2.pos.x, p2.pos.z, R + bladeR + 1, orbIds);
+    const n = E2.grid.query(p2.pos.x, p2.pos.z, R + bladeR + 1, orbIds);
     for (let m = 0; m < n; m++) {
       const e = orbIds[m];
-      if (!E.isAlive(e) || w.time - A.orbitHitAt[e] < interval) continue;
-      if (enemyDy(E, e, p2.pos.y) > 2.5) continue;
-      const ex = E.x[e] - p2.pos.x, ez = E.z[e] - p2.pos.z;
-      const er = E.radius[e] + bladeR;
+      if (!E2.isAlive(e) || w.time - A2.orbitHitAt[e] < interval) continue;
+      if (enemyDy(E2, e, p2.pos.y) > 2.5) continue;
+      const ex = E2.x[e] - p2.pos.x, ez = E2.z[e] - p2.pos.z;
+      const er = E2.radius[e] + bladeR;
       let hit = false;
       for (let b = 0; b < count; b++) {
         const ang = a.angle + b / count * Math.PI * 2;
@@ -27840,21 +27890,21 @@ function persistent(w, a, prm, dt) {
         }
       }
       if (!hit) continue;
-      A.orbitHitAt[e] = w.time;
+      A2.orbitHitAt[e] = w.time;
       const d = Math.sqrt(ex * ex + ez * ez) || 1;
       hitEnemy(w, e, prm.damage, a.def.tags, "ability", ex / d, ez / d, 5, 0, true, true);
     }
     return;
   }
   if (a.def.id === "fireTrail") {
-    if (!A.trailInit) {
-      A.lastTrailX = p2.pos.x;
-      A.lastTrailZ = p2.pos.z;
-      A.trailInit = true;
+    if (!A2.trailInit) {
+      A2.lastTrailX = p2.pos.x;
+      A2.lastTrailZ = p2.pos.z;
+      A2.trailInit = true;
     }
-    const dx = p2.pos.x - A.lastTrailX, dz = p2.pos.z - A.lastTrailZ;
-    A.lastTrailX = p2.pos.x;
-    A.lastTrailZ = p2.pos.z;
+    const dx = p2.pos.x - A2.lastTrailX, dz = p2.pos.z - A2.lastTrailZ;
+    A2.lastTrailX = p2.pos.x;
+    A2.lastTrailZ = p2.pos.z;
     const d = Math.sqrt(dx * dx + dz * dz);
     if (d < 6) a.trailAcc += d;
     const every = Math.max(0.5, prm.extra.dropEvery ?? 1.2);
@@ -27880,7 +27930,7 @@ function persistent(w, a, prm, dt) {
       }
     }
     const burst2 = prm.extra.dashBurst ?? 0;
-    if (burst2 > 0 && A.wasDashing && p2.dashTime <= 0 && nearGround) {
+    if (burst2 > 0 && A2.wasDashing && p2.dashTime <= 0 && nearGround) {
       addZone$1(w, {
         x: p2.pos.x,
         y: groundY,
@@ -27916,51 +27966,51 @@ const SUN_TUNING = {
   auraPerPower: 0.6
 };
 function sunPowerFor(points) {
-  const T = SUN_TUNING;
-  return 1 + (T.maxPower - 1) * (1 - Math.exp(-Math.max(0, points) / T.pointsScale));
+  const T2 = SUN_TUNING;
+  return 1 + (T2.maxPower - 1) * (1 - Math.exp(-Math.max(0, points) / T2.pointsScale));
 }
 function updatePocketSun(w, dt) {
-  const A = w.abil, p2 = w.player, E = w.enemies, T = SUN_TUNING;
+  const A2 = w.abil, p2 = w.player, E2 = w.enemies, T2 = SUN_TUNING;
   const stacks = w.ruleStacks("pocketSun");
-  A.sunActive = stacks > 0 && p2.alive;
-  if (!A.sunActive) return;
-  w.build.sunPoints += T.pointsPerSecond * dt;
+  A2.sunActive = stacks > 0 && p2.alive;
+  if (!A2.sunActive) return;
+  w.build.sunPoints += T2.pointsPerSecond * dt;
   const P2 = sunPowerFor(w.build.sunPoints);
-  A.sunPower = P2;
-  A.sunSize = 0.55 + 0.45 * P2;
-  A.sunAngle = (A.sunAngle + dt * 1.6 * w.fx.atkMul) % (Math.PI * 2);
+  A2.sunPower = P2;
+  A2.sunSize = 0.55 + 0.45 * P2;
+  A2.sunAngle = (A2.sunAngle + dt * 1.6 * w.fx.atkMul) % (Math.PI * 2);
   const sa = Math.sqrt(p2.stats.area);
-  const R = (T.orbitR + T.orbitPerPower * P2) * sa;
-  A.sunX = p2.pos.x + Math.cos(A.sunAngle) * R;
-  A.sunZ = p2.pos.z + Math.sin(A.sunAngle) * R;
-  A.sunY = p2.pos.y + 1.6;
-  A.sunAuraR = (T.auraR + T.auraPerPower * P2) * sa;
-  const dmg = T.contact * P2 * stacks;
-  const hitR = (T.hitR + T.hitPerPower * P2) * sa;
-  const n = E.grid.query(A.sunX, A.sunZ, Math.max(hitR, A.sunAuraR) + 1, sunIds);
+  const R = (T2.orbitR + T2.orbitPerPower * P2) * sa;
+  A2.sunX = p2.pos.x + Math.cos(A2.sunAngle) * R;
+  A2.sunZ = p2.pos.z + Math.sin(A2.sunAngle) * R;
+  A2.sunY = p2.pos.y + 1.6;
+  A2.sunAuraR = (T2.auraR + T2.auraPerPower * P2) * sa;
+  const dmg = T2.contact * P2 * stacks;
+  const hitR = (T2.hitR + T2.hitPerPower * P2) * sa;
+  const n = E2.grid.query(A2.sunX, A2.sunZ, Math.max(hitR, A2.sunAuraR) + 1, sunIds);
   for (let m = 0; m < n; m++) {
     const e = sunIds[m];
-    if (!E.isAlive(e) || w.time - A.sunHitAt[e] < T.hitEvery) continue;
-    const dx = E.x[e] - A.sunX, dz = E.z[e] - A.sunZ;
-    const rr = hitR + E.radius[e];
-    if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, p2.pos.y) > 3.5) continue;
-    A.sunHitAt[e] = w.time;
+    if (!E2.isAlive(e) || w.time - A2.sunHitAt[e] < T2.hitEvery) continue;
+    const dx = E2.x[e] - A2.sunX, dz = E2.z[e] - A2.sunZ;
+    const rr = hitR + E2.radius[e];
+    if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, p2.pos.y) > 3.5) continue;
+    A2.sunHitAt[e] = w.time;
     const r = rollDamage(w, dmg, SUN_TAGS, 0, true, true);
     const d = Math.sqrt(dx * dx + dz * dz) || 1;
     damageEnemy(w, e, r.amount, r.crit, SUN_TAGS, "ability", dx / d, dz / d, 4, 0);
   }
-  A.sunBurnT -= dt;
-  if (A.sunBurnT > 0) return;
-  A.sunBurnT += T.burnEvery;
-  if (A.sunBurnT < 0) A.sunBurnT = 0;
-  const burn = T.burn * P2 * stacks;
-  const ar = A.sunAuraR;
+  A2.sunBurnT -= dt;
+  if (A2.sunBurnT > 0) return;
+  A2.sunBurnT += T2.burnEvery;
+  if (A2.sunBurnT < 0) A2.sunBurnT = 0;
+  const burn = T2.burn * P2 * stacks;
+  const ar = A2.sunAuraR;
   for (let m = 0; m < n; m++) {
     const e = sunIds[m];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - A.sunX, dz = E.z[e] - A.sunZ;
-    const rr = ar + E.radius[e];
-    if (dx * dx + dz * dz > rr * rr || enemyDy(E, e, p2.pos.y) > 3.5) continue;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - A2.sunX, dz = E2.z[e] - A2.sunZ;
+    const rr = ar + E2.radius[e];
+    if (dx * dx + dz * dz > rr * rr || enemyDy(E2, e, p2.pos.y) > 3.5) continue;
     const r = rollDamage(w, burn, SUN_TAGS, 0, true, false);
     damageEnemy(w, e, r.amount, false, SUN_TAGS, "ability", 0, 0, 0, 0);
   }
@@ -28182,7 +28232,7 @@ function spawnGem(w, x, y, z, value) {
   G.life[k] = R.loot ? R.rules.dropLife : 0;
 }
 function updateGems(w, dt) {
-  const G = w.gems, p2 = w.player, T = w.terrain;
+  const G = w.gems, p2 = w.player, T2 = w.terrain;
   const px2 = p2.pos.x, py2 = p2.pos.y + 0.9, pz2 = p2.pos.z;
   const pr = p2.stats.pickupRadius;
   const pr2 = pr * pr;
@@ -28204,8 +28254,8 @@ function updateGems(w, dt) {
       G.x[k] += G.vx[k] * dt;
       G.y[k] += G.vy[k] * dt;
       G.z[k] += G.vz[k] * dt;
-      const g = T.rawHeight(G.x[k], G.z[k]) + 0.45;
-      if (!T.isOnIsland(G.x[k], G.z[k], 0.5)) {
+      const g = T2.rawHeight(G.x[k], G.z[k]) + 0.45;
+      if (!T2.isOnIsland(G.x[k], G.z[k], 0.5)) {
         G.vx[k] *= -0.5;
         G.vz[k] *= -0.5;
         G.x[k] += G.vx[k] * dt * 2;
@@ -28220,10 +28270,10 @@ function updateGems(w, dt) {
     } else {
       const d = Math.sqrt(d2) || 1e-3;
       G.magnetSpeed[k] = Math.min(45, G.magnetSpeed[k] + 70 * dt);
-      const step = Math.min(d, G.magnetSpeed[k] * dt);
-      G.x[k] += dx / d * step;
-      G.y[k] += dy / d * step;
-      G.z[k] += dz / d * step;
+      const step2 = Math.min(d, G.magnetSpeed[k] * dt);
+      G.x[k] += dx / d * step2;
+      G.y[k] += dy / d * step2;
+      G.z[k] += dz / d * step2;
     }
     if (d2 < 1.1 && p2.alive) {
       const v = G.value[k];
@@ -28287,11 +28337,11 @@ function rollDamage(w, base2, tags, depth = 0, scaled = true, canCrit = true) {
   return roll;
 }
 function damageEnemy(w, e, amount, crit, tags, sourceKind, kdx, kdz, knock2, depth = 0) {
-  const E = w.enemies;
-  if (!E.isAlive(e) || !(amount > 0)) return;
+  const E2 = w.enemies;
+  if (!E2.isAlive(e) || !(amount > 0)) return;
   amount *= statusDamageTakenMul(w, e) * s3TargetMul(w, e, tags) * relicsTargetMul(w, e, tags);
-  if (E.ai[e] >= AI_STAGE3) amount *= forestTakenMul(w, e, kdx, kdz);
-  const def = E.types[E.type[e]];
+  if (E2.ai[e] >= AI_STAGE3) amount *= forestTakenMul(w, e, kdx, kdz);
+  const def = E2.types[E2.type[e]];
   if (sourceKind === "weapon" && def && (def.ai === "boss" || def.ai === "miniboss")) {
     const wd = w.weapons[0] ? w.weapons[0].def : null;
     if (wd && wd.bossDamage) amount *= wd.bossDamage;
@@ -28312,31 +28362,31 @@ function damageEnemy(w, e, amount, crit, tags, sourceKind, kdx, kdz, knock2, dep
     amount += extra;
     w.powers.headBonusDamage += extra;
   }
-  E.hp[e] -= amount;
-  E.flash[e] = crit ? 0.16 : 0.11;
-  E.lastHitTick[e] = w.tickCount;
+  E2.hp[e] -= amount;
+  E2.flash[e] = crit ? 0.16 : 0.11;
+  E2.lastHitTick[e] = w.tickCount;
   const kb = knock2 * w.player.stats.knockback * (1 - (def ? def.knockbackResist : 0));
   if (Number.isFinite(kb) && Number.isFinite(kdx) && Number.isFinite(kdz)) {
-    E.kx[e] += kdx * kb;
-    E.kz[e] += kdz * kb;
+    E2.kx[e] += kdx * kb;
+    E2.kz[e] += kdz * kb;
   }
   w.damageDealt += amount;
   const fx = w.fx;
-  const h2 = def ? def.height : 1.2;
+  const h3 = def ? def.height : 1.2;
   const isDot2 = hasTag(tags, "dot");
   const col = elementColor(tags);
   if (!isDot2 || (fx.dotNumberSkip++ & 3) === 0) {
-    w.numbers.push(E.x[e], E.y[e] + h2 + 0.3, E.z[e], amount, crit, crit ? col === ELEMENT_COLOR.physical ? 16765503 : col : isDot2 ? col : 16777215);
+    w.numbers.push(E2.x[e], E2.y[e] + h3 + 0.3, E2.z[e], amount, crit, crit ? col === ELEMENT_COLOR.physical ? 16765503 : col : isDot2 ? col : 16777215);
   }
   if (fx.hitVfxThisTick < 48 && !isDot2) {
     fx.hitVfxThisTick++;
-    if (crit) w.vfx.push("crit", E.x[e], E.y[e] + h2 * 0.6, E.z[e], amount, 0, kdx, kdz, col === ELEMENT_COLOR.physical ? 16765503 : col);
-    else w.vfx.push("hit", E.x[e], E.y[e] + h2 * 0.6, E.z[e], 1, 0, kdx, kdz, col);
+    if (crit) w.vfx.push("crit", E2.x[e], E2.y[e] + h3 * 0.6, E2.z[e], amount, 0, kdx, kdz, col === ELEMENT_COLOR.physical ? 16765503 : col);
+    else w.vfx.push("hit", E2.x[e], E2.y[e] + h3 * 0.6, E2.z[e], 1, 0, kdx, kdz, col);
   }
   if (crit && depth === 0 && amount > fx.bigCritThreshold && w.time - fx.lastHitStopAt > 0.35) {
     fx.hitStop = 0.04;
     fx.lastHitStopAt = w.time;
-    w.vfx.push("shake", E.x[e], E.y[e], E.z[e], 0.12);
+    w.vfx.push("shake", E2.x[e], E2.y[e], E2.z[e], 0.12);
   }
   const st2 = w.player.stats;
   if (st2.lifesteal > 0 && depth <= 1 && fx.lifestealBudget > 0) {
@@ -28352,9 +28402,9 @@ function damageEnemy(w, e, amount, crit, tags, sourceKind, kdx, kdz, knock2, dep
   c.tags = tags;
   c.sourceKind = sourceKind;
   c.depth = depth;
-  c.x = E.x[e];
-  c.y = E.y[e];
-  c.z = E.z[e];
+  c.x = E2.x[e];
+  c.y = E2.y[e];
+  c.z = E2.z[e];
   c.dirX = kdx;
   c.dirZ = kdz;
   w.events.emit(w, "hit");
@@ -28366,14 +28416,14 @@ function damageEnemy(w, e, amount, crit, tags, sourceKind, kdx, kdz, knock2, dep
     c2.tags = tags;
     c2.sourceKind = sourceKind;
     c2.depth = depth;
-    c2.x = E.x[e];
-    c2.y = E.y[e];
-    c2.z = E.z[e];
+    c2.x = E2.x[e];
+    c2.y = E2.y[e];
+    c2.z = E2.z[e];
     c2.dirX = kdx;
     c2.dirZ = kdz;
     w.events.emit(w, "crit");
   }
-  if (E.isAlive(e) && (E.hp[e] <= 0 || heroExecutes(w, e, sourceKind))) killEnemy(w, e, tags, sourceKind, depth);
+  if (E2.isAlive(e) && (E2.hp[e] <= 0 || heroExecutes(w, e, sourceKind))) killEnemy(w, e, tags, sourceKind, depth);
 }
 function hitEnemy(w, e, base2, tags, sourceKind, kdx, kdz, knock2, depth = 0, scaled = true, canCrit = true) {
   if (!w.enemies.isAlive(e)) return 0;
@@ -28383,16 +28433,16 @@ function hitEnemy(w, e, base2, tags, sourceKind, kdx, kdz, knock2, depth = 0, sc
   return amount;
 }
 function killEnemy(w, e, tags, sourceKind, depth) {
-  const E = w.enemies;
-  const def = E.types[E.type[e]];
-  const x = E.x[e], y = E.y[e], z = E.z[e], loot0 = w.relics.loot;
+  const E2 = w.enemies;
+  const def = E2.types[E2.type[e]];
+  const x = E2.x[e], y = E2.y[e], z = E2.z[e], loot0 = w.relics.loot;
   w.relics.loot = w.relics.on;
-  const elite = E.elite[e] !== 0 || def !== void 0 && (def.ai === "miniboss" || def.ai === "boss");
+  const elite = E2.elite[e] !== 0 || def !== void 0 && (def.ai === "miniboss" || def.ai === "boss");
   if (def) {
-    w.vfx.push("death", x, y + def.height * 0.5, z, elite ? def.radius * 2 : def.radius, 0, E.kx[e], E.kz[e], def.color);
+    w.vfx.push("death", x, y + def.height * 0.5, z, elite ? def.radius * 2 : def.radius, 0, E2.kx[e], E2.kz[e], def.color);
     const boss2 = def.ai === "boss" || def.ai === "miniboss";
     const loot = boss2 || !w.director ? 1 : w.director.stage.lootMult * onboardXp(w);
-    spawnGem(w, x, y + 0.6, z, def.xp * (E.elite[e] ? 5 : 1) * loot);
+    spawnGem(w, x, y + 0.6, z, def.xp * (E2.elite[e] ? 5 : 1) * loot);
   }
   w.kills++;
   w.fx.sfxKill++;
@@ -28405,7 +28455,7 @@ function killEnemy(w, e, tags, sourceKind, depth) {
   c.x = x;
   c.y = y;
   c.z = z;
-  E.remove(e);
+  E2.remove(e);
   w.events.emit(w, "kill");
   w.relics.loot = loot0;
   if (elite) {
@@ -28426,18 +28476,18 @@ function areaDamage(w, x, y, z, radius, base2, tags, sourceKind, knock2, maxDy =
   if (!(radius > 0) || !(base2 > 0) || !Number.isFinite(x + y + z)) return 0;
   breakJarsAt(w, x, y, z, radius, maxDy);
   if (w.forest.active) forestBlast(w, x, y, z, radius, tags);
-  const E = w.enemies;
+  const E2 = w.enemies;
   const ids2 = AREA_BUFS[Math.min(areaNest, AREA_BUFS.length - 1)];
   areaNest++;
-  const n = E.grid.query(x, z, radius + 1.2, ids2);
+  const n = E2.grid.query(x, z, radius + 1.2, ids2);
   let hits = 0;
   for (let k = 0; k < n; k++) {
     const e = ids2[k];
-    if (!E.isAlive(e)) continue;
-    const dx = E.x[e] - x, dz = E.z[e] - z;
+    if (!E2.isAlive(e)) continue;
+    const dx = E2.x[e] - x, dz = E2.z[e] - z;
     const d2 = dx * dx + dz * dz;
-    const rr = radius + E.radius[e];
-    if (d2 > rr * rr || enemyDy(E, e, y) > maxDy + E.radius[e]) continue;
+    const rr = radius + E2.radius[e];
+    if (d2 > rr * rr || enemyDy(E2, e, y) > maxDy + E2.radius[e]) continue;
     const d = Math.sqrt(d2) || 1e-3;
     const r = rollDamage(w, base2, tags, depth, scaled, canCrit);
     damageEnemy(w, e, r.amount, r.crit, tags, sourceKind, dx / d, dz / d, knock2 * (1.2 - 0.5 * Math.min(1, d / radius)), depth);
@@ -28976,24 +29026,24 @@ function startSlam(w) {
 function slamImpact(w) {
   const p2 = w.player, M2 = MOVE, st2 = p2.stats;
   const heightMul = 1 + w.ruleStacks("heightSlam");
-  const h2 = Math.max(0, p2.slamStartY - p2.pos.y) * heightMul;
-  const dmg = (M2.slamBaseDamage + M2.slamDamagePerMeter * h2) * st2.slamDamage;
-  const radius = (M2.slamRadius + Math.min(h2 * M2.slamRadiusPerMeter, 5.5)) * st2.area;
-  const hits = areaDamage(w, p2.pos.x, p2.pos.y, p2.pos.z, radius, dmg, SLAM_TAGS, "slam", 12 + Math.min(10, h2 * 0.4));
-  w.vfx.push("slam", p2.pos.x, p2.pos.y, p2.pos.z, radius, h2, 0, 0, 16773312, hits);
-  w.vfx.push("shake", p2.pos.x, p2.pos.y, p2.pos.z, 0.28 + Math.min(0.45, h2 * 0.025));
+  const h3 = Math.max(0, p2.slamStartY - p2.pos.y) * heightMul;
+  const dmg = (M2.slamBaseDamage + M2.slamDamagePerMeter * h3) * st2.slamDamage;
+  const radius = (M2.slamRadius + Math.min(h3 * M2.slamRadiusPerMeter, 5.5)) * st2.area;
+  const hits = areaDamage(w, p2.pos.x, p2.pos.y, p2.pos.z, radius, dmg, SLAM_TAGS, "slam", 12 + Math.min(10, h3 * 0.4));
+  w.vfx.push("slam", p2.pos.x, p2.pos.y, p2.pos.z, radius, h3, 0, 0, 16773312, hits);
+  w.vfx.push("shake", p2.pos.x, p2.pos.y, p2.pos.z, 0.28 + Math.min(0.45, h3 * 0.025));
   const c = w.events.begin();
   c.x = p2.pos.x;
   c.y = p2.pos.y;
   c.z = p2.pos.z;
   c.fallSpeed = M2.slamSpeed;
-  c.height = h2;
+  c.height = h3;
   c.amount = hits;
   w.events.emit(w, "slam");
   p2.slamming = false;
   p2.slamVy = 0;
-  if (h2 >= M2.slamBounceMinHeight) {
-    p2.vel.y = Math.min(5 + h2 * 0.35, 14);
+  if (h3 >= M2.slamBounceMinHeight) {
+    p2.vel.y = Math.min(5 + h3 * 0.35, 14);
     p2.onGround = false;
     p2.jumpsUsed = 0;
     p2.coyote = 0;
@@ -29041,22 +29091,22 @@ function steerToward(v, wx, wz, maxAngle) {
   let d = tgt - cur;
   while (d > Math.PI) d -= Math.PI * 2;
   while (d < -Math.PI) d += Math.PI * 2;
-  const step = Math.max(-maxAngle, Math.min(maxAngle, d));
-  const a = cur + step;
+  const step2 = Math.max(-maxAngle, Math.min(maxAngle, d));
+  const a = cur + step2;
   v.x = Math.cos(a) * s;
   v.z = Math.sin(a) * s;
 }
 function moveAndCollide(w, dt, jumpedThisTick) {
-  const p2 = w.player, v = p2.vel, T = w.terrain, M2 = MOVE;
+  const p2 = w.player, v = p2.vel, T2 = w.terrain, M2 = MOVE;
   const r = PLAYER_RADIUS;
   const ids2 = w.scratchB;
   const feet0 = p2.pos.y;
   const height = p2.capsuleHeight;
   let nx = p2.pos.x + v.x * dt;
   let nz = p2.pos.z + v.z * dt;
-  const n = T.queryBoxes(nx - r - 0.1, nz - r - 0.1, nx + r + 0.1, nz + r + 0.1, ids2);
+  const n = T2.queryBoxes(nx - r - 0.1, nz - r - 0.1, nx + r + 0.1, nz + r + 0.1, ids2);
   for (let k = 0; k < n; k++) {
-    const b = T.boxes[ids2[k]];
+    const b = T2.boxes[ids2[k]];
     if (b.maxY <= feet0 + STEP_UP || b.minY >= feet0 + height) continue;
     const cx = nx < b.minX ? b.minX : nx > b.maxX ? b.maxX : nx;
     const cz = nz < b.minZ ? b.minZ : nz > b.maxZ ? b.maxZ : nz;
@@ -29101,7 +29151,7 @@ function moveAndCollide(w, dt, jumpedThisTick) {
   p2.pos.z = nz;
   if (p2.onGround && !jumpedThisTick) {
     const sp = Math.sqrt(v.x * v.x + v.z * v.z);
-    const g = T.groundAt(nx, nz, feet0 + STEP_UP, r * 0.7, ids2, boxOut);
+    const g = T2.groundAt(nx, nz, feet0 + STEP_UP, r * 0.7, ids2, boxOut);
     const predicted = feet0 + p2.groundVy * dt;
     const snapDown = Math.max(0.3, sp * dt * 1.2 + 0.05);
     if (g === NO_GROUND || g < feet0 - snapDown) {
@@ -29124,7 +29174,7 @@ function moveAndCollide(w, dt, jumpedThisTick) {
       p2.pos.y = g;
       v.y = 0;
       p2.groundBox = boxOut.id;
-      T.surfaceNormal(boxOut.id, nx, nz, p2.groundNormal);
+      T2.surfaceNormal(boxOut.id, nx, nz, p2.groundNormal);
     }
   }
   if (!p2.onGround) {
@@ -29132,9 +29182,9 @@ function moveAndCollide(w, dt, jumpedThisTick) {
     let y1 = y0 + v.y * dt;
     if (v.y > 0) {
       const head0 = y0 + height, head1 = y1 + height;
-      const m = T.queryBoxes(nx - r, nz - r, nx + r, nz + r, ids2);
+      const m = T2.queryBoxes(nx - r, nz - r, nx + r, nz + r, ids2);
       for (let k = 0; k < m; k++) {
-        const b = T.boxes[ids2[k]];
+        const b = T2.boxes[ids2[k]];
         if (nx + r * 0.7 <= b.minX || nx - r * 0.7 >= b.maxX || nz + r * 0.7 <= b.minZ || nz - r * 0.7 >= b.maxZ) continue;
         if (b.minY >= head0 - 0.05 && b.minY < head1) {
           y1 = b.minY - height;
@@ -29142,7 +29192,7 @@ function moveAndCollide(w, dt, jumpedThisTick) {
         }
       }
     }
-    const g = T.groundAt(nx, nz, Math.max(y0, y1) + (v.y <= 0 ? STEP_UP : 0.1), r * 0.7, ids2, boxOut);
+    const g = T2.groundAt(nx, nz, Math.max(y0, y1) + (v.y <= 0 ? STEP_UP : 0.1), r * 0.7, ids2, boxOut);
     if (g !== NO_GROUND && y1 <= g && !(jumpedThisTick && v.y > 0 && y1 > g - 0.3)) {
       p2.pos.y = g;
       land(w, boxOut.id);
@@ -29387,8 +29437,8 @@ class ChargeAltarsState {
 const ids$1 = new Int32Array(256);
 const nrm = { x: 0, y: 1, z: 0 };
 const probe = createStats();
-function placeChargeAltars(T, objects) {
-  const rng = new Rng(T.seed * 40013 + 7919 | 0);
+function placeChargeAltars(T2, objects) {
+  const rng = new Rng(T2.seed * 40013 + 7919 | 0);
   const out = [];
   const near2 = (l2, x, z, r) => l2.some((o2) => (o2.x - x) ** 2 + (o2.z - z) ** 2 < r * r);
   const a0 = rng.range(0, Math.PI * 2), N2 = CHARGE.perFloor;
@@ -29398,23 +29448,23 @@ function placeChargeAltars(T, objects) {
       const s = k % N2;
       const a = a0 + (s + rng.range(0.1, 0.9)) / N2 * Math.PI * 2;
       const c = Math.cos(a), sn = Math.sin(a);
-      const r = rng.range(Math.max(CHARGE.minCenter, ARENA_RADIUS + 14), T.edgeAt(c, sn) - CHARGE.rimMargin);
+      const r = rng.range(Math.max(CHARGE.minCenter, ARENA_RADIUS + 14), T2.edgeAt(c, sn) - CHARGE.rimMargin);
       const x = c * r, z = sn * r, b = CHARGE.radius + CHARGE.boxClear - 2.4;
-      if (!T.isOnIsland(x, z, CHARGE.rimMargin) || near2(out, x, z, gap) || near2(objects, x, z, CHARGE.objectClear)) continue;
-      const n = T.queryBoxes(x - b, z - b, x + b, z + b, ids$1);
+      if (!T2.isOnIsland(x, z, CHARGE.rimMargin) || near2(out, x, z, gap) || near2(objects, x, z, CHARGE.objectClear)) continue;
+      const n = T2.queryBoxes(x - b, z - b, x + b, z + b, ids$1);
       let blocked2 = false;
       for (let q = 0; q < n && !blocked2; q++) {
-        const o2 = T.boxes[ids$1[q]];
+        const o2 = T2.boxes[ids$1[q]];
         blocked2 = x + b > o2.minX && x - b < o2.maxX && z + b > o2.minZ && z - b < o2.maxZ;
       }
       if (blocked2) continue;
       let ok = true;
       for (let q = 0; q < 7 && ok; q++) {
         const qr = q === 0 ? 0 : CHARGE.radius * 0.8, qa = q * 1.047;
-        T.normal(x + Math.cos(qa) * qr, z + Math.sin(qa) * qr, nrm);
+        T2.normal(x + Math.cos(qa) * qr, z + Math.sin(qa) * qr, nrm);
         ok = nrm.y >= flat2;
       }
-      if (ok) out.push({ x, y: T.rawHeight(x, z), z, rot: rng.range(0, Math.PI * 2) });
+      if (ok) out.push({ x, y: T2.rawHeight(x, z), z, rot: rng.range(0, Math.PI * 2) });
     }
   }
   return out;
@@ -29439,10 +29489,10 @@ function inCircle(a, x, y, z, groundY) {
   return dx * dx + dz * dz <= CHARGE.radius * CHARGE.radius && y - groundY <= CHARGE.maxHeight && y > a.y - CHARGE.maxBelow - CHARGE.maxHeight;
 }
 function updateChargeAltars(w, dt) {
-  const S = w.charge, T = w.terrain, p2 = w.player;
+  const S = w.charge, T2 = w.terrain, p2 = w.player;
   S.inside = -1;
-  if (T.voidAll) return;
-  if (S.terrain !== T) layOut(w);
+  if (T2.voidAll) return;
+  if (S.terrain !== T2) layOut(w);
   for (let i = 0; i < S.list.length; i++) {
     const a = S.list[i];
     if (a.doneT >= 0) a.doneT += dt;
@@ -29450,12 +29500,12 @@ function updateChargeAltars(w, dt) {
       a.goneT += dt;
       continue;
     }
-    if ((w.tickCount + i * 5) % 12 === 0 && T.groundAt(a.x, a.z, a.y + 0.5, 0.3, w.scratchB) < a.y - 0.8) {
+    if ((w.tickCount + i * 5) % 12 === 0 && T2.groundAt(a.x, a.z, a.y + 0.5, 0.3, w.scratchB) < a.y - 0.8) {
       a.goneT = 0;
       continue;
     }
     if (a.doneT >= 0) continue;
-    const inside = p2.alive && inCircle(a, p2.pos.x, p2.pos.y, p2.pos.z, T.rawHeight(p2.pos.x, p2.pos.z));
+    const inside = p2.alive && inCircle(a, p2.pos.x, p2.pos.y, p2.pos.z, T2.rawHeight(p2.pos.x, p2.pos.z));
     const total = chargeSeconds(S.chargedOnFloor);
     if (inside) {
       S.inside = i;
@@ -29495,13 +29545,13 @@ function begin(w) {
   w.ui.push({ kind: "toast", text: `${CHARGE.name} просыпается и зовёт врагов. Продержись в круге и выбери усиление до конца забега.`, tone: "info" });
 }
 function wake(w, a, n, elites) {
-  const G = CHARGE.guards, T = w.terrain;
+  const G = CHARGE.guards, T2 = w.terrain;
   if (w.director.nextWaveT > 1e8) return;
   const a0 = w.rng.range(0, Math.PI * 2);
   for (let i = 0; i < n; i++) for (let k = 0; k < 6; k++) {
     const ang = a0 + (i + w.rng.next() * 0.8) / n * Math.PI * 2 + k * 0.7, r = w.rng.range(G.from, G.to);
     const x = a.x + Math.cos(ang) * r, z = a.z + Math.sin(ang) * r;
-    if (!T.isOnIsland(x, z, 3) || insideBox(w, x, z)) continue;
+    if (!T2.isOnIsland(x, z, 3) || insideBox(w, x, z)) continue;
     const e = spawnScaled(w, pickEnemyType(w), x, z, true);
     if (e >= 0) {
       if (elites > 0 && !w.enemies.elite[e]) {
@@ -30582,8 +30632,8 @@ class Matrix3 {
   }
   determinant() {
     const te = this.elements;
-    const a = te[0], b = te[1], c = te[2], d = te[3], e = te[4], f2 = te[5], g = te[6], h2 = te[7], i = te[8];
-    return a * e * i - a * f2 * h2 - b * d * i + b * f2 * g + c * d * h2 - c * e * g;
+    const a = te[0], b = te[1], c = te[2], d = te[3], e = te[4], f2 = te[5], g = te[6], h3 = te[7], i = te[8];
+    return a * e * i - a * f2 * h3 - b * d * i + b * f2 * g + c * d * h3 - c * e * g;
   }
   invert() {
     const te = this.elements, n11 = te[0], n21 = te[1], n31 = te[2], n12 = te[3], n22 = te[4], n32 = te[5], n13 = te[6], n23 = te[7], n33 = te[8], t11 = n33 * n22 - n32 * n23, t12 = n32 * n13 - n33 * n12, t13 = n23 * n12 - n22 * n13, det = n11 * t11 + n21 * t12 + n31 * t13;
@@ -31985,10 +32035,10 @@ class Quaternion {
   angleTo(q) {
     return 2 * Math.acos(Math.abs(clamp(this.dot(q), -1, 1)));
   }
-  rotateTowards(q, step) {
+  rotateTowards(q, step2) {
     const angle = this.angleTo(q);
     if (angle === 0) return this;
-    const t2 = Math.min(1, step / angle);
+    const t2 = Math.min(1, step2 / angle);
     this.slerp(q, t2);
     return this;
   }
@@ -33920,10 +33970,10 @@ class Matrix4 {
   makeOrthographic(left, right, top, bottom, near2, far, coordinateSystem = WebGLCoordinateSystem) {
     const te = this.elements;
     const w = 1 / (right - left);
-    const h2 = 1 / (top - bottom);
+    const h3 = 1 / (top - bottom);
     const p2 = 1 / (far - near2);
     const x = (right + left) * w;
-    const y = (top + bottom) * h2;
+    const y = (top + bottom) * h3;
     let z, zInv;
     if (coordinateSystem === WebGLCoordinateSystem) {
       z = (far + near2) * p2;
@@ -33939,7 +33989,7 @@ class Matrix4 {
     te[8] = 0;
     te[12] = -x;
     te[1] = 0;
-    te[5] = 2 * h2;
+    te[5] = 2 * h3;
     te[9] = 0;
     te[13] = -y;
     te[2] = 0;
@@ -35150,8 +35200,8 @@ class Color {
     ColorManagement.toWorkingColorSpace(this, colorSpace);
     return this;
   }
-  setHSL(h2, s, l2, colorSpace = ColorManagement.workingColorSpace) {
-    h2 = euclideanModulo(h2, 1);
+  setHSL(h3, s, l2, colorSpace = ColorManagement.workingColorSpace) {
+    h3 = euclideanModulo(h3, 1);
     s = clamp(s, 0, 1);
     l2 = clamp(l2, 0, 1);
     if (s === 0) {
@@ -35159,9 +35209,9 @@ class Color {
     } else {
       const p2 = l2 <= 0.5 ? l2 * (1 + s) : l2 + s - l2 * s;
       const q = 2 * l2 - p2;
-      this.r = hue2rgb(q, p2, h2 + 1 / 3);
-      this.g = hue2rgb(q, p2, h2);
-      this.b = hue2rgb(q, p2, h2 - 1 / 3);
+      this.r = hue2rgb(q, p2, h3 + 1 / 3);
+      this.g = hue2rgb(q, p2, h3);
+      this.b = hue2rgb(q, p2, h3 - 1 / 3);
     }
     ColorManagement.toWorkingColorSpace(this, colorSpace);
     return this;
@@ -35326,9 +35376,9 @@ class Color {
     }
     return `rgb(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)})`;
   }
-  offsetHSL(h2, s, l2) {
+  offsetHSL(h3, s, l2) {
     this.getHSL(_hslA);
-    return this.setHSL(_hslA.h + h2, _hslA.s + s, _hslA.l + l2);
+    return this.setHSL(_hslA.h + h3, _hslA.s + s, _hslA.l + l2);
   }
   add(color) {
     this.r += color.r;
@@ -35381,10 +35431,10 @@ class Color {
   lerpHSL(color, alpha) {
     this.getHSL(_hslA);
     color.getHSL(_hslB);
-    const h2 = lerp$2(_hslA.h, _hslB.h, alpha);
+    const h3 = lerp$2(_hslA.h, _hslB.h, alpha);
     const s = lerp$2(_hslA.s, _hslB.s, alpha);
     const l2 = lerp$2(_hslA.l, _hslB.l, alpha);
-    this.setHSL(h2, s, l2);
+    this.setHSL(h3, s, l2);
     return this;
   }
   setFromVector3(v) {
@@ -42836,13 +42886,13 @@ function WebGLLights(extensions) {
         const uniforms = cache.get(light);
         uniforms.color.copy(light.color).multiplyScalar(light.intensity);
         if (light.castShadow) {
-          const shadow = light.shadow;
+          const shadow2 = light.shadow;
           const shadowUniforms = shadowCache.get(light);
-          shadowUniforms.shadowIntensity = shadow.intensity;
-          shadowUniforms.shadowBias = shadow.bias;
-          shadowUniforms.shadowNormalBias = shadow.normalBias;
-          shadowUniforms.shadowRadius = shadow.radius;
-          shadowUniforms.shadowMapSize = shadow.mapSize;
+          shadowUniforms.shadowIntensity = shadow2.intensity;
+          shadowUniforms.shadowBias = shadow2.bias;
+          shadowUniforms.shadowNormalBias = shadow2.normalBias;
+          shadowUniforms.shadowRadius = shadow2.radius;
+          shadowUniforms.shadowMapSize = shadow2.mapSize;
           state.directionalShadow[directionalLength] = shadowUniforms;
           state.directionalShadowMap[directionalLength] = shadowMap;
           state.directionalShadowMatrix[directionalLength] = light.shadow.matrix;
@@ -42859,21 +42909,21 @@ function WebGLLights(extensions) {
         uniforms.penumbraCos = Math.cos(light.angle * (1 - light.penumbra));
         uniforms.decay = light.decay;
         state.spot[spotLength] = uniforms;
-        const shadow = light.shadow;
+        const shadow2 = light.shadow;
         if (light.map) {
           state.spotLightMap[numSpotMaps] = light.map;
           numSpotMaps++;
-          shadow.updateMatrices(light);
+          shadow2.updateMatrices(light);
           if (light.castShadow) numSpotShadowsWithMaps++;
         }
-        state.spotLightMatrix[spotLength] = shadow.matrix;
+        state.spotLightMatrix[spotLength] = shadow2.matrix;
         if (light.castShadow) {
           const shadowUniforms = shadowCache.get(light);
-          shadowUniforms.shadowIntensity = shadow.intensity;
-          shadowUniforms.shadowBias = shadow.bias;
-          shadowUniforms.shadowNormalBias = shadow.normalBias;
-          shadowUniforms.shadowRadius = shadow.radius;
-          shadowUniforms.shadowMapSize = shadow.mapSize;
+          shadowUniforms.shadowIntensity = shadow2.intensity;
+          shadowUniforms.shadowBias = shadow2.bias;
+          shadowUniforms.shadowNormalBias = shadow2.normalBias;
+          shadowUniforms.shadowRadius = shadow2.radius;
+          shadowUniforms.shadowMapSize = shadow2.mapSize;
           state.spotShadow[spotLength] = shadowUniforms;
           state.spotShadowMap[spotLength] = shadowMap;
           numSpotShadows++;
@@ -42892,15 +42942,15 @@ function WebGLLights(extensions) {
         uniforms.distance = light.distance;
         uniforms.decay = light.decay;
         if (light.castShadow) {
-          const shadow = light.shadow;
+          const shadow2 = light.shadow;
           const shadowUniforms = shadowCache.get(light);
-          shadowUniforms.shadowIntensity = shadow.intensity;
-          shadowUniforms.shadowBias = shadow.bias;
-          shadowUniforms.shadowNormalBias = shadow.normalBias;
-          shadowUniforms.shadowRadius = shadow.radius;
-          shadowUniforms.shadowMapSize = shadow.mapSize;
-          shadowUniforms.shadowCameraNear = shadow.camera.near;
-          shadowUniforms.shadowCameraFar = shadow.camera.far;
+          shadowUniforms.shadowIntensity = shadow2.intensity;
+          shadowUniforms.shadowBias = shadow2.bias;
+          shadowUniforms.shadowNormalBias = shadow2.normalBias;
+          shadowUniforms.shadowRadius = shadow2.radius;
+          shadowUniforms.shadowMapSize = shadow2.mapSize;
+          shadowUniforms.shadowCameraNear = shadow2.camera.near;
+          shadowUniforms.shadowCameraFar = shadow2.camera.far;
           state.pointShadow[pointLength] = shadowUniforms;
           state.pointShadowMap[pointLength] = shadowMap;
           state.pointShadowMatrix[pointLength] = light.shadow.matrix;
@@ -43185,42 +43235,42 @@ function WebGLShadowMap(renderer, objects, capabilities) {
     const fromVSM = _previousType === VSMShadowMap && this.type !== VSMShadowMap;
     for (let i = 0, il = lights.length; i < il; i++) {
       const light = lights[i];
-      const shadow = light.shadow;
-      if (shadow === void 0) {
+      const shadow2 = light.shadow;
+      if (shadow2 === void 0) {
         console.warn("THREE.WebGLShadowMap:", light, "has no shadow.");
         continue;
       }
-      if (shadow.autoUpdate === false && shadow.needsUpdate === false) continue;
-      _shadowMapSize.copy(shadow.mapSize);
-      const shadowFrameExtents = shadow.getFrameExtents();
+      if (shadow2.autoUpdate === false && shadow2.needsUpdate === false) continue;
+      _shadowMapSize.copy(shadow2.mapSize);
+      const shadowFrameExtents = shadow2.getFrameExtents();
       _shadowMapSize.multiply(shadowFrameExtents);
-      _viewportSize.copy(shadow.mapSize);
+      _viewportSize.copy(shadow2.mapSize);
       if (_shadowMapSize.x > _maxTextureSize || _shadowMapSize.y > _maxTextureSize) {
         if (_shadowMapSize.x > _maxTextureSize) {
           _viewportSize.x = Math.floor(_maxTextureSize / shadowFrameExtents.x);
           _shadowMapSize.x = _viewportSize.x * shadowFrameExtents.x;
-          shadow.mapSize.x = _viewportSize.x;
+          shadow2.mapSize.x = _viewportSize.x;
         }
         if (_shadowMapSize.y > _maxTextureSize) {
           _viewportSize.y = Math.floor(_maxTextureSize / shadowFrameExtents.y);
           _shadowMapSize.y = _viewportSize.y * shadowFrameExtents.y;
-          shadow.mapSize.y = _viewportSize.y;
+          shadow2.mapSize.y = _viewportSize.y;
         }
       }
-      if (shadow.map === null || toVSM === true || fromVSM === true) {
+      if (shadow2.map === null || toVSM === true || fromVSM === true) {
         const pars = this.type !== VSMShadowMap ? { minFilter: NearestFilter, magFilter: NearestFilter } : {};
-        if (shadow.map !== null) {
-          shadow.map.dispose();
+        if (shadow2.map !== null) {
+          shadow2.map.dispose();
         }
-        shadow.map = new WebGLRenderTarget(_shadowMapSize.x, _shadowMapSize.y, pars);
-        shadow.map.texture.name = light.name + ".shadowMap";
-        shadow.camera.updateProjectionMatrix();
+        shadow2.map = new WebGLRenderTarget(_shadowMapSize.x, _shadowMapSize.y, pars);
+        shadow2.map.texture.name = light.name + ".shadowMap";
+        shadow2.camera.updateProjectionMatrix();
       }
-      renderer.setRenderTarget(shadow.map);
+      renderer.setRenderTarget(shadow2.map);
       renderer.clear();
-      const viewportCount = shadow.getViewportCount();
+      const viewportCount = shadow2.getViewportCount();
       for (let vp = 0; vp < viewportCount; vp++) {
-        const viewport = shadow.getViewport(vp);
+        const viewport = shadow2.getViewport(vp);
         _viewport.set(
           _viewportSize.x * viewport.x,
           _viewportSize.y * viewport.y,
@@ -43228,40 +43278,40 @@ function WebGLShadowMap(renderer, objects, capabilities) {
           _viewportSize.y * viewport.w
         );
         _state.viewport(_viewport);
-        shadow.updateMatrices(light, vp);
-        _frustum = shadow.getFrustum();
-        renderObject(scene, camera, shadow.camera, light, this.type);
+        shadow2.updateMatrices(light, vp);
+        _frustum = shadow2.getFrustum();
+        renderObject(scene, camera, shadow2.camera, light, this.type);
       }
-      if (shadow.isPointLightShadow !== true && this.type === VSMShadowMap) {
-        VSMPass(shadow, camera);
+      if (shadow2.isPointLightShadow !== true && this.type === VSMShadowMap) {
+        VSMPass(shadow2, camera);
       }
-      shadow.needsUpdate = false;
+      shadow2.needsUpdate = false;
     }
     _previousType = this.type;
     scope.needsUpdate = false;
     renderer.setRenderTarget(currentRenderTarget, activeCubeFace, activeMipmapLevel);
   };
-  function VSMPass(shadow, camera) {
+  function VSMPass(shadow2, camera) {
     const geometry = objects.update(fullScreenMesh);
-    if (shadowMaterialVertical.defines.VSM_SAMPLES !== shadow.blurSamples) {
-      shadowMaterialVertical.defines.VSM_SAMPLES = shadow.blurSamples;
-      shadowMaterialHorizontal.defines.VSM_SAMPLES = shadow.blurSamples;
+    if (shadowMaterialVertical.defines.VSM_SAMPLES !== shadow2.blurSamples) {
+      shadowMaterialVertical.defines.VSM_SAMPLES = shadow2.blurSamples;
+      shadowMaterialHorizontal.defines.VSM_SAMPLES = shadow2.blurSamples;
       shadowMaterialVertical.needsUpdate = true;
       shadowMaterialHorizontal.needsUpdate = true;
     }
-    if (shadow.mapPass === null) {
-      shadow.mapPass = new WebGLRenderTarget(_shadowMapSize.x, _shadowMapSize.y);
+    if (shadow2.mapPass === null) {
+      shadow2.mapPass = new WebGLRenderTarget(_shadowMapSize.x, _shadowMapSize.y);
     }
-    shadowMaterialVertical.uniforms.shadow_pass.value = shadow.map.texture;
-    shadowMaterialVertical.uniforms.resolution.value = shadow.mapSize;
-    shadowMaterialVertical.uniforms.radius.value = shadow.radius;
-    renderer.setRenderTarget(shadow.mapPass);
+    shadowMaterialVertical.uniforms.shadow_pass.value = shadow2.map.texture;
+    shadowMaterialVertical.uniforms.resolution.value = shadow2.mapSize;
+    shadowMaterialVertical.uniforms.radius.value = shadow2.radius;
+    renderer.setRenderTarget(shadow2.mapPass);
     renderer.clear();
     renderer.renderBufferDirect(camera, null, geometry, shadowMaterialVertical, fullScreenMesh, null);
-    shadowMaterialHorizontal.uniforms.shadow_pass.value = shadow.mapPass.texture;
-    shadowMaterialHorizontal.uniforms.resolution.value = shadow.mapSize;
-    shadowMaterialHorizontal.uniforms.radius.value = shadow.radius;
-    renderer.setRenderTarget(shadow.map);
+    shadowMaterialHorizontal.uniforms.shadow_pass.value = shadow2.mapPass.texture;
+    shadowMaterialHorizontal.uniforms.resolution.value = shadow2.mapSize;
+    shadowMaterialHorizontal.uniforms.radius.value = shadow2.radius;
+    renderer.setRenderTarget(shadow2.map);
     renderer.clear();
     renderer.renderBufferDirect(camera, null, geometry, shadowMaterialHorizontal, fullScreenMesh, null);
   }
@@ -49052,14 +49102,14 @@ class Line extends Object3D {
     _ray$1.copy(raycaster.ray).applyMatrix4(_inverseMatrix$1);
     const localThreshold = threshold / ((this.scale.x + this.scale.y + this.scale.z) / 3);
     const localThresholdSq = localThreshold * localThreshold;
-    const step = this.isLineSegments ? 2 : 1;
+    const step2 = this.isLineSegments ? 2 : 1;
     const index = geometry.index;
     const attributes = geometry.attributes;
     const positionAttribute = attributes.position;
     if (index !== null) {
       const start2 = Math.max(0, drawRange.start);
       const end2 = Math.min(index.count, drawRange.start + drawRange.count);
-      for (let i = start2, l2 = end2 - 1; i < l2; i += step) {
+      for (let i = start2, l2 = end2 - 1; i < l2; i += step2) {
         const a = index.getX(i);
         const b = index.getX(i + 1);
         const intersect = checkIntersection(this, raycaster, _ray$1, localThresholdSq, a, b);
@@ -49078,7 +49128,7 @@ class Line extends Object3D {
     } else {
       const start2 = Math.max(0, drawRange.start);
       const end2 = Math.min(positionAttribute.count, drawRange.start + drawRange.count);
-      for (let i = start2, l2 = end2 - 1; i < l2; i += step) {
+      for (let i = start2, l2 = end2 - 1; i < l2; i += step2) {
         const intersect = checkIntersection(this, raycaster, _ray$1, localThresholdSq, i, i + 1);
         if (intersect) {
           intersects2.push(intersect);
@@ -51505,17 +51555,17 @@ class ExtrudeGeometry extends BufferGeometry {
       const reverse = !ShapeUtils.isClockWise(vertices);
       if (reverse) {
         vertices = vertices.reverse();
-        for (let h2 = 0, hl = holes.length; h2 < hl; h2++) {
-          const ahole = holes[h2];
+        for (let h3 = 0, hl = holes.length; h3 < hl; h3++) {
+          const ahole = holes[h3];
           if (ShapeUtils.isClockWise(ahole)) {
-            holes[h2] = ahole.reverse();
+            holes[h3] = ahole.reverse();
           }
         }
       }
       const faces = ShapeUtils.triangulateShape(vertices, holes);
       const contour = vertices;
-      for (let h2 = 0, hl = holes.length; h2 < hl; h2++) {
-        const ahole = holes[h2];
+      for (let h3 = 0, hl = holes.length; h3 < hl; h3++) {
+        const ahole = holes[h3];
         vertices = vertices.concat(ahole);
       }
       function scalePt2(pt, vec, size) {
@@ -51582,8 +51632,8 @@ class ExtrudeGeometry extends BufferGeometry {
       }
       const holesMovements = [];
       let oneHoleMovements, verticesMovements = contourMovements.concat();
-      for (let h2 = 0, hl = holes.length; h2 < hl; h2++) {
-        const ahole = holes[h2];
+      for (let h3 = 0, hl = holes.length; h3 < hl; h3++) {
+        const ahole = holes[h3];
         oneHoleMovements = [];
         for (let i = 0, il = ahole.length, j = il - 1, k = i + 1; i < il; i++, j++, k++) {
           if (j === il) j = 0;
@@ -51601,9 +51651,9 @@ class ExtrudeGeometry extends BufferGeometry {
           const vert = scalePt2(contour[i], contourMovements[i], bs2);
           v(vert.x, vert.y, -z);
         }
-        for (let h2 = 0, hl = holes.length; h2 < hl; h2++) {
-          const ahole = holes[h2];
-          oneHoleMovements = holesMovements[h2];
+        for (let h3 = 0, hl = holes.length; h3 < hl; h3++) {
+          const ahole = holes[h3];
+          oneHoleMovements = holesMovements[h3];
           for (let i = 0, il = ahole.length; i < il; i++) {
             const vert = scalePt2(ahole[i], oneHoleMovements[i], bs2);
             v(vert.x, vert.y, -z);
@@ -51643,9 +51693,9 @@ class ExtrudeGeometry extends BufferGeometry {
           const vert = scalePt2(contour[i], contourMovements[i], bs2);
           v(vert.x, vert.y, depth + z);
         }
-        for (let h2 = 0, hl = holes.length; h2 < hl; h2++) {
-          const ahole = holes[h2];
-          oneHoleMovements = holesMovements[h2];
+        for (let h3 = 0, hl = holes.length; h3 < hl; h3++) {
+          const ahole = holes[h3];
+          oneHoleMovements = holesMovements[h3];
           for (let i = 0, il = ahole.length; i < il; i++) {
             const vert = scalePt2(ahole[i], oneHoleMovements[i], bs2);
             if (!extrudeByPath) {
@@ -51690,8 +51740,8 @@ class ExtrudeGeometry extends BufferGeometry {
         let layeroffset = 0;
         sidewalls(contour, layeroffset);
         layeroffset += contour.length;
-        for (let h2 = 0, hl = holes.length; h2 < hl; h2++) {
-          const ahole = holes[h2];
+        for (let h3 = 0, hl = holes.length; h3 < hl; h3++) {
+          const ahole = holes[h3];
           sidewalls(ahole, layeroffset);
           layeroffset += ahole.length;
         }
@@ -53282,8 +53332,8 @@ class AnimationClip {
     const blendMode = animation.blendMode;
     let duration = animation.length || -1;
     const hierarchyTracks = animation.hierarchy || [];
-    for (let h2 = 0; h2 < hierarchyTracks.length; h2++) {
-      const animationKeys = hierarchyTracks[h2].keys;
+    for (let h3 = 0; h3 < hierarchyTracks.length; h3++) {
+      const animationKeys = hierarchyTracks[h3].keys;
       if (!animationKeys || animationKeys.length === 0) continue;
       if (animationKeys[0].morphTargets) {
         const morphTargetNames = {};
@@ -53307,7 +53357,7 @@ class AnimationClip {
         }
         duration = morphTargetNames.length * fps;
       } else {
-        const boneName = ".bones[" + bones[h2].name + "]";
+        const boneName = ".bones[" + bones[h3].name + "]";
         addNonemptyTrack(
           VectorKeyframeTrack,
           boneName + ".position",
@@ -55445,6 +55495,65 @@ class AnimationMixer extends EventDispatcher {
     }
   }
 }
+const _startP = /* @__PURE__ */ new Vector3();
+const _startEnd = /* @__PURE__ */ new Vector3();
+class Line3 {
+  constructor(start2 = new Vector3(), end2 = new Vector3()) {
+    this.start = start2;
+    this.end = end2;
+  }
+  set(start2, end2) {
+    this.start.copy(start2);
+    this.end.copy(end2);
+    return this;
+  }
+  copy(line2) {
+    this.start.copy(line2.start);
+    this.end.copy(line2.end);
+    return this;
+  }
+  getCenter(target) {
+    return target.addVectors(this.start, this.end).multiplyScalar(0.5);
+  }
+  delta(target) {
+    return target.subVectors(this.end, this.start);
+  }
+  distanceSq() {
+    return this.start.distanceToSquared(this.end);
+  }
+  distance() {
+    return this.start.distanceTo(this.end);
+  }
+  at(t2, target) {
+    return this.delta(target).multiplyScalar(t2).add(this.start);
+  }
+  closestPointToPointParameter(point, clampToLine) {
+    _startP.subVectors(point, this.start);
+    _startEnd.subVectors(this.end, this.start);
+    const startEnd2 = _startEnd.dot(_startEnd);
+    const startEnd_startP = _startEnd.dot(_startP);
+    let t2 = startEnd_startP / startEnd2;
+    if (clampToLine) {
+      t2 = clamp(t2, 0, 1);
+    }
+    return t2;
+  }
+  closestPointToPoint(point, clampToLine, target) {
+    const t2 = this.closestPointToPointParameter(point, clampToLine);
+    return this.delta(target).multiplyScalar(t2).add(this.start);
+  }
+  applyMatrix4(matrix) {
+    this.start.applyMatrix4(matrix);
+    this.end.applyMatrix4(matrix);
+    return this;
+  }
+  equals(line2) {
+    return line2.start.equals(this.start) && line2.end.equals(this.end);
+  }
+  clone() {
+    return new this.constructor().copy(this);
+  }
+}
 if (typeof __THREE_DEVTOOLS__ !== "undefined") {
   __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: {
     revision: REVISION
@@ -55537,15 +55646,15 @@ function transformed(g, x, y, z, ry = 0, s = 1, rx = 0, rz = 0) {
   return g;
 }
 function hashRand(n) {
-  let h2 = Math.imul(n ^ 2654435769, 2246822507);
-  h2 ^= h2 >>> 13;
-  h2 = Math.imul(h2, 3266489909);
-  h2 ^= h2 >>> 16;
-  return (h2 >>> 0) / 4294967296;
+  let h3 = Math.imul(n ^ 2654435769, 2246822507);
+  h3 ^= h3 >>> 13;
+  h3 = Math.imul(h3, 3266489909);
+  h3 ^= h3 >>> 16;
+  return (h3 >>> 0) / 4294967296;
 }
-const B$7 = (w, h2, d) => new BoxGeometry(w, h2, d);
-const Cyl$7 = (rt, rb, h2, seg = 6, open = false) => new CylinderGeometry(rt, rb, h2, seg, 1, open);
-const Cone$7 = (r, h2, seg = 6) => new ConeGeometry(r, h2, seg);
+const B$8 = (w, h3, d) => new BoxGeometry(w, h3, d);
+const Cyl$7 = (rt, rb, h3, seg = 6, open = false) => new CylinderGeometry(rt, rb, h3, seg, 1, open);
+const Cone$7 = (r, h3, seg = 6) => new ConeGeometry(r, h3, seg);
 const Ico$7 = (r, d = 0) => new IcosahedronGeometry(r, d);
 const Dode = (r) => new DodecahedronGeometry(r, 0);
 const PAL$1 = {
@@ -55622,7 +55731,7 @@ function flowerParts(x, y, z, rot, s, v) {
 function bannerParts(x, y, z, rot, v) {
   return [
     part(Cyl$7(0.05, 0.05, 2.2, 4), PAL$1.woodDark, { pos: [0, 1.1, 0] }),
-    part(B$7(1, 1.5, 0.04), PAL$1.banner, { pos: [0, 1.2, 0.52], rot: [0.05, Math.PI / 2, 0.06], jitter: 0.1, seed: Math.floor(v * 1e4) }),
+    part(B$8(1, 1.5, 0.04), PAL$1.banner, { pos: [0, 1.2, 0.52], rot: [0.05, Math.PI / 2, 0.06], jitter: 0.1, seed: Math.floor(v * 1e4) }),
     part(Cone$7(0.12, 0.25, 4), PAL$1.gold, { pos: [0, 2.3, 0] })
   ].map((g) => transformed(g, x, y, z, rot, 1));
 }
@@ -55636,15 +55745,15 @@ function towerParts(x, y, z, rot, v) {
   for (let i = 0; i < 10; i++) {
     if (hashRand(seed + i) < 0.35) continue;
     const a = i / 10 * Math.PI * 2;
-    const h2 = 1 + hashRand(seed + i * 3) * 0.8;
-    out.push(part(B$7(1.3, h2, 0.8), PAL$1.stone, { pos: [Math.cos(a) * 3.8, 19.9 + h2 / 2, Math.sin(a) * 3.8], rot: [0, -a, 0], jitter: 0.1, seed: seed + i }));
+    const h3 = 1 + hashRand(seed + i * 3) * 0.8;
+    out.push(part(B$8(1.3, h3, 0.8), PAL$1.stone, { pos: [Math.cos(a) * 3.8, 19.9 + h3 / 2, Math.sin(a) * 3.8], rot: [0, -a, 0], jitter: 0.1, seed: seed + i }));
   }
-  out.push(part(B$7(2.2, 4.5, 1.2), 4867136, { pos: [0, 16, 3.5] }));
+  out.push(part(B$8(2.2, 4.5, 1.2), 4867136, { pos: [0, 16, 3.5] }));
   for (let k = 0; k < 4; k++) {
     const a = k * 1.7 + v;
-    out.push(part(B$7(0.7, 1.4, 0.4), 2827810, { pos: [Math.cos(a) * 3.82, 6 + k * 3.2, Math.sin(a) * 3.82], rot: [0, -a + Math.PI / 2, 0] }));
+    out.push(part(B$8(0.7, 1.4, 0.4), 2827810, { pos: [Math.cos(a) * 3.82, 6 + k * 3.2, Math.sin(a) * 3.82], rot: [0, -a + Math.PI / 2, 0] }));
   }
-  out.push(part(B$7(1.8, 2.8, 0.5), 3811868, { pos: [0, 1.4, -3.9] }));
+  out.push(part(B$8(1.8, 2.8, 0.5), 3811868, { pos: [0, 1.4, -3.9] }));
   for (let i = 0; i < 7; i++) {
     const a = hashRand(seed + 50 + i) * Math.PI * 2, r = 4.6 + hashRand(seed + 60 + i) * 3;
     out.push(part(Dode(0.4 + hashRand(seed + 70 + i) * 0.5), PAL$1.stoneDark, { pos: [Math.cos(a) * r, 0.2, Math.sin(a) * r], jitter: 0.15, seed: seed + i }));
@@ -55657,37 +55766,37 @@ function windmillParts(x, y, z, rot, v) {
     part(Cyl$7(2, 2.7, 9, 8), PAL$1.stone, { pos: [0, 4.5, 0], jitter: 0.06, seed }),
     part(Cyl$7(2.75, 2.75, 0.6, 8), PAL$1.stoneDark, { pos: [0, 0.3, 0] }),
     part(Cone$7(2.6, 3.2, 8), PAL$1.roof, { pos: [0, 10.6, 0], jitter: 0.08, seed: seed + 1 }),
-    part(B$7(1.2, 2, 0.3), PAL$1.woodDark, { pos: [0, 1, 2.6], rot: [-0.1, 0, 0] }),
-    part(B$7(0.8, 0.9, 0.3), 2827810, { pos: [0, 6, 2.25] }),
+    part(B$8(1.2, 2, 0.3), PAL$1.woodDark, { pos: [0, 1, 2.6], rot: [-0.1, 0, 0] }),
+    part(B$8(0.8, 0.9, 0.3), 2827810, { pos: [0, 6, 2.25] }),
     part(Cyl$7(0.35, 0.35, 1.2, 6), PAL$1.woodDark, { pos: [0, 9, 2.4], rot: [Math.PI / 2, 0, 0] })
   ];
   return out.map((g) => transformed(g, x, y, z, rot, 1));
 }
-function windmillBlades() {
+function windmillBlades$1() {
   const parts = [part(Cyl$7(0.5, 0.5, 0.5, 8), PAL$1.woodDark, { rot: [Math.PI / 2, 0, 0] })];
   for (let i = 0; i < 4; i++) {
     const a = i / 4 * Math.PI * 2;
     const c = Math.cos(a), s = Math.sin(a);
-    parts.push(part(B$7(0.25, 6.2, 0.15), PAL$1.wood, { pos: [s * 3.2, c * 3.2, 0], rot: [0, 0, -a] }));
-    parts.push(part(B$7(1.3, 5, 0.06), PAL$1.cloth, { pos: [s * 3.6 + c * 0.75, c * 3.6 - s * 0.75, 0.05], rot: [0, 0, -a], jitter: 0.05 }));
+    parts.push(part(B$8(0.25, 6.2, 0.15), PAL$1.wood, { pos: [s * 3.2, c * 3.2, 0], rot: [0, 0, -a] }));
+    parts.push(part(B$8(1.3, 5, 0.06), PAL$1.cloth, { pos: [s * 3.6 + c * 0.75, c * 3.6 - s * 0.75, 0.05], rot: [0, 0, -a], jitter: 0.05 }));
   }
   return merge(parts);
 }
 function blockParts(minX, minY, minZ, maxX, maxY, maxZ, kind, v) {
-  const w = maxX - minX, h2 = maxY - minY, d = maxZ - minZ;
+  const w = maxX - minX, h3 = maxY - minY, d = maxZ - minZ;
   const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, cz = (minZ + maxZ) / 2;
   const seed = Math.floor(v * 1e5);
   const out = [];
   const stoneC = kind === "wall" ? v < 0.5 ? PAL$1.stone : 11050895 : v < 0.5 ? PAL$1.stoneDark : 10195587;
-  out.push(part(B$7(w, h2, d), stoneC, { pos: [cx, cy, cz], jitter: 0.06, bottomShade: 0.35, seed }));
+  out.push(part(B$8(w, h3, d), stoneC, { pos: [cx, cy, cz], jitter: 0.06, bottomShade: 0.35, seed }));
   if (kind === "platform" || kind === "step") {
-    out.push(part(B$7(w + 0.3, 0.35, d + 0.3), PAL$1.grassB, { pos: [cx, maxY + 0.02, cz], jitter: 0.08, seed: seed + 1 }));
-    out.push(part(B$7(w * 0.6, 0.6, 0.15), PAL$1.stoneMoss, { pos: [cx, maxY - 0.4, maxZ + 0.08], seed: seed + 2 }));
-    for (let k = 1; k < Math.floor(h2 / 1.4); k++) {
-      out.push(part(B$7(w + 0.06, 0.12, d + 0.06), 8222314, { pos: [cx, maxY - k * 1.4, cz] }));
+    out.push(part(B$8(w + 0.3, 0.35, d + 0.3), PAL$1.grassB, { pos: [cx, maxY + 0.02, cz], jitter: 0.08, seed: seed + 1 }));
+    out.push(part(B$8(w * 0.6, 0.6, 0.15), PAL$1.stoneMoss, { pos: [cx, maxY - 0.4, maxZ + 0.08], seed: seed + 2 }));
+    for (let k = 1; k < Math.floor(h3 / 1.4); k++) {
+      out.push(part(B$8(w + 0.06, 0.12, d + 0.06), 8222314, { pos: [cx, maxY - k * 1.4, cz] }));
     }
   } else if (kind === "wall") {
-    out.push(part(B$7(w + 0.1, 0.25, d + 0.1), 10261636, { pos: [cx, maxY - 0.1, cz] }));
+    out.push(part(B$8(w + 0.1, 0.25, d + 0.1), 10261636, { pos: [cx, maxY - 0.1, cz] }));
     if (v > 0.6) out.push(part(Dode(0.45), PAL$1.stoneDark, { pos: [cx + (v - 0.8) * 2, minY + 1.7, cz + 0.9], jitter: 0.1, seed }));
   }
   return out;
@@ -55695,63 +55804,63 @@ function blockParts(minX, minY, minZ, maxX, maxY, maxZ, kind, v) {
 function pillarParts(minX, minY, minZ, maxX, maxY, maxZ, v) {
   const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
   const r = (maxX - minX) / 2;
-  const h2 = maxY - minY;
+  const h3 = maxY - minY;
   const seed = Math.floor(v * 1e5);
   const out = [
-    part(B$7(r * 2 + 0.5, 1.2, r * 2 + 0.5), PAL$1.stoneDark, { pos: [cx, minY + 0.6 + 0.8, cz], jitter: 0.05 }),
-    part(Cyl$7(r * 0.92, r, h2 - 1.2, 8), PAL$1.stone, { pos: [cx, minY + (h2 - 1.2) / 2 + 1, cz], jitter: 0.06, seed, bottomShade: 0.25 })
+    part(B$8(r * 2 + 0.5, 1.2, r * 2 + 0.5), PAL$1.stoneDark, { pos: [cx, minY + 0.6 + 0.8, cz], jitter: 0.05 }),
+    part(Cyl$7(r * 0.92, r, h3 - 1.2, 8), PAL$1.stone, { pos: [cx, minY + (h3 - 1.2) / 2 + 1, cz], jitter: 0.06, seed, bottomShade: 0.25 })
   ];
-  if (h2 > 4) out.push(part(B$7(r * 2 + 0.5, 0.5, r * 2 + 0.5), PAL$1.stoneDark, { pos: [cx, maxY - 0.25, cz], jitter: 0.05 }));
+  if (h3 > 4) out.push(part(B$8(r * 2 + 0.5, 0.5, r * 2 + 0.5), PAL$1.stoneDark, { pos: [cx, maxY - 0.25, cz], jitter: 0.05 }));
   else out.push(part(Cyl$7(r * 0.9, r * 0.92, 0.4, 8), 10195587, { pos: [cx, maxY - 0.1, cz], rot: [0.15, 0, 0.1] }));
   return out;
 }
 function knightGeometries() {
   const steel = 11121858, steelDark = 7305865, leather = 5979946, cloakC = 8204074, cloakDark = 6037791, visor = 1842982, plume = 14173242, gold = 14264637;
   const torso = merge([
-    part(B$7(0.56, 0.5, 0.36), steel, { pos: [0, 0.85, 0], jitter: 0.05, seed: 11 }),
-    part(B$7(0.6, 0.14, 0.4), leather, { pos: [0, 0.62, 0] }),
-    part(B$7(0.12, 0.1, 0.06), gold, { pos: [0, 0.62, -0.21] }),
-    part(B$7(0.66, 0.16, 0.42), steelDark, { pos: [0, 1.1, 0] }),
+    part(B$8(0.56, 0.5, 0.36), steel, { pos: [0, 0.85, 0], jitter: 0.05, seed: 11 }),
+    part(B$8(0.6, 0.14, 0.4), leather, { pos: [0, 0.62, 0] }),
+    part(B$8(0.12, 0.1, 0.06), gold, { pos: [0, 0.62, -0.21] }),
+    part(B$8(0.66, 0.16, 0.42), steelDark, { pos: [0, 1.1, 0] }),
     // shoulders
     part(Ico$7(0.17, 0), steel, { pos: [-0.36, 1.1, 0] }),
     part(Ico$7(0.17, 0), steel, { pos: [0.36, 1.1, 0] }),
     // arms
-    part(B$7(0.14, 0.42, 0.14), steelDark, { pos: [-0.38, 0.82, 0] }),
-    part(B$7(0.14, 0.42, 0.14), steelDark, { pos: [0.38, 0.82, -0.05] }),
-    part(B$7(0.16, 0.14, 0.16), leather, { pos: [0.38, 0.58, -0.08] })
+    part(B$8(0.14, 0.42, 0.14), steelDark, { pos: [-0.38, 0.82, 0] }),
+    part(B$8(0.14, 0.42, 0.14), steelDark, { pos: [0.38, 0.82, -0.05] }),
+    part(B$8(0.16, 0.14, 0.16), leather, { pos: [0.38, 0.58, -0.08] })
     // glove (sword hand)
   ]);
   const head = merge([
     part(Cyl$7(0.21, 0.23, 0.38, 8), steel, { pos: [0, 0.19, 0], jitter: 0.04, seed: 12 }),
     part(Cyl$7(0.24, 0.24, 0.05, 8), steelDark, { pos: [0, 0.38, 0] }),
-    part(B$7(0.3, 0.05, 0.05), visor, { pos: [0, 0.22, -0.21] }),
-    part(B$7(0.04, 0.18, 0.05), visor, { pos: [0, 0.14, -0.215] }),
-    part(B$7(0.07, 0.25, 0.32), plume, { pos: [0, 0.5, 0.04], rot: [0.25, 0, 0], jitter: 0.1, seed: 13 })
+    part(B$8(0.3, 0.05, 0.05), visor, { pos: [0, 0.22, -0.21] }),
+    part(B$8(0.04, 0.18, 0.05), visor, { pos: [0, 0.14, -0.215] }),
+    part(B$8(0.07, 0.25, 0.32), plume, { pos: [0, 0.5, 0.04], rot: [0.25, 0, 0], jitter: 0.1, seed: 13 })
   ]);
   const leg = () => merge([
-    part(B$7(0.18, 0.5, 0.2), steelDark, { pos: [0, -0.25, 0] }),
-    part(B$7(0.2, 0.1, 0.28), leather, { pos: [0, -0.5, -0.04] })
+    part(B$8(0.18, 0.5, 0.2), steelDark, { pos: [0, -0.25, 0] }),
+    part(B$8(0.2, 0.1, 0.28), leather, { pos: [0, -0.5, -0.04] })
   ]);
   const cloak = merge([
-    part(B$7(0.62, 0.95, 0.06), cloakC, { pos: [0, -0.45, 0], jitter: 0.08, seed: 14 }),
+    part(B$8(0.62, 0.95, 0.06), cloakC, { pos: [0, -0.45, 0], jitter: 0.08, seed: 14 }),
     // tattered hem
-    part(B$7(0.16, 0.2, 0.05), cloakDark, { pos: [-0.22, -1, 0], rot: [0, 0, 0.2] }),
-    part(B$7(0.14, 0.26, 0.05), cloakDark, { pos: [0.05, -1.03, 0], rot: [0, 0, -0.1] }),
-    part(B$7(0.16, 0.16, 0.05), cloakDark, { pos: [0.24, -0.98, 0], rot: [0, 0, -0.25] }),
-    part(B$7(0.66, 0.12, 0.12), cloakDark, { pos: [0, 0.02, 0.02] })
+    part(B$8(0.16, 0.2, 0.05), cloakDark, { pos: [-0.22, -1, 0], rot: [0, 0, 0.2] }),
+    part(B$8(0.14, 0.26, 0.05), cloakDark, { pos: [0.05, -1.03, 0], rot: [0, 0, -0.1] }),
+    part(B$8(0.16, 0.16, 0.05), cloakDark, { pos: [0.24, -0.98, 0], rot: [0, 0, -0.25] }),
+    part(B$8(0.66, 0.12, 0.12), cloakDark, { pos: [0, 0.02, 0.02] })
     // collar
   ]);
   return { torso, head, legL: leg(), legR: leg(), cloak };
 }
 function swordGeometry() {
-  const blade = 14674160, edge = 16251903, gold = 14264637, grip = 4861984;
+  const blade2 = 14674160, edge = 16251903, gold = 14264637, grip = 4861984;
   return merge([
-    part(B$7(0.07, 0.36, 0.07), grip, { pos: [0, 0, 0] }),
+    part(B$8(0.07, 0.36, 0.07), grip, { pos: [0, 0, 0] }),
     part(Ico$7(0.07, 0), gold, { pos: [0, -0.21, 0] }),
-    part(B$7(0.62, 0.09, 0.12), gold, { pos: [0, 0.2, 0] }),
-    part(B$7(0.24, 1.75, 0.05), blade, { pos: [0, 1.12, 0], jitter: 0.03, seed: 21 }),
-    part(B$7(0.05, 1.7, 0.06), edge, { pos: [0, 1.12, 0] }),
-    part(Cone$7(0.12, 0.35, 4), blade, { pos: [0, 2.17, 0], rot: [0, Math.PI / 4, 0], scale: [1, 1, 0.3] })
+    part(B$8(0.62, 0.09, 0.12), gold, { pos: [0, 0.2, 0] }),
+    part(B$8(0.24, 1.75, 0.05), blade2, { pos: [0, 1.12, 0], jitter: 0.03, seed: 21 }),
+    part(B$8(0.05, 1.7, 0.06), edge, { pos: [0, 1.12, 0] }),
+    part(Cone$7(0.12, 0.35, 4), blade2, { pos: [0, 2.17, 0], rot: [0, Math.PI / 4, 0], scale: [1, 1, 0.3] })
   ]);
 }
 function farIslandParts(x, y, z, s, v) {
@@ -55765,8 +55874,8 @@ function farIslandParts(x, y, z, s, v) {
     out.push(...treeParts(1.5, 0.8, -1, v * 6, 1.2, v));
     out.push(...treeParts(-2.2, 0.8, 1.5, v * 3, 0.9, 1 - v));
   } else {
-    out.push(part(B$7(1.2, 4 + v * 3, 1.2), PAL$1.stone, { pos: [-1, 2.5, 0.5], jitter: 0.06, seed: seed + 3 }));
-    out.push(part(B$7(3, 1.4, 0.8), PAL$1.stone, { pos: [1.5, 1.4, -1.5], jitter: 0.06, seed: seed + 4 }));
+    out.push(part(B$8(1.2, 4 + v * 3, 1.2), PAL$1.stone, { pos: [-1, 2.5, 0.5], jitter: 0.06, seed: seed + 3 }));
+    out.push(part(B$8(3, 1.4, 0.8), PAL$1.stone, { pos: [1.5, 1.4, -1.5], jitter: 0.06, seed: seed + 4 }));
   }
   return out.map((g) => transformed(g, x, y, z, v * 6.28, s));
 }
@@ -55803,7 +55912,7 @@ function setSkyDoom(v) {
   doomTarget = Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0;
 }
 class SkyView {
-  constructor(seed, material, sunDir) {
+  constructor(seed, material, sunDir, scenery) {
     __publicField(this, "group", new Group());
     __publicField(this, "dome");
     __publicField(this, "cloudsHigh");
@@ -55847,9 +55956,8 @@ class SkyView {
           gl_Position = p.xyww; // always at the far plane
         }`
       ),
-      fragmentShader: (
-        /* glsl */
-        `
+      fragmentShader: scenery?.dome ?? /* glsl */
+      `
         uniform vec3 uTop, uHorizon, uAbyssMid, uAbyssDeep, uSun, uSunDir;
         varying vec3 vDir;
         void main() {
@@ -55869,12 +55977,17 @@ class SkyView {
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`
-      )
     });
     this.dome = new Mesh(new SphereGeometry(1e3, 32, 20), mat);
     this.dome.frustumCulled = false;
     this.dome.renderOrder = -10;
     this.group.add(this.dome);
+    if (scenery) {
+      this.cloudsHigh = scenery.high;
+      this.cloudsLow = scenery.low;
+      this.group.add(scenery.high, scenery.low, scenery.islands);
+      return;
+    }
     const rng = new Rng(seed * 13 + 7);
     const hi = [];
     for (let i = 0; i < 26; i++) {
@@ -55942,7 +56055,7 @@ class SkyView {
     this.group.removeFromParent();
   }
 }
-const SECTOR$1 = 80;
+const SECTOR$2 = 80;
 const CRUMBLE_VERT_HEAD = `attribute float aThr;
 attribute float aCrack;
 uniform float uCrumbleR;
@@ -56059,7 +56172,7 @@ class TerrainView {
     }
     const pos = [], col = [], thrA = [], crackA = [];
     const c = new Color(), tmp2 = new Color();
-    const grass = [PAL$1.grassA, PAL$1.grassB, PAL$1.grassC].map((h2) => new Color().setHex(h2));
+    const grass = [PAL$1.grassA, PAL$1.grassB, PAL$1.grassC].map((h3) => new Color().setHex(h3));
     const grassDark = new Color().setHex(PAL$1.grassDark), grassDry = new Color().setHex(PAL$1.grassDry);
     const dirt = new Color().setHex(PAL$1.dirt), dirtDark = new Color().setHex(PAL$1.dirtDark);
     const rock = new Color().setHex(PAL$1.rock), rockDark = new Color().setHex(PAL$1.rockDark);
@@ -56075,21 +56188,21 @@ class TerrainView {
       const cy = (py2[i0] + py2[i1] + py2[i2]) / 3;
       const cxp = (px2[i0] + px2[i1] + px2[i2]) / 3, czp = (pz2[i0] + pz2[i1] + pz2[i2]) / 3;
       const pm = (t2.pathMask[i0] + t2.pathMask[i1] + t2.pathMask[i2]) / 3;
-      const h2 = hashRand(faceId);
-      c.copy(grass[Math.floor(h2 * 3) % 3]);
+      const h3 = hashRand(faceId);
+      c.copy(grass[Math.floor(h3 * 3) % 3]);
       if (cy < -1) c.lerp(grassDark, Math.min(1, (-1 - cy) / 5));
       if (cy > 8) c.lerp(grassDry, Math.min(0.6, (cy - 8) / 14));
       const patch = Math.sin(cxp * 0.05 + Math.cos(czp * 0.04) * 2) * 0.5 + 0.5;
       c.lerp(grassDark, patch * 0.18);
       if (pm > 0.05) {
-        tmp2.copy(h2 < 0.5 ? dirt : dirtDark);
+        tmp2.copy(h3 < 0.5 ? dirt : dirtDark);
         c.lerp(tmp2, Math.min(1, pm * 1.2));
       }
       const steep = 1 - n.y;
-      if (steep > 0.22) c.lerp(h2 < 0.5 ? rock : rockDark, Math.min(1, (steep - 0.22) * 4));
+      if (steep > 0.22) c.lerp(h3 < 0.5 ? rock : rockDark, Math.min(1, (steep - 0.22) * 4));
       const rr = Math.sqrt(cxp * cxp + czp * czp), e = t2.edgeAt(cxp, czp);
       if (rr > e - 3.5) c.lerp(rockDark, 0.6);
-      const j = 0.94 + h2 * 0.12;
+      const j = 0.94 + h3 * 0.12;
       const thr = crumbleThreshold(cxp, czp, t2.seed), crack = crackAt(cxp, czp, t2.seed, thr);
       for (const i of [i0, i1, i2]) {
         pos.push(px2[i], py2[i], pz2[i]);
@@ -56154,8 +56267,8 @@ class TerrainView {
     for (let l2 = 0; l2 < levels.length - 1; l2++) {
       for (let i = 0; i < K; i++) {
         const i2 = (i + 1) % K;
-        const A = ring2[l2][i], Bv = ring2[l2][i2], C2 = ring2[l2 + 1][i], D = ring2[l2 + 1][i2];
-        for (const [p0, p1, p2, s] of [[A, C2, Bv, 0], [Bv, C2, D, 1]]) {
+        const A2 = ring2[l2][i], Bv = ring2[l2][i2], C2 = ring2[l2 + 1][i], D = ring2[l2 + 1][i2];
+        for (const [p0, p1, p2, s] of [[A2, C2, Bv, 0], [Bv, C2, D, 1]]) {
           c.setHex(levels[l2 + (s ? 1 : 0)].c);
           const j = 0.85 + hashRand(i * 7 + l2 * 101 + s) * 0.3;
           pos.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
@@ -56193,7 +56306,7 @@ class TerrainView {
   buildStatic(t2) {
     const sectors = /* @__PURE__ */ new Map();
     const add2 = (x, z, geos) => {
-      const key = `${Math.floor(x / SECTOR$1)},${Math.floor(z / SECTOR$1)}`;
+      const key = `${Math.floor(x / SECTOR$2)},${Math.floor(z / SECTOR$2)}`;
       let list = sectors.get(key);
       if (!list) {
         list = { geos: [], thr: [] };
@@ -56235,7 +56348,7 @@ class TerrainView {
           break;
         case "windmill": {
           add2(d.x, d.z, windmillParts(d.x, d.y, d.z, d.rot, d.variant));
-          const bg = windmillBlades();
+          const bg = windmillBlades$1();
           noCrumble(bg);
           const blades = new Mesh(bg, this.material);
           const hub = new Vector3(0, 9, 3.05).applyAxisAngle(new Vector3(0, 1, 0), d.rot);
@@ -56372,9 +56485,9 @@ const FOREST_PAL = {
   cloudPod: 11989066,
   cloudPodFog: 9091130
 };
-const B$6 = (w, h2, d) => new BoxGeometry(w, h2, d);
-const Cyl$6 = (rt, rb, h2, seg = 6, open = false) => new CylinderGeometry(rt, rb, h2, seg, 1, open);
-const Cone$6 = (r, h2, seg = 5) => new ConeGeometry(r, h2, seg);
+const B$7 = (w, h3, d) => new BoxGeometry(w, h3, d);
+const Cyl$6 = (rt, rb, h3, seg = 6, open = false) => new CylinderGeometry(rt, rb, h3, seg, 1, open);
+const Cone$6 = (r, h3, seg = 5) => new ConeGeometry(r, h3, seg);
 const Ico$6 = (r) => new IcosahedronGeometry(r, 0);
 const lathe = (pts, seg) => new LatheGeometry(pts.map(([x, y]) => new Vector2(x, y)), seg);
 function capParts(r, t2, seg, top, rim, gill, seed, spots) {
@@ -56391,19 +56504,19 @@ function capParts(r, t2, seg, top, rim, gill, seed, spots) {
 }
 function mushroomParts(m) {
   const seed = Math.floor(m.variant * 1e5), giant = m.kind === "giant";
-  const h2 = m.top - m.ground, t2 = giant ? 0.95 : 0.62;
+  const h3 = m.top - m.ground, t2 = giant ? 0.95 : 0.62;
   const seg = giant ? 18 : 12;
   const cap2 = capParts(m.r, t2, seg, giant ? FOREST_PAL.capTop : FOREST_PAL.stepTop, giant ? FOREST_PAL.capRim : FOREST_PAL.stepRim, FOREST_PAL.gill, seed, giant ? 9 : 4);
   const rs = m.solid ? m.r * 0.74 : m.stem;
-  const stemH = h2 - t2 * 0.5 + 1.2;
+  const stemH = h3 - t2 * 0.5 + 1.2;
   const out = [
     part(Cyl$6(rs * 0.92, rs * (giant ? 1.35 : 1.1), stemH, giant ? 10 : 8, true), FOREST_PAL.stem, { pos: [0, -t2 * 0.5 - stemH / 2, 0], jitter: 0.06, bottomShade: 0.35, seed: seed + 5 })
   ];
   if (giant) {
-    out.push(part(lathe([[rs * 1.7, -t2 * 0.5 - h2 * 0.3], [rs * 0.95, -t2 * 0.5 - h2 * 0.2]], 10), FOREST_PAL.stemDark, { jitter: 0.14, seed: seed + 6 }));
+    out.push(part(lathe([[rs * 1.7, -t2 * 0.5 - h3 * 0.3], [rs * 0.95, -t2 * 0.5 - h3 * 0.2]], 10), FOREST_PAL.stemDark, { jitter: 0.14, seed: seed + 6 }));
     for (let k = 0; k < 3; k++) {
       const a = k * 2.1 + m.variant * 6;
-      out.push(part(Cyl$6(0.55, 0.3, 0.16, 7), FOREST_PAL.stepRim, { pos: [Math.cos(a) * rs, -h2 * (0.45 + 0.14 * k), Math.sin(a) * rs], scale: [1, 1, 1], jitter: 0.1, seed: seed + 7 + k }));
+      out.push(part(Cyl$6(0.55, 0.3, 0.16, 7), FOREST_PAL.stepRim, { pos: [Math.cos(a) * rs, -h3 * (0.45 + 0.14 * k), Math.sin(a) * rs], scale: [1, 1, 1], jitter: 0.1, seed: seed + 7 + k }));
     }
   }
   for (const g of [...cap2, ...out]) transformed(g, m.x, m.top, m.z, 0);
@@ -56462,31 +56575,31 @@ function walkwayParts(w) {
   ps.forEach((p2, k) => {
     const y1 = p2.top - 0.7;
     if (p2.open || y1 - p2.bottom < 1.6) return;
-    const h2 = y1 - p2.bottom, l2 = p2.len + 0.04, wd = p2.width * 0.86;
-    out.push(part(B$6(alongX ? l2 : wd, h2, alongX ? wd : l2), k % 3 ? FOREST_PAL.barkDark : FOREST_PAL.earthDark, { pos: [p2.x, p2.bottom + h2 / 2, p2.z], jitter: 0.12, seed: seed + 3 + k }));
+    const h3 = y1 - p2.bottom, l2 = p2.len + 0.04, wd = p2.width * 0.86;
+    out.push(part(B$7(alongX ? l2 : wd, h3, alongX ? wd : l2), k % 3 ? FOREST_PAL.barkDark : FOREST_PAL.earthDark, { pos: [p2.x, p2.bottom + h3 / 2, p2.z], jitter: 0.12, seed: seed + 3 + k }));
   });
   return out;
 }
 function ruinParts(minX, minY, minZ, maxX, maxY, maxZ, v) {
-  const w = maxX - minX, h2 = maxY - minY, d = maxZ - minZ, x = (minX + maxX) / 2, y = (minY + maxY) / 2, z = (minZ + maxZ) / 2;
+  const w = maxX - minX, h3 = maxY - minY, d = maxZ - minZ, x = (minX + maxX) / 2, y = (minY + maxY) / 2, z = (minZ + maxZ) / 2;
   const seed = Math.floor(v * 1e5), out = [];
   if (w < 2.5) {
     const r = w / 2;
-    out.push(part(Cyl$6(r * 0.98, r * 1.05, h2, 8), v < 0.5 ? FOREST_PAL.stone : FOREST_PAL.stoneDark, { pos: [x, y, z], jitter: 0.08, bottomShade: 0.35, seed }));
+    out.push(part(Cyl$6(r * 0.98, r * 1.05, h3, 8), v < 0.5 ? FOREST_PAL.stone : FOREST_PAL.stoneDark, { pos: [x, y, z], jitter: 0.08, bottomShade: 0.35, seed }));
     out.push(part(Cyl$6(r * 1.02, r * 0.9, 0.3, 8), FOREST_PAL.stoneTop, { pos: [x, maxY - 0.14, z], jitter: 0.08, seed: seed + 1 }));
     for (let k = 0; k < 5; k++) {
       const a = k * 1.25 + v * 6;
-      out.push(part(B$6(0.5, 0.16, 0.22), FOREST_PAL.leafB, { pos: [x + Math.cos(a) * r, maxY - 0.5 - k * Math.min(0.9, h2 / 7), z + Math.sin(a) * r], rot: [0.3, -a, 0.4], jitter: 0.15, seed: seed + k }));
+      out.push(part(B$7(0.5, 0.16, 0.22), FOREST_PAL.leafB, { pos: [x + Math.cos(a) * r, maxY - 0.5 - k * Math.min(0.9, h3 / 7), z + Math.sin(a) * r], rot: [0.3, -a, 0.4], jitter: 0.15, seed: seed + k }));
     }
     return out;
   }
-  out.push(part(B$6(w, h2, d), FOREST_PAL.stoneDark, { pos: [x, y, z], jitter: 0.07, bottomShade: 0.4, seed }));
-  out.push(part(B$6(w + 0.35, 0.4, d + 0.35), FOREST_PAL.stoneTop, { pos: [x, maxY - 0.19, z], jitter: 0.07, seed: seed + 1 }));
-  for (let k = 1; k < Math.floor(h2 / 1.5); k++) out.push(part(B$6(w + 0.08, 0.14, d + 0.08), FOREST_PAL.stone, { pos: [x, maxY - k * 1.5, z] }));
+  out.push(part(B$7(w, h3, d), FOREST_PAL.stoneDark, { pos: [x, y, z], jitter: 0.07, bottomShade: 0.4, seed }));
+  out.push(part(B$7(w + 0.35, 0.4, d + 0.35), FOREST_PAL.stoneTop, { pos: [x, maxY - 0.19, z], jitter: 0.07, seed: seed + 1 }));
+  for (let k = 1; k < Math.floor(h3 / 1.5); k++) out.push(part(B$7(w + 0.08, 0.14, d + 0.08), FOREST_PAL.stone, { pos: [x, maxY - k * 1.5, z] }));
   for (let k = 0; k < 6; k++) {
     const e = k % 4, u2 = (hashRand(seed + k) - 0.5) * 0.8, l2 = 0.8 + hashRand(seed + k * 5) * 1.6;
     const px2 = e === 0 ? minX - 0.1 : e === 1 ? maxX + 0.1 : x + u2 * w, pz2 = e === 2 ? minZ - 0.1 : e === 3 ? maxZ + 0.1 : z + u2 * d;
-    out.push(part(B$6(e < 2 ? 0.2 : 1.1, l2, e < 2 ? 1.1 : 0.2), k % 2 ? FOREST_PAL.leafB : FOREST_PAL.stoneMoss, { pos: [px2, maxY - l2 / 2, pz2], jitter: 0.12, seed: seed + 20 + k }));
+    out.push(part(B$7(e < 2 ? 0.2 : 1.1, l2, e < 2 ? 1.1 : 0.2), k % 2 ? FOREST_PAL.leafB : FOREST_PAL.stoneMoss, { pos: [px2, maxY - l2 / 2, pz2], jitter: 0.12, seed: seed + 20 + k }));
   }
   return out;
 }
@@ -56518,18 +56631,18 @@ function smallMushroomParts(x, y, z, rot, s, v) {
   const out = [];
   const n = 3 + Math.floor(v * 3);
   for (let k = 0; k < n; k++) {
-    const a = k * 2.4 + v * 5, d = 0.15 + 0.5 * hashRand(k + Math.floor(v * 999)), h2 = 0.25 + 0.5 * hashRand(k * 7 + Math.floor(v * 999));
-    out.push(part(Cyl$6(0.06, 0.08, h2, 4), FOREST_PAL.stem, { pos: [Math.cos(a) * d, h2 / 2, Math.sin(a) * d] }));
-    out.push(part(Cone$6(0.24, 0.2, 6), k % 2 ? FOREST_PAL.stepRim : FOREST_PAL.capRim, { pos: [Math.cos(a) * d, h2 + 0.06, Math.sin(a) * d], jitter: 0.1, seed: k }));
+    const a = k * 2.4 + v * 5, d = 0.15 + 0.5 * hashRand(k + Math.floor(v * 999)), h3 = 0.25 + 0.5 * hashRand(k * 7 + Math.floor(v * 999));
+    out.push(part(Cyl$6(0.06, 0.08, h3, 4), FOREST_PAL.stem, { pos: [Math.cos(a) * d, h3 / 2, Math.sin(a) * d] }));
+    out.push(part(Cone$6(0.24, 0.2, 6), k % 2 ? FOREST_PAL.stepRim : FOREST_PAL.capRim, { pos: [Math.cos(a) * d, h3 + 0.06, Math.sin(a) * d], jitter: 0.1, seed: k }));
   }
   return out.map((g) => transformed(g, x, y, z, rot, s));
 }
 function glowPlantParts(x, y, z, rot, s, v, glow2) {
   const out = [], bulbs = [], c = v < 0.5 ? FOREST_PAL.glow : v < 0.8 ? FOREST_PAL.glowPink : FOREST_PAL.glowTeal;
   for (let k = 0; k < 3; k++) {
-    const a = k * 2.1 + v * 4, h2 = 0.9 + 0.7 * hashRand(k + Math.floor(v * 777)), lean = 0.3;
-    out.push(part(Cyl$6(0.03, 0.06, h2, 4), FOREST_PAL.fern, { pos: [Math.cos(a) * 0.2, h2 / 2, Math.sin(a) * 0.2], rot: [Math.sin(a) * lean, 0, -Math.cos(a) * lean] }));
-    bulbs.push(part(Ico$6(0.13 + 0.05 * k), c, { pos: [Math.cos(a) * (0.2 + h2 * 0.15), h2, Math.sin(a) * (0.2 + h2 * 0.15)], scale: [1, 1.3, 1] }));
+    const a = k * 2.1 + v * 4, h3 = 0.9 + 0.7 * hashRand(k + Math.floor(v * 777)), lean = 0.3;
+    out.push(part(Cyl$6(0.03, 0.06, h3, 4), FOREST_PAL.fern, { pos: [Math.cos(a) * 0.2, h3 / 2, Math.sin(a) * 0.2], rot: [Math.sin(a) * lean, 0, -Math.cos(a) * lean] }));
+    bulbs.push(part(Ico$6(0.13 + 0.05 * k), c, { pos: [Math.cos(a) * (0.2 + h3 * 0.15), h3, Math.sin(a) * (0.2 + h3 * 0.15)], scale: [1, 1.3, 1] }));
   }
   for (const g of bulbs) glow2.push(transformed(g, x, y, z, rot, s));
   return out.map((g) => transformed(g, x, y, z, rot, s));
@@ -56537,16 +56650,16 @@ function glowPlantParts(x, y, z, rot, s, v, glow2) {
 function forestRockParts(x, y, z, rot, s, v) {
   return [
     part(new DodecahedronGeometry(0.75, 0), v < 0.5 ? FOREST_PAL.rock : FOREST_PAL.rockDark, { pos: [0, 0.22, 0], scale: [1.3, 0.8, 1], rot: [0.3, 0, 0.2], jitter: 0.12, seed: Math.floor(v * 1e5) }),
-    part(B$6(0.9, 0.12, 0.7), FOREST_PAL.stoneMoss, { pos: [0, 0.78, 0], rot: [0.1, v * 3, 0.12] })
+    part(B$7(0.9, 0.12, 0.7), FOREST_PAL.stoneMoss, { pos: [0, 0.78, 0], rot: [0.1, v * 3, 0.12] })
   ].map((g) => transformed(g, x, y, z, rot, s));
 }
 function vineParts(x, y, z, rot, s, v) {
   const out = [], l2 = 1 + v * 1.4;
-  for (let k = 0; k < 3; k++) out.push(part(B$6(0.07, l2 * (1 - k * 0.22), 0.05), k % 2 ? FOREST_PAL.leafB : FOREST_PAL.leafDark, { pos: [(k - 1) * 0.22, -l2 * (1 - k * 0.22) / 2, 0], rot: [0.04, 0, (k - 1) * 0.08] }));
+  for (let k = 0; k < 3; k++) out.push(part(B$7(0.07, l2 * (1 - k * 0.22), 0.05), k % 2 ? FOREST_PAL.leafB : FOREST_PAL.leafDark, { pos: [(k - 1) * 0.22, -l2 * (1 - k * 0.22) / 2, 0], rot: [0.04, 0, (k - 1) * 0.08] }));
   out.push(part(Ico$6(0.12), FOREST_PAL.leafC, { pos: [0, -l2, 0] }));
   return out.map((g) => transformed(g, x, y, z, rot, s));
 }
-const SECTOR = 80;
+const SECTOR$1 = 80;
 class ForestView {
   constructor(t2, shared) {
     __publicField(this, "group", new Group());
@@ -56607,7 +56720,7 @@ class ForestView {
       pz2[i] = z;
       py2[i] = t2.rawHeight(x, z);
     }
-    const C2 = (h2) => new Color().setHex(h2);
+    const C2 = (h3) => new Color().setHex(h3);
     const moss = [C2(FOREST_PAL.mossA), C2(FOREST_PAL.mossB), C2(FOREST_PAL.mossC)], dark = C2(FOREST_PAL.mossDark), dry = C2(FOREST_PAL.mossDry), earth = C2(FOREST_PAL.earth), earthD = C2(FOREST_PAL.earthDark), path = C2(FOREST_PAL.path), pathD = C2(FOREST_PAL.pathDark), rock = C2(FOREST_PAL.rockDark);
     const c = new Color(), a = new Vector3(), b = new Vector3(), n = new Vector3();
     const pos = [], col = [], thr = [], crack = [];
@@ -56617,16 +56730,16 @@ class ForestView {
       b.set(px2[i2] - px2[i0], py2[i2] - py2[i0], pz2[i2] - pz2[i0]);
       n.crossVectors(a, b).normalize();
       const cy = (py2[i0] + py2[i1] + py2[i2]) / 3, cx = (px2[i0] + px2[i1] + px2[i2]) / 3, cz = (pz2[i0] + pz2[i1] + pz2[i2]) / 3;
-      const pm = (t2.pathMask[i0] + t2.pathMask[i1] + t2.pathMask[i2]) / 3, h2 = hashRand(id2);
-      c.copy(moss[Math.floor(h2 * 3) % 3]);
+      const pm = (t2.pathMask[i0] + t2.pathMask[i1] + t2.pathMask[i2]) / 3, h3 = hashRand(id2);
+      c.copy(moss[Math.floor(h3 * 3) % 3]);
       if (cy < -1.5) c.lerp(dark, Math.min(1, (-1.5 - cy) / 3.5));
       if (cy > 6) c.lerp(dry, Math.min(0.55, (cy - 6) / 9));
       c.lerp(dark, (Math.sin(cx * 0.06 + Math.cos(cz * 0.05) * 2) * 0.5 + 0.5) * 0.22);
-      if (pm > 0.05) c.lerp(h2 < 0.5 ? path : pathD, Math.min(1, pm * 1.15));
+      if (pm > 0.05) c.lerp(h3 < 0.5 ? path : pathD, Math.min(1, pm * 1.15));
       const steep = 1 - Math.abs(n.y);
-      if (steep > 0.1) c.lerp(h2 < 0.5 ? earth : earthD, Math.min(1, (steep - 0.1) * 6));
+      if (steep > 0.1) c.lerp(h3 < 0.5 ? earth : earthD, Math.min(1, (steep - 0.1) * 6));
       if (Math.sqrt(cx * cx + cz * cz) > t2.edgeAt(cx, cz) - 3.5) c.lerp(rock, 0.6);
-      const j = 0.94 + h2 * 0.12, ct = crumbleThreshold(cx, cz, t2.seed), ck = crackAt(cx, cz, t2.seed, ct);
+      const j = 0.94 + h3 * 0.12, ct = crumbleThreshold(cx, cz, t2.seed), ck = crackAt(cx, cz, t2.seed, ct);
       for (const i of [i0, i1, i2]) {
         pos.push(px2[i], py2[i], pz2[i]);
         col.push(c.r * j, c.g * j, c.b * j);
@@ -56662,11 +56775,11 @@ class ForestView {
     });
     const pos = [], col = [], c = new Color();
     for (let l2 = 0; l2 < D.length - 1; l2++) for (let i = 0; i < K; i++) {
-      const i2 = (i + 1) % K, A = ring2[l2].slice(i * 3, i * 3 + 3), Bv = ring2[l2].slice(i2 * 3, i2 * 3 + 3), Cc = ring2[l2 + 1].slice(i * 3, i * 3 + 3), Dd = ring2[l2 + 1].slice(i2 * 3, i2 * 3 + 3);
+      const i2 = (i + 1) % K, A2 = ring2[l2].slice(i * 3, i * 3 + 3), Bv = ring2[l2].slice(i2 * 3, i2 * 3 + 3), Cc = ring2[l2 + 1].slice(i * 3, i * 3 + 3), Dd = ring2[l2 + 1].slice(i2 * 3, i2 * 3 + 3);
       for (let s = 0; s < 2; s++) {
         c.setHex(FOREST_PAL.under[l2 + s]);
         const j = 0.85 + hashRand(i * 7 + l2 * 101 + s) * 0.3;
-        if (s === 0) pos.push(...A, ...Bv, ...Cc);
+        if (s === 0) pos.push(...A2, ...Bv, ...Cc);
         else pos.push(...Bv, ...Dd, ...Cc);
         for (let k = 0; k < 3; k++) col.push(c.r * j, c.g * j, c.b * j);
       }
@@ -56682,7 +56795,7 @@ class ForestView {
   statics() {
     const sectors = /* @__PURE__ */ new Map(), glow2 = [], lit = [], seed = this.t.seed;
     const add2 = (x, z, geos, split2 = false) => {
-      const key = `${Math.floor(x / SECTOR)},${Math.floor(z / SECTOR)}`;
+      const key = `${Math.floor(x / SECTOR$1)},${Math.floor(z / SECTOR$1)}`;
       let l2 = sectors.get(key);
       if (!l2) {
         l2 = [];
@@ -56753,7 +56866,1732 @@ function raw(pos, col) {
 function createForestView(t2, mat) {
   return new ForestView(t2, mat);
 }
-function createFloorView(t2, mat) {
+const SUN = { x: -0.7891, y: 0.5868, z: 0.1821 };
+const SHARDS_LOOK = {
+  skyTop: 2787012,
+  skyHorizon: 11130590,
+  abyssMid: 8232896,
+  abyssDeep: 3820154,
+  sun: 16773596,
+  fog: 11130590,
+  fogNear: 95,
+  fogFar: 620,
+  hemiSky: 12902650,
+  hemiGround: 8221078,
+  hemiIntensity: 1.5,
+  sunColor: 16773596,
+  sunIntensity: 2.35,
+  cloudTint: 16777215
+};
+const AMBIENT = { sky: 10997234, ground: 7101598, intensity: 1.68 };
+const WORLD = {
+  grass: [6785098, 7640402, 8561243],
+  grassPath: 10003819,
+  moss: [8362814, 9678411],
+  /** Steep walkable ground is slate and never coral: red and orange on the ground belong to the warnings. */
+  scarp: [5332084, 6121600, 6845580],
+  rock: [3818327, 4542309, 5332084, 6121600],
+  coral: [15097662, 15759960, 14243130],
+  slab: [14208950, 13221796, 14867139],
+  slabEdge: 8358494,
+  cream: [15459281, 14669249],
+  creamTop: 13616816,
+  creamShade: [10133942, 9147306],
+  hole: 2831184,
+  wood: 7031354,
+  cloth: 14243130,
+  clothShade: 11028022,
+  pineLit: 5214080,
+  pine: [3107423, 3503205],
+  pineShade: 2314571,
+  bushLit: 8297804,
+  bush: 6126913,
+  bushShade: 4152892,
+  fernLit: 6261322,
+  fern: 4023364,
+  tuftLit: 9086810,
+  tuft: 6258501,
+  stem: 4680508,
+  leaf: 6127683,
+  heart: 15906891,
+  plantShade: 5666373,
+  teal: [5887686, 3123358, 10481891, 2064252],
+  coralCrystal: [15759960, 14243130, 16758682, 11025194],
+  cloud: 16185330,
+  cloudSide: 13886442,
+  /** Heads of the flowers: white, cream, violet, a few red ones. */
+  flowers: [15721199, 16770744, 10323672, 15228991]
+};
+const A = new Vector3(), B$6 = new Vector3(), C$3 = new Vector3(), N$1 = new Vector3(), M$2 = new Vector3(), T = new Vector3();
+const COL$1 = new Color();
+const linear = /* @__PURE__ */ new Map();
+function rgb(hex2) {
+  let v = linear.get(hex2);
+  if (!v) {
+    COL$1.setHex(hex2);
+    v = [COL$1.r, COL$1.g, COL$1.b];
+    linear.set(hex2, v);
+  }
+  return v;
+}
+const pick = (list, h3) => list[Math.min(list.length - 1, Math.floor(h3 * list.length))];
+const h2 = (a, b) => hashRand(Math.imul(Math.round(a) + 7, 374761) ^ Math.imul(Math.round(b) + 13, 668265) | 0);
+const sunOn = (n) => n.x * SUN.x + n.y * SUN.y + n.z * SUN.z;
+class Bag {
+  constructor() {
+    __publicField(this, "pos", []);
+    __publicField(this, "nor", []);
+    __publicField(this, "col", []);
+    __publicField(this, "thr", []);
+    __publicField(this, "crack", []);
+    /** Crumble threshold of what is added now, -1 = never falls. */
+    __publicField(this, "t", -1);
+  }
+  get triangles() {
+    return this.pos.length / 9;
+  }
+  tri(a, b, c, paint, face = 0) {
+    A.set(a[0], a[1], a[2]);
+    B$6.set(b[0], b[1], b[2]);
+    C$3.set(c[0], c[1], c[2]);
+    N$1.subVectors(C$3, B$6).cross(T.subVectors(A, B$6));
+    const len = N$1.length();
+    if (len < 1e-9) return;
+    N$1.multiplyScalar(1 / len);
+    M$2.copy(A).add(B$6).add(C$3).multiplyScalar(1 / 3);
+    this.put(a, b, c, N$1, rgb(typeof paint === "number" ? paint : paint(N$1, M$2, face)));
+  }
+  put(a, b, c, n, k, crack = 0) {
+    this.pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+    for (let i = 0; i < 3; i++) {
+      this.nor.push(n.x, n.y, n.z);
+      this.col.push(k[0], k[1], k[2]);
+      this.thr.push(this.t);
+      this.crack.push(crack);
+    }
+  }
+  /** Counter-clockwise from outside. Both halves get one colour. */
+  quad(a, b, c, d, paint, face = 0) {
+    this.tri(a, b, c, paint, face);
+    this.tri(a, c, d, paint, face);
+  }
+  /** Side wall between two rings of equal length, both counter-clockwise seen from above. */
+  loft(low2, high, paint, seed = 0) {
+    const n = low2.length;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      this.tri(low2[i], low2[j], high[i], paint, seed + i * 2);
+      this.tri(low2[j], high[j], high[i], paint, seed + i * 2 + 1);
+    }
+  }
+  /** Flat or cone-like cover of a ring. up = seen from above. */
+  cap(ring2, mid, paint, up2 = true, seed = 0) {
+    for (let i = 0; i < ring2.length; i++) {
+      const j = (i + 1) % ring2.length;
+      if (up2) this.tri(mid, ring2[i], ring2[j], paint, seed + i);
+      else this.tri(mid, ring2[j], ring2[i], paint, seed + i);
+    }
+  }
+  geo(g, m, paint) {
+    const p2 = g.attributes.position, ix = g.index, n = ix ? ix.count : p2.count;
+    const a = new Vector3(), out = [];
+    for (let i = 0; i < n; i++) {
+      a.fromBufferAttribute(p2, ix ? ix.getX(i) : i);
+      if (m) a.applyMatrix4(m);
+      out.push([a.x, a.y, a.z]);
+    }
+    g.dispose();
+    for (let i = 0; i + 2 < n; i += 3) this.tri(out[i], out[i + 1], out[i + 2], paint, i / 3);
+  }
+  build() {
+    const g = new BufferGeometry();
+    g.setAttribute("position", new Float32BufferAttribute(this.pos, 3));
+    g.setAttribute("normal", new Float32BufferAttribute(this.nor, 3));
+    g.setAttribute("color", new Float32BufferAttribute(this.col, 3));
+    g.setAttribute("aThr", new Float32BufferAttribute(this.thr, 1));
+    g.setAttribute("aCrack", new Float32BufferAttribute(this.crack, 1));
+    g.computeBoundingSphere();
+    return g;
+  }
+}
+function ring(x, y, z, r, n, rot = 0, rz = r) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const a = rot - i / n * Math.PI * 2;
+    out.push([x + Math.cos(a) * r, y, z + Math.sin(a) * rz]);
+  }
+  return out;
+}
+function rockPaint(seed, o2 = {}) {
+  const moss = o2.moss ?? 0.6, coral = o2.coral ?? 0.7, group = o2.group ?? 1;
+  return (n, c, face) => {
+    const f2 = Math.floor(face / group), hb = h2(Math.floor((c.y + 400) / 1.4), seed), hf = h2(f2, seed + 5), h3 = hb * 0.5 + hf * 0.5;
+    if (n.y > 0.5 && h2(f2, seed + 9) < moss + (n.y - 0.7)) return WORLD.moss[hf > 0.5 ? 1 : 0];
+    if (sunOn(n) > 0.4 && n.y < 0.82 && n.y > -0.2 && h2(f2, seed + 21) < coral) return pick(WORLD.coral, h3);
+    return pick(WORLD.rock, h3);
+  };
+}
+function creamPaint(seed) {
+  return (n, _c, face) => {
+    const h3 = h2(face, seed);
+    if (n.y > 0.7) return WORLD.creamTop;
+    return sunOn(n) > 0.3 ? WORLD.cream[h3 > 0.5 ? 0 : 1] : WORLD.creamShade[h3 > 0.5 ? 0 : 1];
+  };
+}
+const roofPaint = (n) => sunOn(n) > 0.2 ? WORLD.coral[1] : WORLD.coral[2];
+function pinePaint(seed) {
+  return (n, _c, face) => {
+    const l2 = sunOn(n);
+    return l2 > 0.3 ? WORLD.pineLit : l2 > -0.1 ? pick(WORLD.pine, h2(face, seed)) : WORLD.pineShade;
+  };
+}
+const bushPaint = (n) => {
+  const l2 = sunOn(n);
+  return l2 > 0.35 ? WORLD.bushLit : l2 > -0.1 ? WORLD.bush : WORLD.bushShade;
+};
+function crystalPaint(seed, p2) {
+  return (n, _c, face) => {
+    const l2 = sunOn(n);
+    return l2 > 0.45 ? p2[2] : l2 > 0 ? p2[0] : h2(face, seed) > 0.5 ? p2[1] : p2[3];
+  };
+}
+const BRUSH_SIZE = 256;
+const BRUSH_METRES = 18, PAINT_AMOUNT = 0.16;
+const BANDS = { low: 0.02, lowBrush: 0.28, lowPart: 0.55, high: 0.42, highBrush: 0.22, highPart: 0.45 };
+function tiled(x, y, per, seed) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const u2 = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const at2 = (a, b) => hashRand((b % per * per + a % per) * 31 + seed);
+  const p2 = at2(xi, yi), q = at2(xi + 1, yi), r = at2(xi, yi + 1), s = at2(xi + 1, yi + 1);
+  return p2 + (q - p2) * u2 + (r - p2) * v + (p2 - q - r + s) * u2 * v;
+}
+function brushPixels() {
+  const n = BRUSH_SIZE, out = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const u2 = x / n, v = y / n, i = (y * n + x) * 4;
+    out[i] = 255 * (tiled(u2 * 10, v * 10, 10, 11) * 0.65 + tiled(u2 * 42, v * 42, 42, 12) * 0.35);
+    out[i + 1] = 255 * (tiled(u2 * 5, v * 9, 45, 13) * 0.4 + tiled(u2 * 24, v * 48, 48, 14) * 0.35 + tiled(u2 * 90, v * 90, 90, 15) * 0.25);
+    out[i + 3] = 255;
+  }
+  return out;
+}
+let brush = null;
+function brushTexture() {
+  if (brush) return brush;
+  brush = new DataTexture(brushPixels(), BRUSH_SIZE, BRUSH_SIZE);
+  brush.wrapS = brush.wrapT = RepeatWrapping;
+  brush.magFilter = LinearFilter;
+  brush.minFilter = LinearMipmapLinearFilter;
+  brush.generateMipmaps = true;
+  brush.needsUpdate = true;
+  return brush;
+}
+const f$1 = (n) => n.toFixed(4);
+const DOT = "float dotNL = saturate( dot( geometryNormal, directLight.direction ) );";
+const FILL = "reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );";
+function lambert() {
+  const chunk2 = ShaderChunk.lights_lambert_pars_fragment;
+  if (!chunk2.includes(DOT) || !chunk2.includes(FILL)) throw new Error("three.js changed its Lambert chunk: src/render/shards/paint.ts must follow");
+  const B2 = BANDS;
+  return `uniform vec3 uShadeSky, uShadeGround;
+float paintBrush = 0.0;
+` + chunk2.replace(DOT, `float dn = dot( geometryNormal, directLight.direction );
+  float e0 = ${f$1(B2.low)} + paintBrush * ${f$1(B2.lowBrush)}, e1 = ${f$1(B2.high)} + paintBrush * ${f$1(B2.highBrush)};
+  float dotNL = ${f$1(B2.lowPart)} * smoothstep( e0 - 0.025, e0 + 0.025, dn ) + ${f$1(B2.highPart)} * smoothstep( e1 - 0.03, e1 + 0.03, dn );`).replace(FILL, "reflectedLight.indirectDiffuse += mix( uShadeGround, uShadeSky, 0.5 + 0.5 * dot( geometryNormal, viewMatrix[ 1 ].xyz ) ) * BRDF_Lambert( material.diffuseColor );");
+}
+function paintMaterial(base2, crumble, key = "", more) {
+  const m = base2.clone();
+  if (crumble) crumbleShader(m, crumble, true);
+  const before = m.onBeforeCompile;
+  const shade = (hex2) => new Color().setHex(hex2).multiplyScalar(AMBIENT.intensity);
+  const smooth2 = key === "cloud";
+  const own2 = { uBrush: { value: brushTexture() }, uShadeSky: { value: shade(AMBIENT.sky) }, uShadeGround: { value: shade(AMBIENT.ground) } };
+  m.onBeforeCompile = (s, r) => {
+    before.call(m, s, r);
+    Object.assign(s.uniforms, own2);
+    s.vertexShader = "varying vec2 vPaint;\n" + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+  vec3 pp = position;
+  #ifdef USE_INSTANCING
+  pp += instanceMatrix[ 3 ].xyz;
+  #endif
+  vec3 pn = abs( normal );
+  vPaint = ( ${smooth2 ? "pp.xz + pp.y * vec2( 0.62, 1.2 )" : "pn.y > 0.55 ? pp.xz : pn.x > pn.z ? pp.zy : pp.xy"} ) * ${f$1(1 / BRUSH_METRES)};`);
+    s.fragmentShader = "varying vec2 vPaint;\nuniform sampler2D uBrush;\n" + s.fragmentShader.replace("#include <lights_lambert_pars_fragment>", lambert()).replace("#include <color_fragment>", `#include <color_fragment>
+  vec2 paintAt = texture2D( uBrush, vPaint ).rg - 0.5;
+  paintBrush = paintAt.x;
+  diffuseColor.rgb *= 1.0 + paintAt.y * ${f$1(PAINT_AMOUNT * 2)};`);
+    more?.(s);
+  };
+  m.customProgramCacheKey = () => `descent-paint-${crumble ? "c" : "s"}-${key}`;
+  return m;
+}
+const NEAR = { flower: 37, tuft: 34, fern: 42 };
+const STEP = 4, CELL = 16;
+const PLANT_CAP = { flower: 460, tuft: 330, fern: 94 };
+const KINDS = ["flower", "tuft", "fern"];
+const SHADOW = [0.7891 / SUN.y, -0.1821 / SUN.y];
+function shadow(b, h3, w) {
+  const l2 = Math.hypot(SHADOW[0], SHADOW[1]), ux = SHADOW[0] / l2, uz = SHADOW[1] / l2, L = h3 * l2, y = 0.05;
+  const p2 = (a, s) => [ux * a - uz * s, y, uz * a + ux * s];
+  const q = [p2(-0.04, 0), p2(L * 0.45, w * 0.35), p2(L * 0.8, w), p2(L * 1.12, w * 0.2), p2(L * 0.8, -w), p2(L * 0.45, -w * 0.35)];
+  for (let i = 1; i < q.length - 1; i++) b.tri(q[0], q[i], q[i + 1], WORLD.plantShade);
+}
+function blade(b, x, z, a, lean, len, r, lit, dark, seed) {
+  const c = Math.cos(a), s = Math.sin(a), tip2 = [x + c * lean * len, len * Math.sqrt(Math.max(0.05, 1 - lean * lean)), z + s * lean * len];
+  const foot = [0, 1, 2].map((k) => {
+    const t2 = a - k * 2.094;
+    return [x + Math.cos(t2) * r, 0, z + Math.sin(t2) * r];
+  });
+  b.cap(foot, tip2, (n) => n.x * SUN.x + n.y * SUN.y + n.z * SUN.z > 0.2 ? lit : dark, true, seed);
+}
+function plantGeometry(kind) {
+  const b = new Bag();
+  let tint = [0, 0];
+  if (kind === "flower") {
+    const h3 = 0.42, r = 0.135, ring2 = (rr, y) => [0, 1, 2, 3, 4].map((k) => {
+      const a = -k * 1.2566 + 0.3;
+      return [Math.cos(a) * rr, y, Math.sin(a) * rr];
+    });
+    shadow(b, h3, 0.12);
+    b.loft([[0.024, 0, 0], [-0.012, 0, -0.02], [-0.012, 0, 0.02]], [[0.016, h3, 0], [-8e-3, h3, -0.014], [-8e-3, h3, 0.014]], WORLD.stem);
+    blade(b, 0, 0, 0.7, 0.8, 0.2, 0.035, WORLD.leaf, WORLD.stem, 0);
+    blade(b, 0, 0, 3.6, 0.75, 0.16, 0.035, WORLD.leaf, WORLD.stem, 3);
+    b.cap(ring2(0.045, h3 + 0.09).slice(0, 3), [-0.01, h3 + 0.14, 0.01], WORLD.heart);
+    tint = [b.triangles, 0];
+    const lo = ring2(0.045, h3 - 0.02), hi = ring2(r, h3 + 0.055);
+    b.loft(lo, hi, 13224393);
+    b.cap(hi, [0, h3 + 0.045, 0], 16777215);
+    tint[1] = b.triangles;
+  } else if (kind === "tuft") {
+    shadow(b, 0.34, 0.16);
+    for (let k = 0; k < 5; k++) blade(b, (k - 2) * 0.05, (k * 7 % 3 - 1) * 0.05, k * 2.4 + 0.4, 0.12 + k * 0.11, 0.5 - k * 0.04, 0.055, WORLD.tuftLit, WORLD.tuft, k * 3);
+  } else {
+    shadow(b, 0.4, 0.5);
+    for (let k = 0; k < 9; k++) blade(b, 0, 0, k * 0.7 + h2(k, 3) * 0.4, k > 6 ? 0.35 : 0.72 + h2(k, 4) * 0.16, k > 6 ? 0.8 : 1.05, 0.13, WORLD.fernLit, WORLD.fern, k * 3);
+  }
+  const g = b.build();
+  g.deleteAttribute("aThr");
+  g.deleteAttribute("aCrack");
+  if (kind === "flower") {
+    const t2 = new Float32Array(b.triangles * 3);
+    t2.fill(1, tint[0] * 3, tint[1] * 3);
+    g.setAttribute("aTint", new BufferAttribute(t2, 1));
+  }
+  return g;
+}
+const SIDE = Math.ceil(340 / CELL), cellOf = (x, z) => Math.min(SIDE - 1, Math.max(0, Math.floor((z + 170) / CELL))) * SIDE + Math.min(SIDE - 1, Math.max(0, Math.floor((x + 170) / CELL)));
+function placePlants(t2, free) {
+  const out = { flower: [], tuft: [], fern: [] }, S = t2.seed, edge = 150;
+  let i = 0;
+  const spot = (k, r0 = 0) => {
+    const a = h2(k, S + 1) * Math.PI * 2, r = Math.sqrt(r0 * r0 + h2(k, S + 2) * (edge * edge - r0 * r0));
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  };
+  for (; i < 560; i++) {
+    const [cx, cz] = spot(i, 22), n = 3 + Math.floor(h2(i, S + 3) * 8), R = 0.5 + n * 0.13, main = h2(i, S + 4), a = main < 0.32 ? 0 : main < 0.62 ? 1 : main < 0.92 ? 2 : 3, second = (a + 1 + Math.floor(h2(i, S + 5) * 2)) % 3;
+    for (let k = 0; k < n; k++) {
+      const w = h2(k * 97 + i, S + 6) * 6.283, r = R * Math.sqrt(h2(k * 89 + i, S + 7)), x = cx + Math.cos(w) * r, z = cz + Math.sin(w) * r;
+      if (free(x, z, 0.25)) out.flower.push({ x, z, s: 0.95 + h2(k * 83 + i, S + 8) * 0.55, col: h2(k * 79 + i, S + 9) < 0.78 ? a : second });
+    }
+  }
+  for (let k = 0; k < 620; k++) {
+    const [x, z] = spot(5e3 + k, 26);
+    if (free(x, z, 0.3)) out.flower.push({ x, z, s: 0.85 + h2(k, S + 10) * 0.4, col: Math.floor(h2(k, S + 11) * 3.3) % 4 });
+  }
+  for (let k = 0; k < 1550; k++) {
+    const [cx, cz] = spot(2e4 + k, 12), n = 1 + Math.floor(h2(k, S + 12) * 4);
+    for (let q = 0; q < n; q++) {
+      const x = cx + (h2(q * 71 + k, S + 13) - 0.5) * 2.4, z = cz + (h2(q * 67 + k, S + 14) - 0.5) * 2.4;
+      if (free(x, z, 0.2)) out.tuft.push({ x, z, s: 0.75 + h2(q * 61 + k, S + 15) * 0.6, col: 0 });
+    }
+  }
+  t2.decorations.forEach((d, k) => {
+    if (d.kind !== "tree" && d.kind !== "pine" && d.kind !== "rock" || h2(k, S + 16) < 0.35) return;
+    for (let q = 0; q < 2; q++) {
+      const a = h2(k * 5 + q, S + 17) * 6.283, r = 1.5 + h2(k * 5 + q, S + 18) * 1.3, x = d.x + Math.cos(a) * r, z = d.z + Math.sin(a) * r;
+      if (free(x, z, 0.5)) out.fern.push({ x, z, s: 0.7 + h2(k * 5 + q, S + 19) * 0.5, col: 0 });
+    }
+  });
+  for (let k = 0; k < 170; k++) {
+    const [cx, cz] = spot(15e3 + k, 34), n = 1 + Math.floor(h2(k, S + 20) * 3);
+    for (let q = 0; q < n; q++) {
+      const x = cx + (h2(q * 59 + k, S + 21) - 0.5) * 3, z = cz + (h2(q * 53 + k, S + 22) - 0.5) * 3;
+      if (free(x, z, 0.5)) out.fern.push({ x, z, s: 0.65 + h2(q * 47 + k, S + 23) * 0.55, col: 0 });
+    }
+  }
+  return out;
+}
+const HEAD = "attribute float aLot;\nuniform vec3 uEye;\nuniform vec3 uPit;\nvec3 plantFall = vec3( 0.0 );\n";
+class Plants {
+  constructor(t2, base2, U, ground2, free) {
+    __publicField(this, "group", new Group());
+    __publicField(this, "lists", []);
+    __publicField(this, "meshes", []);
+    __publicField(this, "mats", []);
+    __publicField(this, "eyeU", { value: new Vector3() });
+    __publicField(this, "pitU", { value: new Vector3() });
+    __publicField(this, "last", new Vector3(1e6, 0, 0));
+    __publicField(this, "t");
+    this.t = t2;
+    this.group.name = "plants";
+    const raw2 = placePlants(t2, free);
+    KINDS.forEach((kind) => {
+      const list = this.sort(raw2[kind], ground2), cap2 = Math.min(PLANT_CAP[kind], Math.max(1, list.n)), g = plantGeometry(kind), tinted = kind === "flower";
+      const lot = new InstancedBufferAttribute(new Float32Array(cap2), 1).setUsage(DynamicDrawUsage);
+      g.setAttribute("aLot", lot);
+      const mat = paintMaterial(base2, null, "plant-" + kind, (s) => {
+        s.uniforms.uEye = this.eyeU;
+        s.uniforms.uPit = this.pitU;
+        s.uniforms.uCrumbleR = U.uCrumbleR;
+        s.uniforms.uSpeed = U.uSpeed;
+        s.uniforms.uTime = U.uTime;
+        s.vertexShader = HEAD + "uniform float uCrumbleR, uSpeed, uTime;\n" + (tinted ? "attribute float aTint;\n" : "") + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+  vec2 root = instanceMatrix[ 3 ].xz;
+  float grown = 1.0 - smoothstep( ${(NEAR[kind] * 0.72).toFixed(1)}, ${NEAR[kind].toFixed(1)}, distance( root, uEye.xz ) );
+  if ( distance( root, uPit.xy ) < uPit.z ) grown = 0.0;
+  if ( aLot > 0.0 && uCrumbleR < aLot ) {
+    float ft = ( aLot - uCrumbleR ) / max( 0.01, uSpeed );
+    plantFall = vec3( normalize( root ) * ft * 2.5, - 9.0 * ft * ft - 1.5 * ft ).xzy;
+    if ( ft > 3.0 ) grown = 0.0;
+  }
+  transformed.x += sin( uTime * 1.7 + root.x + root.y ) * 0.09 * transformed.y * transformed.y;
+  transformed *= grown;`).replace("#include <project_vertex>", ShaderChunk.project_vertex.replace("mvPosition = instanceMatrix * mvPosition;", "mvPosition = instanceMatrix * mvPosition;\n	mvPosition.xyz += plantFall;"));
+        if (tinted) s.vertexShader = s.vertexShader.replace("#include <color_vertex>", ShaderChunk.color_vertex.replace("vColor.xyz *= instanceColor.xyz;", "vColor.xyz *= mix( vec3( 1.0 ), instanceColor.xyz, aTint );"));
+      });
+      const mesh2 = new InstancedMesh(g, mat, cap2);
+      mesh2.name = "plants-" + kind;
+      mesh2.instanceMatrix.setUsage(DynamicDrawUsage);
+      if (tinted) mesh2.instanceColor = new InstancedBufferAttribute(new Float32Array(cap2 * 3), 3).setUsage(DynamicDrawUsage);
+      mesh2.receiveShadow = true;
+      mesh2.frustumCulled = false;
+      mesh2.count = 0;
+      this.group.add(mesh2);
+      this.meshes.push(mesh2);
+      this.mats.push(mat);
+      this.lists.push(list);
+    });
+  }
+  /** Sorts by cell and prepares the matrices: a plant leans a little and its shadow lies along the slope. */
+  sort(raw2, ground2) {
+    const n = raw2.length, cells = raw2.map((p2) => cellOf(p2.x, p2.z)), order = raw2.map((_, i) => i).sort((a, b) => cells[a] - cells[b] || a - b);
+    const l2 = { m: new Float32Array(n * 16), tint: new Float32Array(n * 3), thr: new Float32Array(n), start: new Int32Array(SIDE * SIDE + 1), n }, c = new Color();
+    order.forEach((i, k) => {
+      const p2 = raw2[i], o2 = k * 16, s = p2.s, e = 0.35, gx = (ground2(p2.x + e, p2.z) - ground2(p2.x - e, p2.z)) / (2 * e), gz = (ground2(p2.x, p2.z + e) - ground2(p2.x, p2.z - e)) / (2 * e);
+      const lx = (h2(i, 31) - 0.5) * 0.28, lz = (h2(i, 32) - 0.5) * 0.28;
+      l2.m.set([s, s * gx, 0, 0, lx * s, s * (0.85 + h2(i, 33) * 0.35), lz * s, 0, 0, s * gz, s, 0, p2.x, ground2(p2.x, p2.z) - 0.02, p2.z, 1], o2);
+      c.setHex(WORLD.flowers[p2.col]);
+      l2.tint.set([c.r, c.g, c.b], k * 3);
+      l2.thr[k] = crumbleThreshold(p2.x, p2.z, this.t.seed);
+      l2.start[cells[i] + 1]++;
+    });
+    for (let i = 0; i < l2.start.length - 1; i++) l2.start[i + 1] += l2.start[i];
+    return l2;
+  }
+  update(eye2) {
+    this.eyeU.value.copy(eye2);
+    const P2 = this.t.pit;
+    this.pitU.value.set(P2.x, P2.z, P2.r > 0 ? P2.r + 0.4 : 0);
+    const dx = eye2.x - this.last.x, dz = eye2.z - this.last.z;
+    if (dx * dx + dz * dz < STEP * STEP) return;
+    this.last.copy(eye2);
+    this.fill(eye2.x, eye2.z);
+  }
+  fill(ex, ez) {
+    const reach = NEAR.fern + STEP, x0 = Math.max(0, Math.floor((ex - reach + 170) / CELL)), x1 = Math.min(SIDE - 1, Math.floor((ex + reach + 170) / CELL)), z0 = Math.max(0, Math.floor((ez - reach + 170) / CELL)), z1 = Math.min(SIDE - 1, Math.floor((ez + reach + 170) / CELL));
+    for (let q = 0; q < this.lists.length; q++) {
+      const l2 = this.lists[q], mesh2 = this.meshes[q], cap2 = mesh2.instanceMatrix.count, M2 = mesh2.instanceMatrix.array, C2 = mesh2.instanceColor ? mesh2.instanceColor.array : null;
+      const lot = mesh2.geometry.attributes.aLot, L = lot.array;
+      const R = NEAR[KINDS[q]] + STEP, R2 = R * R;
+      let n = 0;
+      for (let cz = z0; cz <= z1; cz++) for (let cx = x0; cx <= x1; cx++) {
+        const c = cz * SIDE + cx;
+        for (let k = l2.start[c]; k < l2.start[c + 1] && n < cap2; k++) {
+          const o2 = k * 16, px2 = l2.m[o2 + 12] - ex, pz2 = l2.m[o2 + 14] - ez;
+          if (px2 * px2 + pz2 * pz2 > R2) continue;
+          for (let j = 0; j < 16; j++) M2[n * 16 + j] = l2.m[o2 + j];
+          if (C2) {
+            C2[n * 3] = l2.tint[k * 3];
+            C2[n * 3 + 1] = l2.tint[k * 3 + 1];
+            C2[n * 3 + 2] = l2.tint[k * 3 + 2];
+          }
+          L[n++] = l2.thr[k];
+        }
+      }
+      mesh2.count = n;
+      mesh2.instanceMatrix.needsUpdate = true;
+      lot.needsUpdate = true;
+      if (mesh2.instanceColor) mesh2.instanceColor.needsUpdate = true;
+    }
+  }
+  dispose() {
+    for (const m of this.meshes) {
+      m.geometry.dispose();
+      m.dispose();
+    }
+    for (const m of this.mats) m.dispose();
+  }
+}
+const Visible = 0;
+const Deleted = 1;
+const _v1 = new Vector3();
+const _line3 = new Line3();
+const _plane = new Plane();
+const _closestPoint = new Vector3();
+const _triangle = new Triangle();
+class ConvexHull {
+  constructor() {
+    this.tolerance = -1;
+    this.faces = [];
+    this.newFaces = [];
+    this.assigned = new VertexList();
+    this.unassigned = new VertexList();
+    this.vertices = [];
+  }
+  setFromPoints(points) {
+    if (points.length >= 4) {
+      this.makeEmpty();
+      for (let i = 0, l2 = points.length; i < l2; i++) {
+        this.vertices.push(new VertexNode(points[i]));
+      }
+      this.compute();
+    }
+    return this;
+  }
+  setFromObject(object) {
+    const points = [];
+    object.updateMatrixWorld(true);
+    object.traverse(function(node) {
+      const geometry = node.geometry;
+      if (geometry !== void 0) {
+        const attribute = geometry.attributes.position;
+        if (attribute !== void 0) {
+          for (let i = 0, l2 = attribute.count; i < l2; i++) {
+            const point = new Vector3();
+            point.fromBufferAttribute(attribute, i).applyMatrix4(node.matrixWorld);
+            points.push(point);
+          }
+        }
+      }
+    });
+    return this.setFromPoints(points);
+  }
+  containsPoint(point) {
+    const faces = this.faces;
+    for (let i = 0, l2 = faces.length; i < l2; i++) {
+      const face = faces[i];
+      if (face.distanceToPoint(point) > this.tolerance) return false;
+    }
+    return true;
+  }
+  intersectRay(ray, target) {
+    const faces = this.faces;
+    let tNear = -Infinity;
+    let tFar = Infinity;
+    for (let i = 0, l2 = faces.length; i < l2; i++) {
+      const face = faces[i];
+      const vN = face.distanceToPoint(ray.origin);
+      const vD = face.normal.dot(ray.direction);
+      if (vN > 0 && vD >= 0) return null;
+      const t2 = vD !== 0 ? -vN / vD : 0;
+      if (t2 <= 0) continue;
+      if (vD > 0) {
+        tFar = Math.min(t2, tFar);
+      } else {
+        tNear = Math.max(t2, tNear);
+      }
+      if (tNear > tFar) {
+        return null;
+      }
+    }
+    if (tNear !== -Infinity) {
+      ray.at(tNear, target);
+    } else {
+      ray.at(tFar, target);
+    }
+    return target;
+  }
+  intersectsRay(ray) {
+    return this.intersectRay(ray, _v1) !== null;
+  }
+  makeEmpty() {
+    this.faces = [];
+    this.vertices = [];
+    return this;
+  }
+  // Adds a vertex to the 'assigned' list of vertices and assigns it to the given face
+  addVertexToFace(vertex2, face) {
+    vertex2.face = face;
+    if (face.outside === null) {
+      this.assigned.append(vertex2);
+    } else {
+      this.assigned.insertBefore(face.outside, vertex2);
+    }
+    face.outside = vertex2;
+    return this;
+  }
+  // Removes a vertex from the 'assigned' list of vertices and from the given face
+  removeVertexFromFace(vertex2, face) {
+    if (vertex2 === face.outside) {
+      if (vertex2.next !== null && vertex2.next.face === face) {
+        face.outside = vertex2.next;
+      } else {
+        face.outside = null;
+      }
+    }
+    this.assigned.remove(vertex2);
+    return this;
+  }
+  // Removes all the visible vertices that a given face is able to see which are stored in the 'assigned' vertex list
+  removeAllVerticesFromFace(face) {
+    if (face.outside !== null) {
+      const start2 = face.outside;
+      let end2 = face.outside;
+      while (end2.next !== null && end2.next.face === face) {
+        end2 = end2.next;
+      }
+      this.assigned.removeSubList(start2, end2);
+      start2.prev = end2.next = null;
+      face.outside = null;
+      return start2;
+    }
+  }
+  // Removes all the visible vertices that 'face' is able to see
+  deleteFaceVertices(face, absorbingFace) {
+    const faceVertices = this.removeAllVerticesFromFace(face);
+    if (faceVertices !== void 0) {
+      if (absorbingFace === void 0) {
+        this.unassigned.appendChain(faceVertices);
+      } else {
+        let vertex2 = faceVertices;
+        do {
+          const nextVertex = vertex2.next;
+          const distance = absorbingFace.distanceToPoint(vertex2.point);
+          if (distance > this.tolerance) {
+            this.addVertexToFace(vertex2, absorbingFace);
+          } else {
+            this.unassigned.append(vertex2);
+          }
+          vertex2 = nextVertex;
+        } while (vertex2 !== null);
+      }
+    }
+    return this;
+  }
+  // Reassigns as many vertices as possible from the unassigned list to the new faces
+  resolveUnassignedPoints(newFaces) {
+    if (this.unassigned.isEmpty() === false) {
+      let vertex2 = this.unassigned.first();
+      do {
+        const nextVertex = vertex2.next;
+        let maxDistance = this.tolerance;
+        let maxFace = null;
+        for (let i = 0; i < newFaces.length; i++) {
+          const face = newFaces[i];
+          if (face.mark === Visible) {
+            const distance = face.distanceToPoint(vertex2.point);
+            if (distance > maxDistance) {
+              maxDistance = distance;
+              maxFace = face;
+            }
+            if (maxDistance > 1e3 * this.tolerance) break;
+          }
+        }
+        if (maxFace !== null) {
+          this.addVertexToFace(vertex2, maxFace);
+        }
+        vertex2 = nextVertex;
+      } while (vertex2 !== null);
+    }
+    return this;
+  }
+  // Computes the extremes of a simplex which will be the initial hull
+  computeExtremes() {
+    const min = new Vector3();
+    const max = new Vector3();
+    const minVertices = [];
+    const maxVertices = [];
+    for (let i = 0; i < 3; i++) {
+      minVertices[i] = maxVertices[i] = this.vertices[0];
+    }
+    min.copy(this.vertices[0].point);
+    max.copy(this.vertices[0].point);
+    for (let i = 0, l2 = this.vertices.length; i < l2; i++) {
+      const vertex2 = this.vertices[i];
+      const point = vertex2.point;
+      for (let j = 0; j < 3; j++) {
+        if (point.getComponent(j) < min.getComponent(j)) {
+          min.setComponent(j, point.getComponent(j));
+          minVertices[j] = vertex2;
+        }
+      }
+      for (let j = 0; j < 3; j++) {
+        if (point.getComponent(j) > max.getComponent(j)) {
+          max.setComponent(j, point.getComponent(j));
+          maxVertices[j] = vertex2;
+        }
+      }
+    }
+    this.tolerance = 3 * Number.EPSILON * (Math.max(Math.abs(min.x), Math.abs(max.x)) + Math.max(Math.abs(min.y), Math.abs(max.y)) + Math.max(Math.abs(min.z), Math.abs(max.z)));
+    return { min: minVertices, max: maxVertices };
+  }
+  // Computes the initial simplex assigning to its faces all the points
+  // that are candidates to form part of the hull
+  computeInitialHull() {
+    const vertices = this.vertices;
+    const extremes = this.computeExtremes();
+    const min = extremes.min;
+    const max = extremes.max;
+    let maxDistance = 0;
+    let index = 0;
+    for (let i = 0; i < 3; i++) {
+      const distance = max[i].point.getComponent(i) - min[i].point.getComponent(i);
+      if (distance > maxDistance) {
+        maxDistance = distance;
+        index = i;
+      }
+    }
+    const v0 = min[index];
+    const v1 = max[index];
+    let v2;
+    let v3;
+    maxDistance = 0;
+    _line3.set(v0.point, v1.point);
+    for (let i = 0, l2 = this.vertices.length; i < l2; i++) {
+      const vertex2 = vertices[i];
+      if (vertex2 !== v0 && vertex2 !== v1) {
+        _line3.closestPointToPoint(vertex2.point, true, _closestPoint);
+        const distance = _closestPoint.distanceToSquared(vertex2.point);
+        if (distance > maxDistance) {
+          maxDistance = distance;
+          v2 = vertex2;
+        }
+      }
+    }
+    maxDistance = -1;
+    _plane.setFromCoplanarPoints(v0.point, v1.point, v2.point);
+    for (let i = 0, l2 = this.vertices.length; i < l2; i++) {
+      const vertex2 = vertices[i];
+      if (vertex2 !== v0 && vertex2 !== v1 && vertex2 !== v2) {
+        const distance = Math.abs(_plane.distanceToPoint(vertex2.point));
+        if (distance > maxDistance) {
+          maxDistance = distance;
+          v3 = vertex2;
+        }
+      }
+    }
+    const faces = [];
+    if (_plane.distanceToPoint(v3.point) < 0) {
+      faces.push(
+        Face.create(v0, v1, v2),
+        Face.create(v3, v1, v0),
+        Face.create(v3, v2, v1),
+        Face.create(v3, v0, v2)
+      );
+      for (let i = 0; i < 3; i++) {
+        const j = (i + 1) % 3;
+        faces[i + 1].getEdge(2).setTwin(faces[0].getEdge(j));
+        faces[i + 1].getEdge(1).setTwin(faces[j + 1].getEdge(0));
+      }
+    } else {
+      faces.push(
+        Face.create(v0, v2, v1),
+        Face.create(v3, v0, v1),
+        Face.create(v3, v1, v2),
+        Face.create(v3, v2, v0)
+      );
+      for (let i = 0; i < 3; i++) {
+        const j = (i + 1) % 3;
+        faces[i + 1].getEdge(2).setTwin(faces[0].getEdge((3 - i) % 3));
+        faces[i + 1].getEdge(0).setTwin(faces[j + 1].getEdge(1));
+      }
+    }
+    for (let i = 0; i < 4; i++) {
+      this.faces.push(faces[i]);
+    }
+    for (let i = 0, l2 = vertices.length; i < l2; i++) {
+      const vertex2 = vertices[i];
+      if (vertex2 !== v0 && vertex2 !== v1 && vertex2 !== v2 && vertex2 !== v3) {
+        maxDistance = this.tolerance;
+        let maxFace = null;
+        for (let j = 0; j < 4; j++) {
+          const distance = this.faces[j].distanceToPoint(vertex2.point);
+          if (distance > maxDistance) {
+            maxDistance = distance;
+            maxFace = this.faces[j];
+          }
+        }
+        if (maxFace !== null) {
+          this.addVertexToFace(vertex2, maxFace);
+        }
+      }
+    }
+    return this;
+  }
+  // Removes inactive faces
+  reindexFaces() {
+    const activeFaces = [];
+    for (let i = 0; i < this.faces.length; i++) {
+      const face = this.faces[i];
+      if (face.mark === Visible) {
+        activeFaces.push(face);
+      }
+    }
+    this.faces = activeFaces;
+    return this;
+  }
+  // Finds the next vertex to create faces with the current hull
+  nextVertexToAdd() {
+    if (this.assigned.isEmpty() === false) {
+      let eyeVertex, maxDistance = 0;
+      const eyeFace = this.assigned.first().face;
+      let vertex2 = eyeFace.outside;
+      do {
+        const distance = eyeFace.distanceToPoint(vertex2.point);
+        if (distance > maxDistance) {
+          maxDistance = distance;
+          eyeVertex = vertex2;
+        }
+        vertex2 = vertex2.next;
+      } while (vertex2 !== null && vertex2.face === eyeFace);
+      return eyeVertex;
+    }
+  }
+  // Computes a chain of half edges in CCW order called the 'horizon'.
+  // For an edge to be part of the horizon it must join a face that can see
+  // 'eyePoint' and a face that cannot see 'eyePoint'.
+  computeHorizon(eyePoint, crossEdge, face, horizon) {
+    this.deleteFaceVertices(face);
+    face.mark = Deleted;
+    let edge;
+    if (crossEdge === null) {
+      edge = crossEdge = face.getEdge(0);
+    } else {
+      edge = crossEdge.next;
+    }
+    do {
+      const twinEdge = edge.twin;
+      const oppositeFace = twinEdge.face;
+      if (oppositeFace.mark === Visible) {
+        if (oppositeFace.distanceToPoint(eyePoint) > this.tolerance) {
+          this.computeHorizon(eyePoint, twinEdge, oppositeFace, horizon);
+        } else {
+          horizon.push(edge);
+        }
+      }
+      edge = edge.next;
+    } while (edge !== crossEdge);
+    return this;
+  }
+  // Creates a face with the vertices 'eyeVertex.point', 'horizonEdge.tail' and 'horizonEdge.head' in CCW order
+  addAdjoiningFace(eyeVertex, horizonEdge) {
+    const face = Face.create(eyeVertex, horizonEdge.tail(), horizonEdge.head());
+    this.faces.push(face);
+    face.getEdge(-1).setTwin(horizonEdge.twin);
+    return face.getEdge(0);
+  }
+  //  Adds 'horizon.length' faces to the hull, each face will be linked with the
+  //  horizon opposite face and the face on the left/right
+  addNewFaces(eyeVertex, horizon) {
+    this.newFaces = [];
+    let firstSideEdge = null;
+    let previousSideEdge = null;
+    for (let i = 0; i < horizon.length; i++) {
+      const horizonEdge = horizon[i];
+      const sideEdge = this.addAdjoiningFace(eyeVertex, horizonEdge);
+      if (firstSideEdge === null) {
+        firstSideEdge = sideEdge;
+      } else {
+        sideEdge.next.setTwin(previousSideEdge);
+      }
+      this.newFaces.push(sideEdge.face);
+      previousSideEdge = sideEdge;
+    }
+    firstSideEdge.next.setTwin(previousSideEdge);
+    return this;
+  }
+  // Adds a vertex to the hull
+  addVertexToHull(eyeVertex) {
+    const horizon = [];
+    this.unassigned.clear();
+    this.removeVertexFromFace(eyeVertex, eyeVertex.face);
+    this.computeHorizon(eyeVertex.point, null, eyeVertex.face, horizon);
+    this.addNewFaces(eyeVertex, horizon);
+    this.resolveUnassignedPoints(this.newFaces);
+    return this;
+  }
+  cleanup() {
+    this.assigned.clear();
+    this.unassigned.clear();
+    this.newFaces = [];
+    return this;
+  }
+  compute() {
+    let vertex2;
+    this.computeInitialHull();
+    while ((vertex2 = this.nextVertexToAdd()) !== void 0) {
+      this.addVertexToHull(vertex2);
+    }
+    this.reindexFaces();
+    this.cleanup();
+    return this;
+  }
+}
+class Face {
+  constructor() {
+    this.normal = new Vector3();
+    this.midpoint = new Vector3();
+    this.area = 0;
+    this.constant = 0;
+    this.outside = null;
+    this.mark = Visible;
+    this.edge = null;
+  }
+  static create(a, b, c) {
+    const face = new Face();
+    const e0 = new HalfEdge(a, face);
+    const e1 = new HalfEdge(b, face);
+    const e2 = new HalfEdge(c, face);
+    e0.next = e2.prev = e1;
+    e1.next = e0.prev = e2;
+    e2.next = e1.prev = e0;
+    face.edge = e0;
+    return face.compute();
+  }
+  getEdge(i) {
+    let edge = this.edge;
+    while (i > 0) {
+      edge = edge.next;
+      i--;
+    }
+    while (i < 0) {
+      edge = edge.prev;
+      i++;
+    }
+    return edge;
+  }
+  compute() {
+    const a = this.edge.tail();
+    const b = this.edge.head();
+    const c = this.edge.next.head();
+    _triangle.set(a.point, b.point, c.point);
+    _triangle.getNormal(this.normal);
+    _triangle.getMidpoint(this.midpoint);
+    this.area = _triangle.getArea();
+    this.constant = this.normal.dot(this.midpoint);
+    return this;
+  }
+  distanceToPoint(point) {
+    return this.normal.dot(point) - this.constant;
+  }
+}
+class HalfEdge {
+  constructor(vertex2, face) {
+    this.vertex = vertex2;
+    this.prev = null;
+    this.next = null;
+    this.twin = null;
+    this.face = face;
+  }
+  head() {
+    return this.vertex;
+  }
+  tail() {
+    return this.prev ? this.prev.vertex : null;
+  }
+  length() {
+    const head = this.head();
+    const tail = this.tail();
+    if (tail !== null) {
+      return tail.point.distanceTo(head.point);
+    }
+    return -1;
+  }
+  lengthSquared() {
+    const head = this.head();
+    const tail = this.tail();
+    if (tail !== null) {
+      return tail.point.distanceToSquared(head.point);
+    }
+    return -1;
+  }
+  setTwin(edge) {
+    this.twin = edge;
+    edge.twin = this;
+    return this;
+  }
+}
+class VertexNode {
+  constructor(point) {
+    this.point = point;
+    this.prev = null;
+    this.next = null;
+    this.face = null;
+  }
+}
+class VertexList {
+  constructor() {
+    this.head = null;
+    this.tail = null;
+  }
+  first() {
+    return this.head;
+  }
+  last() {
+    return this.tail;
+  }
+  clear() {
+    this.head = this.tail = null;
+    return this;
+  }
+  // Inserts a vertex before the target vertex
+  insertBefore(target, vertex2) {
+    vertex2.prev = target.prev;
+    vertex2.next = target;
+    if (vertex2.prev === null) {
+      this.head = vertex2;
+    } else {
+      vertex2.prev.next = vertex2;
+    }
+    target.prev = vertex2;
+    return this;
+  }
+  // Inserts a vertex after the target vertex
+  insertAfter(target, vertex2) {
+    vertex2.prev = target;
+    vertex2.next = target.next;
+    if (vertex2.next === null) {
+      this.tail = vertex2;
+    } else {
+      vertex2.next.prev = vertex2;
+    }
+    target.next = vertex2;
+    return this;
+  }
+  // Appends a vertex to the end of the linked list
+  append(vertex2) {
+    if (this.head === null) {
+      this.head = vertex2;
+    } else {
+      this.tail.next = vertex2;
+    }
+    vertex2.prev = this.tail;
+    vertex2.next = null;
+    this.tail = vertex2;
+    return this;
+  }
+  // Appends a chain of vertices where 'vertex' is the head.
+  appendChain(vertex2) {
+    if (this.head === null) {
+      this.head = vertex2;
+    } else {
+      this.tail.next = vertex2;
+    }
+    vertex2.prev = this.tail;
+    while (vertex2.next !== null) {
+      vertex2 = vertex2.next;
+    }
+    this.tail = vertex2;
+    return this;
+  }
+  // Removes a vertex from the linked list
+  remove(vertex2) {
+    if (vertex2.prev === null) {
+      this.head = vertex2.next;
+    } else {
+      vertex2.prev.next = vertex2.next;
+    }
+    if (vertex2.next === null) {
+      this.tail = vertex2.prev;
+    } else {
+      vertex2.next.prev = vertex2.prev;
+    }
+    return this;
+  }
+  // Removes a list of vertices whose 'head' is 'a' and whose 'tail' is b
+  removeSubList(a, b) {
+    if (a.prev === null) {
+      this.head = b.next;
+    } else {
+      a.prev.next = b.next;
+    }
+    if (b.next === null) {
+      this.tail = a.prev;
+    } else {
+      b.next.prev = a.prev;
+    }
+    return this;
+  }
+  isEmpty() {
+    return this.head === null;
+  }
+}
+class ConvexGeometry extends BufferGeometry {
+  constructor(points = []) {
+    super();
+    const vertices = [];
+    const normals = [];
+    const convexHull = new ConvexHull().setFromPoints(points);
+    const faces = convexHull.faces;
+    for (let i = 0; i < faces.length; i++) {
+      const face = faces[i];
+      let edge = face.edge;
+      do {
+        const point = edge.head().point;
+        vertices.push(point.x, point.y, point.z);
+        normals.push(face.normal.x, face.normal.y, face.normal.z);
+        edge = edge.next;
+      } while (edge !== face.edge);
+    }
+    this.setAttribute("position", new Float32BufferAttribute(vertices, 3));
+    this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
+  }
+}
+const M$1 = new Matrix4(), Q$1 = new Quaternion(), E = new Euler();
+const at = (x, y, z, ry = 0, s = 1, rx = 0, rz = 0) => M$1.compose(new Vector3(x, y, z), Q$1.setFromEuler(E.set(rx, ry, rz)), new Vector3(s, s, s));
+function block(b, x0, y0, z0, x1, y1, z1, side, top = side, seed = 0) {
+  const lo = [[x1, y0, z1], [x1, y0, z0], [x0, y0, z0], [x0, y0, z1]], hi = lo.map((p2) => [p2[0], y1, p2[2]]);
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    b.quad(lo[i], lo[j], hi[j], hi[i], side, seed + i);
+  }
+  b.quad(hi[0], hi[1], hi[2], hi[3], top, seed + 4);
+}
+function chunk(sx, sy, sz, s, o2 = {}) {
+  const { bev = 0.2, taper = 0.3, tilt = 0.25, extra = 8, skew = 0.35 } = o2, pts = [];
+  const V2 = (x, y, z) => pts.push(new Vector3(x, y, z));
+  const cut = Math.floor(h2(s, 41) * 4), tx = (h2(s, 42) - 0.5) * 2 * tilt, tz = (h2(s, 43) - 0.5) * 2 * tilt, kx = (h2(s, 44) - 0.5) * skew, kz = (h2(s, 45) - 0.5) * skew;
+  let ci = 0;
+  for (const iy of [0, 1]) for (const ix of [-1, 1]) for (const iz of [-1, 1]) {
+    ci++;
+    const tp = iy ? 1 - Math.min(0.85, taper * (0.7 + h2(ci, s) * 0.6)) : 1;
+    let X = ix * sx * tp * (1 + (h2(ci, s + 1) - 0.5) * 0.28), Z = iz * sz * tp * (1 + (h2(ci, s + 2) - 0.5) * 0.28);
+    if (iy) {
+      X += sx * kx;
+      Z += sz * kz;
+    }
+    let Y = iy ? sy * (1 + ix * tx * 0.5 + iz * tz * 0.5 + (h2(ci, s + 3) - 0.5) * 0.14) : 0;
+    if (iy && (ix > 0 ? 2 : 0) + (iz > 0 ? 1 : 0) === cut) {
+      Y *= 0.6 + h2(s, 46) * 0.12;
+      X *= 0.86;
+      Z *= 0.86;
+    }
+    const dy = iy ? -1 : 1, bx = sx * bev * (0.6 + h2(ci, s + 4) * 0.8), by = Math.min(sy * 0.4, Math.max(sx, sz) * bev * (0.5 + h2(ci, s + 5) * 0.7)), bz = sz * bev * (0.6 + h2(ci, s + 6) * 0.8);
+    V2(X - ix * bx, Y + dy * by, Z);
+    V2(X - ix * bx, Y, Z - iz * bz);
+    V2(X, Y + dy * by, Z - iz * bz);
+  }
+  for (let k = 0; k < extra; k++) {
+    const t2 = 0.18 + h2(k, s + 50) * 0.7, side = Math.floor(h2(k, s + 51) * 4), u2 = (h2(k, s + 52) - 0.5) * 1.3, wf = 1 - taper * t2 * 0.95, pu = 1.03 + h2(k, s + 53) * 0.05, sg = side % 2 ? 1 : -1;
+    if (side < 2) V2(sg * sx * wf * pu + sx * kx * t2, t2 * sy, u2 * sz * wf + sz * kz * t2);
+    else V2(u2 * sx * wf + sx * kx * t2, t2 * sy, sg * sz * wf * pu + sz * kz * t2);
+  }
+  const g = new ConvexGeometry(pts);
+  return o2.split ? split(g, s) : g;
+}
+function split(g, s) {
+  const p2 = g.attributes.position.array, out = [];
+  g.computeBoundingBox();
+  const bb = g.boundingBox, cx = (bb.min.x + bb.max.x) / 2, cy = (bb.min.y + bb.max.y) / 2, cz = (bb.min.z + bb.max.z) / 2, R = Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z) * 0.45;
+  const mid = (a, b) => {
+    const x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, z = (a[2] + b[2]) / 2;
+    if (y < bb.min.y + 0.02) return [x, y, z];
+    const d = (h2(Math.round(x * 37) + s, Math.round(z * 41) + Math.round(y * 29)) - 0.42) * 0.05 * Math.min(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), R);
+    const dx = x - cx, dy = (y - cy) * 0.6, dz = z - cz, l2 = Math.hypot(dx, dy, dz) || 1;
+    return [x + dx / l2 * d, y + dy / l2 * d, z + dz / l2 * d];
+  };
+  for (let i = 0; i < p2.length; i += 9) {
+    const a = [p2[i], p2[i + 1], p2[i + 2]], b = [p2[i + 3], p2[i + 4], p2[i + 5]], c = [p2[i + 6], p2[i + 7], p2[i + 8]], ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
+    out.push(...a, ...ab, ...ca, ...ab, ...b, ...bc, ...ca, ...bc, ...c, ...ab, ...bc, ...ca);
+  }
+  g.dispose();
+  const r = new BufferGeometry();
+  r.setAttribute("position", new Float32BufferAttribute(out, 3));
+  return r;
+}
+function pine(b, x, y, z, rot, s, v, detail = true) {
+  const seed = Math.floor(v * 1e4), paint = pinePaint(seed), wide = 0.88 + v * 0.24, n = detail ? 7 : 5;
+  if (detail) b.loft(ring(x, y - 0.3, z, 0.36 * s, 5, rot), ring(x, y + 2.1 * s, z, 0.24 * s, 5, rot), WORLD.wood);
+  for (let k = 0; k < 3; k++) {
+    const y0 = y + (1.8 + k * 1.52) * s, r = (1.75 - k * 0.42) * s * wide, lean = (h2(k, seed) - 0.5) * 0.16 * s;
+    const low2 = ring(x + lean, y0, z - lean, r, n, rot + k * 0.42).map((p2, i) => [p2[0], p2[1] + (h2(i, seed + k) - 0.5) * 0.24 * s, p2[2]]);
+    b.cap(low2, [x, y0 + (2.55 - k * 0.1) * s, z], paint, true, k * 9);
+    if (detail) b.cap(low2, [x, y0 + 0.35 * s, z], WORLD.pineShade, false);
+  }
+}
+function bush(b, x, y, z, rot, s, v) {
+  const seed = Math.floor(v * 1e4), c = Math.cos(rot), d = Math.sin(rot);
+  for (let k = 0; k < (v < 0.55 ? 2 : 3); k++) {
+    const g = new DodecahedronGeometry(k ? 0.42 : 0.62, 0), o2 = k ? (k - 1.5) * 1.05 : 0, side = k ? (h2(k, seed) - 0.5) * 0.5 : 0;
+    g.scale(1, 0.74, 1);
+    b.geo(g, at(x + (c * o2 + d * side) * s, y + (k ? 0.24 : 0.38) * s, z + (c * side - d * o2) * s, rot + k, s), bushPaint);
+  }
+}
+function stone(b, x, y, z, rot, s, v) {
+  const seed = Math.floor(v * 1e4);
+  b.geo(chunk(0.95, 0.72, 0.72, seed, { bev: 0.3, taper: 0.34, tilt: 0.35, extra: 4 }), at(x, y - 0.12, z, rot, s), rockPaint(seed, { moss: 0.5, coral: 0 }));
+  for (let k = 0; k < 2; k++) {
+    const a = rot + 1 + k * 2.4 + v, r = (1.25 + h2(k, seed) * 0.5) * s, q = (0.16 + h2(k, seed + 1) * 0.14) * s;
+    b.geo(chunk(q, q * 0.8, q * 0.8, seed + k + 1, { extra: 0, bev: 0.3 }), at(x + Math.cos(a) * r, y - 0.05, z + Math.sin(a) * r, a), rockPaint(seed + k, { moss: 0.1, coral: 0 }));
+  }
+}
+function spire(b, x, y, z, r, h3, seed) {
+  b.geo(chunk(r * 0.82, h3, r * 0.68, seed, { taper: 0.38, tilt: 0.32, bev: 0.1, extra: 14, skew: 0.12, split: true }), at(x, y - 0.8, z, h2(seed, 1) * 6.28), rockPaint(seed, { moss: 0.72, coral: 0.5, group: 4 }));
+  const a = h2(seed, 2) * 6.28;
+  b.geo(chunk(r * 0.55, h3 * (0.42 + h2(seed, 3) * 0.16), r * 0.46, seed + 1, { taper: 0.4, tilt: 0.5, bev: 0.14, extra: 8 }), at(x + Math.cos(a) * r * 0.78, y - 0.6, z + Math.sin(a) * r * 0.78, a), rockPaint(seed + 1, { moss: 0.72, coral: 0.55 }));
+}
+function crystals(b, x, y, z, s, seed, colours) {
+  const n = 5 + Math.floor(h2(seed, 1) * 3), paint = crystalPaint(seed, colours);
+  for (let i = 0; i < n; i++) {
+    const h3 = s * (i === 0 ? 1 : 0.35 + h2(i, seed) * 0.5), r = s * 0.13 * (i === 0 ? 1.15 : 0.7 + h2(i, seed + 1) * 0.4), a = h2(i, seed + 2) * 6.28, t2 = i === 0 ? 0.08 : 0.25 + h2(i, seed + 3) * 0.45;
+    const g = new CylinderGeometry(r, r * 0.92, h3 * 0.72, 6, 1, true), tip2 = new ConeGeometry(r, h3 * 0.28, 6, 1, true);
+    g.translate(0, h3 * 0.36, 0);
+    tip2.translate(0, h3 * 0.86, 0);
+    const px2 = x + (h2(i, seed + 5) - 0.5) * s * 0.35, pz2 = z + (h2(i, seed + 6) - 0.5) * s * 0.35;
+    b.geo(g, at(px2, y, pz2, h2(i, seed + 4) * 3, 1, Math.cos(a) * t2, Math.sin(a) * t2), paint);
+    b.geo(tip2, at(px2, y, pz2, h2(i, seed + 4) * 3, 1, Math.cos(a) * t2, Math.sin(a) * t2), paint);
+  }
+}
+function strips(seed) {
+  return (n, _c, face) => {
+    const strip = Math.floor(face % 100 / 2), h3 = h2(strip, seed + 5) * 0.75 + h2(face, seed) * 0.25;
+    return sunOn(n) > 0.36 && h2(strip, seed + 21) < 0.68 - Math.floor(face / 100) * 0.05 ? pick(WORLD.coral, h3) : pick(WORLD.rock, h3);
+  };
+}
+function platform(b, x0, y0, z0, x1, y1, z1, v) {
+  const seed = Math.floor(v * 1e4), paint = strips(seed), per = (y, inset, k) => {
+    const out = [], nx = Math.max(2, Math.round((x1 - x0) / 2.6)), nz = Math.max(2, Math.round((z1 - z0) / 2.6));
+    const add2 = (x, z, i2, corner) => {
+      const j = k * 40 + i2, d = inset * h2(j, seed), dx = x - (x0 + x1) / 2, dz = z - (z0 + z1) / 2;
+      const ex = Math.abs(dx) > (x1 - x0) / 2 - 0.01, ez = Math.abs(dz) > (z1 - z0) / 2 - 0.01, slide = corner || !inset ? 0 : (h2(j, seed + 3) - 0.5) * 1.1;
+      out.push([x - (ex ? Math.sign(dx) * d : 0) + (ex ? 0 : slide), y + (inset ? (h2(j, seed + 7) - 0.5) * 0.9 : 0), z - (ez ? Math.sign(dz) * d : 0) + (ez ? 0 : slide)]);
+    };
+    let i = 0;
+    for (let a = 0; a < nz; a++) add2(x1, z1 + (z0 - z1) * a / nz, i++, a === 0);
+    for (let a = 0; a < nx; a++) add2(x1 + (x0 - x1) * a / nx, z0, i++, a === 0);
+    for (let a = 0; a < nz; a++) add2(x0, z0 + (z1 - z0) * a / nz, i++, a === 0);
+    for (let a = 0; a < nx; a++) add2(x0 + (x1 - x0) * a / nx, z1, i++, a === 0);
+    return out;
+  };
+  const h3 = y1 - y0, base2 = per(y0, 0, 0), mids = [per(y0 + h3 * 0.36, 0.35, 1), per(y0 + h3 * 0.7, 0.35, 2)], top = per(y1 - 0.5, 0, 3);
+  b.loft(base2, mids[0], paint, 0);
+  b.loft(mids[0], mids[1], paint, 100);
+  b.loft(mids[1], top, paint, 200);
+  const o2 = 0.14, lip = per(y1, 0, 4).map((p2) => [p2[0] + Math.sign(p2[0] - (x0 + x1) / 2) * (p2[0] === x0 || p2[0] === x1 ? o2 : 0), y1, p2[2] + (p2[2] === z0 || p2[2] === z1 ? Math.sign(p2[2] - (z0 + z1) / 2) * o2 : 0)]);
+  const teeth = lip.map((p2, i) => [p2[0], y1 - 0.3 - h2(i, seed + 11) * 0.75, p2[2]]);
+  b.loft(teeth, lip, (_n, _c, f2) => WORLD.moss[f2 % 3 ? 0 : 1], 300);
+  b.cap(lip, [(x0 + x1) / 2, y1, (z0 + z1) / 2], (_n, _c, f2) => h2(f2, seed) < 0.3 ? WORLD.moss[0] : pick(WORLD.grass, 0.4 + h2(f2 >> 1, seed) * 0.6));
+}
+function step(b, x0, y0, z0, x1, y1, z1, v) {
+  const seed = Math.floor(v * 1e4), side = creamPaint(seed);
+  block(b, x0, y0, z0, x1, y1 - 0.14, z1, (n, c, f2) => side(n, c, f2) === WORLD.cream[0] ? WORLD.slab[1] : side(n, c, f2), WORLD.slab[1]);
+  block(b, x0 - 0.04, y1 - 0.14, z0 - 0.04, x1 + 0.04, y1, z1 + 0.04, side, pick(WORLD.slab, v));
+}
+function wall(b, x0, y0, z0, x1, y1, z1, v) {
+  const seed = Math.floor(v * 1e4), p2 = creamPaint(seed), foot = Math.min(y1 - 0.6, y0 + 2.1);
+  block(b, x0, y0, z0, x1, y1 - 0.4, z1, p2, p2, 0);
+  block(b, x0 - 0.12, y0, z0 - 0.12, x1 + 0.12, foot, z1 + 0.12, p2, p2, 5);
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2;
+  const r = (g, y) => [[cx + hx + g, y, cz + hz + g], [cx + hx + g, y, cz - hz - g], [cx - hx - g, y, cz - hz - g], [cx - hx - g, y, cz + hz + g]];
+  b.loft(r(0, y1 - 0.72), r(0.12, y1 - 0.46), p2, 10);
+  b.loft(r(0.12, y1 - 0.46), r(0.12, y1), p2, 20);
+  const t2 = r(0.12, y1);
+  b.quad(t2[0], t2[1], t2[2], t2[3], v > 0.7 ? WORLD.moss[0] : WORLD.creamTop);
+  const alongX = hx > hz;
+  for (let k = 0; k < 4; k++) {
+    const sg = k % 2 ? 1 : -1, u2 = (h2(k, seed) - 0.5) * 1.3, y = foot + 0.3 + h2(k, seed + 1) * Math.max(0, y1 - 1.2 - foot), w = 0.2 + h2(k, seed + 2) * 0.12;
+    if (y > y1 - 0.8) continue;
+    if (alongX) block(b, cx + u2 - w, y, sg < 0 ? z0 - 0.07 : z1 - 0.05, cx + u2 + w, y + 0.22, sg < 0 ? z0 + 0.05 : z1 + 0.07, p2, p2, 30 + k * 5);
+    else block(b, sg < 0 ? x0 - 0.07 : x1 - 0.05, y, cz + u2 - w, sg < 0 ? x0 + 0.05 : x1 + 0.07, y + 0.22, cz + u2 + w, p2, p2, 30 + k * 5);
+  }
+}
+function pillar(b, x0, y0, z0, x1, y1, z1, v) {
+  const x = (x0 + x1) / 2, z = (z0 + z1) / 2, r = (x1 - x0) / 2, seed = Math.floor(v * 1e4), p2 = creamPaint(seed), h3 = y1 - y0, rot = Math.PI / 8;
+  const o2 = (y, k) => ring(x, y, z, r * k, 8, rot);
+  block(b, x - r - 0.12, y0, z - r - 0.12, x + r + 0.12, y0 + 2, z + r + 0.12, p2, p2, 0);
+  if (h3 <= 4) {
+    const top = o2(y1, 0.98);
+    b.loft(o2(y0 + 2, 0.98), top, p2, 10);
+    b.cap(top, [x, y1, z], WORLD.creamTop);
+    b.geo(chunk(0.42, 0.34, 0.34, seed, { extra: 0 }), at(x + (v < 0.5 ? -1.5 : 1.4), y0 + 0.95, z + 1.2 - v, v * 6), p2);
+    return;
+  }
+  const mid = y0 + 2 + (h3 - 3.4) * 0.52;
+  b.loft(o2(y0 + 2, 0.92), o2(mid, 0.84), p2, 10);
+  b.loft(o2(mid, 0.93), o2(mid + 0.16, 0.93), p2, 20);
+  b.cap(o2(mid + 0.16, 0.93), [x, mid + 0.16, z], p2);
+  b.cap(o2(mid, 0.93), [x, mid, z], p2, false);
+  b.loft(o2(mid + 0.16, 0.84), o2(y1 - 1, 0.8), p2, 30);
+  const sq = (g, y) => [[x + g, y, z + g], [x + g, y, z - g], [x - g, y, z - g], [x - g, y, z + g]];
+  b.loft(sq(r * 0.72, y1 - 1.05), sq(r + 0.18, y1 - 0.62), p2, 40);
+  b.loft(sq(r + 0.18, y1 - 0.62), sq(r + 0.18, y1), p2, 50);
+  const t2 = sq(r + 0.18, y1);
+  b.quad(t2[0], t2[1], t2[2], t2[3], v < 0.35 ? WORLD.moss[0] : WORLD.creamTop);
+}
+function tower(b, x, y, z, rot, v, h3 = 22, r = 3.7, detail = true) {
+  const seed = Math.floor(v * 1e4), p2 = creamPaint(seed), n = 8, R = r / Math.cos(Math.PI / n), a0 = Math.PI / n;
+  const o2 = (k, yy) => ring(x, yy, z, R * k, n, a0);
+  const eaves = y + (detail ? h3 - 1.9 : h3 * 0.7);
+  if (detail) {
+    b.loft(o2(1.1, y - 2), o2(1.06, y + 1.2), p2, 0);
+    b.loft(o2(1.06, y + 1.2), o2(0.97, y + 1.6), p2, 20);
+  }
+  let low2 = o2(0.97, detail ? y + 1.6 : y - 1);
+  const rows = detail ? 4 : 1;
+  for (let k = 1; k <= rows; k++) {
+    const hi = o2(0.97 - 0.13 * (k / rows), y + 1.6 + (eaves - y - 1.6) * (k / rows));
+    b.loft(low2, hi, p2, 20 + k * 20);
+    low2 = hi;
+  }
+  if (detail) {
+    const top = y + h3, sq = (g, yy) => [[x + g, yy, z + g], [x + g, yy, z - g], [x - g, yy, z - g], [x - g, yy, z + g]];
+    b.loft(o2(0.84, eaves - 2.6), o2(1.1, eaves - 2.3), WORLD.coralCrystal[3], 120);
+    b.loft(o2(1.1, eaves - 2.3), o2(0.84, eaves - 0.5), roofPaint, 130);
+    const under2 = sq(r * 0.74, eaves - 0.1);
+    b.quad(under2[3], under2[2], under2[1], under2[0], WORLD.cream[0]);
+    b.loft(under2, sq(r + 0.12, eaves + 0.8), p2, 140);
+    b.loft(sq(r + 0.12, eaves + 0.8), sq(r + 0.12, top), p2, 150);
+    const t2 = sq(r + 0.12, top);
+    b.quad(t2[0], t2[1], t2[2], t2[3], WORLD.creamTop);
+    for (const [u2, v0] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) block(b, x + u2 * (r - 0.35) - 0.45, top - 0.1, z + v0 * (r - 0.35) - 0.45, x + u2 * (r - 0.35) + 0.45, top + 0.5, z + v0 * (r - 0.35) + 0.45, p2, WORLD.creamTop, 160);
+  } else {
+    b.cap(o2(1.08, eaves - 0.2), [x, eaves + 0.4, z], WORLD.coralCrystal[3], false);
+    b.cap(o2(1.08, eaves - 0.2), [x, y + h3 + 0.4, z], roofPaint);
+  }
+  const windows = detail ? 9 : 4;
+  for (let k = 0; k < windows; k++) {
+    const side = detail ? [3, 5, 1][k % 3] : 3, a = a0 - (side + 0.5) / n * Math.PI * 2, yy = y + 3 + (k + 0.5) / windows * (eaves - y - 5.5), d = r * (0.97 - 0.13 * ((yy - y) / (eaves - y))) + 0.05;
+    const nx = Math.cos(a), nz = Math.sin(a), w = r * 0.1, q = (u2, up2) => [x + nx * d - nz * u2, yy + up2, z + nz * d + nx * u2];
+    b.quad(q(w, 0), q(-w, 0), q(-w, r * 0.4), q(w, r * 0.4), WORLD.hole);
+  }
+  if (detail) {
+    const a = rot;
+    for (let k = 0; k < 6; k++) {
+      const t2 = a + k * 1.05 + h2(k, seed), d = R * (1.16 + h2(k, seed + 2) * 0.5), q = 0.3 + h2(k, seed + 3) * 0.4;
+      b.geo(chunk(q, q * 0.9, q * 0.8, seed + k, { extra: 0 }), at(x + Math.cos(t2) * d, y - 0.1, z + Math.sin(t2) * d, t2), k % 2 ? p2 : rockPaint(seed + k));
+    }
+  }
+}
+function windmill(b, x, y, z, rot, v) {
+  const seed = Math.floor(v * 1e4), p2 = creamPaint(seed), n = 8, o2 = (r, yy) => ring(x, yy, z, r, n, rot + Math.PI / n);
+  b.loft(o2(2.75, y - 2), o2(2.7, y + 0.7), p2);
+  b.cap(o2(2.7, y + 0.7), [x, y + 0.9, z], p2, true, 9);
+  b.loft(o2(2.45, y + 0.7), o2(2.2, y + 4.6), p2, 20);
+  b.loft(o2(2.32, y + 4.6), o2(2.3, y + 4.9), p2, 40);
+  b.cap(o2(2.3, y + 4.9), [x, y + 5, z], p2, true, 50);
+  b.loft(o2(2.12, y + 4.9), o2(1.95, y + 9), p2, 60);
+  const eave = o2(2.7, y + 8.8), rim = o2(2.62, y + 10.55), top = o2(2.64, y + 11);
+  b.cap(eave, [x, y + 9.4, z], WORLD.coralCrystal[3], false);
+  b.loft(eave, rim, roofPaint, 80);
+  b.loft(rim, top, p2, 90);
+  b.cap(top, [x, y + 11, z], WORLD.creamTop);
+  const c = Math.cos(rot), s = Math.sin(rot), q = (u2, up2, d) => [x + s * d + c * u2, y + up2, z + c * d - s * u2];
+  const hole = (w, y0, y1, d, colour) => b.quad(q(-w, y0, d), q(w, y0, d), q(w, y1, d), q(-w, y1, d), colour);
+  hole(0.65, 0.7, 2.7, 2.42, WORLD.hole);
+  hole(0.35, 5.6, 6.6, 2.02, WORLD.hole);
+  b.geo(new CylinderGeometry(0.35, 0.35, 1.3, 6), at(x + s * 2.4, y + 9, z + c * 2.4, rot, 1, Math.PI / 2), WORLD.wood);
+}
+function windmillBlades(b) {
+  b.geo(new CylinderGeometry(0.5, 0.5, 0.5, 6), at(0, 0, 0, 0, 1, Math.PI / 2), WORLD.wood);
+  for (let i = 0; i < 4; i++) {
+    const a = i / 4 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), g = new BoxGeometry(0.22, 6.2, 0.14), sail = new BoxGeometry(1.25, 4.9, 0.06);
+    b.geo(g, at(s * 3.2, c * 3.2, 0, 0, 1, 0, -a), WORLD.wood);
+    b.geo(sail, at(s * 3.6 + c * 0.75, c * 3.6 - s * 0.75, 0.05, 0, 1, 0, -a), i % 2 ? WORLD.cream[0] : WORLD.cream[1]);
+  }
+}
+function banner(b, x, y, z, rot) {
+  b.loft(ring(x, y, z, 0.06, 4), ring(x, y + 2.2, z, 0.05, 4), WORLD.wood);
+  const c = Math.cos(rot), s = Math.sin(rot), q = (d, up2, o2) => [x + s * d + c * o2, y + up2, z + c * d - s * o2];
+  for (const sg of [-1, 1]) {
+    const e = sg * 0.02, f2 = (p2, k) => sg > 0 ? b.tri(p2[0], p2[1], p2[2], k) : b.tri(p2[2], p2[1], p2[0], k);
+    f2([q(0.06, 2.05, e), q(0.06, 0.75, e), q(0.62, 2, e)], WORLD.cloth);
+    f2([q(0.06, 0.75, e), q(0.6, 0.95, e), q(0.62, 2, e)], WORLD.clothShade);
+    f2([q(0.62, 2, e), q(0.6, 0.95, e), q(1.05, 1.35, e)], WORLD.cloth);
+  }
+}
+const PROFILE = [[0, 1], [-0.05, 0.985], [-0.13, 0.93], [-0.15, 0.85], [-0.32, 0.74], [-0.5, 0.52], [-0.72, 0.26], [-1, 0.02]];
+function islet(b, x, y, z, R, depth, seg, seed) {
+  const out = (a) => R * (1 + 0.16 * Math.sin(3 * a + seed) + 0.09 * Math.sin(5 * a + seed * 2.3)), rings = [], paint = rockPaint(seed, { moss: 0.35, coral: 0.6 });
+  PROFILE.forEach(([py2, pf], r) => {
+    const row = [];
+    for (let k = 0; k < seg; k++) {
+      const a = -(k / seg) * Math.PI * 2, d = out(a) * pf * (r > 1 ? 1 + (h2(r * 31 + k, seed) - 0.5) * 0.22 : 1);
+      row.push([x + Math.cos(a) * d, y + py2 * depth + (r > 1 ? (h2(k, seed + r) - 0.5) * depth * 0.05 : r === 0 ? (h2(k, seed) - 0.5) * R * 0.05 : 0), z + Math.sin(a) * d]);
+    }
+    rings.push(row);
+  });
+  for (let r = 0; r < rings.length - 1; r++) b.loft(rings[r + 1], rings[r], r === 0 ? WORLD.moss[0] : paint, r * 60);
+  const inner = rings[0].map((p2, k) => [x + (p2[0] - x) * 0.82, y + R * 0.02 + (h2(k, seed + 3) - 0.5) * R * 0.05, z + (p2[2] - z) * 0.82]);
+  b.loft(rings[0], inner, (_n, _c, f2) => WORLD.moss[f2 % 5 === 0 ? 1 : 0]);
+  b.cap(inner, [x, y + R * 0.05, z], (_n, _c, f2) => pick(WORLD.grass, 0.3 + h2(f2 >> 1, seed) * 0.7));
+}
+function arch(b, x, y, z, rot, s, seed) {
+  const p2 = creamPaint(seed), c = Math.cos(rot), n = Math.sin(rot);
+  const box = (u0, y0, u1, y1, d, k) => {
+    const q = (u2, yy, w) => [x + (c * u2 + n * w) * s, y + yy * s, z + (c * w - n * u2) * s];
+    const lo = [q(u1, y0, d), q(u1, y0, -d), q(u0, y0, -d), q(u0, y0, d)], hi = [q(u1, y1, d), q(u1, y1, -d), q(u0, y1, -d), q(u0, y1, d)];
+    b.loft(lo, hi, (nn, cc) => p2(nn, cc, k));
+    b.quad(hi[0], hi[1], hi[2], hi[3], p2, k);
+    b.quad(lo[3], lo[2], lo[1], lo[0], p2, k);
+  };
+  box(-2.6, -1, -1.3, 5, 0.7, 1);
+  box(1.3, -1, 2.6, 5, 0.7, 2);
+  box(-1.3, 3.5, -0.7, 5, 0.66, 3);
+  box(0.7, 3.5, 1.3, 5, 0.66, 4);
+  box(-0.7, 4.1, 0.7, 5, 0.62, 5);
+  box(-2.9, 5, 0.9, 5.9, 0.95, 6);
+  box(1, 5, 2.9, 5.6, 0.95, 7);
+  box(-2.8, -1, -1.1, 0.7, 0.9, 8);
+  box(1.1, -1, 2.8, 0.7, 0.9, 9);
+}
+function column(b, x, y, z, h3, r, seed) {
+  pillar(b, x - r, y - 1.2, z - r, x + r, y + h3, z + r, 0.4 + h2(seed, 1) * 0.6);
+}
+const SECTOR = 80;
+const FACET = 3;
+function patches(x, z, seed) {
+  const at2 = (px2, pz2) => {
+    const xi = Math.floor(px2), zi = Math.floor(pz2), f2 = px2 - xi, g = pz2 - zi, u2 = f2 * f2 * (3 - 2 * f2), v = g * g * (3 - 2 * g), a = h2(xi + seed, zi), b = h2(xi + 1 + seed, zi), c = h2(xi + seed, zi + 1), d = h2(xi + 1 + seed, zi + 1);
+    return a + (b - a) * u2 + (c - a) * v + (a - b - c + d) * u2 * v;
+  };
+  return at2(x, z) * 0.65 + at2(x * 2.1 + 5, z * 2.1 + 3) * 0.35;
+}
+function meshHeight(t2, x, z) {
+  const gx = (x - TERRAIN_ORIGIN) / TERRAIN_CELL, gz = (z - TERRAIN_ORIGIN) / TERRAIN_CELL, ix = Math.max(0, Math.min(TERRAIN_N - 1, Math.floor(gx))), iz = Math.max(0, Math.min(TERRAIN_N - 1, Math.floor(gz)));
+  const u2 = gx - ix, w = gz - iz, V2 = t2.vertsPerSide, H = t2.heights, a = H[iz * V2 + ix], b = H[iz * V2 + ix + 1], c = H[(iz + 1) * V2 + ix], d = H[(iz + 1) * V2 + ix + 1];
+  if (ix + iz & 1) return u2 + w <= 1 ? a + (b - a) * u2 + (c - a) * w : d + (c - d) * (1 - u2) + (b - d) * (1 - w);
+  return w >= u2 ? a + (d - c) * u2 + (c - a) * w : a + (b - a) * u2 + (d - b) * w;
+}
+class ShardsView {
+  constructor(t2, base2) {
+    __publicField(this, "group", new Group());
+    __publicField(this, "U", { uCrumbleR: { value: 1e5 }, uSpeed: { value: 1 }, uTime: { value: 0 } });
+    __publicField(this, "mat");
+    __publicField(this, "depthMat");
+    __publicField(this, "plants");
+    __publicField(this, "skirt", []);
+    __publicField(this, "blades", []);
+    __publicField(this, "eye", new Vector3());
+    __publicField(this, "time", 0);
+    this.t = t2;
+    this.mat = paintMaterial(base2, this.U);
+    this.depthMat = new MeshDepthMaterial({ depthPacking: RGBADepthPacking });
+    crumbleShader(this.depthMat, this.U, false);
+    this.group.name = "terrain";
+    this.ground();
+    this.paths();
+    this.underside();
+    this.things();
+    this.plants = new Plants(t2, base2, this.U, (x, z) => meshHeight(t2, x, z), (x, z, r) => this.free(x, z, r));
+    this.group.add(this.plants.group);
+  }
+  update(dt, eye2) {
+    this.time += dt;
+    this.group.visible = !this.t.voidAll;
+    updateCrumble(this.t, this.U, this.time, this.skirt);
+    const C2 = this.t.crumble;
+    for (let k = 0; k < this.blades.length; k++) {
+      const b = this.blades[k];
+      b.mesh.rotation.z += b.speed * dt;
+      b.mesh.visible = !(C2.active && b.thr > 0 && C2.r < b.thr - 1);
+    }
+    this.plants.update(eye2 ?? this.eye);
+  }
+  dispose() {
+    this.plants.dispose();
+    this.group.traverse((o2) => {
+      if (o2.isMesh) o2.geometry.dispose();
+    });
+    this.group.removeFromParent();
+    this.mat.dispose();
+    this.depthMat.dispose();
+  }
+  mesh(b, name, cast2) {
+    const m = new Mesh(b.build(), this.mat);
+    m.name = name;
+    m.receiveShadow = true;
+    m.castShadow = cast2;
+    if (cast2) m.customDepthMaterial = this.depthMat;
+    this.group.add(m);
+    return m;
+  }
+  pathAt(x, z) {
+    const gx = (x - TERRAIN_ORIGIN) / TERRAIN_CELL, gz = (z - TERRAIN_ORIGIN) / TERRAIN_CELL, ix = Math.max(0, Math.min(TERRAIN_N - 1, Math.floor(gx))), iz = Math.max(0, Math.min(TERRAIN_N - 1, Math.floor(gz)));
+    const u2 = gx - ix, w = gz - iz, V2 = this.t.vertsPerSide, P2 = this.t.pathMask, i = iz * V2 + ix;
+    return (P2[i] * (1 - u2) + P2[i + 1] * u2) * (1 - w) + (P2[i + V2] * (1 - u2) + P2[i + V2 + 1] * u2) * w;
+  }
+  /** Room for a plant: on the island, off the paths, not under a body, not where a chest or an altar may stand, not on a steep slope. */
+  free(x, z, r) {
+    const t2 = this.t;
+    if (Math.hypot(x, z) > t2.edgeAt(x, z) - 1.2 - r) return false;
+    if (Math.hypot(x, z) > 34 ? this.pathAt(x, z) > 0.45 : Math.hypot(x, z) < 11) return false;
+    for (const b of t2.boxes) if (x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r) return false;
+    for (const s of t2.objectSpots) if (Math.hypot(s.x - x, s.z - z) < 1.7 + r) return false;
+    const e = 0.8, gx = meshHeight(t2, x + e, z) - meshHeight(t2, x - e, z), gz = meshHeight(t2, x, z + e) - meshHeight(t2, x, z - e);
+    return gx * gx + gz * gz < 1.1;
+  }
+  // ------------------------------------------------------------ ground: the triangles of the rules, light and colour in large facets
+  ground() {
+    const t2 = this.t, v = t2.vertsPerSide, P2 = [], inside = new Uint8Array(v * v), b = new Bag(), c = new Color(), d = new Color();
+    for (let iz = 0; iz < v; iz++) for (let ix = 0; ix < v; ix++) {
+      let x = TERRAIN_ORIGIN + ix * TERRAIN_CELL, z = TERRAIN_ORIGIN + iz * TERRAIN_CELL;
+      const r = Math.sqrt(x * x + z * z), e = t2.edgeAt(x, z);
+      if (r < e) inside[iz * v + ix] = 1;
+      else if (r > 0) {
+        x *= e / r;
+        z *= e / r;
+      }
+      P2.push([x, t2.rawHeight(x, z), z]);
+    }
+    const F = FACET * TERRAIN_CELL, n = new Vector3(), k = [0, 0, 0];
+    const cache = /* @__PURE__ */ new Map();
+    const facet = (x, z) => {
+      const ix = Math.floor((x - TERRAIN_ORIGIN) / F), iz = Math.floor((z - TERRAIN_ORIGIN) / F), x0 = TERRAIN_ORIGIN + ix * F, z0 = TERRAIN_ORIGIN + iz * F, u2 = (x - x0) / F, w = (z - z0) / F, odd = ix + iz & 1, half = odd ? u2 + w <= 1 ? 0 : 1 : w >= u2 ? 0 : 1;
+      const key = (iz * 400 + ix) * 2 + half;
+      let f2 = cache.get(key);
+      if (f2) return f2;
+      const h3 = (a, q) => t2.rawHeight(x0 + a * F, z0 + q * F);
+      let sx, sz;
+      if (odd) {
+        if (half === 0) {
+          sx = h3(1, 0) - h3(0, 0);
+          sz = h3(0, 1) - h3(0, 0);
+        } else {
+          sx = h3(1, 1) - h3(0, 1);
+          sz = h3(1, 1) - h3(1, 0);
+        }
+      } else if (half === 0) {
+        sx = h3(1, 1) - h3(0, 1);
+        sz = h3(0, 1) - h3(0, 0);
+      } else {
+        sx = h3(1, 0) - h3(0, 0);
+        sz = h3(1, 1) - h3(1, 0);
+      }
+      n.set(-sx / F, 1, -sz / F).normalize();
+      const third = half ? 0.67 : 0.33, mx = x0 + F * (odd ? third : 1 - third), mz = z0 + F * third, p2 = patches(mx * 0.034 + 40, mz * 0.034 + 40, t2.seed % 1e3), hh = hashRand(key);
+      const steep = 1 - n.y;
+      if (steep > 0.23) c.setHex(pick(WORLD.scarp, hh));
+      else {
+        c.setHex(WORLD.grass[p2 < 0.42 ? 0 : p2 < 0.58 ? 1 : 2]);
+        if (steep > 0.19) c.lerp(d.setHex(WORLD.moss[0]), 0.6);
+      }
+      f2 = { n: new Vector3(n.x * 0.62, n.y, n.z * 0.62).normalize(), r: c.r, g: c.g, b: c.b, steep };
+      cache.set(key, f2);
+      return f2;
+    };
+    const tri = (i0, i1, i2, id2) => {
+      if (!inside[i0] && !inside[i1] && !inside[i2]) return;
+      const cx = (P2[i0][0] + P2[i1][0] + P2[i2][0]) / 3, cz = (P2[i0][2] + P2[i1][2] + P2[i2][2]) / 3, r = Math.hypot(cx, cz), f2 = facet(cx, cz);
+      c.setRGB(f2.r, f2.g, f2.b);
+      const pm = (t2.pathMask[i0] + t2.pathMask[i1] + t2.pathMask[i2]) / 3;
+      if (r > 36 && pm > 0.3) c.lerp(d.setHex(WORLD.grassPath), 0.75 * Math.min(1, pm));
+      if (r > t2.edgeAt(cx, cz) - 4.5 - hashRand(id2 >> 3) * 3) c.setHex(WORLD.moss[hashRand(id2 >> 2) < 0.75 ? 0 : 1]);
+      k[0] = c.r;
+      k[1] = c.g;
+      k[2] = c.b;
+      b.t = crumbleThreshold(cx, cz, t2.seed);
+      b.put(P2[i0], P2[i1], P2[i2], f2.n, k, crackAt(cx, cz, t2.seed, b.t));
+    };
+    for (let iz = 0; iz < TERRAIN_N; iz++) for (let ix = 0; ix < TERRAIN_N; ix++) {
+      const a = iz * v + ix, q = a + 1, w = a + v, e = w + 1;
+      if (ix + iz & 1) {
+        tri(a, w, q, a * 2);
+        tri(q, w, e, a * 2 + 1);
+      } else {
+        tri(a, w, e, a * 2);
+        tri(a, e, q, a * 2 + 1);
+      }
+    }
+    this.mesh(b, "ground", false).frustumCulled = false;
+  }
+  /** Cream slabs on the paths and two rings of them in the arena. They lie 2 cm over the grass, under every ground mark. */
+  paths() {
+    const t2 = this.t, b = new Bag(), G = 1.35, N2 = Math.ceil(ISLAND_RADIUS * 1.2 / G);
+    for (let iz = -N2; iz <= N2; iz++) for (let ix = -N2; ix <= N2; ix++) {
+      const q = iz * 1e3 + ix, x = (ix + (h2(q, 1) - 0.5) * 0.7) * G, z = (iz + (h2(q, 2) - 0.5) * 0.7) * G, r = Math.hypot(x, z);
+      if (r > t2.edgeAt(x, z) - 2.5) continue;
+      const pm = this.pathAt(x, z), want = r < 34 ? r > 7.4 && r < 9.2 ? 0.8 : r > 30.2 && r < 32 ? 0.6 : 0 : pm > 0.62 ? 0.85 : pm > 0.4 ? 0.25 : 0;
+      if (h2(q, 3) >= want) continue;
+      const s = 0.5 + h2(q, 4) * 0.32, n = 5, rot = h2(q, 6) * 6.28;
+      b.t = crumbleThreshold(x, z, t2.seed);
+      const pts = (k, up2, ox, oz) => {
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const a = rot - i / n * 6.283, rr = s * k * (0.8 + h2(q * 7 + i, 7) * 0.38), px2 = x + Math.cos(a) * rr + ox, pz2 = z + Math.sin(a) * rr * 0.86 + oz;
+          out.push([px2, meshHeight(t2, px2, pz2) + up2, pz2]);
+        }
+        return out;
+      };
+      const under2 = pts(1.04, 0.01, 0.05, -0.012), top = pts(1, 0.02, 0, 0);
+      for (let i = 1; i < n - 1; i++) b.tri(under2[0], under2[i], under2[i + 1], WORLD.slabEdge);
+      for (let i = 1; i < n - 1; i++) b.tri(top[0], top[i], top[i + 1], pick(WORLD.slab, h2(q, 8)));
+    }
+    this.mesh(b, "paths", false).frustumCulled = false;
+  }
+  // ------------------------------------------------------------ underside: ledges and teeth of navy rock, coral where the sun falls
+  underside() {
+    const t2 = this.t, K = 120, b = new Bag(), paint = rockPaint(t2.seed % 997, { moss: 0.3, coral: 0.6 }), rows = [];
+    const levels = [[0.16, 1.002], [-1.3, 0.998], [-5, 0.965], [-6.2, 0.92], [-14, 0.86], [-18, 0.75], [-31, 0.58], [-50, 0.36], [-70, 0.15], [-86, 0]];
+    levels.forEach(([dy, f2], l2) => {
+      const row = [];
+      for (let i = 0; i < K; i++) {
+        const a = -(i / K) * Math.PI * 2, ux = Math.cos(a), uz = Math.sin(a), e = t2.edgeAt(ux * 100, uz * 100), topY = t2.rawHeight(ux * e, uz * e), j = l2 < 2 ? 0 : (h2(i * 31, l2 * 977) - 0.5) * 0.09, r = e * (f2 + j);
+        row.push([ux * r, (l2 < 4 ? topY : Math.min(topY, 0)) + dy + (l2 < 1 ? 0 : (h2(i * 17, l2 * 131) - 0.5) * (l2 < 2 ? 1.5 : 3)), uz * r]);
+      }
+      rows.push(row);
+    });
+    for (let l2 = 0; l2 < rows.length - 1; l2++) b.loft(rows[l2 + 1], rows[l2], l2 === 0 ? (_n, _c, f2) => WORLD.moss[h2(f2 >> 1, 3) < 0.7 ? 0 : 1] : paint, l2 * 1e3);
+    for (let i = 0; i < 26; i++) {
+      const a = hashRand(i * 3 + 1) * Math.PI * 2, r = (0.3 + hashRand(i * 5 + 2) * 0.55) * ISLAND_RADIUS, s = 3 + hashRand(i * 9) * 6, x = Math.cos(a) * r, z = Math.sin(a) * r, y = -16 - (1 - r / ISLAND_RADIUS) * 55;
+      b.cap(ring(x, y, z, s, 6, i), [x, y - s * 3.4, z], paint, false, i * 7);
+    }
+    this.skirt.push(this.mesh(b, "island-underside", false));
+  }
+  // ------------------------------------------------------------ everything that stands
+  things() {
+    const t2 = this.t, sectors = /* @__PURE__ */ new Map();
+    const bag = (x, z) => {
+      const key = `${Math.floor(x / SECTOR)},${Math.floor(z / SECTOR)}`;
+      let b = sectors.get(key);
+      if (!b) {
+        b = new Bag();
+        sectors.set(key, b);
+      }
+      b.t = crumbleThreshold(x, z, t2.seed);
+      return b;
+    };
+    for (const q of t2.boxes) {
+      const put = q.kind === "platform" ? platform : q.kind === "step" ? step : q.kind === "wall" ? wall : q.kind === "pillar" ? pillar : null;
+      put?.(bag((q.minX + q.maxX) / 2, (q.minZ + q.maxZ) / 2), q.minX, q.minY, q.minZ, q.maxX, q.maxY, q.maxZ, q.variant);
+    }
+    for (const d of t2.decorations) {
+      const b = bag(d.x, d.z);
+      switch (d.kind) {
+        case "tree":
+        case "pine":
+          pine(b, d.x, d.y, d.z, d.rot, d.kind === "tree" ? d.scale : d.scale * 1.12, d.variant);
+          break;
+        case "bush":
+          bush(b, d.x, d.y - 0.1, d.z, d.rot, d.scale, d.variant);
+          break;
+        case "rock":
+          stone(b, d.x, d.y, d.z, d.rot, d.scale, d.variant);
+          break;
+        case "banner":
+          banner(b, d.x, d.y, d.z, d.rot);
+          break;
+        case "tower":
+          tower(b, d.x, d.y, d.z, d.rot, d.variant);
+          break;
+        case "windmill": {
+          windmill(b, d.x, d.y, d.z, d.rot, d.variant);
+          const w = new Bag();
+          windmillBlades(w);
+          const m = this.mesh(w, "blades", true);
+          m.position.set(d.x + Math.sin(d.rot) * 3.05, d.y + 9, d.z + Math.cos(d.rot) * 3.05);
+          m.rotation.order = "YXZ";
+          m.rotation.y = d.rot;
+          this.blades.push({ mesh: m, speed: 0.6 + d.variant * 0.5, thr: crumbleThreshold(d.x, d.z, t2.seed) });
+          break;
+        }
+      }
+    }
+    this.islets(bag);
+    for (const [key, b] of sectors) if (b.triangles) this.mesh(b, "things " + key, true);
+  }
+  /** Tall rocks, gates, crystals and pines of the approved picture: on islets out in the air, 17 m and more from the rim. */
+  islets(bag) {
+    const t2 = this.t, sd = t2.seed % 9973, n = 13;
+    for (let i = 0; i < n; i++) {
+      const a = (i + (h2(i, sd) - 0.5) * 0.5) / n * Math.PI * 2, R = 8 + h2(i, sd + 1) * 6, far = t2.edgeAt(Math.cos(a) * 100, Math.sin(a) * 100) + 17 + R * 1.25 + h2(i, sd + 2) * 10;
+      const x = Math.cos(a) * far, z = Math.sin(a) * far, y = -7 + h2(i, sd + 3) * 9, b = bag(x, z), kind = i % 13;
+      b.t = CRUMBLE_START_R - 3 - h2(i, sd + 8) * 12;
+      const rot = Math.atan2(-x, -z), cx = Math.cos(rot), sx = Math.sin(rot), P2 = (u2, w) => [x + cx * u2 + sx * w, z - sx * u2 + cx * w];
+      islet(b, x, y, z, R, R * 2.1, 15, sd + i * 17);
+      const trees = (k) => {
+        for (let q = 0; q < k; q++) {
+          const g = h2(q, sd + i) * 6.28, d = R * (0.35 + h2(q, sd + i + 7) * 0.35);
+          pine(b, x + Math.cos(g) * d, y, z + Math.sin(g) * d, g, 0.8 + h2(q, sd + i + 9) * 0.6, h2(q, sd + i + 11));
+        }
+      };
+      if ([0, 2, 5, 7, 8, 10, 12].includes(kind)) {
+        spire(b, x, y, z, R * 0.62, 26 + h2(i, sd + 4) * 26, sd + i * 5);
+        const [px2, pz2] = P2(R * 0.62, R * 0.2);
+        spire(b, px2, y, pz2, R * 0.3, 8 + h2(i, sd + 5) * 8, sd + i * 5 + 2);
+        trees(2);
+      } else if (kind === 3 || kind === 9) {
+        const [px2, pz2] = P2(-R * 0.1, 0);
+        arch(b, px2, y + 1, pz2, rot, 1.5, sd + i);
+        for (const [u2, w, h3] of [[R * 0.62, 1, 6.5], [-R * 0.66, 2, 3], [R * 0.4, 4, 2.4]]) {
+          const [qx, qz] = P2(u2, w);
+          column(b, qx, y, qz, h3, 0.85, sd + i + h3);
+        }
+        const [gx, gz] = P2(R * 0.2, -R * 0.55);
+        spire(b, gx, y, gz, R * 0.34, 16, sd + i);
+        trees(2);
+      } else if (kind === 4 || kind === 11) {
+        crystals(b, x, y, z, 9 + h2(i, sd + 6) * 5, sd + i, WORLD.teal);
+        const [px2, pz2] = P2(R * 0.5, 1);
+        crystals(b, px2, y, pz2, 3.4, sd + i + 1, WORLD.coralCrystal);
+        trees(1);
+      } else if (kind === 6) {
+        tower(b, x, y, z, 0, 0.3, 30, 3.2, false);
+        trees(4);
+      } else {
+        trees(5);
+        const [px2, pz2] = P2(0, -R * 0.4);
+        spire(b, px2, y, pz2, R * 0.36, 9, sd + i);
+      }
+    }
+  }
+}
+var define_BUILD_default = { version: "0.8.0", commit: "c335110", channel: "release", mode: "relics" };
+const BUILD = typeof define_BUILD_default !== "undefined" ? define_BUILD_default : { version: "0.0.0", commit: "local", channel: "dev" };
+function buildLabel(b = BUILD) {
+  return `${b.version}${b.channel === "release" ? "" : "-dev"}+${b.commit}`;
+}
+function parseSeed(raw2) {
+  if (raw2 === null || !/^\d{1,10}$/.test(raw2)) return null;
+  const n = Number(raw2);
+  return n <= 2147483647 ? n : null;
+}
+function readTestMode(search) {
+  const q = new URLSearchParams(search);
+  const seed = parseSeed(q.get("seed"));
+  return { on: q.has("test") || q.has("seed"), seed, badSeed: q.has("seed") && seed === null };
+}
+const LOCAL_HOST = /^(localhost|.*\.(localhost|local)|(127|10)(\.\d+){3}|(192\.168|169\.254|172\.(1[6-9]|2\d|3[01]))(\.\d+){2}|0\.0\.0\.0|\[(::1|f[cde][\da-f]*:.*)\])$/i;
+function isLocalPage(protocol, hostname) {
+  return protocol === "file:" || LOCAL_HOST.test(hostname);
+}
+function telemetryAllowed(mode, build = BUILD, localPage = LOCAL_PAGE) {
+  return build.channel === "release" && !mode.on && !localPage;
+}
+const LOCAL_PAGE = typeof location !== "undefined" && isLocalPage(location.protocol, location.hostname);
+const TEST_MODE = readTestMode(typeof location !== "undefined" ? location.search : "");
+const recordedEvents = [];
+function exposeTestHandle(world) {
+  if (!TEST_MODE.on) return;
+  window.descentTest = { build: buildLabel(), mode: TEST_MODE, world, events: recordedEvents };
+}
+function mountBuildLabel(root) {
+  const always = TEST_MODE.on || BUILD.channel !== "release";
+  const d = document.createElement("div");
+  d.textContent = (TEST_MODE.on ? `ТЕСТ${TEST_MODE.badSeed ? " · сид не распознан, случайный" : TEST_MODE.seed !== null ? ` · сид ${TEST_MODE.seed}` : ""} · ` : "") + buildLabel();
+  d.style.cssText = "position:fixed;right:10px;bottom:10px;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;color:rgba(255,255,255,.45);pointer-events:none;z-index:50";
+  root.appendChild(d);
+  return (onStartScreen) => {
+    d.style.display = onStartScreen || always ? "" : "none";
+  };
+}
+function pickMode(search, build = BUILD, test = TEST_MODE.on) {
+  const def = build.mode === "relics" ? "relics" : "classic";
+  if (build.channel === "release" && !test) return def;
+  const m = new URLSearchParams(search).get("mode");
+  return m === "relics" || m === "classic" ? m : def;
+}
+const GAME_MODE = pickMode(typeof location !== "undefined" ? location.search : "");
+function createFloorView(t2, mat, painted = false) {
+  if (painted && t2.biome === "shards") return new ShardsView(t2, mat);
   return t2.biome === "forest" ? createForestView(t2, mat) : new TerrainView(t2, mat);
 }
 const LOOK = {
@@ -56763,9 +58601,9 @@ const LOOK = {
   sickle: { blade: 14174319, edge: 16765919, grip: 4008484, ring: 13214282 },
   fx: { phantom: 10469631, spark: 8380671, sparkCore: 15400191, blood: 16734860, sickle: 16740250, crackRock: 7035486, crackGlow: 16751288, chop: 16770028 }
 };
-const B$5 = (w, h2, d) => new BoxGeometry(w, h2, d);
-const Cyl$5 = (rt, rb, h2, seg = 6) => new CylinderGeometry(rt, rb, h2, seg);
-const Cone$5 = (r, h2, seg = 6) => new ConeGeometry(r, h2, seg);
+const B$5 = (w, h3, d) => new BoxGeometry(w, h3, d);
+const Cyl$5 = (rt, rb, h3, seg = 6) => new CylinderGeometry(rt, rb, h3, seg);
+const Cone$5 = (r, h3, seg = 6) => new ConeGeometry(r, h3, seg);
 const Ico$5 = (r) => new IcosahedronGeometry(r, 0);
 function heroGeometries(id2) {
   if (id2 === "spark") return sparkGeometries();
@@ -56889,9 +58727,9 @@ function crescent(from, to, inner, shift, depth) {
 }
 function axeGeometry() {
   const L = LOOK.axe;
-  const blade = crescent(-1.05, 1.05, 0.62, 0.12, 0.09);
-  blade.scale(0.86, 0.86, 1);
-  blade.rotateY(Math.PI / 2);
+  const blade2 = crescent(-1.05, 1.05, 0.62, 0.12, 0.09);
+  blade2.scale(0.86, 0.86, 1);
+  blade2.rotateY(Math.PI / 2);
   const edge = crescent(-1.05, 1.05, 0.92, 0, 0.05);
   edge.scale(0.92, 0.92, 1);
   edge.rotateY(Math.PI / 2);
@@ -56900,7 +58738,7 @@ function axeGeometry() {
     part(Cyl$5(0.065, 0.065, 0.5, 6), L.wrap, { pos: [0, 0, 0] }),
     part(Ico$5(0.1), L.iron, { pos: [0, -0.58, 0] }),
     part(B$5(0.17, 0.42, 0.3), L.dark, { pos: [0, 1.45, 0] }),
-    part(blade, L.iron, { pos: [0, 1.45, 0.02], jitter: 0.04, seed: 52 }),
+    part(blade2, L.iron, { pos: [0, 1.45, 0.02], jitter: 0.04, seed: 52 }),
     part(edge, L.edge, { pos: [0, 1.45, 0.02] }),
     part(B$5(0.1, 0.3, 0.55), L.iron, { pos: [0, 1.45, -0.3] }),
     part(Cone$5(0.11, 0.42, 4), L.dark, { pos: [0, 1.45, 0.36], rot: [Math.PI / 2, 0, 0] }),
@@ -56909,12 +58747,12 @@ function axeGeometry() {
 }
 function sickleGeometry() {
   const L = LOOK.sickle;
-  const blade = crescent(-0.35, 3, 0.72, 0, 0.06);
-  blade.scale(0.55, 0.55, 1);
+  const blade2 = crescent(-0.35, 3, 0.72, 0, 0.06);
+  blade2.scale(0.55, 0.55, 1);
   const edge = crescent(-0.3, 3.1, 0.93, 0, 0.03);
   edge.scale(0.58, 0.58, 1);
   return merge([
-    part(blade, L.blade, { pos: [0, 0.6, 0], jitter: 0.04, seed: 61 }),
+    part(blade2, L.blade, { pos: [0, 0.6, 0], jitter: 0.04, seed: 61 }),
     part(edge, L.edge, { pos: [0, 0.6, 0] }),
     part(Cyl$5(0.045, 0.05, 0.5, 6), L.grip, { pos: [0.45, 0.2, 0], rot: [0, 0, -0.35] }),
     part(Cyl$5(0.075, 0.075, 0.06, 8), L.ring, { pos: [0.5, 0.38, 0], rot: [0, 0, -0.35] })
@@ -57047,10 +58885,10 @@ class Weapon3View {
       const spin = this.time * 22 + k * 1.7, sc = S.sR[k] / 0.6;
       const x = S.sx[k], y = S.sy[k], z = S.sz[k];
       this.put(this.blades, n++, x, y, z, 0.12, spin, 0.1, sc, sc, sc);
-      const step = S.sMode[k] === SICKLE_STORM ? 0.7 : 0.55;
+      const step2 = S.sMode[k] === SICKLE_STORM ? 0.7 : 0.55;
       for (let t2 = 0; t2 < TRAIL$1; t2++) {
         const r = S.sR[k] * (1.15 - t2 * 0.2);
-        this.put(this.glow, g, x - S.sdx[k] * step * t2, y, z - S.sdz[k] * step * t2, 0, spin - t2 * 0.7, 0, r, 1, r);
+        this.put(this.glow, g, x - S.sdx[k] * step2 * t2, y, z - S.sdz[k] * step2 * t2, 0, spin - t2 * 0.7, 0, r, 1, r);
         this.tint(this.glow, g++, LOOK.fx.sickle, 0.95 - t2 * 0.3);
       }
     }
@@ -57060,9 +58898,9 @@ class Weapon3View {
     if (S.cracks > 0) for (let k = 0; k < CRACK_CAP; k++) {
       if (!S.cAlive[k]) continue;
       const len = S.cLen[k], width = S.cWidth[k], dx = S.cdx[k], dz = S.cdz[k], yaw = Math.atan2(-dx, -dz);
-      const speed = WEAPON3_TUNING.chop.crackSpeed, start2 = len * 0.12, step = (len - start2) / SHARDS$1;
+      const speed = WEAPON3_TUNING.chop.crackSpeed, start2 = len * 0.12, step2 = (len - start2) / SHARDS$1;
       for (let i = 0; i < SHARDS$1; i++) {
-        const at2 = start2 + step * (i + 0.5);
+        const at2 = start2 + step2 * (i + 0.5);
         if (at2 > S.cFront[k]) break;
         const age = Math.max(0, S.cT[k] - Math.max(0, at2 - start2) / speed), life = Math.max(0, 1 - age / CRACK_FADE);
         const h1 = frac(Math.sin((i + 1) * 12.99 + k * 7.1) * 43758.5), side = (i & 1 ? 1 : -1) * (0.12 + 0.25 * h1) * width;
@@ -57071,7 +58909,7 @@ class Weapon3View {
         if (!Number.isFinite(y)) continue;
         const up2 = Math.min(1, age * 14) * Math.min(1, life * 2.2), hgt = (0.5 + h1 * 0.7) * up2;
         this.put(this.rocks, rk, x, y - 0.12, z, 0.35 * (i & 1 ? 1 : -1), h1 * 6, 0.3 * (h1 - 0.5), 0.45 * width * (0.5 + h1 * 0.4), Math.max(0.01, hgt), 0.45 * width * (0.5 + h1 * 0.4));
-        this.put(this.seams, rk, S.cx[k] + dx * at2, y + 0.07, S.cz[k] + dz * at2, 0, yaw + (i & 1 ? 0.5 : -0.5), 0, width * 0.3 * life, 1, step * 1.35);
+        this.put(this.seams, rk, S.cx[k] + dx * at2, y + 0.07, S.cz[k] + dz * at2, 0, yaw + (i & 1 ? 0.5 : -0.5), 0, width * 0.3 * life, 1, step2 * 1.35);
         this.tint(this.seams, rk++, LOOK.fx.crackGlow, life * 1.1);
       }
     }
@@ -57137,9 +58975,9 @@ class HeroFxView {
     const add2 = { transparent: true, blending: AdditiveBlending, depthWrite: false, fog: false };
     const body = new CapsuleGeometry(0.33, 0.9, 2, 6).toNonIndexed();
     body.translate(0, 0.8, 0);
-    const blade = new BoxGeometry(0.12, 0.12, 1.7).toNonIndexed();
-    blade.translate(0.35, 1.05, -1);
-    this.phantoms = this.inst(join(body, blade), new MeshBasicMaterial({ color: 16777215, ...add2 }), PHANTOM_CAP, 13);
+    const blade2 = new BoxGeometry(0.12, 0.12, 1.7).toNonIndexed();
+    blade2.translate(0.35, 1.05, -1);
+    this.phantoms = this.inst(join(body, blade2), new MeshBasicMaterial({ color: 16777215, ...add2 }), PHANTOM_CAP, 13);
     const stick = new BoxGeometry(0.035, 0.42, 0.035);
     this.sticks = this.inst(stick, new MeshBasicMaterial({ color: 16777215, ...add2 }), STICKS, 18);
     const core = new Mesh(new IcosahedronGeometry(0.42, 1), new MeshBasicMaterial({ color: LOOK.fx.sparkCore, fog: false }));
@@ -57209,8 +59047,8 @@ class HeroFxView {
       n = want;
       if (reroll || this.sticks.count !== want) for (let k = 0; k < want; k++) {
         const a = Math.random() * Math.PI * 2, r = (form ? 0.35 + Math.random() * 0.75 : 0.25 + Math.random() * 0.2) * sc;
-        const h2 = (form || S.charge >= 100 ? Math.random() * 1.8 : Math.random() * 0.7) * sc;
-        this.p.set(Math.cos(a) * r, h2, Math.sin(a) * r);
+        const h3 = (form || S.charge >= 100 ? Math.random() * 1.8 : Math.random() * 0.7) * sc;
+        this.p.set(Math.cos(a) * r, h3, Math.sin(a) * r);
         this.e.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
         this.q.setFromEuler(this.e);
         this.s.set(1, (form ? 1.6 : 0.8) * (0.5 + Math.random()), 1).multiplyScalar(sc);
@@ -57312,9 +59150,9 @@ const B3 = {
   root: 4860464,
   thorn: 13150344
 };
-const B$4 = (w, h2, d) => new BoxGeometry(w, h2, d);
-const Cyl$4 = (rt, rb, h2, seg = 6) => new CylinderGeometry(rt, rb, h2, seg);
-const Cone$4 = (r, h2, seg = 6) => new ConeGeometry(r, h2, seg);
+const B$4 = (w, h3, d) => new BoxGeometry(w, h3, d);
+const Cyl$4 = (rt, rb, h3, seg = 6) => new CylinderGeometry(rt, rb, h3, seg);
+const Cone$4 = (r, h3, seg = 6) => new ConeGeometry(r, h3, seg);
 const Ico$4 = (r, d = 0) => new IcosahedronGeometry(r, d);
 function mesh$1(g, mat, parent) {
   const m = new Mesh(g, mat);
@@ -57630,7 +59468,7 @@ class SoulLook {
     }
   }
 }
-const SKINS = { crowd: null, hero: null, bosses: {}, veiled: [] };
+const SKINS = { crowd: null, hero: null, gold: null, particles: 1, bosses: {}, veiled: [] };
 const GHOSTS = 10;
 class PlayerView {
   constructor() {
@@ -57903,7 +59741,7 @@ class TickSmoothing {
   }
   /** `alpha`: 0..1 from the previous tick to the current one (FixedLoop.advance). */
   sync(w, alpha) {
-    const E = w.enemies, n = E.x.length;
+    const E2 = w.enemies, n = E2.x.length;
     if (this.x.length !== n) {
       const f2 = () => new Float32Array(n);
       this.x = f2();
@@ -57924,33 +59762,33 @@ class TickSmoothing {
     if (passed !== 0) {
       this.tick = w.tickCount;
       const back = passed > 0 && passed < 30 ? 1 / passed : 0;
-      for (let k = 0; k < E.count; k++) {
-        const i = E.active[k], dx = E.x[i] - this.cx[i], dy = E.y[i] - this.cy[i], dz = E.z[i] - this.cz[i];
+      for (let k = 0; k < E2.count; k++) {
+        const i = E2.active[k], dx = E2.x[i] - this.cx[i], dy = E2.y[i] - this.cy[i], dz = E2.z[i] - this.cz[i];
         const b = dx * dx + dy * dy + dz * dz < SNAP * SNAP * passed * passed ? back : 0;
-        this.px[i] = E.x[i] - dx * b;
-        this.py[i] = E.y[i] - dy * b;
-        this.pz[i] = E.z[i] - dz * b;
-        this.pa[i] = E.alt[i] - (E.alt[i] - this.ca[i]) * b;
-        this.ca[i] = E.alt[i];
-        this.cx[i] = E.x[i];
-        this.cy[i] = E.y[i];
-        this.cz[i] = E.z[i];
+        this.px[i] = E2.x[i] - dx * b;
+        this.py[i] = E2.y[i] - dy * b;
+        this.pz[i] = E2.z[i] - dz * b;
+        this.pa[i] = E2.alt[i] - (E2.alt[i] - this.ca[i]) * b;
+        this.ca[i] = E2.alt[i];
+        this.cx[i] = E2.x[i];
+        this.cy[i] = E2.y[i];
+        this.cz[i] = E2.z[i];
       }
     }
     const a = alpha < 0 ? 0 : alpha > 1 ? 1 : alpha;
-    for (let k = 0; k < E.count; k++) {
-      const i = E.active[k];
-      this.x[i] = this.px[i] + (E.x[i] - this.px[i]) * a;
-      this.y[i] = this.py[i] + (E.y[i] - this.py[i]) * a;
-      this.alt[i] = this.pa[i] + (E.alt[i] - this.pa[i]) * a;
-      this.z[i] = this.pz[i] + (E.z[i] - this.pz[i]) * a;
+    for (let k = 0; k < E2.count; k++) {
+      const i = E2.active[k];
+      this.x[i] = this.px[i] + (E2.x[i] - this.px[i]) * a;
+      this.y[i] = this.py[i] + (E2.y[i] - this.py[i]) * a;
+      this.alt[i] = this.pa[i] + (E2.alt[i] - this.pa[i]) * a;
+      this.z[i] = this.pz[i] + (E2.z[i] - this.pz[i]) * a;
     }
   }
 }
 const ENEMY_TINT = { red: null };
-const B$3 = (w, h2, d) => new BoxGeometry(w, h2, d);
-const Cyl$3 = (rt, rb, h2, seg = 6) => new CylinderGeometry(rt, rb, h2, seg);
-const Cone$3 = (r, h2, seg = 5) => new ConeGeometry(r, h2, seg);
+const B$3 = (w, h3, d) => new BoxGeometry(w, h3, d);
+const Cyl$3 = (rt, rb, h3, seg = 6) => new CylinderGeometry(rt, rb, h3, seg);
+const Cone$3 = (r, h3, seg = 5) => new ConeGeometry(r, h3, seg);
 const Ico$3 = (r) => new IcosahedronGeometry(r, 0);
 const HP = Math.PI / 2;
 function sporeWalkerGeometry() {
@@ -58011,7 +59849,7 @@ function swarmBeetleGeometry() {
   return merge(parts);
 }
 function blightKnightGeometry() {
-  const steel = 9075314, steelD = 6049876, rust = 9065016, flesh = 13142656, shield = 6969938, rim = 13152394, blade = 12104880, slit = FOREST_PAL.podGlow, fung = FOREST_PAL.stepTop, fungD = FOREST_PAL.capRim;
+  const steel = 9075314, steelD = 6049876, rust = 9065016, flesh = 13142656, shield = 6969938, rim = 13152394, blade2 = 12104880, slit = FOREST_PAL.podGlow, fung = FOREST_PAL.stepTop, fungD = FOREST_PAL.capRim;
   return merge([
     part(B$3(0.3, 0.9, 0.34), steelD, { pos: [-0.23, 0.45, 0], jitter: 0.06, seed: 131 }),
     part(B$3(0.3, 0.9, 0.34), steelD, { pos: [0.23, 0.45, 0], jitter: 0.06, seed: 132 }),
@@ -58036,7 +59874,7 @@ function blightKnightGeometry() {
     part(B$3(0.18, 0.62, 0.2), steelD, { pos: [0.6, 1.36, -0.16], rot: [0.8, 0, -0.1] }),
     part(B$3(0.09, 0.09, 0.3), rust, { pos: [0.62, 1.12, -0.46] }),
     part(B$3(0.34, 0.08, 0.08), rust, { pos: [0.62, 1.14, -0.6] }),
-    part(B$3(0.16, 0.05, 1.25), blade, { pos: [0.62, 1.18, -1.22], rot: [0.05, 0, 0], jitter: 0.06, seed: 137 })
+    part(B$3(0.16, 0.05, 1.25), blade2, { pos: [0.62, 1.18, -1.22], rot: [0.05, 0, 0], jitter: 0.06, seed: 137 })
   ]);
 }
 function rootShamanGeometry() {
@@ -58074,15 +59912,15 @@ function forestEnemyModels() {
 }
 const c01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
 function poseForest(w, i, pose) {
-  const E = w.enemies, st2 = E.st[i], t2 = E.stT[i], ph = E.phase[i];
-  const moving = Math.min(1, Math.hypot(E.vx[i], E.vz[i]) / 4), flash = Math.max(0, E.flash[i]) / 0.12;
+  const E2 = w.enemies, st2 = E2.st[i], t2 = E2.stT[i], ph = E2.phase[i];
+  const moving = Math.min(1, Math.hypot(E2.vx[i], E2.vz[i]) / 4), flash = Math.max(0, E2.flash[i]) / 0.12;
   pose.pitch = -0.1 * moving + flash * 0.25;
-  if (E.ai[i] !== AI_AMBUSHER && w.forest.haste[i] > 0) {
+  if (E2.ai[i] !== AI_AMBUSHER && w.forest.haste[i] > 0) {
     pose.cr = 1.35;
     pose.cg = 1.15;
     pose.cb = 0.85;
   }
-  switch (E.ai[i]) {
+  switch (E2.ai[i]) {
     case AI_SPITTER: {
       pose.roll = Math.sin(ph * 1.6) * 0.16 * moving;
       if (st2 === 1) {
@@ -58100,7 +59938,7 @@ function poseForest(w, i, pose) {
       pose.pitch = 0;
       const HID = 0.36;
       if (st2 === 0) {
-        const p2 = w.player.pos, near2 = Math.hypot(p2.x - E.x[i], p2.z - E.z[i]) < 14;
+        const p2 = w.player.pos, near2 = Math.hypot(p2.x - E2.x[i], p2.z - E2.z[i]) < 14;
         pose.sy = HID;
         pose.sx = pose.sz = 1.05;
         pose.roll = near2 ? Math.sin(w.time * 26 + i) * 0.05 : 0;
@@ -58132,7 +59970,7 @@ function poseForest(w, i, pose) {
       break;
     }
     case AI_LEAPER:
-      pose.dy = E.alt[i];
+      pose.dy = E2.alt[i];
       pose.bob = Math.abs(Math.sin(ph * 3)) * 0.05 * moving;
       pose.roll = Math.sin(ph * 3) * 0.08 * moving;
       if (st2 === 1) {
@@ -58152,7 +59990,7 @@ function poseForest(w, i, pose) {
       pose.roll *= 0.4;
       pose.bob *= 0.5;
       if (st2 === 1 || st2 === 3 || st2 === 5) {
-        const T = st2 === 1 ? 0.5 : st2 === 3 ? 0.42 : 0.62, k = c01(t2 / T);
+        const T2 = st2 === 1 ? 0.5 : st2 === 3 ? 0.42 : 0.62, k = c01(t2 / T2);
         pose.bob = 0;
         pose.pitch = st2 === 5 ? 0.3 * k : 0.1 * k;
         pose.roll = (st2 === 1 ? 0.28 : st2 === 3 ? -0.28 : 0) * k;
@@ -58189,9 +60027,9 @@ function poseForest(w, i, pose) {
   }
 }
 const POSE = { bob: 0, pitch: 0, roll: 0, sx: 1, sy: 1, sz: 1, cr: 1, cg: 1, cb: 1, dy: 0 };
-const B$2 = (w, h2, d) => new BoxGeometry(w, h2, d);
-const Cyl$2 = (rt, rb, h2, seg = 6) => new CylinderGeometry(rt, rb, h2, seg);
-const Cone$2 = (r, h2, seg = 6) => new ConeGeometry(r, h2, seg);
+const B$2 = (w, h3, d) => new BoxGeometry(w, h3, d);
+const Cyl$2 = (rt, rb, h3, seg = 6) => new CylinderGeometry(rt, rb, h3, seg);
+const Cone$2 = (r, h3, seg = 6) => new ConeGeometry(r, h3, seg);
 const Ico$2 = (r, d = 0) => new IcosahedronGeometry(r, d);
 function raggedGoblinGeometry() {
   const skin = 7319098, skinDark = 5212714, rag = 7032888, tin = 9076590, rust = 10115626, eye2 = 16773242;
@@ -58244,7 +60082,7 @@ function hollowArmorGeometry() {
   ]);
 }
 function slingerGeometry() {
-  const skin = 9416266, skinDark = 6982198, scarf = 12597547, leather = 8016434, stone = 16734751, eye2 = 16773242;
+  const skin = 9416266, skinDark = 6982198, scarf = 12597547, leather = 8016434, stone2 = 16734751, eye2 = 16773242;
   return merge([
     part(B$2(0.12, 0.38, 0.12), skinDark, { pos: [-0.11, 0.19, 0] }),
     part(B$2(0.12, 0.38, 0.12), skinDark, { pos: [0.11, 0.19, 0] }),
@@ -58260,11 +60098,11 @@ function slingerGeometry() {
     // sling arm raised, sling loop overhead
     part(B$2(0.1, 0.48, 0.1), skin, { pos: [0.25, 1.22, 0], rot: [0, 0, -0.3] }),
     part(Cyl$2(0.3, 0.3, 0.03, 8), leather, { pos: [0.34, 1.5, 0] }),
-    part(Ico$2(0.08, 0), stone, { pos: [0.62, 1.5, 0] }),
+    part(Ico$2(0.08, 0), stone2, { pos: [0.62, 1.5, 0] }),
     // satchel of glowing stones on the hip
     part(B$2(0.18, 0.18, 0.12), leather, { pos: [-0.24, 0.5, 0.06] }),
-    part(Ico$2(0.06, 0), stone, { pos: [-0.24, 0.62, 0.04] }),
-    part(Ico$2(0.05, 0), stone, { pos: [-0.2, 0.62, 0.1] })
+    part(Ico$2(0.06, 0), stone2, { pos: [-0.24, 0.62, 0.04] }),
+    part(Ico$2(0.05, 0), stone2, { pos: [-0.2, 0.62, 0.1] })
   ]);
 }
 function powderImpGeometry() {
@@ -58402,13 +60240,13 @@ function rageColor(rage, t2, out) {
     out.b = (1.6 + 0.9 * u2) * fl;
   }
 }
-function makeBatch(geo, cap2, mat, shadow = true) {
+function makeBatch(geo, cap2, mat, shadow2 = true) {
   const mesh2 = new InstancedMesh(geo, mat, cap2);
   mesh2.instanceMatrix.setUsage(DynamicDrawUsage);
   const colors = new Float32Array(cap2 * 3).fill(1);
   mesh2.instanceColor = new InstancedBufferAttribute(colors, 3).setUsage(DynamicDrawUsage);
   mesh2.count = 0;
-  mesh2.castShadow = shadow;
+  mesh2.castShadow = shadow2;
   mesh2.receiveShadow = false;
   mesh2.frustumCulled = false;
   return { mesh: mesh2, colors, n: 0 };
@@ -58485,43 +60323,43 @@ class EnemyView {
   }
   update(w, dt = 1 / 60) {
     this.time += Number.isFinite(dt) ? dt : 0;
-    const E = w.enemies;
+    const E2 = w.enemies;
     for (const b of this.batches) if (b) b.n = 0;
     this.wings.n = 0;
     this.aura.n = 0;
     this.rageGlow.n = 0;
     const hidden = w.terrain.voidAll;
-    const n = hidden ? 0 : Math.min(E.count, ENEMY_CAPACITY);
+    const n = hidden ? 0 : Math.min(E2.count, ENEMY_CAPACITY);
     const S = this.smooth;
     S.sync(w, this.alpha);
     const crowd = SKINS.crowd;
     crowd?.begin(w);
     for (let k = 0; k < n; k++) {
-      const i = E.active[k];
-      const ai = E.ai[i];
+      const i = E2.active[k];
+      const ai = E2.ai[i];
       if (ai === AI_SPECIAL || ai === AI_STATIC) continue;
-      const b = this.batches[E.type[i]] ?? this.batches[ai === AI_BOMB ? ET.imp : ai === AI_BIRD ? ET.bird : ET.goblin];
+      const b = this.batches[E2.type[i]] ?? this.batches[ai === AI_BOMB ? ET.imp : ai === AI_BIRD ? ET.bird : ET.goblin];
       if (b.n >= b.mesh.instanceMatrix.count) continue;
-      const def = E.types[E.type[i]];
-      const h2 = def ? def.height : 1;
-      const ph = E.phase[i];
-      const spd = Math.sqrt(E.vx[i] * E.vx[i] + E.vz[i] * E.vz[i]);
+      const def = E2.types[E2.type[i]];
+      const h3 = def ? def.height : 1;
+      const ph = E2.phase[i];
+      const spd = Math.sqrt(E2.vx[i] * E2.vx[i] + E2.vz[i] * E2.vz[i]);
       const moving = Math.min(1, spd / 4);
-      const emerge = Math.min(1, E.spawnT[i] / 0.45);
-      const fl = Math.max(0, E.flash[i]) / 0.12;
-      const sc = E.scale[i] || 1;
+      const emerge = Math.min(1, E2.spawnT[i] / 0.45);
+      const fl = Math.max(0, E2.flash[i]) / 0.12;
+      const sc = E2.scale[i] || 1;
       let bob = Math.abs(Math.sin(ph * 2)) * 0.12 * moving;
       let pitch = 0.18 * moving + fl * -0.25;
       let roll2 = Math.sin(ph * 2) * 0.14 * moving;
       let sx = 1, sy = 1, sz = 1;
       let cr2 = 1, cg = 1, cb = 1;
-      const st2 = E.st[i];
+      const st2 = E2.st[i];
       if (ai === AI_TANK) {
         roll2 *= 0.4;
         bob *= 0.5;
         if (st2 === 1) {
           pitch = 0.25;
-          const g = 1 + 1.4 * Math.min(1, E.stT[i] / 0.6);
+          const g = 1 + 1.4 * Math.min(1, E2.stT[i] / 0.6);
           cr2 = g;
           cg = 0.7;
           cb = 0.7;
@@ -58532,11 +60370,11 @@ class EnemyView {
           cb = 0.8;
         }
       } else if (ai === AI_BOMBER && st2 >= 1) {
-        const blink = 0.5 + 0.5 * Math.sin(E.stT[i] * (14 + E.stT[i] * 30));
+        const blink = 0.5 + 0.5 * Math.sin(E2.stT[i] * (14 + E2.stT[i] * 30));
         cr2 = 1 + blink * 3;
         cg = 1 + blink * 1.2;
         cb = 1 + blink * 1.2;
-        const inflate = 1 + Math.min(1, E.stT[i] / 0.8) * 0.35;
+        const inflate = 1 + Math.min(1, E2.stT[i] / 0.8) * 0.35;
         sx = sy = sz = inflate;
         bob = 0;
         roll2 = 0;
@@ -58545,7 +60383,7 @@ class EnemyView {
         pitch = -0.2;
         roll2 = 0;
       } else if (ai >= AI_HUNTER && ai <= AI_HERALD) {
-        rageColor(E.rage[i], this.time + i * 0.37, this.rc);
+        rageColor(E2.rage[i], this.time + i * 0.37, this.rc);
         cr2 = this.rc.r;
         cg = this.rc.g;
         cb = this.rc.b;
@@ -58566,7 +60404,7 @@ class EnemyView {
           roll2 *= 0.3;
           bob *= 0.5;
           if (st2 === 1) {
-            const g = 1 + Math.min(1, E.stT[i] / 0.6);
+            const g = 1 + Math.min(1, E2.stT[i] / 0.6);
             cr2 *= g;
             cg *= g;
             cb *= g;
@@ -58574,7 +60412,7 @@ class EnemyView {
           }
         }
       }
-      let y = E.y[i] + bob - (1 - emerge) * h2 * 1.1;
+      let y = E2.y[i] + bob - (1 - emerge) * h3 * 1.1;
       if (ai >= AI_STAGE3) {
         POSE.bob = bob;
         POSE.pitch = pitch;
@@ -58604,13 +60442,13 @@ class EnemyView {
         cb *= 1 - 0.45 * tint;
       }
       if (ai === AI_BOMB && st2 > 0) {
-        const k2 = st2 === 1 ? 0.6 * Math.min(1, E.stT[i] / BOMB.charge) : st2 === 2 ? 0.6 : 0.8 + 0.6 * Math.sin(E.stT[i] * 60);
+        const k2 = st2 === 1 ? 0.6 * Math.min(1, E2.stT[i] / BOMB.charge) : st2 === 2 ? 0.6 : 0.8 + 0.6 * Math.sin(E2.stT[i] * 60);
         cr2 *= 1 + k2;
         cg *= 1 + 0.25 * k2;
       }
-      if (ai === AI_BIRD) y += E.alt[i] + 0.3;
+      if (ai === AI_BIRD) y += E2.alt[i] + 0.3;
       if (ai === AI_HERALD) {
-        y = E.y[i] + E.alt[i] + Math.sin(ph * 0.9) * 0.3;
+        y = E2.y[i] + E2.alt[i] + Math.sin(ph * 0.9) * 0.3;
         pitch = st2 === 1 ? 0.3 : 0.05;
         roll2 = Math.sin(ph * 0.7) * 0.15;
         if (st2 === 1) {
@@ -58619,7 +60457,7 @@ class EnemyView {
           cb *= 1.6;
         }
       } else if (ai === AI_FLYER) {
-        y = E.y[i] + E.alt[i] + Math.sin(ph * 1.3) * 0.15;
+        y = E2.y[i] + E2.alt[i] + Math.sin(ph * 1.3) * 0.15;
         pitch = st2 === 1 ? -0.5 : st2 === 2 ? 0.75 : 0.05;
         roll2 = st2 === 0 ? i & 1 ? -0.3 : 0.3 : 0;
         if (st2 === 1) {
@@ -58629,10 +60467,10 @@ class EnemyView {
         }
       }
       const fc = 1 + fl * 3.2;
-      const skinned = crowd !== null && crowd.put(w, i, S.x[i], S.y[i], S.z[i], emerge, cr2 * fc, cg * fc, cb * fc, ai === AI_BOMBER ? sx : 1);
+      const skinned = crowd !== null && crowd.put(w, i, S.x[i], ai === AI_FLYER ? S.y[i] + S.alt[i] + Math.sin(ph * 1.3) * 0.15 : S.y[i], S.z[i], emerge, cr2 * fc, cg * fc, cb * fc, ai === AI_BOMBER ? sx : 1);
       if (!skinned) {
-        this.p.set(S.x[i], y + (S.y[i] - E.y[i]) + (S.alt[i] - E.alt[i]), S.z[i]);
-        this.e.set(pitch, E.yaw[i], roll2);
+        this.p.set(S.x[i], y + (S.y[i] - E2.y[i]) + (S.alt[i] - E2.alt[i]), S.z[i]);
+        this.e.set(pitch, E2.yaw[i], roll2);
         this.q.setFromEuler(this.e);
         const sq = fl * 0.25;
         this.s.set(sc * sx * (1 + sq), sc * sy * (1 - sq), sc * sz * (1 + sq));
@@ -58643,7 +60481,7 @@ class EnemyView {
         b.colors[b.n * 3 + 2] = cb * fc;
         b.n++;
       }
-      if (ai === AI_FLYER && this.wings.n < 500) {
+      if (ai === AI_FLYER && !skinned && this.wings.n < 500) {
         const flap = st2 === 2 ? -0.2 : Math.cos(ph * 5.5 + i);
         this.s.set(sc, sc * (st2 === 1 ? 0.4 : flap * 1.2), sc);
         this.p.y += 0.05;
@@ -58656,10 +60494,10 @@ class EnemyView {
         this.wings.n++;
       }
       if (ai >= AI_HUNTER && ai <= AI_HERALD) {
-        const k2 = Math.max(0, Math.min(1, Math.log(Math.max(1, E.rage[i])) / Math.log(16)));
+        const k2 = Math.max(0, Math.min(1, Math.log(Math.max(1, E2.rage[i])) / Math.log(16)));
         if (this.rageGlow.n < 96) {
-          const gr = (h2 * 0.32 + 0.2) * sc * (0.75 + 0.6 * k2) * (1 + 0.08 * Math.sin(this.time * 11 + i));
-          this.p.set(E.x[i], y + h2 * (ai === AI_HERALD ? 0.45 : 0.55), E.z[i]);
+          const gr = (h3 * 0.32 + 0.2) * sc * (0.75 + 0.6 * k2) * (1 + 0.08 * Math.sin(this.time * 11 + i));
+          this.p.set(E2.x[i], y + h3 * (ai === AI_HERALD ? 0.45 : 0.55), E2.z[i]);
           this.q.identity();
           this.s.set(gr, gr, gr);
           this.m.compose(this.p, this.q, this.s);
@@ -58671,8 +60509,8 @@ class EnemyView {
           this.rageGlow.n++;
         }
         if (this.aura.n < 300) {
-          const r = E.radius[i] * (2.1 + 0.8 * k2) * (1 + 0.1 * Math.sin(this.time * 7 + i));
-          this.p.set(E.x[i], E.y[i] + (ai === AI_HERALD ? -1.7 : 0) + 0.07, E.z[i]);
+          const r = E2.radius[i] * (2.1 + 0.8 * k2) * (1 + 0.1 * Math.sin(this.time * 7 + i));
+          this.p.set(E2.x[i], E2.y[i] + (ai === AI_HERALD ? -1.7 : 0) + 0.07, E2.z[i]);
           this.e.set(0, -this.time * 2 + i, 0);
           this.q.setFromEuler(this.e);
           this.s.set(r, 1, r);
@@ -58685,15 +60523,15 @@ class EnemyView {
           this.aura.n++;
         }
       }
-      if (E.elite[i] && this.aura.n < 300) {
-        const r = E.radius[i] * 1.9 * (1 + 0.08 * Math.sin(this.time * 6 + i));
+      if (E2.elite[i] && this.aura.n < 300) {
+        const r = E2.radius[i] * 1.9 * (1 + 0.08 * Math.sin(this.time * 6 + i));
         this.p.set(S.x[i], (ai === AI_FLYER ? S.y[i] - 1.7 : S.y[i]) + 0.06, S.z[i]);
         this.e.set(0, this.time * 1.5 + i, 0);
         this.q.setFromEuler(this.e);
         this.s.set(r, 1, r);
         this.m.compose(this.p, this.q, this.s);
         this.m.toArray(this.aura.mesh.instanceMatrix.array, this.aura.n * 16);
-        this.ec.setHex(ELITE_COLORS[E.elite[i]] ?? 16777215);
+        this.ec.setHex(ELITE_COLORS[E2.elite[i]] ?? 16777215);
         const ac = this.aura.colors, an = this.aura.n * 3;
         ac[an] = this.ec.r;
         ac[an + 1] = this.ec.g;
@@ -59158,9 +60996,9 @@ class BoltView {
       for (let i = 0; i <= SUBS; i++) {
         const t2 = i / SUBS;
         const j = i === 0 || i === SUBS ? 0 : amp;
-        const h1 = hash(b.seed + phase * 31 + i * 7.1), h2 = hash(b.seed + phase * 17 + i * 3.7), h3 = hash(b.seed + phase * 11 + i * 5.3);
+        const h1 = hash(b.seed + phase * 31 + i * 7.1), h22 = hash(b.seed + phase * 17 + i * 3.7), h3 = hash(b.seed + phase * 11 + i * 5.3);
         pts[i * 3] = b.x0 + dx * t2 + (h1 - 0.5) * 2 * j;
-        pts[i * 3 + 1] = b.y0 + dy * t2 + (h2 - 0.5) * 2 * j;
+        pts[i * 3 + 1] = b.y0 + dy * t2 + (h22 - 0.5) * 2 * j;
         pts[i * 3 + 2] = b.z0 + dz * t2 + (h3 - 0.5) * 2 * j;
       }
       for (let layer = 0; layer < 2; layer++) {
@@ -59682,18 +61520,18 @@ class CameraRig {
     const size = Number.isFinite(p2.sizeScale) ? Math.max(1, Math.min(3, p2.sizeScale)) : 1;
     this.roomNow += Math.max(-3 * dt, Math.min(3 * dt, (this.room - this.roomNow) * Math.min(1, dt * 2)));
     const want = (CAMERA.distance + CAMERA.distanceSpeedBonus * speedK) * (1 + (size - 1) * 0.45) + this.roomNow;
-    const T = w.terrain, ids2 = w.scratchB;
+    const T2 = w.terrain, ids2 = w.scratchB;
     let hit = want;
     const steps = Math.ceil(want / ARM_STEP);
     for (let s = 1; s <= steps; s++) {
       const d = Math.min(want, s * ARM_STEP);
       this.tmp.copy(this.pivot).addScaledVector(this.back, d).addScaledVector(this.right, CAMERA.shoulder * Math.min(1, d / 2));
-      const g = T.height(this.tmp.x, this.tmp.z);
+      const g = T2.height(this.tmp.x, this.tmp.z);
       let blocked2 = g !== NO_GROUND && this.tmp.y < g + 0.35;
       if (!blocked2) {
-        const n = T.queryBoxes(this.tmp.x - 0.2, this.tmp.z - 0.2, this.tmp.x + 0.2, this.tmp.z + 0.2, ids2);
+        const n = T2.queryBoxes(this.tmp.x - 0.2, this.tmp.z - 0.2, this.tmp.x + 0.2, this.tmp.z + 0.2, ids2);
         for (let k = 0; k < n; k++) {
-          const b = T.boxes[ids2[k]];
+          const b = T2.boxes[ids2[k]];
           if (this.tmp.x > b.minX - 0.2 && this.tmp.x < b.maxX + 0.2 && this.tmp.z > b.minZ - 0.2 && this.tmp.z < b.maxZ + 0.2 && this.tmp.y > b.minY - 0.2 && this.tmp.y < b.maxY + 0.2) {
             blocked2 = true;
             break;
@@ -59876,13 +61714,13 @@ class DamageNumbers {
     }
   }
 }
-const B$1 = (w, h2, d) => new BoxGeometry(w, h2, d);
-const Cyl$1 = (rt, rb, h2, seg = 6) => new CylinderGeometry(rt, rb, h2, seg);
-const Cone$1 = (r, h2, seg = 6) => new ConeGeometry(r, h2, seg);
+const B$1 = (w, h3, d) => new BoxGeometry(w, h3, d);
+const Cyl$1 = (rt, rb, h3, seg = 6) => new CylinderGeometry(rt, rb, h3, seg);
+const Cone$1 = (r, h3, seg = 6) => new ConeGeometry(r, h3, seg);
 const Ico$1 = (r, d = 0) => new IcosahedronGeometry(r, d);
-function mesh(g, mat, shadow = true) {
+function mesh(g, mat, shadow2 = true) {
   const m = new Mesh(g, mat);
-  m.castShadow = shadow;
+  m.castShadow = shadow2;
   m.receiveShadow = false;
   return m;
 }
@@ -59894,25 +61732,25 @@ function pivot(x, y, z, parent) {
   return g;
 }
 function greatswordGeometry(len = 8) {
-  const blade = 13226716, edge = 15923199, gold = 12095534, grip = 3810328, gem = 10115839;
+  const blade2 = 13226716, edge = 15923199, gold = 12095534, grip = 3810328, gem = 10115839;
   return merge([
     part(B$1(0.32, 1.4, 0.32), grip, { pos: [0, -0.2, 0] }),
     part(Ico$1(0.3, 0), gold, { pos: [0, -1, 0] }),
     part(B$1(2.4, 0.36, 0.5), gold, { pos: [0, 0.6, 0], jitter: 0.05, seed: 201 }),
     part(Ico$1(0.22, 0), gem, { pos: [0, 0.6, -0.26] }),
-    part(B$1(0.95, len, 0.18), blade, { pos: [0, 0.8 + len / 2, 0], jitter: 0.04, seed: 202 }),
+    part(B$1(0.95, len, 0.18), blade2, { pos: [0, 0.8 + len / 2, 0], jitter: 0.04, seed: 202 }),
     part(B$1(0.16, len * 0.97, 0.24), edge, { pos: [0, 0.8 + len / 2, 0] }),
-    part(Cone$1(0.48, 1.2, 4), blade, { pos: [0, 0.8 + len + 0.6, 0], rot: [0, Math.PI / 4, 0], scale: [1, 1, 0.25] })
+    part(Cone$1(0.48, 1.2, 4), blade2, { pos: [0, 0.8 + len + 0.6, 0], rot: [0, Math.PI / 4, 0], scale: [1, 1, 0.25] })
   ]);
 }
 function brokenSwordGeometry() {
-  const blade = 13226716, gold = 12095534, grip = 3810328;
+  const blade2 = 13226716, gold = 12095534, grip = 3810328;
   return merge([
     part(B$1(0.32, 1.4, 0.32), grip, { pos: [0, -0.2, 0] }),
     part(B$1(2.2, 0.34, 0.5), gold, { pos: [0, 0.6, 0] }),
-    part(B$1(0.95, 4.2, 0.18), blade, { pos: [0, 2.9, 0], jitter: 0.04, seed: 203 }),
+    part(B$1(0.95, 4.2, 0.18), blade2, { pos: [0, 2.9, 0], jitter: 0.04, seed: 203 }),
     // jagged break
-    part(Cone$1(0.5, 0.9, 3), blade, { pos: [0.15, 5.3, 0], rot: [0, 0, -0.4], scale: [1, 1, 0.25] })
+    part(Cone$1(0.5, 0.9, 3), blade2, { pos: [0.15, 5.3, 0], rot: [0, 0, -0.4], scale: [1, 1, 0.25] })
   ]);
 }
 function buildKing() {
@@ -59970,7 +61808,9 @@ function buildKing() {
     g.applyMatrix4(m4);
     fan.push(g);
   }
-  body.add(mesh(merge(fan), mat));
+  const swords = mesh(merge(fan), mat);
+  swords.name = "back-swords";
+  body.add(swords);
   const head = pivot(0, 5.1, 0, body);
   head.add(mesh(merge([
     part(Cyl$1(1, 1.1, 2.3, 8), steel, { pos: [0, 1.1, 0], jitter: 0.05, seed: 250 }),
@@ -60108,6 +61948,7 @@ class BossView {
     __publicField(this, "basis", new Matrix4());
     /** B1: small bells over the Колокольщик's acolytes. */
     __publicField(this, "addBells", []);
+    __publicField(this, "backSwords", null);
     this.group.name = "bosses";
     this.king = buildKing();
     this.crown = buildCrown();
@@ -60142,8 +61983,9 @@ class BossView {
   updateRamp(w) {
     const R = w.terrain.ramp, K = w.bosses ? w.bosses.king : null;
     const on = !!K && R.active && K.rampT > 0 && !w.terrain.voidAll;
-    this.ramp.visible = on;
-    this.rampGlow.visible = on;
+    const gold = w.mode === "relics";
+    this.ramp.visible = on && !gold;
+    this.rampGlow.visible = on && !(gold && SKINS.gold);
     if (!on || !K) return;
     const top = this.tmp.set(R.x1, R.y1, R.z1);
     this.by.set(R.x0 - R.x1, R.y0 - R.y1, R.z0 - R.z1);
@@ -60176,21 +62018,30 @@ class BossView {
     this.updateBell(w, hidden);
     this.updateKing(w, hidden, dt);
     this.updateRamp(w);
+    if (w.mode === "relics") this.disarm();
     SKINS.bosses.bellRinger?.update(w, this.bell.root, this.bell.mat, dt);
     SKINS.bosses.lastKing?.update(w, this.king.root, this.king.mat, dt, this.crown.root);
+    SKINS.gold?.update(w, dt);
+  }
+  /** Relics mode: he is a treasury. The old knight stands in only until the model is there, and then without his swords. */
+  disarm() {
+    const R = this.king;
+    R.swordR.visible = R.swordL.visible = false;
+    if (!this.backSwords) this.backSwords = R.body.getObjectByName("back-swords") ?? null;
+    if (this.backSwords) this.backSwords.visible = false;
   }
   // ---------------------------------------------------------------- miniboss
   updateBell(w, hidden) {
-    const R = this.bell, B2 = w.bosses, M2 = B2 ? B2.mini : null, E = w.enemies;
+    const R = this.bell, B2 = w.bosses, M2 = B2 ? B2.mini : null, E2 = w.enemies;
     for (let k = 0; k < this.addBells.length; k++) {
       const AB = this.addBells[k], e = M2 && !hidden ? M2.adds[k] : -1;
-      if (!M2 || e < 0 || !E.isAlive(e)) {
+      if (!M2 || e < 0 || !E2.isAlive(e)) {
         AB.m.visible = false;
         continue;
       }
       AB.m.visible = true;
       const glow2 = M2.addRing[k] < ADD_GLOW_T ? 1 - M2.addRing[k] / ADD_GLOW_T : 0;
-      AB.m.position.set(E.x[e], E.y[e] + 2 + Math.sin(this.time * 4 + k) * 0.1, E.z[e]);
+      AB.m.position.set(E2.x[e], E2.y[e] + 2 + Math.sin(this.time * 4 + k) * 0.1, E2.z[e]);
       AB.m.rotation.set(Math.sin(this.time * (6 + glow2 * 20)) * (0.15 + glow2 * 0.35), 0, 0);
       AB.mat.emissive.setRGB(glow2 * 0.9, glow2 * 0.5, glow2 * 0.1);
     }
@@ -60199,19 +62050,19 @@ class BossView {
       return;
     }
     R.root.visible = true;
-    const alive = B2.minibossActive && E.isAlive(M2.slot);
+    const alive = B2.minibossActive && E2.isAlive(M2.slot);
     const i = M2.slot;
     let x, y, z;
     if (alive) {
-      x = E.x[i];
-      y = E.y[i];
-      z = E.z[i];
+      x = E2.x[i];
+      y = E2.y[i];
+      z = E2.z[i];
     } else {
       x = M2.deadX;
       y = M2.deadY;
       z = M2.deadZ;
     }
-    const emerge = alive ? clamp01$3(E.spawnT[i] / 1.2) : 1;
+    const emerge = alive ? clamp01$3(E2.spawnT[i] / 1.2) : 1;
     const dig = alive ? M2.burrow.depth01 : 0;
     if (alive && M2.burrow.phase === BURROW_UNDER) {
       R.root.visible = false;
@@ -60219,8 +62070,8 @@ class BossView {
     }
     R.root.position.set(x, y - (1 - easeOut$1(emerge)) * 4.5 + (alive ? M2.alt : 0) - dig * dig * 5.2, z);
     R.root.rotation.set(0, M2.yaw, 0);
-    const ph = alive ? E.phase[i] : 0;
-    const walk2 = alive ? Math.min(1, Math.sqrt(E.vx[i] * E.vx[i] + E.vz[i] * E.vz[i]) / 3) : 0;
+    const ph = alive ? E2.phase[i] : 0;
+    const walk2 = alive ? Math.min(1, Math.sqrt(E2.vx[i] * E2.vx[i] + E2.vz[i] * E2.vz[i]) / 3) : 0;
     R.body.rotation.set(0.35 + Math.sin(ph * 2) * 0.05 * walk2, 0, Math.sin(ph) * 0.08 * walk2);
     let aR = 0.2 + Math.sin(ph) * 0.3 * walk2, aRZ = -0.15, aL = 1.3, bellSwing = Math.sin(this.time * 1.7) * 0.15;
     if (alive && M2.atk === MB_RING) {
@@ -60280,30 +62131,30 @@ class BossView {
       R.root.position.y = y - d * 2.5;
       R.bell.rotation.x = -aL + d * 1.2;
     }
-    const fl = alive ? Math.max(0, E.flash[i]) / 0.12 : 0;
+    const fl = alive ? Math.max(0, E2.flash[i]) / 0.12 : 0;
     const tg = alive && M2.atk === MB_TOCSIN ? clamp01$3(M2.atkT / 0.8) * (0.7 + 0.3 * Math.sin(this.time * 20)) : 0;
     const dz = alive && M2.atk === MB_DAZE ? 0.5 + 0.5 * Math.sin(this.time * 9) : 0;
     R.mat.emissive.setRGB(fl * 0.35 + tg * 0.45 + dz * 0.5, fl * 0.35 + tg * 0.28 + dz * 0.42, fl * 0.35 + dz * 0.18);
   }
   // ---------------------------------------------------------------- king
   updateKing(w, hidden, dt) {
-    const R = this.king, C2 = this.crown, B2 = w.bosses, E = w.enemies;
+    const R = this.king, C2 = this.crown, B2 = w.bosses, E2 = w.enemies;
     const K = B2 ? B2.king : null;
     if (hidden || !K || K.mode === "none" || K.slot < 0) {
       R.root.visible = false;
       C2.root.visible = false;
       return;
     }
-    const alive = E.isAlive(K.slot);
+    const alive = E2.isAlive(K.slot);
     const i = K.slot;
-    const x = alive ? E.x[i] : K.deathX, z = alive ? E.z[i] : K.deathZ;
-    const gy = alive ? E.y[i] : K.deathY;
+    const x = alive ? E2.x[i] : K.deathX, z = alive ? E2.z[i] : K.deathZ;
+    const gy = alive ? E2.y[i] : K.deathY;
     const dig = alive ? K.burrow.depth01 : 0;
     R.root.visible = !(alive && K.burrow.phase === BURROW_UNDER);
     R.root.position.set(x, gy + K.alt - dig * dig * 14, z);
     R.root.rotation.set(0, K.yaw, 0);
-    const ph = alive ? E.phase[i] : 0;
-    const speed = alive ? Math.sqrt(E.vx[i] * E.vx[i] + E.vz[i] * E.vz[i]) : 0;
+    const ph = alive ? E2.phase[i] : 0;
+    const speed = alive ? Math.sqrt(E2.vx[i] * E2.vx[i] + E2.vz[i] * E2.vz[i]) : 0;
     const walk2 = Math.min(1, speed / 4);
     let legL = Math.sin(ph * 1.6) * 0.35 * walk2, legR = -legL;
     let bodyX = 0.05 + Math.abs(Math.sin(ph * 1.6)) * 0.03 * walk2, bodyY = 0, bodyZ = 0;
@@ -60481,7 +62332,7 @@ class BossView {
     R.armL.rotation.set(armLX, 0, armLZ);
     R.swordR.rotation.set(swordRX, 0, 0);
     R.swordL.rotation.set(swordLX, 0, 0);
-    const fl = alive ? Math.max(0, E.flash[i]) / 0.12 : 0;
+    const fl = alive ? Math.max(0, E2.flash[i]) / 0.12 : 0;
     const head = K.headT > 0 ? 0.25 + 0.2 * Math.sin(this.time * 18) : 0;
     R.mat.emissive.setRGB(fl * 0.45 + head, fl * 0.4 + head * 0.8, fl * 0.5);
     const glowPulse = 0.6 + 0.4 * Math.sin(this.time * 3);
@@ -60493,14 +62344,14 @@ class BossView {
       C2.root.position.set(K.crownX, K.crownY, K.crownZ);
       C2.root.rotation.set(K.crownFallT * 3, K.crownFallT * 5, K.crownFallT * 2);
       C2.gemMat.color.setRGB(0.3, 0.1, 0.35);
-    } else if (K.crownDetached && c >= 0 && E.isAlive(c)) {
+    } else if (K.crownDetached && c >= 0 && E2.isAlive(c)) {
       C2.root.visible = true;
-      C2.root.position.set(E.x[c], E.y[c] + E.alt[c] + Math.sin(this.time * 2) * 0.3, E.z[c]);
+      C2.root.position.set(E2.x[c], E2.y[c] + E2.alt[c] + Math.sin(this.time * 2) * 0.3, E2.z[c]);
       C2.root.rotation.set(0.25 * Math.sin(this.time), K.crownYaw, 0.15);
       const charge = K.crownCast < 0.6 ? 1 - K.crownCast / 0.6 : 0;
       const s = 1.6 * (1 + charge * 0.25);
       C2.root.scale.setScalar(s);
-      const fc = Math.max(0, E.flash[c]) / 0.12;
+      const fc = Math.max(0, E2.flash[c]) / 0.12;
       C2.gemMat.color.setRGB(0.75 + charge * 0.25 + fc * 0.25, 0.45 + charge * 0.5 + fc * 0.5, 1);
       C2.mat.emissive.setScalar(fc * 0.5 + charge * 0.2);
     } else if (!K.crownDetached && (K.mode !== "dying" && K.mode !== "gone")) {
@@ -60517,12 +62368,12 @@ class BossView {
 }
 const N = new Vector3(), UP = new Vector3(0, 1, 0);
 function tiltToGround(w, x, z, gy, r, q) {
-  const T = w.terrain, g = T.rawHeight(x, z);
+  const T2 = w.terrain, g = T2.rawHeight(x, z);
   q.identity();
   if (Math.abs(gy - g) > 0.6 || r < 0.5) return 0;
   const d = r * 0.7;
-  const e = T.isOnIsland(x + d, z) ? T.rawHeight(x + d, z) : g, o2 = T.isOnIsland(x - d, z) ? T.rawHeight(x - d, z) : g;
-  const s = T.isOnIsland(x, z + d) ? T.rawHeight(x, z + d) : g, n = T.isOnIsland(x, z - d) ? T.rawHeight(x, z - d) : g;
+  const e = T2.isOnIsland(x + d, z) ? T2.rawHeight(x + d, z) : g, o2 = T2.isOnIsland(x - d, z) ? T2.rawHeight(x - d, z) : g;
+  const s = T2.isOnIsland(x, z + d) ? T2.rawHeight(x, z + d) : g, n = T2.isOnIsland(x, z - d) ? T2.rawHeight(x, z - d) : g;
   const sx = (e - o2) / (2 * d), sz = (s - n) / (2 * d);
   if (Math.abs(sx) + Math.abs(sz) > 0.01) q.setFromUnitVectors(UP, N.set(-sx, 1, -sz).normalize());
   const bump = Math.max(e - (g + sx * d), o2 - (g - sx * d), s - (g + sz * d), n - (g - sz * d));
@@ -60741,186 +62592,195 @@ class BossHazardView {
     this.time += dt;
     this.shots.n = this.glow.n = this.circleEdge.n = this.circleFill.n = this.waves.n = 0;
     let arcN = 0, stripN = 0, beamN = 0, ringN = 0;
-    const T = w.terrain;
+    const T2 = w.terrain;
     this.sword.visible = false;
     const hidden = w.terrain.voidAll;
     const H = w.hazards ? w.hazards.items : [];
     for (let k = 0; k < H.length && !hidden; k++) {
-      const h2 = H[k];
-      if (!h2.active) continue;
-      switch (h2.kind) {
+      const h3 = H[k];
+      if (!h3.active) continue;
+      switch (h3.kind) {
         case "shot":
         case "bolt": {
-          if (h2.kind === "shot" && h2.variant === 2) {
-            this.e.set(0, Math.atan2(h2.vx, h2.vz), 0);
+          if (h3.kind === "shot" && h3.variant === 2) {
+            this.e.set(0, Math.atan2(h3.vx, h3.vz), 0);
             this.q.setFromEuler(this.e);
-            this.p.set(h2.x, h2.gy + WAVE.bottom, h2.z);
-            this.s.set(h2.r, WAVE.top - WAVE.bottom, WAVE.thick);
-            this.put(this.waves, h2.color, Math.min(1, (h2.dur - h2.t) * 2) * (1 + 0.1 * Math.sin(this.time * 30 + k)));
+            this.p.set(h3.x, h3.gy + WAVE.bottom, h3.z);
+            this.s.set(h3.r, WAVE.top - WAVE.bottom, WAVE.thick);
+            this.put(this.waves, h3.color, Math.min(1, (h3.dur - h3.t) * 2) * (1 + 0.1 * Math.sin(this.time * 30 + k)));
             break;
           }
           if (this.shots.n >= this.shots.cap) break;
-          const orb = h2.kind === "bolt" && h2.variant === 1;
-          const r = orb ? 0.62 : h2.kind === "bolt" ? 0.45 : 0.3;
+          const orb = h3.kind === "bolt" && h3.variant === 1;
+          const r = orb ? 0.62 : h3.kind === "bolt" ? 0.45 : 0.3;
           this.e.set(this.time * 7 + k, this.time * 5, 0);
           this.q.setFromEuler(this.e);
-          this.p.set(h2.x, h2.y, h2.z);
+          this.p.set(h3.x, h3.y, h3.z);
           this.s.setScalar(r);
-          this.put(this.shots, orb ? 16765183 : h2.kind === "bolt" ? 14725375 : 16765088, 1.2);
+          this.put(this.shots, orb ? 16765183 : h3.kind === "bolt" ? 14725375 : 16765088, 1.2);
           this.s.setScalar(r * ((orb ? 3 : 2.4) + 0.4 * Math.sin(this.time * 20 + k)));
-          this.put(this.glow, h2.color, 1);
+          this.put(this.glow, h3.color, 1);
           break;
         }
         case "ring": {
           if (ringN >= RING_POOL) break;
           const B2 = this.rings[ringN++];
-          const sh = ringShape(h2.variant);
-          if (h2.variant === 1) B2.setEdges(1.2, 0.55);
+          const sh = ringShape(h3.variant);
+          if (h3.variant === 1) B2.setEdges(1.2, 0.55);
           else B2.setEdges(0.3, 1.2);
-          const ri = Math.max(0.05, h2.r - sh.thick * 0.5), ro = h2.r + sh.thick * 0.5;
+          const ri = Math.max(0.05, h3.r - sh.thick * 0.5), ro = h3.r + sh.thick * 0.5;
           B2.begin();
           for (let s = 0; s <= RING_SEGMENTS; s++) {
             const a = s * Math.PI * 2 / RING_SEGMENTS, c = Math.cos(a), sn = Math.sin(a);
-            const base2 = ringSampleBase(T, h2.x, h2.z, h2.r, s);
-            B2.col4(h2.x + c * ri, h2.z + sn * ri, h2.x + c * ro, h2.z + sn * ro, base2 + sh.bottom, base2 + sh.top);
+            const base2 = ringSampleBase(T2, h3.x, h3.z, h3.r, s);
+            B2.col4(h3.x + c * ri, h3.z + sn * ri, h3.x + c * ro, h3.z + sn * ro, base2 + sh.bottom, base2 + sh.top);
           }
           B2.end();
-          const fade = 0.55 + 0.45 * Math.min(1, (h2.r2 - h2.r) / 6);
-          B2.mat.color.setHex(h2.color).multiplyScalar(fade);
+          const fade = 0.55 + 0.45 * Math.min(1, (h3.r2 - h3.r) / 6);
+          B2.mat.color.setHex(h3.color).multiplyScalar(fade);
           break;
         }
         case "circle": {
           if (this.circleEdge.n >= this.circleEdge.cap) break;
-          const prog = Math.min(1, h2.t / Math.max(0.01, h2.dur));
-          const up2 = tiltToGround(w, h2.x, h2.z, h2.gy, h2.r, this.q);
-          this.p.set(h2.x, h2.gy + 0.07 + up2, h2.z);
-          if (h2.struck) {
-            const f2 = 1 - Math.min(1, (h2.t - h2.dur) / 0.3);
-            this.s.set(h2.r * (1 + 0.15 * (1 - f2)), 1, h2.r * (1 + 0.15 * (1 - f2)));
+          const prog = Math.min(1, h3.t / Math.max(0.01, h3.dur));
+          const up2 = tiltToGround(w, h3.x, h3.z, h3.gy, h3.r, this.q);
+          this.p.set(h3.x, h3.gy + 0.07 + up2, h3.z);
+          if (h3.struck) {
+            const f2 = 1 - Math.min(1, (h3.t - h3.dur) / 0.3);
+            this.s.set(h3.r * (1 + 0.15 * (1 - f2)), 1, h3.r * (1 + 0.15 * (1 - f2)));
             this.put(this.circleFill, 16777215, f2 * 2);
             this.put(this.circleEdge, 16777215, f2);
           } else {
             const pulse2 = 0.8 + 0.2 * Math.sin(this.time * 18);
-            this.s.set(h2.r, 1, h2.r);
-            this.put(this.circleEdge, h2.color, pulse2);
-            this.s.set(h2.r * prog, 1, h2.r * prog);
-            this.put(this.circleFill, h2.color, 0.6 + prog * 0.6);
+            this.s.set(h3.r, 1, h3.r);
+            this.put(this.circleEdge, h3.color, pulse2);
+            this.s.set(h3.r * prog, 1, h3.r * prog);
+            this.put(this.circleFill, h3.color, 0.6 + prog * 0.6);
           }
           break;
         }
         case "arc": {
-          if (h2.variant === 1) {
+          if (h3.variant === 1) {
             if (stripN >= STRIP_POOL) break;
             const S = this.strips[stripN++];
-            const prog2 = Math.min(1, h2.t / Math.max(0.01, h2.dur));
-            const hw = h2.speed;
-            S.edge.position.set(h2.x, h2.gy + 0.08, h2.z);
-            S.edge.rotation.set(0, -h2.angle, 0);
-            S.edge.scale.set(h2.r, 1, hw * 2);
-            S.fill.position.set(h2.x, h2.gy + 0.1, h2.z);
-            S.fill.rotation.set(0, -h2.angle, 0);
+            const prog2 = Math.min(1, h3.t / Math.max(0.01, h3.dur));
+            const hw = h3.speed;
+            S.edge.position.set(h3.x, h3.gy + 0.08, h3.z);
+            S.edge.rotation.set(0, -h3.angle, 0);
+            S.edge.scale.set(h3.r, 1, hw * 2);
+            S.fill.position.set(h3.x, h3.gy + 0.1, h3.z);
+            S.fill.rotation.set(0, -h3.angle, 0);
             const em2 = S.edge.material, fm2 = S.fill.material;
-            const tele = h2.dmg <= 0;
-            if (h2.struck) {
-              const f2 = 1 - Math.min(1, (h2.t - h2.dur) / 0.3);
-              S.fill.scale.set(h2.r, 1, hw * 2);
+            const tele = h3.dmg <= 0;
+            if (h3.struck) {
+              const f2 = 1 - Math.min(1, (h3.t - h3.dur) / 0.3);
+              S.fill.scale.set(h3.r, 1, hw * 2);
               fm2.color.setHex(16777215);
               fm2.opacity = 0.7 * f2;
               em2.opacity = 0.3 * f2;
             } else {
-              S.fill.scale.set(h2.r * prog2, 1, hw * 2 * (tele ? 0.35 : 1));
-              fm2.color.setHex(h2.color);
+              S.fill.scale.set(h3.r * prog2, 1, hw * 2 * (tele ? 0.35 : 1));
+              fm2.color.setHex(h3.color);
               fm2.opacity = (tele ? 0.25 : 0.35) + 0.25 * prog2;
-              em2.color.setHex(h2.color);
+              em2.color.setHex(h3.color);
               em2.opacity = (tele ? 0.14 : 0.22) + 0.08 * Math.sin(this.time * 18);
             }
             S.edge.visible = S.fill.visible = true;
             break;
           }
           if (arcN >= ARC_POOL) break;
-          const A = this.arcs[arcN++];
-          if (Math.abs(A.half - h2.r2) > 0.02) {
-            A.half = h2.r2;
-            A.edge.geometry = this.arcGeo(h2.r2);
-            A.fill.geometry = this.arcGeo(h2.r2);
+          const A2 = this.arcs[arcN++];
+          if (Math.abs(A2.half - h3.r2) > 0.02) {
+            A2.half = h3.r2;
+            A2.edge.geometry = this.arcGeo(h3.r2);
+            A2.fill.geometry = this.arcGeo(h3.r2);
           }
-          const prog = Math.min(1, h2.t / Math.max(0.01, h2.dur));
-          const up2 = tiltToGround(w, h2.x, h2.z, h2.gy, h2.r, this.q);
-          A.edge.position.set(h2.x, h2.gy + 0.08 + up2, h2.z);
-          A.edge.rotation.set(0, -h2.angle, 0);
-          A.edge.quaternion.premultiply(this.q);
-          A.edge.scale.set(h2.r, 1, h2.r);
-          A.fill.position.set(h2.x, h2.gy + 0.1 + up2, h2.z);
-          A.fill.rotation.set(0, -h2.angle, 0);
-          A.fill.quaternion.premultiply(this.q);
-          const em = A.edge.material, fm = A.fill.material;
-          if (h2.struck) {
-            const f2 = 1 - Math.min(1, (h2.t - h2.dur) / 0.3);
-            A.fill.scale.set(h2.r, 1, h2.r);
+          const prog = Math.min(1, h3.t / Math.max(0.01, h3.dur));
+          const up2 = tiltToGround(w, h3.x, h3.z, h3.gy, h3.r, this.q);
+          A2.edge.position.set(h3.x, h3.gy + 0.08 + up2, h3.z);
+          A2.edge.rotation.set(0, -h3.angle, 0);
+          A2.edge.quaternion.premultiply(this.q);
+          A2.edge.scale.set(h3.r, 1, h3.r);
+          A2.fill.position.set(h3.x, h3.gy + 0.1 + up2, h3.z);
+          A2.fill.rotation.set(0, -h3.angle, 0);
+          A2.fill.quaternion.premultiply(this.q);
+          const em = A2.edge.material, fm = A2.fill.material;
+          if (h3.struck) {
+            const f2 = 1 - Math.min(1, (h3.t - h3.dur) / 0.3);
+            A2.fill.scale.set(h3.r, 1, h3.r);
             fm.color.setHex(16777215);
             fm.opacity = 0.7 * f2;
             em.opacity = 0.3 * f2;
           } else {
-            A.fill.scale.set(h2.r * prog, 1, h2.r * prog);
-            fm.color.setHex(h2.color);
+            A2.fill.scale.set(h3.r * prog, 1, h3.r * prog);
+            fm.color.setHex(h3.color);
             fm.opacity = 0.35 + 0.25 * prog;
-            em.color.setHex(h2.color);
+            em.color.setHex(h3.color);
             em.opacity = 0.22 + 0.08 * Math.sin(this.time * 18);
           }
-          A.edge.visible = A.fill.visible = true;
+          A2.edge.visible = A2.fill.visible = true;
           break;
         }
         case "beam": {
           if (beamN >= BEAM_POOL) break;
           const Bm = this.beams[beamN++];
-          const warm = h2.t < h2.dur;
-          const fade = 0.55 + 0.45 * Math.min(1, (h2.dur + h2.r2 - h2.t) / 0.3);
+          const warm = h3.t < h3.dur;
+          const fade = 0.55 + 0.45 * Math.min(1, (h3.dur + h3.r2 - h3.t) / 0.3);
           if (warm) {
             Bm.band.mesh.visible = false;
             const fl = Math.sin(this.time * 34) > 0 ? 0.9 : 0.3;
-            Bm.warm.position.set(h2.x, h2.gy + 0.08, h2.z);
-            Bm.warm.rotation.set(0, -h2.angle, 0);
-            Bm.warm.scale.set(h2.r, 1, BEAM.thick * 0.4);
+            Bm.warm.position.set(h3.x, h3.gy + 0.08, h3.z);
+            Bm.warm.rotation.set(0, -h3.angle, 0);
+            Bm.warm.scale.set(h3.r, 1, BEAM.thick * 0.4);
             const wm = Bm.warm.material;
             wm.opacity = 0.7 * fl;
-            wm.color.setHex(h2.color);
+            wm.color.setHex(h3.color);
             Bm.warm.visible = true;
             break;
           }
           Bm.warm.visible = false;
-          const n = beamSegments(h2.r), step = h2.r / n;
-          const c = Math.cos(h2.angle), sn = Math.sin(h2.angle), hw = BEAM.thick * 0.5;
+          const n = beamSegments(h3.r), step2 = h3.r / n;
+          const c = Math.cos(h3.angle), sn = Math.sin(h3.angle), hw = BEAM.thick * 0.5;
           Bm.band.begin();
           for (let s = 0; s <= n; s++) {
-            const d = s * step, cx = h2.x + c * d, cz = h2.z + sn * d;
-            const base2 = beamBaseAt(T, h2.x, h2.z, h2.angle, h2.r, d);
+            const d = s * step2, cx = h3.x + c * d, cz = h3.z + sn * d;
+            const base2 = beamBaseAt(T2, h3.x, h3.z, h3.angle, h3.r, d);
             Bm.band.col4(cx + sn * hw, cz - c * hw, cx - sn * hw, cz + c * hw, base2 + BEAM.bottom, base2 + BEAM.top);
           }
           Bm.band.end();
-          Bm.band.mat.color.setHex(h2.color).multiplyScalar(fade * (0.9 + 0.1 * Math.sin(this.time * 25)));
+          Bm.band.mat.color.setHex(h3.color).multiplyScalar(fade * (0.9 + 0.1 * Math.sin(this.time * 25)));
           break;
         }
         case "sword": {
+          if (w.mode === "relics") {
+            if (!SKINS.gold) {
+              this.q.identity();
+              this.p.set(h3.x, h3.y, h3.z);
+              this.s.setScalar(h3.r);
+              this.put(this.shots, 14722614, 1);
+            }
+            break;
+          }
           this.sword.visible = true;
-          this.sword.position.set(h2.x, h2.y, h2.z);
+          this.sword.position.set(h3.x, h3.y, h3.z);
           this.sword.rotation.set(Math.PI / 2, 0, this.time * 14);
           break;
         }
         case "pool": {
           this.q.identity();
-          this.p.set(h2.x, h2.gy + 0.07, h2.z);
-          if (h2.t < h2.dur) {
-            const prog = h2.t / Math.max(0.01, h2.dur);
-            this.s.set(h2.r, 1, h2.r);
-            this.put(this.circleEdge, h2.color, 0.8 + 0.2 * Math.sin(this.time * 18));
-            this.s.set(h2.r * prog, 1, h2.r * prog);
-            this.put(this.circleFill, h2.color, 0.5 + prog * 0.5);
+          this.p.set(h3.x, h3.gy + 0.07, h3.z);
+          if (h3.t < h3.dur) {
+            const prog = h3.t / Math.max(0.01, h3.dur);
+            this.s.set(h3.r, 1, h3.r);
+            this.put(this.circleEdge, h3.color, 0.8 + 0.2 * Math.sin(this.time * 18));
+            this.s.set(h3.r * prog, 1, h3.r * prog);
+            this.put(this.circleFill, h3.color, 0.5 + prog * 0.5);
           } else {
-            const fade = Math.min(1, (h2.dur + h2.r2 - h2.t) / 0.6);
+            const fade = Math.min(1, (h3.dur + h3.r2 - h3.t) / 0.6);
             const pulse2 = 1 + 0.06 * Math.sin(this.time * 9 + k);
-            this.s.set(h2.r * pulse2, 1, h2.r * pulse2);
+            this.s.set(h3.r * pulse2, 1, h3.r * pulse2);
             this.put(this.circleFill, 5902512, (1.6 + 0.4 * Math.sin(this.time * 14 + k)) * fade);
-            this.s.set(h2.r * 1.04, 1, h2.r * 1.04);
+            this.s.set(h3.r * 1.04, 1, h3.r * 1.04);
             this.put(this.circleEdge, 14721279, fade);
           }
           break;
@@ -60958,9 +62818,9 @@ class BossHazardView {
     b.n++;
   }
 }
-const B = (w, h2, d) => new BoxGeometry(w, h2, d);
-const Cyl = (rt, rb, h2, seg = 6) => new CylinderGeometry(rt, rb, h2, seg);
-const Cone = (r, h2, seg = 6) => new ConeGeometry(r, h2, seg);
+const B = (w, h3, d) => new BoxGeometry(w, h3, d);
+const Cyl = (rt, rb, h3, seg = 6) => new CylinderGeometry(rt, rb, h3, seg);
+const Cone = (r, h3, seg = 6) => new ConeGeometry(r, h3, seg);
 const Ico = (r, d = 0) => new IcosahedronGeometry(r, d);
 const CHEST_STYLE = {
   common: { wood: 9067058, band: 4868688, trim: 11579576, size: 1 },
@@ -61003,10 +62863,10 @@ function chestLidHeight(kind) {
   return 0.7 * CHEST_STYLE[kind].size;
 }
 function altarBaseGeometry(kind, color) {
-  const stone = 9406328, stoneDark = 6972504;
+  const stone2 = 9406328, stoneDark = 6972504;
   const parts = [
     part(Cyl(1.3, 1.5, 0.4, 8), stoneDark, { pos: [0, 0.2, 0], jitter: 0.08, seed: 410 }),
-    part(Cyl(0.7, 0.9, 1.1, 6), stone, { pos: [0, 0.95, 0], jitter: 0.08, seed: 411 }),
+    part(Cyl(0.7, 0.9, 1.1, 6), stone2, { pos: [0, 0.95, 0], jitter: 0.08, seed: 411 }),
     part(Cyl(1, 0.8, 0.25, 6), stoneDark, { pos: [0, 1.6, 0] }),
     part(B(0.12, 0.6, 0.06), color, { pos: [0, 1, -0.78] })
     // glowing rune
@@ -61210,9 +63070,9 @@ const SIDES = 8;
 function turned(bands, seed) {
   const parts = [];
   let y = 0;
-  bands.forEach(([r0, r12, h2, c], i) => {
-    parts.push(part(new CylinderGeometry(r12, r0, h2, SIDES, 1, true), c, { pos: [0, y + h2 / 2, 0], jitter: 0.07, seed: seed + i }));
-    y += h2;
+  bands.forEach(([r0, r12, h3, c], i) => {
+    parts.push(part(new CylinderGeometry(r12, r0, h3, SIDES, 1, true), c, { pos: [0, y + h3 / 2, 0], jitter: 0.07, seed: seed + i }));
+    y += h3;
   });
   return { parts, top: y };
 }
@@ -61343,11 +63203,11 @@ class JarView {
     this.beams.instanceMatrix.needsUpdate = true;
   }
   burst(kind, x, y, z, vx, vz) {
-    const c = this.look[kind], h2 = JARS[kind].height, r = JARS[kind].radius;
+    const c = this.look[kind], h3 = JARS[kind].height, r = JARS[kind].radius;
     for (let k = 0; k < PER_BREAK[kind]; k++) {
       const i = this.n < SHARDS ? this.n++ : Math.floor(Math.random() * SHARDS);
       const a = Math.random() * Math.PI * 2, sp = 1.5 + Math.random() * 3.5;
-      this.sp.set([x + Math.cos(a) * r * 0.6, y + h2 * (0.2 + Math.random() * 0.7), z + Math.sin(a) * r * 0.6], i * 3);
+      this.sp.set([x + Math.cos(a) * r * 0.6, y + h3 * (0.2 + Math.random() * 0.7), z + Math.sin(a) * r * 0.6], i * 3);
       this.sv.set([Math.cos(a) * sp + vx * 0.45, 2.5 + Math.random() * 4.5, Math.sin(a) * sp + vz * 0.45], i * 3);
       this.sr.set([Math.random() * 6, Math.random() * 6], i * 2);
       this.st[i] = 0.7 + Math.random() * 0.4;
@@ -61356,7 +63216,7 @@ class JarView {
     }
     if (this.fn < FLASHES) {
       const i = this.fn++;
-      this.fp.set([x, y + h2 * 0.55, z], i * 3);
+      this.fp.set([x, y + h3 * 0.55, z], i * 3);
       this.ft[i] = 0;
       this.fs[i] = kind === "rare" ? 2.6 : 1.25;
       this.fc[i] = c.flash;
@@ -61459,7 +63319,7 @@ const ALTAR_LOOK = { stone: 3818592, stoneDark: 2501956, rune: CHARGE.color, rin
 const SEG = 64;
 const add = { transparent: true, blending: AdditiveBlending, depthWrite: false };
 function obeliskGeometry() {
-  const L = ALTAR_LOOK, B2 = (w, h2, d) => new BoxGeometry(w, h2, d);
+  const L = ALTAR_LOOK, B2 = (w, h3, d) => new BoxGeometry(w, h3, d);
   const parts = [
     part(new CylinderGeometry(1.15, 1.35, 0.3, 6), L.stoneDark, { pos: [0, 0.15, 0], jitter: 0.08, seed: 470 }),
     part(new CylinderGeometry(0.42, 0.72, 3.6, 4), L.stone, { pos: [0, 2.1, 0], jitter: 0.1, seed: 471, bottomShade: 0.3 }),
@@ -61471,14 +63331,14 @@ function obeliskGeometry() {
   }
   return merge(parts);
 }
-function drape(T, a, r0, r12, rows, lift2) {
+function drape(T2, a, r0, r12, rows, lift2) {
   const pos = new Float32Array((SEG + 1) * (rows + 1) * 3), idx2 = [];
   let k = 0;
   for (let s = 0; s <= SEG; s++) for (let r = 0; r <= rows; r++) {
     const an = -Math.PI / 2 + s / SEG * Math.PI * 2, rr = r0 + (r12 - r0) * (r / rows);
     const x = Math.cos(an) * rr, z = Math.sin(an) * rr;
     pos[k++] = x;
-    pos[k++] = T.rawHeight(a.x + x, a.z + z) - a.y + lift2;
+    pos[k++] = T2.rawHeight(a.x + x, a.z + z) - a.y + lift2;
     pos[k++] = z;
   }
   const W2 = rows + 1;
@@ -61514,9 +63374,9 @@ class ChargeAltarView {
     for (const a of S.list) {
       const root = new Group();
       root.position.set(a.x, a.y, a.z);
-      const stone = new Mesh(this.geo, this.live);
-      stone.rotation.y = a.rot;
-      stone.castShadow = true;
+      const stone2 = new Mesh(this.geo, this.live);
+      stone2.rotation.y = a.rot;
+      stone2.castShadow = true;
       const ringMat = new MeshBasicMaterial({ color: ALTAR_LOOK.ring, transparent: true, opacity: 0.85, depthWrite: false, side: DoubleSide });
       const fillMat = new MeshBasicMaterial({ color: ALTAR_LOOK.fill, transparent: true, opacity: 0.38, depthWrite: false, side: DoubleSide });
       const beamMat = new MeshBasicMaterial({ color: ALTAR_LOOK.beam, opacity: 0.3, side: DoubleSide, ...add });
@@ -61526,9 +63386,9 @@ class ChargeAltarView {
       fill.renderOrder = 1;
       ring2.renderOrder = 2;
       beam.renderOrder = 3;
-      root.add(stone, fill, ring2, beam);
+      root.add(stone2, fill, ring2, beam);
       this.group.add(root);
-      this.items.push({ root, stone, ring: ring2, fill, ringMat, fillMat, beam, beamMat });
+      this.items.push({ root, stone: stone2, ring: ring2, fill, ringMat, fillMat, beam, beamMat });
     }
   }
   update(w, dt) {
@@ -61726,7 +63586,7 @@ class DescentView {
   }
   update(w, dt, camera) {
     this.time += dt;
-    const D = w.descent, T = w.terrain;
+    const D = w.descent, T2 = w.terrain;
     if (!D) return;
     const K = w.bosses ? w.bosses.king : null;
     const crackR = K && (K.mode === "dying" || K.mode === "gone") ? K.crackR : D.phase === "pit" ? 16 : 0;
@@ -61734,24 +63594,24 @@ class DescentView {
     for (let k = 0; k < CRACKS$1; k++) {
       const c = this.cracks[k];
       const len = crackR * this.crackLen[k];
-      c.visible = !T.voidAll && len > 0.3;
+      c.visible = !T2.voidAll && len > 0.3;
       if (!c.visible) continue;
       const a = this.crackAng[k];
       const x = cx + Math.cos(a) * 1.5, z = cz + Math.sin(a) * 1.5;
-      c.position.set(x, T.rawHeight(x + Math.cos(a) * len * 0.5, z + Math.sin(a) * len * 0.5) + 0.05, z);
+      c.position.set(x, T2.rawHeight(x + Math.cos(a) * len * 0.5, z + Math.sin(a) * len * 0.5) + 0.05, z);
       c.rotation.set(0, -a, 0);
       c.scale.set(len, 1, 1 + len * 0.05);
     }
-    const pitOn = !T.voidAll && T.pit.r > 0;
+    const pitOn = !T2.voidAll && T2.pit.r > 0;
     this.pitDisc.visible = this.pitRim.visible = this.pitShaft.visible = pitOn;
     if (pitOn) {
-      const r = T.pit.r;
-      this.pitDisc.position.set(T.pit.x, D.pitY + 0.06, T.pit.z);
+      const r = T2.pit.r;
+      this.pitDisc.position.set(T2.pit.x, D.pitY + 0.06, T2.pit.z);
       this.pitDisc.scale.set(r, 1, r);
-      this.pitRim.position.set(T.pit.x, D.pitY + 0.09, T.pit.z);
+      this.pitRim.position.set(T2.pit.x, D.pitY + 0.09, T2.pit.z);
       const pulse2 = 1 + 0.04 * Math.sin(this.time * 4);
       this.pitRim.scale.set(r * pulse2, 1, r * pulse2);
-      this.pitShaft.position.set(T.pit.x, D.pitY, T.pit.z);
+      this.pitShaft.position.set(T2.pit.x, D.pitY, T2.pit.z);
       this.pitShaft.scale.set(r, 1, r);
     }
     const falling = D.phase === "falling";
@@ -61933,7 +63793,7 @@ const lerp = (a, b, t2) => a + (b - a) * t2;
 const easeOut = (u2) => 1 - (1 - u2) * (1 - u2);
 const TRAIL = 26, CRACKS = 11;
 let Batch$1 = class Batch {
-  constructor(geo, mat, cap2, order = 0, shadow = false) {
+  constructor(geo, mat, cap2, order = 0, shadow2 = false) {
     __publicField(this, "mesh");
     __publicField(this, "n", 0);
     __publicField(this, "col");
@@ -61946,7 +63806,7 @@ let Batch$1 = class Batch {
     this.mesh.visible = false;
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = order;
-    this.mesh.castShadow = shadow;
+    this.mesh.castShadow = shadow2;
   }
   put(m, c, k = 1) {
     if (this.n >= this.cap) return;
@@ -62035,8 +63895,8 @@ class Boss3View {
     this.group.name = "bosses3";
     const lam = new MeshLambertMaterial({ vertexColors: true });
     const flat2 = (opacity, add2 = false) => new MeshBasicMaterial({ color: 16777215, transparent: true, opacity, depthWrite: false, side: DoubleSide, blending: add2 ? AdditiveBlending : NormalBlending, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    const mk = (geo, mat, cap2, order = 0, shadow = false) => {
-      const b = new Batch$1(geo, mat, cap2, order, shadow);
+    const mk = (geo, mat, cap2, order = 0, shadow2 = false) => {
+      const b = new Batch$1(geo, mat, cap2, order, shadow2);
       this.batches.push(b);
       this.group.add(b.mesh);
       return b;
@@ -62096,7 +63956,7 @@ class Boss3View {
       this.drawMother(w, S, dt);
       this.drawEggs(w, S.mother);
       this.drawTrail(S, dt);
-      for (const h2 of S.haz.items) if (h2.active) this.hazard(w, h2);
+      for (const h3 of S.haz.items) if (h3.active) this.hazard(w, h3);
     }
     SKINS.bosses.taxCollector?.update(w, this.tax.root, this.tax.mat, dt);
     SKINS.bosses.stalker?.update(w, this.hunter.root, this.hunter.mat, dt);
@@ -62111,10 +63971,10 @@ class Boss3View {
   }
   /** A strip along the ground: one piece where it is level, 4 m pieces that follow the slope elsewhere. */
   drape(w, b, x, z, gy, lift2, angle, len, width, color, k) {
-    const T = w.terrain, c = Math.cos(angle), s = Math.sin(angle), n = Math.max(1, Math.ceil(len / 4)), d = len / n;
+    const T2 = w.terrain, c = Math.cos(angle), s = Math.sin(angle), n = Math.max(1, Math.ceil(len / 4)), d = len / n;
     const at2 = (a) => {
       const px2 = x + c * a, pz2 = z + s * a;
-      return T.isOnIsland(px2, pz2) ? T.rawHeight(px2, pz2) : gy;
+      return T2.isOnIsland(px2, pz2) ? T2.rawHeight(px2, pz2) : gy;
     };
     let level = true;
     for (let i = 0; i <= n && level; i++) level = Math.abs(at2(i * d) - gy) < 0.12;
@@ -62145,14 +64005,14 @@ class Boss3View {
     return this.c.setHex(hex2);
   }
   /** Rectangle telegraph with a bright outline; `prog` 0..1 fills it along its length. */
-  lane(w, h2, y, prog, color, k, from = 0, to = h2.len) {
-    const c = Math.cos(h2.angle), s = Math.sin(h2.angle), L = to - from, x = h2.x + c * from, z = h2.z + s * from;
-    const g = h2.gy, up2 = y - g, across = h2.angle + Math.PI / 2;
-    this.drape(w, this.strip, x, z, g, up2, h2.angle, L, h2.hw * 2, color, 0.55 * k);
-    if (prog > 0) this.drape(w, this.strip, x, z, g, up2 + 0.02, h2.angle, Math.max(0.01, L * prog), h2.hw * 2, color, 1.1 * k);
-    for (const sd of [-1, 1]) this.drape(w, this.stripEdge, x - s * h2.hw * sd, z + c * h2.hw * sd, g, up2 + 0.03, h2.angle, L, 0.14, color, k);
-    this.drape(w, this.stripEdge, x + s * h2.hw, z - c * h2.hw, g, up2 + 0.03, across, h2.hw * 2, 0.16, color, k);
-    this.drape(w, this.stripEdge, x + c * L + s * h2.hw, z + s * L - c * h2.hw, g, up2 + 0.03, across, h2.hw * 2, 0.16, color, k);
+  lane(w, h3, y, prog, color, k, from = 0, to = h3.len) {
+    const c = Math.cos(h3.angle), s = Math.sin(h3.angle), L = to - from, x = h3.x + c * from, z = h3.z + s * from;
+    const g = h3.gy, up2 = y - g, across = h3.angle + Math.PI / 2;
+    this.drape(w, this.strip, x, z, g, up2, h3.angle, L, h3.hw * 2, color, 0.55 * k);
+    if (prog > 0) this.drape(w, this.strip, x, z, g, up2 + 0.02, h3.angle, Math.max(0.01, L * prog), h3.hw * 2, color, 1.1 * k);
+    for (const sd of [-1, 1]) this.drape(w, this.stripEdge, x - s * h3.hw * sd, z + c * h3.hw * sd, g, up2 + 0.03, h3.angle, L, 0.14, color, k);
+    this.drape(w, this.stripEdge, x + s * h3.hw, z - c * h3.hw, g, up2 + 0.03, across, h3.hw * 2, 0.16, color, k);
+    this.drape(w, this.stripEdge, x + c * L + s * h3.hw, z + s * L - c * h3.hw, g, up2 + 0.03, across, h3.hw * 2, 0.16, color, k);
   }
   circle(w, x, y, z, r, prog, color, k) {
     const up2 = tiltToGround(w, x, z, y - 0.08, r, this.q);
@@ -62166,43 +64026,43 @@ class Boss3View {
     put(this.disc, 0.02, r * prog, 1.1 * k);
   }
   // ================================================================ hazards
-  hazard(w, h2) {
+  hazard(w, h3) {
     const pulse2 = 0.8 + 0.2 * Math.sin(this.time * 20);
-    switch (h2.kind) {
+    switch (h3.kind) {
       case "lane": {
-        const u2 = clamp01$2(h2.t / Math.max(0.01, h2.dur));
-        if (h2.style === LANE_AIM) {
-          const locked = h2.dur - h2.t < 0.28;
-          const pitch = Math.atan(h2.slope), L = Math.min(h2.len, h2.slope < -1e-3 ? Math.max(4, (h2.y - h2.gy + 1.5) / -h2.slope) : h2.len);
-          this.p.set(h2.x, h2.y, h2.z);
-          this.q.setFromAxisAngle(this.up, -h2.angle);
+        const u2 = clamp01$2(h3.t / Math.max(0.01, h3.dur));
+        if (h3.style === LANE_AIM) {
+          const locked = h3.dur - h3.t < 0.28;
+          const pitch = Math.atan(h3.slope), L = Math.min(h3.len, h3.slope < -1e-3 ? Math.max(4, (h3.y - h3.gy + 1.5) / -h3.slope) : h3.len);
+          this.p.set(h3.x, h3.y, h3.z);
+          this.q.setFromAxisAngle(this.up, -h3.angle);
           this.q2.setFromAxisAngle(this.dir.set(0, 0, 1), pitch);
           this.q.multiply(this.q2);
           const th = locked ? 0.16 : 0.06 + 0.05 * u2;
-          this.s.set(L * Math.hypot(1, h2.slope), th, th);
+          this.s.set(L * Math.hypot(1, h3.slope), th, th);
           this.beam.put(this.m.compose(this.p, this.q, this.s), this.col(locked ? 16777215 : B3.aim), locked ? 1 : 0.5 + 0.6 * u2);
-          this.s.set(L * Math.hypot(1, h2.slope), h2.hw * 2, h2.hw * 2);
+          this.s.set(L * Math.hypot(1, h3.slope), h3.hw * 2, h3.hw * 2);
           this.beam.put(this.m.compose(this.p, this.q, this.s), this.col(B3.aim), locked ? 0.35 : 0.12);
           return;
         }
-        const y = h2.gy + 0.08;
-        if (h2.style === LANE_STRIKE) {
-          if (h2.struck) this.lane(w, h2, y, 1, 16777215, 1 - clamp01$2((h2.t - h2.dur) / 0.3));
-          else this.lane(w, h2, y, u2, B3.danger, pulse2);
+        const y = h3.gy + 0.08;
+        if (h3.style === LANE_STRIKE) {
+          if (h3.struck) this.lane(w, h3, y, 1, 16777215, 1 - clamp01$2((h3.t - h3.dur) / 0.3));
+          else this.lane(w, h3, y, u2, B3.danger, pulse2);
           return;
         }
-        if (h2.t < h2.dur) {
-          this.lane(w, h2, y, u2, h2.style === LANE_CHARGE ? B3.danger : B3.dangerHot, pulse2);
+        if (h3.t < h3.dur) {
+          this.lane(w, h3, y, u2, h3.style === LANE_CHARGE ? B3.danger : B3.dangerHot, pulse2);
           return;
         }
-        const f2 = Math.min(h2.len, h2.front);
-        if (f2 < h2.len) this.lane(w, h2, y, 0, B3.danger, 0.8, f2, h2.len);
-        if (h2.style === LANE_SWARM) {
-          const c = Math.cos(h2.angle), s = Math.sin(h2.angle), yaw = Math.atan2(-c, -s);
+        const f2 = Math.min(h3.len, h3.front);
+        if (f2 < h3.len) this.lane(w, h3, y, 0, B3.danger, 0.8, f2, h3.len);
+        if (h3.style === LANE_SWARM) {
+          const c = Math.cos(h3.angle), s = Math.sin(h3.angle), yaw = Math.atan2(-c, -s);
           for (let k = 0; k < 26; k++) {
-            const a = h2.front - hashRand(k * 7 + h2.id) * SWARM_TAIL, sd = (hashRand(k * 13 + h2.id) - 0.5) * 2 * (h2.hw - 0.3);
-            if (a < 0 || a > h2.len) continue;
-            const x = h2.x + c * a - s * sd, z = h2.z + s * a + c * sd;
+            const a = h3.front - hashRand(k * 7 + h3.id) * SWARM_TAIL, sd = (hashRand(k * 13 + h3.id) - 0.5) * 2 * (h3.hw - 0.3);
+            if (a < 0 || a > h3.len) continue;
+            const x = h3.x + c * a - s * sd, z = h3.z + s * a + c * sd;
             const hop = Math.abs(Math.sin(this.time * 22 + k)) * 0.35, sc = 0.85 + hashRand(k + 3) * 0.4;
             this.bugs.put(this.at(x, w.terrain.rawHeight(x, z) + hop, z, sc, sc, sc, yaw, 0, Math.sin(this.time * 30 + k) * 0.15), this.col(16777215));
           }
@@ -62210,108 +64070,108 @@ class Boss3View {
         return;
       }
       case "dart": {
-        const yaw = Math.atan2(-h2.vx, -h2.vz), hv = Math.hypot(h2.vx, h2.vz) || 1, pitch = Math.atan2(h2.vy, hv);
-        if (h2.style === DART_COIN) this.coin.put(this.at(h2.x, h2.y, h2.z, 1, 1, 1, this.time * 14 + h2.id, 0, 0), this.col(B3.gold), 1.25);
-        else if (h2.style === DART_BOLT) this.bolt.put(this.at(h2.x, h2.y, h2.z, 1, 1, 1, yaw, pitch, this.time * 10), this.col(16777215));
-        else this.hook.put(this.at(h2.x, h2.y, h2.z, 1, 1, 1, yaw, 0, this.time * 9), this.col(B3.gold));
-        this.p.set(h2.x, h2.y, h2.z);
-        this.q.setFromAxisAngle(this.up, -h2.angle);
-        this.s.set(-(h2.style === DART_BOLT ? 3.2 : 1.4), 0.12, 0.12);
+        const yaw = Math.atan2(-h3.vx, -h3.vz), hv = Math.hypot(h3.vx, h3.vz) || 1, pitch = Math.atan2(h3.vy, hv);
+        if (h3.style === DART_COIN) this.coin.put(this.at(h3.x, h3.y, h3.z, 1, 1, 1, this.time * 14 + h3.id, 0, 0), this.col(B3.gold), 1.25);
+        else if (h3.style === DART_BOLT) this.bolt.put(this.at(h3.x, h3.y, h3.z, 1, 1, 1, yaw, pitch, this.time * 10), this.col(16777215));
+        else this.hook.put(this.at(h3.x, h3.y, h3.z, 1, 1, 1, yaw, 0, this.time * 9), this.col(B3.gold));
+        this.p.set(h3.x, h3.y, h3.z);
+        this.q.setFromAxisAngle(this.up, -h3.angle);
+        this.s.set(-(h3.style === DART_BOLT ? 3.2 : 1.4), 0.12, 0.12);
         this.beam.put(this.m.compose(this.p, this.q, this.s), this.col(B3.aim), 0.8);
         return;
       }
       case "lob": {
-        const u2 = clamp01$2(h2.t / h2.dur);
-        const col = h2.style === LOB_ACID ? B3.acid : h2.style === LOB_EGG ? B3.dangerHot : B3.danger;
-        if (h2.style !== LOB_TRAP) this.circle(w, h2.ex, h2.gy + 0.08, h2.ez, h2.r, u2, col, pulse2);
-        else this.rim.put(this.at(h2.ex, h2.gy + 0.1, h2.ez, h2.r, 1, h2.r), this.col(col), 0.7);
-        if (h2.style === LOB_ACID) {
-          const r = 0.55 + 0.1 * Math.sin(this.time * 18 + h2.id);
-          this.blob.put(this.at(h2.x, h2.y, h2.z, r, r * 1.15, r), this.col(B3.acid), 0.95);
-        } else if (h2.style === LOB_EGG) this.eggs.put(this.at(h2.x, h2.y - 0.7, h2.z, 1, 1, 1, h2.id, h2.t * 6, 0), this.col(16777215));
-        else this.trap.put(this.at(h2.x, h2.y, h2.z, 0.9, 0.9, 0.9, h2.t * 9, h2.t * 5, 0), this.col(16777215));
+        const u2 = clamp01$2(h3.t / h3.dur);
+        const col = h3.style === LOB_ACID ? B3.acid : h3.style === LOB_EGG ? B3.dangerHot : B3.danger;
+        if (h3.style !== LOB_TRAP) this.circle(w, h3.ex, h3.gy + 0.08, h3.ez, h3.r, u2, col, pulse2);
+        else this.rim.put(this.at(h3.ex, h3.gy + 0.1, h3.ez, h3.r, 1, h3.r), this.col(col), 0.7);
+        if (h3.style === LOB_ACID) {
+          const r = 0.55 + 0.1 * Math.sin(this.time * 18 + h3.id);
+          this.blob.put(this.at(h3.x, h3.y, h3.z, r, r * 1.15, r), this.col(B3.acid), 0.95);
+        } else if (h3.style === LOB_EGG) this.eggs.put(this.at(h3.x, h3.y - 0.7, h3.z, 1, 1, 1, h3.id, h3.t * 6, 0), this.col(16777215));
+        else this.trap.put(this.at(h3.x, h3.y, h3.z, 0.9, 0.9, 0.9, h3.t * 9, h3.t * 5, 0), this.col(16777215));
         return;
       }
       case "pool": {
-        const f2 = Math.min(1, h2.t / 0.2) * clamp01$2((h2.life - h2.t) / 0.6);
-        const y = h2.gy + 0.05;
-        this.pool.put(this.at(h2.x, y, h2.z, h2.r * f2, 1, h2.r * f2), this.col(B3.acidDark), 1);
-        const r2 = h2.r * f2 * (0.8 + 0.05 * Math.sin(this.time * 4 + h2.id));
-        this.pool.put(this.at(h2.x, y + 0.02, h2.z, r2, 1, r2), this.col(B3.acid), 0.8);
-        this.rim.put(this.at(h2.x, y + 0.04, h2.z, h2.r * f2, 1, h2.r * f2), this.col(B3.acid), 0.9);
+        const f2 = Math.min(1, h3.t / 0.2) * clamp01$2((h3.life - h3.t) / 0.6);
+        const y = h3.gy + 0.05;
+        this.pool.put(this.at(h3.x, y, h3.z, h3.r * f2, 1, h3.r * f2), this.col(B3.acidDark), 1);
+        const r2 = h3.r * f2 * (0.8 + 0.05 * Math.sin(this.time * 4 + h3.id));
+        this.pool.put(this.at(h3.x, y + 0.02, h3.z, r2, 1, r2), this.col(B3.acid), 0.8);
+        this.rim.put(this.at(h3.x, y + 0.04, h3.z, h3.r * f2, 1, h3.r * f2), this.col(B3.acid), 0.9);
         for (let k = 0; k < 3; k++) {
-          const a = hashRand(h2.id * 3 + k) * 6.28, t2 = (this.time * 0.9 + hashRand(h2.id + k)) % 1, r = 0.22 * (1 - t2);
-          this.blob.put(this.at(h2.x + Math.cos(a) * h2.r * 0.55, y + t2 * 0.8, h2.z + Math.sin(a) * h2.r * 0.55, r * f2), this.col(B3.acid));
+          const a = hashRand(h3.id * 3 + k) * 6.28, t2 = (this.time * 0.9 + hashRand(h3.id + k)) % 1, r = 0.22 * (1 - t2);
+          this.blob.put(this.at(h3.x + Math.cos(a) * h3.r * 0.55, y + t2 * 0.8, h3.z + Math.sin(a) * h3.r * 0.55, r * f2), this.col(B3.acid));
         }
         return;
       }
       case "trap": {
-        const arm = clamp01$2(h2.t / Math.max(0.01, h2.dur));
-        if (h2.struck) {
-          this.trap.put(this.at(h2.x, h2.gy, h2.z, 0.55, 1.7, 0.55, h2.id), this.col(16751232));
+        const arm = clamp01$2(h3.t / Math.max(0.01, h3.dur));
+        if (h3.struck) {
+          this.trap.put(this.at(h3.x, h3.gy, h3.z, 0.55, 1.7, 0.55, h3.id), this.col(16751232));
           return;
         }
-        const fade = clamp01$2((h2.life - h2.t) / 0.8);
-        this.trap.put(this.at(h2.x, h2.gy - (1 - fade) * 0.6, h2.z, 1.1, 0.5 + 0.5 * arm, 1.1, h2.id), this.col(16777215));
-        this.rim.put(this.at(h2.x, h2.gy + 0.07, h2.z, h2.r, 1, h2.r), this.col(B3.danger), (arm >= 1 ? 0.55 + 0.3 * Math.sin(this.time * 6 + h2.id) : arm * 0.5) * fade);
+        const fade = clamp01$2((h3.life - h3.t) / 0.8);
+        this.trap.put(this.at(h3.x, h3.gy - (1 - fade) * 0.6, h3.z, 1.1, 0.5 + 0.5 * arm, 1.1, h3.id), this.col(16777215));
+        this.rim.put(this.at(h3.x, h3.gy + 0.07, h3.z, h3.r, 1, h3.r), this.col(B3.danger), (arm >= 1 ? 0.55 + 0.3 * Math.sin(this.time * 6 + h3.id) : arm * 0.5) * fade);
         return;
       }
       case "wall": {
-        const up2 = Math.min(clamp01$2(h2.t / WALL_RISE), clamp01$2((h2.life - h2.t) / 0.4));
-        const c = Math.cos(h2.angle), s = Math.sin(h2.angle), n = Math.floor(h2.len / 1.05);
+        const up2 = Math.min(clamp01$2(h3.t / WALL_RISE), clamp01$2((h3.life - h3.t) / 0.4));
+        const c = Math.cos(h3.angle), s = Math.sin(h3.angle), n = Math.floor(h3.len / 1.05);
         for (let k = 0; k <= n; k++) {
-          const a = k * 1.05, sd = (hashRand(k * 5 + h2.id) - 0.5) * 0.5, x = h2.x + c * a - s * sd, z = h2.z + s * a + c * sd;
-          const sc = 0.85 + hashRand(k + h2.id * 3) * 0.35, hy = w.terrain.rawHeight(x, z);
-          this.roots.put(this.at(x, hy - (1 - up2) * WALL_HEIGHT * 1.4, z, sc, sc * 0.95, sc, k * 2.1 + h2.id, 0, Math.sin(this.time * 2 + k) * 0.05), this.col(16777215));
+          const a = k * 1.05, sd = (hashRand(k * 5 + h3.id) - 0.5) * 0.5, x = h3.x + c * a - s * sd, z = h3.z + s * a + c * sd;
+          const sc = 0.85 + hashRand(k + h3.id * 3) * 0.35, hy = w.terrain.rawHeight(x, z);
+          this.roots.put(this.at(x, hy - (1 - up2) * WALL_HEIGHT * 1.4, z, sc, sc * 0.95, sc, k * 2.1 + h3.id, 0, Math.sin(this.time * 2 + k) * 0.05), this.col(16777215));
         }
         return;
       }
       case "rain":
-        this.rain(w, h2, pulse2);
+        this.rain(w, h3, pulse2);
         return;
       case "crack":
         return;
     }
   }
-  rain(w, h2, pulse2) {
-    const c = Math.cos(h2.angle), s = Math.sin(h2.angle), warn = h2.t < h2.dur;
-    const fade = clamp01$2((h2.life - h2.t) / 0.5);
-    const g = [Math.min(h2.gapA, h2.gapB), Math.max(h2.gapA, h2.gapB)];
-    const seg = [-h2.len, g[0] - GAP_HALF, g[0] + GAP_HALF, g[1] - GAP_HALF, g[1] + GAP_HALF, h2.len];
-    const across = h2.angle + Math.PI / 2, ca = Math.cos(across), sa = Math.sin(across);
-    const y = h2.gy + 0.1;
+  rain(w, h3, pulse2) {
+    const c = Math.cos(h3.angle), s = Math.sin(h3.angle), warn = h3.t < h3.dur;
+    const fade = clamp01$2((h3.life - h3.t) / 0.5);
+    const g = [Math.min(h3.gapA, h3.gapB), Math.max(h3.gapA, h3.gapB)];
+    const seg = [-h3.len, g[0] - GAP_HALF, g[0] + GAP_HALF, g[1] - GAP_HALF, g[1] + GAP_HALF, h3.len];
+    const across = h3.angle + Math.PI / 2, ca = Math.cos(across), sa = Math.sin(across);
+    const y = h3.gy + 0.1;
     for (let q = 0; q < 3; q++) {
       const a = seg[q * 2], b = seg[q * 2 + 1];
       if (b <= a) continue;
-      this.drape(w, this.strip, h2.x + ca * a, h2.z + sa * a, h2.gy, 0.1, across, b - a, h2.hw * 2, warn ? B3.danger : B3.rain, (warn ? 0.7 * pulse2 : 1) * fade);
-      this.drape(w, this.stripEdge, h2.x + ca * a + c * h2.hw, h2.z + sa * a + s * h2.hw, h2.gy, 0.13, across, b - a, 0.2, warn ? B3.danger : B3.rain, fade);
-      if (warn) for (let k = a + 2; k < b - 1; k += 6) this.drape(w, this.stripEdge, h2.x + ca * k + c * h2.hw, h2.z + sa * k + s * h2.hw, h2.gy, 0.13, h2.angle, 3 + 3 * clamp01$2(h2.t / h2.dur), 0.35, B3.danger, 0.8 * pulse2);
+      this.drape(w, this.strip, h3.x + ca * a, h3.z + sa * a, h3.gy, 0.1, across, b - a, h3.hw * 2, warn ? B3.danger : B3.rain, (warn ? 0.7 * pulse2 : 1) * fade);
+      this.drape(w, this.stripEdge, h3.x + ca * a + c * h3.hw, h3.z + sa * a + s * h3.hw, h3.gy, 0.13, across, b - a, 0.2, warn ? B3.danger : B3.rain, fade);
+      if (warn) for (let k = a + 2; k < b - 1; k += 6) this.drape(w, this.stripEdge, h3.x + ca * k + c * h3.hw, h3.z + sa * k + s * h3.hw, h3.gy, 0.13, h3.angle, 3 + 3 * clamp01$2(h3.t / h3.dur), 0.35, B3.danger, 0.8 * pulse2);
       if (warn) continue;
       const n = Math.min(150, Math.floor((b - a) * 5));
       for (let k = 0; k < n; k++) {
-        const u2 = a + (b - a) * hashRand(k * 3 + q * 101), v = (hashRand(k * 7 + q) - 0.5) * 2 * h2.hw, f2 = (this.time * 2.6 + hashRand(k * 11)) % 1;
-        this.drops.put(this.at(h2.x + ca * u2 + c * v, y + 15 * (1 - f2), h2.z + sa * u2 + s * v, 1), this.col(B3.rain), fade);
+        const u2 = a + (b - a) * hashRand(k * 3 + q * 101), v = (hashRand(k * 7 + q) - 0.5) * 2 * h3.hw, f2 = (this.time * 2.6 + hashRand(k * 11)) % 1;
+        this.drops.put(this.at(h3.x + ca * u2 + c * v, y + 15 * (1 - f2), h3.z + sa * u2 + s * v, 1), this.col(B3.rain), fade);
       }
     }
-    if (!warn) for (const gp of g) this.drape(w, this.stripEdge, h2.x + ca * (gp - GAP_HALF), h2.z + sa * (gp - GAP_HALF), h2.gy, 0.1, across, GAP_HALF * 2, 0.12, 10158032, 0.8 * fade);
+    if (!warn) for (const gp of g) this.drape(w, this.stripEdge, h3.x + ca * (gp - GAP_HALF), h3.z + sa * (gp - GAP_HALF), h3.gy, 0.1, across, GAP_HALF * 2, 0.12, 10158032, 0.8 * fade);
   }
   // ================================================================ taxman
   drawTaxman(w, S) {
-    const R = this.tax, M2 = S.tax, E = w.enemies, i = M2.slot;
-    const alive = i >= 0 && E.isAlive(i) && M2.deadT < 0;
+    const R = this.tax, M2 = S.tax, E2 = w.enemies, i = M2.slot;
+    const alive = i >= 0 && E2.isAlive(i) && M2.deadT < 0;
     if (i < 0 || !alive && (M2.deadT < 0 || M2.deadT > 2.6)) {
       R.root.visible = false;
       return;
     }
     R.root.visible = true;
-    const x = alive ? E.x[i] : M2.deadX, z = alive ? E.z[i] : M2.deadZ, y = alive ? E.y[i] : M2.deadY;
-    const emerge = alive ? easeOut(clamp01$2(E.spawnT[i] / 1.1)) : 1;
+    const x = alive ? E2.x[i] : M2.deadX, z = alive ? E2.z[i] : M2.deadZ, y = alive ? E2.y[i] : M2.deadY;
+    const emerge = alive ? easeOut(clamp01$2(E2.spawnT[i] / 1.1)) : 1;
     R.root.position.set(x, y + M2.alt - (1 - emerge) * 4.5, z);
     R.root.rotation.set(0, M2.yaw, 0);
     const puff = alive ? 1 + (M2.pulling > 0 ? 0.03 * Math.sin(this.time * 24) : 0) : 1 + clamp01$2(M2.deadT / 0.35) * 0.5;
     const shrink = alive ? 1 : 1 - clamp01$2((M2.deadT - 0.35) / 0.25);
     R.root.scale.setScalar(Math.max(0.01, M2.grow * puff * shrink));
-    const v = alive ? Math.hypot(E.vx[i], E.vz[i]) : 0, walk2 = Math.min(1, v / 4), ph = this.time * (5 + v);
+    const v = alive ? Math.hypot(E2.vx[i], E2.vz[i]) : 0, walk2 = Math.min(1, v / 4), ph = this.time * (5 + v);
     R.legL.rotation.x = Math.sin(ph) * 0.8 * walk2;
     R.legR.rotation.x = -Math.sin(ph) * 0.8 * walk2;
     R.body.rotation.set(-0.05 - 0.14 * walk2, 0, Math.sin(ph) * 0.12 * walk2);
@@ -62345,7 +64205,7 @@ class Boss3View {
     const full = clamp01$2((M2.grow - 1) / 0.6);
     R.pile.scale.set(1, 0.05 + full * 1.7, 1);
     R.lid.rotation.x = -(0.15 + full * 0.9 + (M2.pulling > 0 ? 0.25 + 0.15 * Math.sin(this.time * 18) : 0) + (M2.atk === TX_COINS ? 0.7 : 0));
-    const fl = alive ? Math.max(0, E.flash[i]) * 3 : 0;
+    const fl = alive ? Math.max(0, E2.flash[i]) * 3 : 0;
     const dz = M2.atk === TX_STUMBLE ? 0.16 + 0.08 * Math.sin(this.time * 12) : 0;
     R.mat.emissive.setRGB(fl + dz, fl + dz * 0.6, fl + dz * 0.3);
     if (alive && M2.pulling > 0) {
@@ -62378,19 +64238,19 @@ class Boss3View {
   }
   // ================================================================ hunter
   drawHunter(w, S) {
-    const R = this.hunter, M2 = S.hunter, E = w.enemies, i = M2.slot;
-    const alive = i >= 0 && E.isAlive(i) && M2.deadT < 0;
+    const R = this.hunter, M2 = S.hunter, E2 = w.enemies, i = M2.slot;
+    const alive = i >= 0 && E2.isAlive(i) && M2.deadT < 0;
     this.markRing.visible = false;
     if (i < 0 || !alive && (M2.deadT < 0 || M2.deadT > 2.4)) {
       R.root.visible = false;
       return;
     }
-    const x = alive ? E.x[i] : M2.deadX, z = alive ? E.z[i] : M2.deadZ, y = alive ? E.y[i] : M2.deadY;
+    const x = alive ? E2.x[i] : M2.deadX, z = alive ? E2.z[i] : M2.deadZ, y = alive ? E2.y[i] : M2.deadY;
     R.root.visible = !(M2.smokeT > 0.12 && M2.atkT > 0.08 && M2.atkT < 0.42 && M2.atk === HU_LEAP);
-    const emerge = alive ? easeOut(clamp01$2(E.spawnT[i] / 1)) : 1;
+    const emerge = alive ? easeOut(clamp01$2(E2.spawnT[i] / 1)) : 1;
     R.root.position.set(x, y + M2.alt - (1 - emerge) * 4.2, z);
     R.root.rotation.set(0, M2.yaw, 0);
-    const vx = alive ? E.vx[i] : 0, vz = alive ? E.vz[i] : 0, v = Math.hypot(vx, vz), walk2 = Math.min(1, v / 5), ph = this.time * 9;
+    const vx = alive ? E2.vx[i] : 0, vz = alive ? E2.vz[i] : 0, v = Math.hypot(vx, vz), walk2 = Math.min(1, v / 5), ph = this.time * 9;
     const fwd = (-Math.sin(M2.yaw) * vx - Math.cos(M2.yaw) * vz) / (v || 1), sd = (Math.cos(M2.yaw) * vx - Math.sin(M2.yaw) * vz) / (v || 1);
     R.legL.rotation.set(Math.sin(ph) * 0.6 * walk2 * fwd, 0, Math.sin(ph) * 0.45 * walk2 * sd);
     R.legR.rotation.set(-Math.sin(ph) * 0.6 * walk2 * fwd, 0, -Math.sin(ph) * 0.45 * walk2 * sd);
@@ -62436,7 +64296,7 @@ class Boss3View {
     R.bolt.visible = bolt;
     R.bolt.position.z = -0.4 + bend * 0.5;
     R.cloak.rotation.x = 0.1 + walk2 * 0.35 + Math.sin(this.time * 3) * 0.05;
-    const fl = alive ? Math.max(0, E.flash[i]) * 3 : 0, open = M2.atk === HU_RELOAD ? 0.14 + 0.08 * Math.sin(this.time * 12) : 0;
+    const fl = alive ? Math.max(0, E2.flash[i]) * 3 : 0, open = M2.atk === HU_RELOAD ? 0.14 + 0.08 * Math.sin(this.time * 12) : 0;
     R.mat.emissive.setRGB(fl + open, fl + open * 0.6, fl + open * 0.3);
     R.slit.color.setHex(M2.atk === HU_RELOAD ? 8400928 : B3.slit);
     if (alive && M2.markT > 0) {
@@ -62449,15 +64309,15 @@ class Boss3View {
   }
   // ================================================================ the Mother
   drawMother(w, S, dt) {
-    const R = this.mother, M2 = S.mother, E = w.enemies, T = w.terrain, i = M2.slot;
+    const R = this.mother, M2 = S.mother, E2 = w.enemies, T2 = w.terrain, i = M2.slot;
     if (M2.mode === "none" || i < 0) {
       R.root.visible = false;
       this.gaitReady = false;
       return;
     }
-    const alive = M2.mode !== "dying" && M2.mode !== "gone" && E.isAlive(i);
-    const x = alive ? E.x[i] : M2.deathX, z = alive ? E.z[i] : M2.deathZ, g = alive ? T.rawHeight(x, z) : M2.deathY;
-    const vx = alive ? E.vx[i] : 0, vz = alive ? E.vz[i] : 0, v = Math.hypot(vx, vz);
+    const alive = M2.mode !== "dying" && M2.mode !== "gone" && E2.isAlive(i);
+    const x = alive ? E2.x[i] : M2.deathX, z = alive ? E2.z[i] : M2.deathZ, g = alive ? T2.rawHeight(x, z) : M2.deathY;
+    const vx = alive ? E2.vx[i] : 0, vz = alive ? E2.vz[i] : 0, v = Math.hypot(vx, vz);
     const t2 = M2.atkT, die = M2.mode === "dying" ? clamp01$2(M2.t / 1.2) : M2.mode === "gone" ? 1 : 0;
     R.root.visible = M2.alt > -12;
     R.root.position.set(x, g + M2.alt, z);
@@ -62551,14 +64411,14 @@ class Boss3View {
     const beat = Math.pow(Math.max(0, Math.sin(this.time * (die > 0 ? 1.5 : 6.5))), 6);
     R.heart.scale.setScalar(1 + 0.2 * beat);
     R.heart.visible = die < 1;
-    const hf = M2.heart >= 0 && E.isAlive(M2.heart) ? Math.max(0, E.flash[M2.heart]) * 6 : 0;
+    const hf = M2.heart >= 0 && E2.isAlive(M2.heart) ? Math.max(0, E2.flash[M2.heart]) * 6 : 0;
     R.heartMat.color.setRGB(0.95 + hf, 0.16 + 0.3 * beat + hf, 0.1 + hf);
     if (die > 0) R.heartMat.color.multiplyScalar(1 - 0.7 * die);
     if (torn && die === 0) {
       const hx = x + Math.sin(M2.yaw) * 6.4, hz = z + Math.cos(M2.yaw) * 6.4, r = 3.2 + 0.4 * beat;
       this.rim.put(this.at(hx, g + 0.12, hz, r, 1, r), this.col(16765514), 0.9);
     }
-    const fl = alive ? Math.max(0, E.flash[i]) * 2.4 : 0, st2 = M2.mode === "stagger" ? 0.1 + 0.05 * Math.sin(this.time * 12) : 0;
+    const fl = alive ? Math.max(0, E2.flash[i]) * 2.4 : 0, st2 = M2.mode === "stagger" ? 0.1 + 0.05 * Math.sin(this.time * 12) : 0;
     R.mat.emissive.setRGB(fl + st2, fl + st2 * 0.45, fl + st2 * 0.35);
     R.sacMat.emissive.setRGB(0.25 + fl + 0.12 * Math.sin(this.time * 3), 0.09 + fl, fl);
     R.glow.color.setHex(die > 0 ? 3811872 : M2.phase >= 3 ? 16734778 : B3.eye);
@@ -62572,7 +64432,7 @@ class Boss3View {
       this.gaitReady = false;
       return;
     }
-    const T = w.terrain, v = Math.hypot(vx, vz), fast = v > 15 || M2.alt !== 0;
+    const T2 = w.terrain, v = Math.hypot(vx, vz), fast = v > 15 || M2.alt !== 0;
     const L1 = 4.7, L2 = 6.7;
     for (let k = 0; k < LEGS; k++) {
       const wa = M2.yaw - LEG_ANG[k], ux = -Math.sin(wa), uz = -Math.cos(wa);
@@ -62604,10 +64464,10 @@ class Boss3View {
         this.fz[k] = lerp(this.sz[k], this.tz[k], u2);
         lift2 = Math.sin(u2 * Math.PI) * 1.8;
       }
-      let fx = this.fx[k], fz = this.fz[k], fy = T.rawHeight(fx, fz) + lift2 + Math.min(0, M2.alt) * 0.8 + Math.max(0, M2.alt);
+      let fx = this.fx[k], fz = this.fz[k], fy = T2.rawHeight(fx, fz) + lift2 + Math.min(0, M2.alt) * 0.8 + Math.max(0, M2.alt);
       let straight = false;
       if (M2.legT[k] >= 0) {
-        const lt = M2.legT[k], ty = T.rawHeight(M2.legX[k], M2.legZ[k]);
+        const lt = M2.legT[k], ty = T2.rawHeight(M2.legX[k], M2.legZ[k]);
         if (lt < STAB_WIND) {
           const u2 = easeOut(clamp01$2(lt / (STAB_WIND * 0.7))), down = clamp01$2((lt - STAB_WIND * 0.88) / (STAB_WIND * 0.12));
           fx = lerp(fx, M2.legX[k], u2);
@@ -62652,12 +64512,12 @@ class Boss3View {
         l2 = D * 0.58;
         this.knee.copy(this.hip).addScaledVector(this.dir, l1);
       } else {
-        const a = (l1 * l1 - l2 * l2 + D * D) / (2 * D), h2 = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+        const a = (l1 * l1 - l2 * l2 + D * D) / (2 * D), h3 = Math.sqrt(Math.max(0, l1 * l1 - a * a));
         const d = this.dir.y;
         this.p.set(-this.dir.x * d, 1 - d * d, -this.dir.z * d);
         const pl = this.p.length() || 1;
         this.p.divideScalar(pl);
-        this.knee.copy(this.hip).addScaledVector(this.dir, a).addScaledVector(this.p, h2);
+        this.knee.copy(this.hip).addScaledVector(this.dir, a).addScaledVector(this.p, h3);
       }
       const wide = straight ? 1.7 : 1;
       const hot = M2.legT[k] >= 0 && M2.legT[k] < STAB_WIND ? 0.6 + 0.4 * Math.sin(this.time * 24) : 0;
@@ -62676,34 +64536,34 @@ class Boss3View {
     b.put(this.m.compose(a, this.q, this.s), this.c);
   }
   drawEggs(w, M2) {
-    const E = w.enemies, ty = types3(w).egg;
+    const E2 = w.enemies, ty = types3(w).egg;
     for (let k = 0; k < M2.eggSlot.length; k++) {
       const e = M2.eggSlot[k];
-      if (e < 0 || !E.isAlive(e) || E.type[e] !== ty) continue;
-      const u2 = clamp01$2(M2.eggT[k] / MOTHER_TUNING.eggHatch), sh = u2 > 0.6 ? Math.sin(this.time * (20 + u2 * 40) + k) * 0.12 * u2 : 0, s = 0.9 + 0.45 * u2, f2 = Math.max(0, E.flash[e]) * 14, hot = u2 * u2 * (0.6 + 0.4 * Math.sin(this.time * (6 + 22 * u2)));
+      if (e < 0 || !E2.isAlive(e) || E2.type[e] !== ty) continue;
+      const u2 = clamp01$2(M2.eggT[k] / MOTHER_TUNING.eggHatch), sh = u2 > 0.6 ? Math.sin(this.time * (20 + u2 * 40) + k) * 0.12 * u2 : 0, s = 0.9 + 0.45 * u2, f2 = Math.max(0, E2.flash[e]) * 14, hot = u2 * u2 * (0.6 + 0.4 * Math.sin(this.time * (6 + 22 * u2)));
       this.c.setRGB(1 + f2 + hot * 1.4, 1 + f2 + hot * 0.3, 1 + f2);
-      this.eggs.put(this.at(E.x[e], E.y[e], E.z[e], s, s * (1 + 0.1 * Math.sin(this.time * 5 + k)), s, k * 1.7, sh, sh), this.c);
+      this.eggs.put(this.at(E2.x[e], E2.y[e], E2.z[e], s, s * (1 + 0.1 * Math.sin(this.time * 5 + k)), s, k * 1.7, sh, sh), this.c);
     }
   }
   /** The mound over the burrowed Mother and the furrow it leaves. */
   drawTrail(S, dt) {
-    const h2 = S.haz.items.find((q) => q.active && q.kind === "crack");
+    const h3 = S.haz.items.find((q) => q.active && q.kind === "crack");
     for (let k = 0; k < TRAIL; k++) this.trT[k] += dt;
-    if (h2) {
+    if (h3) {
       this.trAcc += dt;
       if (this.trAcc > 0.045) {
         this.trAcc = 0;
         const k = this.trI++ % TRAIL;
-        this.trX[k] = h2.x;
-        this.trY[k] = h2.gy;
-        this.trZ[k] = h2.z;
+        this.trX[k] = h3.x;
+        this.trY[k] = h3.gy;
+        this.trZ[k] = h3.z;
         this.trT[k] = 0;
       }
-      const r = h2.r;
-      this.rim.put(this.at(h2.x, h2.gy + 0.12, h2.z, r, 1, r), this.col(B3.danger), 0.7 + 0.3 * Math.sin(this.time * 24));
+      const r = h3.r;
+      this.rim.put(this.at(h3.x, h3.gy + 0.12, h3.z, r, 1, r), this.col(B3.danger), 0.7 + 0.3 * Math.sin(this.time * 24));
       for (let k = 0; k < 9; k++) {
-        const a = k / 9 * Math.PI * 2 + h2.t * 3, q = r * (0.35 + 0.5 * hashRand(k)), s = r * 0.5 * (0.8 + 0.4 * Math.abs(Math.sin(this.time * 17 + k * 2)));
-        this.clods.put(this.at(h2.x + Math.cos(a) * q, h2.gy + 0.35 * Math.abs(Math.sin(this.time * 19 + k)), h2.z + Math.sin(a) * q, s, s, s, k), this.col(16777215));
+        const a = k / 9 * Math.PI * 2 + h3.t * 3, q = r * (0.35 + 0.5 * hashRand(k)), s = r * 0.5 * (0.8 + 0.4 * Math.abs(Math.sin(this.time * 17 + k * 2)));
+        this.clods.put(this.at(h3.x + Math.cos(a) * q, h3.gy + 0.35 * Math.abs(Math.sin(this.time * 19 + k)), h3.z + Math.sin(a) * q, s, s, s, k), this.col(16777215));
       }
     }
     for (let k = 0; k < TRAIL; k++) {
@@ -62833,7 +64693,7 @@ class Ability3View {
     const ico = new IcosahedronGeometry(1, 1);
     const disc = flat(new CircleGeometry(1, 26)), ring2 = flat(new RingGeometry(0.9, 1, 44));
     const torus = new TorusGeometry(1, 0.05, 5, 30).rotateX(Math.PI / 2);
-    const blade = new OctahedronGeometry(0.5, 0).scale(0.34, 0.12, 1.9);
+    const blade2 = new OctahedronGeometry(0.5, 0).scale(0.34, 0.12, 1.9);
     const dagger = new OctahedronGeometry(0.5, 0).scale(0.22, 0.12, 1.05);
     const tube = new CylinderGeometry(0.75, 1, 1, 14, 1, true).translate(0, 0.5, 0);
     const cone = new ConeGeometry(1, 1, 7, 1, true).translate(0, 0.5, 0);
@@ -62845,9 +64705,9 @@ class Ability3View {
     this.ring = new Batch2(ring2, glow$1(0.85, DoubleSide, false), CLOUD_CAP + WELL_CAP * 3 + COMET_CAP * 4 + STRIKE_CAP * 2 + 8, 10);
     this.dark = new Batch2(new IcosahedronGeometry(1, 2), new MeshBasicMaterial({ color: 16777215, transparent: true, opacity: 0.92, depthWrite: false }), WELL_CAP + 1, 12);
     this.swirl = new Batch2(torus, glow$1(0.8, DoubleSide), WELL_CAP * 4 + ORB_CAP * 2, 13);
-    this.blades = new Batch2(blade, new MeshLambertMaterial({ color: 16777215, emissive: 4872816 }), BLADE_CAP);
+    this.blades = new Batch2(blade2, new MeshLambertMaterial({ color: 16777215, emissive: 4872816 }), BLADE_CAP);
     this.blades.mesh.castShadow = true;
-    this.bladeGlow = new Batch2(blade, glow$1(0.35), BLADE_CAP * 3, 14);
+    this.bladeGlow = new Batch2(blade2, glow$1(0.35), BLADE_CAP * 3, 14);
     this.daggers = new Batch2(dagger, new MeshBasicMaterial({ color: 16777215 }), DAGGER_CAP);
     this.daggerGlow = new Batch2(dagger, glow$1(0.4), DAGGER_CAP * 2, 14);
     this.pillars = new Batch2(tube, glow$1(0.55, DoubleSide), PILLAR_CAP + STRIKE_CAP * 2, 15);
@@ -62960,14 +64820,14 @@ class Ability3View {
     }
     for (let k = 0; k < PILLAR_CAP; k++) {
       if (S.ft[k] >= PILLAR_LIFE) continue;
-      const u2 = S.ft[k] / PILLAR_LIFE, h2 = 7 * Math.sin(Math.min(1, u2 * 1.6) * Math.PI * 0.5), f2 = 1 - u2 * u2, r = S.fr[k] * (0.55 + u2 * 0.35);
-      this.pillars.put(S.fx[k], S.fy[k], S.fz[k], r, h2, r, 0, t2 * 4 + k, 0, C$2.pillar, f2);
-      this.cones.put(S.fx[k], S.fy[k], S.fz[k], r * 0.7, h2 * 1.25, r * 0.7, 0, -t2 * 6, 0, C$2.pillar, f2);
-      this.cones.put(S.fx[k], S.fy[k], S.fz[k], r * 0.35, h2 * 0.95, r * 0.35, 0, t2 * 5, 0, C$2.pillarCore, f2);
+      const u2 = S.ft[k] / PILLAR_LIFE, h3 = 7 * Math.sin(Math.min(1, u2 * 1.6) * Math.PI * 0.5), f2 = 1 - u2 * u2, r = S.fr[k] * (0.55 + u2 * 0.35);
+      this.pillars.put(S.fx[k], S.fy[k], S.fz[k], r, h3, r, 0, t2 * 4 + k, 0, C$2.pillar, f2);
+      this.cones.put(S.fx[k], S.fy[k], S.fz[k], r * 0.7, h3 * 1.25, r * 0.7, 0, -t2 * 6, 0, C$2.pillar, f2);
+      this.cones.put(S.fx[k], S.fy[k], S.fz[k], r * 0.35, h3 * 0.95, r * 0.35, 0, t2 * 5, 0, C$2.pillarCore, f2);
     }
     for (let k = 0; k < S.comets; k++) {
-      const u2 = Math.min(1, S.mt[k] / S.mdelay[k]), r = S.mr[k], h2 = (1 - u2) * (1 - u2 * 0.35) * 48, off = (1 - u2) * 20;
-      const x = S.mx[k] + off, y = S.my[k] + 1.2 + h2, z = S.mz[k] - off * 0.6, sz = 1.2 + r * 0.24;
+      const u2 = Math.min(1, S.mt[k] / S.mdelay[k]), r = S.mr[k], h3 = (1 - u2) * (1 - u2 * 0.35) * 48, off = (1 - u2) * 20;
+      const x = S.mx[k] + off, y = S.my[k] + 1.2 + h3, z = S.mz[k] - off * 0.6, sz = 1.2 + r * 0.24;
       this.solid.put(x, y, z, sz, sz, sz, t2 * 2, t2 * 1.5, 0, C$2.comet);
       this.halo.put(x, y, z, sz * 1.6, sz * 1.6, sz * 1.6, 0, 0, 0, C$2.cometTail, 1.2);
       const dl = Math.hypot(20, 48, 12);
@@ -62996,12 +64856,12 @@ class Ability3View {
       }
     }
     if (S.novaT < 0.9) {
-      const u2 = S.novaT / 0.9, front = Math.min(1, u2 * 3.2) * S.novaR, h2 = Math.sin(Math.PI * Math.min(1, u2 * 1.15));
+      const u2 = S.novaT / 0.9, front = Math.min(1, u2 * 3.2) * S.novaR, h3 = Math.sin(Math.PI * Math.min(1, u2 * 1.15));
       for (let q = 0; q < SPIKES; q++) {
         const a = q * 2.399963, d = S.novaR * Math.sqrt((q + 0.5) / SPIKES);
-        if (d > front || h2 <= 0) continue;
+        if (d > front || h3 <= 0) continue;
         const x = S.novaX + Math.cos(a) * d, z = S.novaZ + Math.sin(a) * d, s = 0.5 + q * 13 % 7 / 9;
-        this.spikes.put(x, w.terrain.rawHeight(x, z) - 0.15, z, s, s * 3.2 * h2, s, Math.sin(a) * 0.35, a, -Math.cos(a) * 0.35, C$2.ice);
+        this.spikes.put(x, w.terrain.rawHeight(x, z) - 0.15, z, s, s * 3.2 * h3, s, Math.sin(a) * 0.35, a, -Math.cos(a) * 0.35, C$2.ice);
       }
     }
   }
@@ -63010,14 +64870,14 @@ class Ability3View {
     const R = w.itemRules, p2 = w.player;
     this.eyes.begin();
     if (p2.alive && w.ruleStacks("watcherEye") > 0) {
-      const E = w.enemies;
+      const E2 = w.enemies;
       let n = 0;
-      for (let k = 0; k < E.count && n < EYES; k++) {
-        const e = E.active[k];
+      for (let k = 0; k < E2.count && n < EYES; k++) {
+        const e = E2.active[k];
         if (!inSight(w, e)) continue;
         n++;
-        const d = E.types[E.type[e]], r = Math.min(2.4, 0.3 + E.radius[e] * 0.3);
-        this.eyes.put(E.x[e], E.y[e] + E.alt[e] + (d ? d.height * E.scale[e] : 1) + 0.45 + Math.sin(this.time * 5 + e) * 0.06, E.z[e], r, r, r * 0.55, Math.PI / 2, w.input.yaw, 0, C$2.eye);
+        const d = E2.types[E2.type[e]], r = Math.min(2.4, 0.3 + E2.radius[e] * 0.3);
+        this.eyes.put(E2.x[e], E2.y[e] + E2.alt[e] + (d ? d.height * E2.scale[e] : 1) + 0.45 + Math.sin(this.time * 5 + e) * 0.06, E2.z[e], r, r, r * 0.55, Math.PI / 2, w.input.yaw, 0, C$2.eye);
       }
     }
     this.eyes.end();
@@ -63133,9 +64993,9 @@ class AllyView {
   }
   update(w, dt) {
     this.time += dt;
-    const A = w.allies, t2 = this.time;
+    const A2 = w.allies, t2 = this.time;
     let clones = false;
-    for (let k = 0; k < A.count; k++) if (A.kind[k] === ALLY_CLONE) {
+    for (let k = 0; k < A2.count; k++) if (A2.kind[k] === ALLY_CLONE) {
       clones = true;
       break;
     }
@@ -63145,15 +65005,15 @@ class AllyView {
     this.beetles.begin();
     this.rings.begin();
     for (const b of this.risen.values()) b.begin();
-    for (let k = 0; k < A.count; k++) {
-      const x = A.x[k], y = A.y[k], z = A.z[k], yaw = A.yaw[k], sc = A.scale[k], kind = A.kind[k];
-      const age = A.t[k], left = A.life[k] - age, v = Math.min(1, Math.hypot(A.vx[k], A.vz[k]) / 6);
-      const pop2 = Math.min(1, age * 5), swing2 = Math.max(0, 1 - A.swing[k] / 0.22);
+    for (let k = 0; k < A2.count; k++) {
+      const x = A2.x[k], y = A2.y[k], z = A2.z[k], yaw = A2.yaw[k], sc = A2.scale[k], kind = A2.kind[k];
+      const age = A2.t[k], left = A2.life[k] - age, v = Math.min(1, Math.hypot(A2.vx[k], A2.vz[k]) / 6);
+      const pop2 = Math.min(1, age * 5), swing2 = Math.max(0, 1 - A2.swing[k] / 0.22);
       const k1 = left < 1 ? 0.65 + 0.5 * Math.abs(Math.sin(t2 * 16)) : 1;
       if (kind === ALLY_CLONE) {
         const s = sc * pop2, bob = Math.abs(Math.sin(t2 * 9 + k)) * 0.08 * v, lean = v * 0.18 + swing2 * 0.25;
-        const swell = A.blast[k] > 0 && left < 0.4 ? 1 + (0.4 - left) * 0.8 : 1, col = A.elite[k] ? C$1.cloneElite : C$1.clone;
-        this.clones.put(x, y + bob, z, s * swell, s * swell, s * swell, -lean, yaw, 0, col, k1 * (A.elite[k] ? 1.5 : 1.1));
+        const swell = A2.blast[k] > 0 && left < 0.4 ? 1 + (0.4 - left) * 0.8 : 1, col = A2.elite[k] ? C$1.cloneElite : C$1.clone;
+        this.clones.put(x, y + bob, z, s * swell, s * swell, s * swell, -lean, yaw, 0, col, k1 * (A2.elite[k] ? 1.5 : 1.1));
         if (this.weapons) {
           const hx = 0.38 * s, hz = -0.1 * s - swing2 * 0.25, c = Math.cos(yaw), sn = Math.sin(yaw);
           this.weapons.put(x + hx * c + hz * sn, y + bob + 0.62 * s, z - hx * sn + hz * c, s, s, s, 0.55 - swing2 * 2.1, yaw + swing2 * 0.9 * (k & 1 ? 1 : -1), -0.25, col, k1 * (1.2 + swing2));
@@ -63164,9 +65024,9 @@ class AllyView {
         this.beetles.put(x, y + hop, z, s, s, s, swing2 * 0.5 - v * 0.08, yaw, Math.sin(t2 * 22 + k) * 0.08 * v, 16777215, k1);
         this.rings.put(x, y + 0.05, z, 0.6, 1, 0.6, 0, t2, 0, C$1.ring, 0.55 * k1);
       } else {
-        const rise = Math.min(1, age / 0.7), def = w.enemies.types[A.etype[k]], h2 = def ? def.height * sc : 1.5;
+        const rise = Math.min(1, age / 0.7), def = w.enemies.types[A2.etype[k]], h3 = def ? def.height * sc : 1.5;
         const bob = Math.abs(Math.sin(t2 * 8 + k)) * 0.1 * v;
-        this.risenBatch(w, A.etype[k]).put(x, y + bob - (1 - rise) * h2, z, sc, sc, sc, -0.15 * v - swing2 * 0.45, yaw, Math.sin(t2 * 8 + k) * 0.1 * v, C$1.risen, k1 * 1.15);
+        this.risenBatch(w, A2.etype[k]).put(x, y + bob - (1 - rise) * h3, z, sc, sc, sc, -0.15 * v - swing2 * 0.45, yaw, Math.sin(t2 * 8 + k) * 0.1 * v, C$1.risen, k1 * 1.15);
         this.rings.put(x, y + 0.06, z, 0.95 * sc, 1, 0.95 * sc, 0, t2, 0, C$1.ring, 0.9 * k1);
       }
     }
@@ -63191,7 +65051,7 @@ class PortalView {
     __publicField(this, "time", 0);
     __publicField(this, "glow", 0);
     this.group.name = "portal";
-    const stone = new MeshLambertMaterial({ vertexColors: true });
+    const stone2 = new MeshLambertMaterial({ vertexColors: true });
     const add2 = (color, opacity) => new MeshBasicMaterial({
       color,
       transparent: true,
@@ -63210,12 +65070,12 @@ class PortalView {
       ));
     }
     blocks.push(part(new CylinderGeometry(PORTAL_RADIUS, PORTAL_RADIUS + 0.4, 0.24, 10), PORTAL_LOOK.stone, { pos: [0, -HEIGHT + 0.1, 0], jitter: 0.1, seed: 930 }));
-    const arch = new Mesh(merge(blocks), stone);
-    arch.castShadow = true;
+    const arch2 = new Mesh(merge(blocks), stone2);
+    arch2.castShadow = true;
     this.ring = new Mesh(new TorusGeometry(1.95, 0.1, 6, 36), add2(PORTAL_LOOK.rune, 0.95));
     this.veilMat = add2(PORTAL_LOOK.veil, 0.45);
     this.veil = new Mesh(new CircleGeometry(1.9, 6), this.veilMat);
-    this.gate.add(arch, this.ring, this.veil);
+    this.gate.add(arch2, this.ring, this.veil);
     this.gate.position.y = HEIGHT;
     const floor = new RingGeometry(PORTAL_RADIUS - 0.2, PORTAL_RADIUS, 36);
     floor.rotateX(-Math.PI / 2);
@@ -63248,7 +65108,7 @@ class PortalView {
     this.disc.scale.setScalar(1 + 0.03 * Math.sin(this.time * 4));
   }
 }
-function inst(geo, mat, cap2, order = 0, shadow = false) {
+function inst(geo, mat, cap2, order = 0, shadow2 = false) {
   const mesh2 = new InstancedMesh(geo, mat, cap2);
   mesh2.instanceMatrix.setUsage(DynamicDrawUsage);
   const colors = new Float32Array(cap2 * 3).fill(1);
@@ -63256,7 +65116,7 @@ function inst(geo, mat, cap2, order = 0, shadow = false) {
   mesh2.count = 0;
   mesh2.frustumCulled = false;
   mesh2.renderOrder = order;
-  mesh2.castShadow = shadow;
+  mesh2.castShadow = shadow2;
   return { mesh: mesh2, colors, n: 0, cap: cap2 };
 }
 function flush(b) {
@@ -63419,13 +65279,13 @@ class ForestFxView {
   }
   drawPads(w) {
     this.pads.n = 0;
-    const T = w.terrain;
-    for (let k = 0; k < T.pads.length && k < PAD_CAP; k++) {
-      const o2 = T.pads[k], t2 = w.forest.padT[k];
-      if (T.isCrumbleGone(o2.x, o2.z)) continue;
+    const T2 = w.terrain;
+    for (let k = 0; k < T2.pads.length && k < PAD_CAP; k++) {
+      const o2 = T2.pads[k], t2 = w.forest.padT[k];
+      if (T2.isCrumbleGone(o2.x, o2.z)) continue;
       const wob = t2 < 1.2 ? Math.cos(t2 * 22) * Math.exp(-t2 * 4) * 0.42 : Math.sin(this.time * 2 + k) * 0.02;
-      const h2 = o2.top - T.rawHeight(o2.x, o2.z) + 0.25;
-      this.p.set(o2.x, o2.top - 0.02 - Math.max(0, wob) * h2 * 0.4, o2.z);
+      const h3 = o2.top - T2.rawHeight(o2.x, o2.z) + 0.25;
+      this.p.set(o2.x, o2.top - 0.02 - Math.max(0, wob) * h3 * 0.4, o2.z);
       this.e.set(0, k * 1.7, 0);
       this.q.setFromEuler(this.e);
       this.s.set(o2.r * (1 + wob * 0.25), o2.r * (1 - wob * 0.6), o2.r * (1 + wob * 0.25));
@@ -63435,10 +65295,10 @@ class ForestFxView {
   }
   drawPods(w) {
     this.pods.n = 0;
-    const T = w.terrain, F = w.forest;
-    for (let k = 0; k < T.pods.length && k < POD_CAP; k++) {
-      const o2 = T.pods[k], st2 = F.podState[k], t2 = F.podT[k];
-      if (T.isCrumbleGone(o2.x, o2.z)) continue;
+    const T2 = w.terrain, F = w.forest;
+    for (let k = 0; k < T2.pods.length && k < POD_CAP; k++) {
+      const o2 = T2.pods[k], st2 = F.podState[k], t2 = F.podT[k];
+      if (T2.isCrumbleGone(o2.x, o2.z)) continue;
       let s = o2.r * (1 + 0.04 * Math.sin(this.time * 2.4 + k)), g = 1;
       if (st2 === POD_SWELL) {
         const u2 = Math.min(1, t2 / POD_FUSE);
@@ -63459,13 +65319,13 @@ class ForestFxView {
   }
   /** Rebuilds one patch: thorns + carpet. */
   patch(w, z) {
-    const F = w.forest, T = w.terrain, on = F.zOn[z] === 1 && !T.isCrumbleGone(F.zx[z], F.zz[z]);
+    const F = w.forest, T2 = w.terrain, on = F.zOn[z] === 1 && !T2.isCrumbleGone(F.zx[z], F.zz[z]);
     F.zmax[z];
     if (on && this.ver[z] !== F.zVer[z]) {
       this.ver[z] = F.zVer[z];
       for (let k = 0; k < THORNS; k++) {
         const a = this.thA(z, k), d = this.thD(k) * 7.5;
-        this.thornH[z * THORNS + k] = T.rawHeight(F.zx[z] + Math.cos(a) * d, F.zz[z] + Math.sin(a) * d);
+        this.thornH[z * THORNS + k] = T2.rawHeight(F.zx[z] + Math.cos(a) * d, F.zz[z] + Math.sin(a) * d);
       }
       this.shownR[z] = -1;
     }
@@ -63492,13 +65352,13 @@ class ForestFxView {
     if (Math.abs(this.shownR[z] - r) > 0.12) {
       this.shownR[z] = r;
       const o22 = z * CARPET_V;
-      this.carpetH[o22] = T.rawHeight(F.zx[z], F.zz[z]);
+      this.carpetH[o22] = T2.rawHeight(F.zx[z], F.zz[z]);
       for (let q = 0; q < RINGS; q++) for (let s = 0; s < SEGS; s++) {
         const a = s / SEGS * Math.PI * 2, d = r * RING_AT[q];
         const i = o22 + 1 + q * SEGS + s, x = F.zx[z] + Math.cos(a) * d, y = F.zz[z] + Math.sin(a) * d;
         this.carpetPos[i * 3] = x;
         this.carpetPos[i * 3 + 2] = y;
-        this.carpetH[i] = T.rawHeight(x, y);
+        this.carpetH[i] = T2.rawHeight(x, y);
       }
       this.carpetPos[o22 * 3] = F.zx[z];
       this.carpetPos[o22 * 3 + 2] = F.zz[z];
@@ -63544,8 +65404,8 @@ class ForestFxView {
       this.put(this.disc, pod ? FOREST_PAL.cloudPodFog : FOREST_PAL.cloudEnemy, fade);
       const n = pod ? PUFFS : 4;
       for (let q = 0; q < n; q++) {
-        const a = q * 2.4 + k + this.time * 0.35, d = r * (0.2 + 0.55 * hashRand(k * 13 + q)), h2 = (pod ? 0.9 : 0.35) + 0.25 * Math.sin(this.time * 1.7 + q * 2);
-        this.p.set(F.cx[k] + Math.cos(a) * d, F.cy[k] + h2, F.cz[k] + Math.sin(a) * d);
+        const a = q * 2.4 + k + this.time * 0.35, d = r * (0.2 + 0.55 * hashRand(k * 13 + q)), h3 = (pod ? 0.9 : 0.35) + 0.25 * Math.sin(this.time * 1.7 + q * 2);
+        this.p.set(F.cx[k] + Math.cos(a) * d, F.cy[k] + h3, F.cz[k] + Math.sin(a) * d);
         this.s.setScalar(r * (pod ? 0.36 : 0.26) * (0.7 + 0.5 * hashRand(k * 7 + q)) * grow * Math.max(0.05, fade));
         this.q.identity();
         this.put(this.puffs, pod ? FOREST_PAL.cloudPodFog : FOREST_PAL.cloudEnemyFog, 1);
@@ -63561,8 +65421,8 @@ class ForestFxView {
     for (let k = 0; k < F.lobCount; k++) for (let q = 0; q < 3; q++) {
       const u2 = F.lt[k] / F.lDur[k] - q * 0.045;
       if (u2 < 0) continue;
-      const h2 = 5.5;
-      this.p.set(F.lx0[k] + (F.lx1[k] - F.lx0[k]) * u2, F.ly0[k] + (F.ly1[k] - F.ly0[k]) * u2 + 4 * h2 * u2 * (1 - u2), F.lz0[k] + (F.lz1[k] - F.lz0[k]) * u2);
+      const h3 = 5.5;
+      this.p.set(F.lx0[k] + (F.lx1[k] - F.lx0[k]) * u2, F.ly0[k] + (F.ly1[k] - F.ly0[k]) * u2 + 4 * h3 * u2 * (1 - u2), F.lz0[k] + (F.lz1[k] - F.lz0[k]) * u2);
       this.e.set(this.time * 6 + k, this.time * 4, 0);
       this.q.setFromEuler(this.e);
       this.s.setScalar(q === 0 ? 0.34 : 0.24 - q * 0.06);
@@ -63572,14 +65432,14 @@ class ForestFxView {
   }
   /** «Корневик» is the priority target: a warm pillar of light marks him over the horde. */
   drawBeacons(w) {
-    const E = w.enemies;
+    const E2 = w.enemies;
     this.beacon.n = 0;
     this.q.identity();
-    for (let k = 0; k < E.count; k++) {
-      const i = E.active[k];
-      if (E.ai[i] !== AI_SUPPORT || E.spawnT[i] < 0.3) continue;
-      const cast2 = E.st[i] === 1 ? 1 + E.stT[i] * 1.6 : 1, sc = E.scale[i];
-      this.p.set(E.x[i], E.y[i], E.z[i]);
+    for (let k = 0; k < E2.count; k++) {
+      const i = E2.active[k];
+      if (E2.ai[i] !== AI_SUPPORT || E2.spawnT[i] < 0.3) continue;
+      const cast2 = E2.st[i] === 1 ? 1 + E2.stT[i] * 1.6 : 1, sc = E2.scale[i];
+      this.p.set(E2.x[i], E2.y[i], E2.z[i]);
       this.s.set(cast2 * sc, sc, cast2 * sc);
       this.put(this.beacon, FOREST_PAL.glow, 0.8 + 0.2 * Math.sin(this.time * 4 + i));
       if (this.beacon.n >= BEACONS) break;
@@ -63869,23 +65729,23 @@ class AbilityView {
     this.bladeGlow.instanceMatrix.needsUpdate = true;
   }
   updateSun(w, emit) {
-    const A = w.abil;
-    this.sun.visible = A.sunActive;
-    this.sunHalo.visible = A.sunActive;
-    this.sunAura.visible = A.sunActive;
-    if (!A.sunActive) return;
-    const pulse2 = 1 + Math.sin(this.time * (5 + A.sunPower * 1.5)) * 0.06;
-    const sz = A.sunSize * pulse2;
-    this.sun.position.set(A.sunX, A.sunY, A.sunZ);
+    const A2 = w.abil;
+    this.sun.visible = A2.sunActive;
+    this.sunHalo.visible = A2.sunActive;
+    this.sunAura.visible = A2.sunActive;
+    if (!A2.sunActive) return;
+    const pulse2 = 1 + Math.sin(this.time * (5 + A2.sunPower * 1.5)) * 0.06;
+    const sz = A2.sunSize * pulse2;
+    this.sun.position.set(A2.sunX, A2.sunY, A2.sunZ);
     this.sun.scale.setScalar(sz * 0.7);
     this.sunHalo.position.copy(this.sun.position);
     this.sunHalo.scale.setScalar(sz * 1.25);
-    this.sunAura.position.set(A.sunX, A.sunY - 0.6, A.sunZ);
-    this.sunAura.scale.set(A.sunAuraR, A.sunAuraR * 0.45, A.sunAuraR);
-    this.sunAura.material.opacity = 0.07 + 0.025 * A.sunPower;
+    this.sunAura.position.set(A2.sunX, A2.sunY - 0.6, A2.sunZ);
+    this.sunAura.scale.set(A2.sunAuraR, A2.sunAuraR * 0.45, A2.sunAuraR);
+    this.sunAura.material.opacity = 0.07 + 0.025 * A2.sunPower;
     if (emit) {
-      this.sparks.emit(A.sunX, A.sunY, A.sunZ, O_SUN);
-      if (A.sunPower > 2.5) this.sparks.emit(A.sunX, A.sunY, A.sunZ, O_SUN);
+      this.sparks.emit(A2.sunX, A2.sunY, A2.sunZ, O_SUN);
+      if (A2.sunPower > 2.5) this.sparks.emit(A2.sunX, A2.sunY, A2.sunZ, O_SUN);
     }
   }
   updateZones(w, emit) {
@@ -63926,8 +65786,8 @@ class AbilityView {
     const arr = this.meteors.instanceMatrix.array, ra = this.rings.instanceMatrix.array;
     for (let k = 0; k < n; k++) {
       const t2 = Math.min(1, S.mt[k] / Math.max(0.05, S.mdelay[k]));
-      const h2 = (1 - t2) * 26;
-      this.p.set(S.mx[k] + (1 - t2) * 9, S.my[k] + h2 + 0.5, S.mz[k] - (1 - t2) * 5);
+      const h3 = (1 - t2) * 26;
+      this.p.set(S.mx[k] + (1 - t2) * 9, S.my[k] + h3 + 0.5, S.mz[k] - (1 - t2) * 5);
       this.e.set(this.time * 4 + k, this.time * 3, 0);
       this.q.setFromEuler(this.e);
       this.s.setScalar(0.8 + S.mr[k] * 0.18);
@@ -63954,19 +65814,19 @@ class AbilityView {
     }
   }
   updateStatus(w, emit) {
-    const S = w.status, E = w.enemies;
+    const S = w.status, E2 = w.enemies;
     const arr = this.ice.instanceMatrix.array;
     let ice = 0, budget = 60;
     for (let k = 0; k < S.activeCount; k++) {
       const e = S.active[k];
-      if (!S.inActive[e] || !E.isAlive(e)) continue;
-      const def = E.types[E.type[e]];
-      const h2 = def ? def.height : 1.2, r = def ? def.radius : 0.5;
+      if (!S.inActive[e] || !E2.isAlive(e)) continue;
+      const def = E2.types[E2.type[e]];
+      const h3 = def ? def.height : 1.2, r = def ? def.radius : 0.5;
       if (S.freezeT[e] > 0 && ice < MAX_ICE) {
-        this.p.set(E.x[e], E.y[e] + h2 * 0.5, E.z[e]);
+        this.p.set(E2.x[e], E2.y[e] + h3 * 0.5, E2.z[e]);
         this.e.set(0.3, e * 1.7, 0.2);
         this.q.setFromEuler(this.e);
-        this.s.set(r * 1.5, h2 * 0.75, r * 1.5);
+        this.s.set(r * 1.5, h3 * 0.75, r * 1.5);
         this.m.compose(this.p, this.q, this.s);
         this.m.toArray(arr, ice * 16);
         ice++;
@@ -63975,21 +65835,21 @@ class AbilityView {
       if ((e + Math.floor(this.time * 30)) % 3 !== 0) continue;
       if (S.igniteT[e] > 0) {
         O_FLAME.radius = r * 0.7;
-        this.sparks.emit(E.x[e], E.y[e] + h2 * 0.6, E.z[e], O_FLAME);
+        this.sparks.emit(E2.x[e], E2.y[e] + h3 * 0.6, E2.z[e], O_FLAME);
         budget--;
       }
       if (S.poisonT[e] > 0) {
         O_POISON.radius = r * 0.7;
-        this.sparks.emit(E.x[e], E.y[e] + h2 * 0.7, E.z[e], O_POISON);
+        this.sparks.emit(E2.x[e], E2.y[e] + h3 * 0.7, E2.z[e], O_POISON);
         budget--;
       }
       if (S.chillT[e] > 0 && S.freezeT[e] <= 0) {
         O_FROST.radius = r;
-        this.sparks.emit(E.x[e], E.y[e] + h2 * 0.5, E.z[e], O_FROST);
+        this.sparks.emit(E2.x[e], E2.y[e] + h3 * 0.5, E2.z[e], O_FROST);
         budget--;
       }
       if (S.stunT[e] > 0) {
-        this.sparks.emit(E.x[e], E.y[e] + h2 + 0.2, E.z[e], O_STUN);
+        this.sparks.emit(E2.x[e], E2.y[e] + h3 + 0.2, E2.z[e], O_STUN);
         budget--;
       }
     }
@@ -64008,52 +65868,75 @@ class AbilityView {
     this.sunAura.visible = false;
   }
 }
-var define_BUILD_default = { version: "0.7.1", commit: "3bf0ba7", channel: "release", mode: "relics" };
-const BUILD = typeof define_BUILD_default !== "undefined" ? define_BUILD_default : { version: "0.0.0", commit: "local", channel: "dev" };
-function buildLabel(b = BUILD) {
-  return `${b.version}${b.channel === "release" ? "" : "-dev"}+${b.commit}`;
+function cloud(pos, nor, col, x, y, z, w, rng) {
+  const side = new Color().setHex(WORLD.cloudSide), top = new Color().setHex(WORLD.cloud), k = new Color(), ry = rng.range(0, 6.28), c = Math.cos(ry), s = Math.sin(ry), n = rng.int(4, 6);
+  for (let i = 0; i < n; i++) {
+    const u2 = n > 1 ? i / (n - 1) - 0.5 : 0, r = w * rng.range(0.24, 0.37) * (1 - Math.abs(u2) * 0.7), px2 = u2 * w * 1.3 + rng.range(-0.06, 0.06) * w, pz2 = rng.range(-0.2, 0.2) * w, py2 = i % 2 ? w * 0.05 : 0;
+    const g = new SphereGeometry(r, 9, 6), p2 = g.attributes.position, idx2 = g.index;
+    for (let q = 0; q < p2.count; q++) p2.setY(q, p2.getY(q) < 0 ? p2.getY(q) * 0.2 : p2.getY(q) * 0.62);
+    g.computeVertexNormals();
+    const m = g.attributes.normal;
+    for (let q = 0; q < idx2.count; q++) {
+      const j = idx2.getX(q), ax = p2.getX(j) + px2, az = p2.getZ(j) + pz2, nx = m.getX(j), ny = m.getY(j), nz = m.getZ(j), h3 = Math.max(0, Math.min(1, (ny + 0.35) / 1.1));
+      pos.push(x + ax * c + az * s, y + p2.getY(j) + py2, z - ax * s + az * c);
+      nor.push(nx * c + nz * s, ny, -nx * s + nz * c);
+      k.copy(side).lerp(top, h3 * h3 * (3 - 2 * h3));
+      col.push(k.r, k.g, k.b);
+    }
+    g.dispose();
+  }
 }
-function parseSeed(raw2) {
-  if (raw2 === null || !/^\d{1,10}$/.test(raw2)) return null;
-  const n = Number(raw2);
-  return n <= 2147483647 ? n : null;
+function cloudMesh(list, rng, mat) {
+  const pos = [], nor = [], col = [], g = new BufferGeometry();
+  for (const [x, y, z, w] of list) cloud(pos, nor, col, x, y, z, w, rng);
+  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+  g.setAttribute("normal", new Float32BufferAttribute(nor, 3));
+  g.setAttribute("color", new Float32BufferAttribute(col, 3));
+  return new Mesh(g, mat);
 }
-function readTestMode(search) {
-  const q = new URLSearchParams(search);
-  const seed = parseSeed(q.get("seed"));
-  return { on: q.has("test") || q.has("seed"), seed, badSeed: q.has("seed") && seed === null };
-}
-const LOCAL_HOST = /^(localhost|.*\.(localhost|local)|(127|10)(\.\d+){3}|(192\.168|169\.254|172\.(1[6-9]|2\d|3[01]))(\.\d+){2}|0\.0\.0\.0|\[(::1|f[cde][\da-f]*:.*)\])$/i;
-function isLocalPage(protocol, hostname) {
-  return protocol === "file:" || LOCAL_HOST.test(hostname);
-}
-function telemetryAllowed(mode, build = BUILD, localPage = LOCAL_PAGE) {
-  return build.channel === "release" && !mode.on && !localPage;
-}
-const LOCAL_PAGE = typeof location !== "undefined" && isLocalPage(location.protocol, location.hostname);
-const TEST_MODE = readTestMode(typeof location !== "undefined" ? location.search : "");
-const recordedEvents = [];
-function exposeTestHandle(world) {
-  if (!TEST_MODE.on) return;
-  window.descentTest = { build: buildLabel(), mode: TEST_MODE, world, events: recordedEvents };
-}
-function mountBuildLabel(root) {
-  const always = TEST_MODE.on || BUILD.channel !== "release";
-  const d = document.createElement("div");
-  d.textContent = (TEST_MODE.on ? `ТЕСТ${TEST_MODE.badSeed ? " · сид не распознан, случайный" : TEST_MODE.seed !== null ? ` · сид ${TEST_MODE.seed}` : ""} · ` : "") + buildLabel();
-  d.style.cssText = "position:fixed;right:10px;bottom:10px;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;color:rgba(255,255,255,.45);pointer-events:none;z-index:50";
-  root.appendChild(d);
-  return (onStartScreen) => {
-    d.style.display = onStartScreen || always ? "" : "none";
+function shardsScenery(seed, base2) {
+  const rng = new Rng(seed * 13 + 7), at2 = (a, r, y, w) => [Math.cos(a) * r, y, Math.sin(a) * r, w];
+  const soft2 = base2.clone();
+  soft2.emissive.setHex(14675698);
+  soft2.emissiveIntensity = 0.42;
+  const cloudMat = paintMaterial(soft2, null, "cloud");
+  soft2.dispose();
+  const high = [0, 1, 2, 3, 4, 5, 6].map((i) => at2(i / 7 * 6.283 + rng.range(-0.3, 0.3), rng.range(420, 620), rng.range(14, 60), rng.range(60, 120)));
+  const low2 = Array.from({ length: 15 }, (_, i) => at2(i / 15 * 6.283 * 3 + rng.range(-0.2, 0.2), 175 + i % 5 * 85 + rng.range(-25, 25), rng.range(-120, -48) - i % 5 * 8, rng.range(55, 115)));
+  const b = new Bag();
+  for (let i = 0; i < 13; i++) {
+    const a = i / 13 * Math.PI * 2 + rng.range(-0.16, 0.16), near2 = i % 4 === 1, r = near2 ? rng.range(235, 275) : rng.range(300, 540), R = near2 ? rng.range(15, 22) : rng.range(18, 40), x = Math.cos(a) * r, z = Math.sin(a) * r, y = rng.range(-62, 22) + (near2 ? 8 : 0);
+    islet(b, x, y, z, R, R * rng.range(1.7, 2.3), 13, seed + i * 7);
+    const n = 3 + i % 3, big2 = R / 17;
+    for (let k = 0; k < n; k++) {
+      const g2 = rng.range(0, 6.28), d = R * rng.range(0.3, 0.72);
+      pine(b, x + Math.cos(g2) * d, y, z + Math.sin(g2) * d, g2, big2 * rng.range(0.9, 1.5), rng.next(), false);
+    }
+    if (i % 4 === 1) tower(b, x + R * 0.15, y, z, 0, 0.5, big2 * rng.range(26, 36), big2 * 3.1, false);
+    else if (i % 2 === 0) spire(b, x, y, z, R * 0.42, R * rng.range(0.8, 1.5), seed + i);
+  }
+  const g = b.build();
+  g.deleteAttribute("aThr");
+  g.deleteAttribute("aCrack");
+  return {
+    high: cloudMesh(high, rng, cloudMat),
+    low: cloudMesh(low2, rng, cloudMat),
+    islands: new Mesh(g, paintMaterial(base2, null, "far")),
+    // clear blue comes down close to the horizon, a pale band lies on it; no disc of the sun
+    dome: (
+      /* glsl */
+      `
+        uniform vec3 uTop, uHorizon, uAbyssMid, uAbyssDeep;
+        varying vec3 vDir;
+        void main() {
+          float h = normalize( vDir ).y;
+          vec3 col = h >= 0.0 ? mix( uHorizon, uTop, smoothstep( 0.02, 0.3, h ) ) : mix( mix( uHorizon, uAbyssMid, smoothstep( 0.0, 0.35, - h ) ), uAbyssDeep, smoothstep( 0.35, 1.0, - h ) );
+          gl_FragColor = vec4( col, 1.0 );
+          #include <colorspace_fragment>
+        }`
+    )
   };
 }
-function pickMode(search, build = BUILD, test = TEST_MODE.on) {
-  const def = build.mode === "relics" ? "relics" : "classic";
-  if (build.channel === "release" && !test) return def;
-  const m = new URLSearchParams(search).get("mode");
-  return m === "relics" || m === "classic" ? m : def;
-}
-const GAME_MODE = pickMode(typeof location !== "undefined" ? location.search : "");
 class GameRenderer {
   constructor(canvas, uiRoot, world, hooks) {
     __publicField(this, "gl");
@@ -64066,6 +65949,10 @@ class GameRenderer {
     __publicField(this, "terrainView");
     __publicField(this, "terrainVersion");
     __publicField(this, "sky");
+    /** Relics mode: the approved look of floor 1 (render/shards). The forest keeps the old sky. */
+    __publicField(this, "painted");
+    __publicField(this, "plainSky");
+    __publicField(this, "paintedSky", null);
     __publicField(this, "playerView", new PlayerView());
     __publicField(this, "enemyView", new EnemyView());
     __publicField(this, "gemView", new GemView());
@@ -64117,9 +66004,14 @@ class GameRenderer {
     this.sun.shadow.normalBias = 0.04;
     this.scene.add(this.sun, this.sun.target);
     this.staticMat = new MeshLambertMaterial({ vertexColors: true });
-    this.sky = new SkyView(world.seed, this.staticMat, this.sunOffset);
+    this.painted = world.mode === "relics";
+    this.sky = this.plainSky = new SkyView(world.seed, this.staticMat, this.sunOffset);
     this.scene.add(this.sky.group);
-    this.terrainView = createFloorView(world.terrain, this.staticMat);
+    if (this.painted) {
+      this.paintedSky = new SkyView(world.seed, this.staticMat, this.sunOffset, shardsScenery(world.seed, this.staticMat));
+      this.scene.add(this.paintedSky.group);
+    }
+    this.terrainView = createFloorView(world.terrain, this.staticMat, this.painted);
     this.terrainVersion = world.terrainVersion;
     this.scene.add(this.terrainView.group);
     this.scene.add(this.playerView.root);
@@ -64135,7 +66027,7 @@ class GameRenderer {
     this.applyBiome(world.terrain.biome);
     this.content = new WorldContentView(world, this.staticMat);
     this.scene.add(this.content.group);
-    if (world.mode === "relics") __vitePreload(() => import("./chars-B7n7BOKl.js"), true ? [] : void 0, import.meta.url).then((m) => {
+    if (world.mode === "relics") __vitePreload(() => import("./chars-DUX9Wltx.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m) => {
       this.chars = new m.CharacterModels(this.scene, this.rig.camera);
     }).catch((e) => console.warn("[descent] character models not loaded", e));
     this.rig = new CameraRig(1);
@@ -64144,7 +66036,12 @@ class GameRenderer {
   }
   /** S3: sky, fog and lights of a biome (values in theme.ts). */
   applyBiome(id2) {
-    const L = BIOME_LOOK[id2];
+    const P2 = id2 === "shards" ? this.paintedSky : null, L = P2 ? SHARDS_LOOK : BIOME_LOOK[id2];
+    this.sky.group.visible = false;
+    this.sky = P2 ?? this.plainSky;
+    this.sky.group.visible = true;
+    if (P2) this.sunOffset.set(SUN.x, SUN.y, SUN.z).multiplyScalar(88);
+    else this.sunOffset.set(38, 70, 24);
     const fog = this.scene.fog;
     fog.color.setHex(L.fog);
     fog.near = L.fogNear;
@@ -64170,7 +66067,7 @@ class GameRenderer {
   onWorldReset(w) {
     if (w.terrainVersion !== this.terrainVersion) {
       this.terrainView.dispose();
-      this.terrainView = createFloorView(w.terrain, this.staticMat);
+      this.terrainView = createFloorView(w.terrain, this.staticMat, this.painted);
       this.terrainVersion = w.terrainVersion;
       this.scene.add(this.terrainView.group);
       this.applyBiome(w.terrain.biome);
@@ -64197,6 +66094,7 @@ class GameRenderer {
     const d = Math.max(0.1, Math.min(1, s.particles));
     this.vfx.sparks.density = d;
     this.vfx.dust.density = d;
+    SKINS.particles = d;
   }
   render(w, alpha, dt) {
     this.time += dt;
@@ -64241,7 +66139,7 @@ class GameRenderer {
       this.vfx.dust.emit(p2.pos.x, p2.pos.y + 0.1, p2.pos.z, O_SLIDE);
     }
     this.vfx.update(dt, this.rig.camera);
-    this.terrainView.update(dt);
+    this.terrainView.update(dt, this.rig.camera.position);
     this.content.update(w, dt, this.rig.camera, this.interp);
     this.rig.room = this.chars?.room ?? 0;
     this.rig.update(w, this.interp, dt, this.titleMode);
@@ -65308,12 +67206,12 @@ class MetaTracker {
     if (value >= goal) this.done(id2);
   }
   onEvent(w, ev, c) {
-    const E = w.enemies;
+    const E2 = w.enemies;
     switch (ev) {
       case "hit": {
-        const d = c.target >= 0 ? E.types[E.type[c.target]] : void 0;
+        const d = c.target >= 0 ? E2.types[E2.type[c.target]] : void 0;
         if (!d || d.ai !== "boss" && d.ai !== "miniboss" || PARTS.has(d.id)) return;
-        const share = c.amount / Math.max(1, E.maxHp[c.target]);
+        const share = c.amount / Math.max(1, E2.maxHp[c.target]);
         if (share * 100 > (this.profile.best.heavyHit ?? 0)) this.progress("heavyHit", share >= HEAVY_HIT_SHARE ? HEAVY_HIT_SHARE * 100 : Math.floor(share * 100));
         return;
       }
@@ -65323,8 +67221,8 @@ class MetaTracker {
           this.profile.seen.enemies.add(bossFor(w.terrain.biome));
           if (c.sourceKind === "slam" || w.time - this.partSlam < 0.1) this.done("meteorHeart");
         }
-        if (c.target < 0 || c.target !== E.lastRemovedSlot) return;
-        const d = E.types[E.lastRemovedType];
+        if (c.target < 0 || c.target !== E2.lastRemovedSlot) return;
+        const d = E2.types[E2.lastRemovedType];
         if (!d) return;
         if (PARTS.has(d.id)) {
           if (c.sourceKind === "slam") this.partSlam = w.time;
@@ -65332,7 +67230,7 @@ class MetaTracker {
         }
         const seen2 = this.profile.seen.enemies;
         if (!seen2.has(d.id)) seen2.add(d.id);
-        if (E.lastRemovedElite !== 0) {
+        if (E2.lastRemovedElite !== 0) {
           this.elites++;
           this.progress("eliteHunter", this.elites);
         }
@@ -65431,7 +67329,7 @@ function conditionText(key) {
   const d = UNLOCK_BY_KEY[key];
   if (!d) return "";
   if (d.withKey) {
-    const h2 = UNLOCK_BY_KEY[d.withKey], n = h2 ? unlockLabel(h2) : null;
+    const h3 = UNLOCK_BY_KEY[d.withKey], n = h3 ? unlockLabel(h3) : null;
     return n ? `Откроется вместе: ${n}` : "Откроется позже";
   }
   return d.achievement ? ACHIEVEMENT_BY_ID[d.achievement]?.text ?? "" : "";
@@ -65546,7 +67444,7 @@ function openCamp(host, api, firstTab = "heroes") {
     b.addEventListener("mouseenter", () => host.hover());
     return b;
   }
-  function pick(parent, key, cls, onClick, onHint) {
+  function pick2(parent, key, cls, onClick, onHint) {
     const b = h("button", `s3-pick ${cls}`, parent);
     b.type = "button";
     b.dataset.k = key;
@@ -65620,7 +67518,7 @@ function openCamp(host, api, firstTab = "heroes") {
   function heroCard(parent, d, i) {
     const cell = h("div", "s3-cell", parent);
     const open = api.can("hero", d.id), on = choice.hero === d.id;
-    const c = pick(cell, `hero:${d.id}`, `${on ? "s3-on" : ""} ${open ? "" : "s3-locked"}`, () => {
+    const c = pick2(cell, `hero:${d.id}`, `${on ? "s3-on" : ""} ${open ? "" : "s3-locked"}`, () => {
       if (!open) return;
       choice = api.validChoice(d.id, d.weapon);
       refresh(`hero:${d.id}`);
@@ -65647,7 +67545,7 @@ function openCamp(host, api, firstTab = "heroes") {
     const cell = h("div", "s3-cell", parent);
     const open = api.can("weapon", d.id), on = choice.weapon === d.id;
     const own2 = HEROES.find((x) => x.id === choice.hero)?.weapon === d.id;
-    const c = pick(cell, `weapon:${d.id}`, `${on ? "s3-on" : ""} ${open ? "" : "s3-locked"}`, () => {
+    const c = pick2(cell, `weapon:${d.id}`, `${on ? "s3-on" : ""} ${open ? "" : "s3-locked"}`, () => {
       if (!open) return;
       choice = api.validChoice(choice.hero, d.id);
       refresh(`weapon:${d.id}`);
@@ -65741,7 +67639,7 @@ function openCamp(host, api, firstTab = "heroes") {
           h("b", "", detail, d.name);
           h("div", "", detail, d.text);
         };
-        const t2 = pick(box, `seen:${d.id}`, "", show, show);
+        const t2 = pick2(box, `seen:${d.id}`, "", show, show);
         t2.style.setProperty("--c", d.color);
         h("i", "s3-dot", t2);
         h("span", "", t2, d.name);
@@ -66134,11 +68032,11 @@ function createStage3UI(host, hud) {
         meter.classList.toggle("ds-hidden", !m);
       }
       if (m) {
-        const pct = Math.round(Math.max(0, Math.min(1, m.v)) * 100);
-        if (pct !== meterW) {
-          meterW = pct;
-          fill.style.width = `${pct}%`;
-          meter.classList.toggle("s3-full", pct >= 100);
+        const pct2 = Math.round(Math.max(0, Math.min(1, m.v)) * 100);
+        if (pct2 !== meterW) {
+          meterW = pct2;
+          fill.style.width = `${pct2}%`;
+          meter.classList.toggle("s3-full", pct2 >= 100);
         }
         if (m.label !== meterText) {
           meterText = m.label;
@@ -66944,16 +68842,16 @@ function createUI(root, hooks = {}) {
     cache[key] = value;
     apply();
   };
-  const pct = (v) => Math.round(Math.max(0, Math.min(1, v)) * 1e3) / 10;
+  const pct2 = (v) => Math.round(Math.max(0, Math.min(1, v)) * 1e3) / 10;
   function update(v) {
     s3.updateS3(v);
     const hp01 = v.maxHp > 0 ? v.hp / v.maxHp : 0;
-    diff("hpw", pct(hp01), () => {
-      hpFill.style.width = `${pct(hp01)}%`;
-      hpLag.style.width = `${pct(hp01)}%`;
+    diff("hpw", pct2(hp01), () => {
+      hpFill.style.width = `${pct2(hp01)}%`;
+      hpLag.style.width = `${pct2(hp01)}%`;
     });
-    diff("shw", pct(v.maxHp > 0 ? v.shield / v.maxHp : 0), () => {
-      hpShield.style.width = `${pct(v.shield / Math.max(1, v.maxHp))}%`;
+    diff("shw", pct2(v.maxHp > 0 ? v.shield / v.maxHp : 0), () => {
+      hpShield.style.width = `${pct2(v.shield / Math.max(1, v.maxHp))}%`;
     });
     const hpStr = `${Math.ceil(Math.max(0, v.hp))} / ${Math.round(v.maxHp)}` + (v.shield > 0 ? `  +${Math.round(v.shield)}` : "");
     diff("hpt", hpStr, () => {
@@ -66962,8 +68860,8 @@ function createUI(root, hooks = {}) {
     diff("lvl", v.level, () => {
       lvl.textContent = String(v.level);
     });
-    diff("xpw", pct(v.xpNext > 0 ? v.xp / v.xpNext : 0), () => {
-      xpFill.style.width = `${pct(v.xp / Math.max(1, v.xpNext))}%`;
+    diff("xpw", pct2(v.xpNext > 0 ? v.xp / v.xpNext : 0), () => {
+      xpFill.style.width = `${pct2(v.xp / Math.max(1, v.xpNext))}%`;
     });
     diff("gold", Math.floor(v.gold), () => {
       goldText.textContent = formatBig(Math.floor(v.gold));
@@ -66988,8 +68886,8 @@ function createUI(root, hooks = {}) {
       diff("mbName", mb.name, () => {
         miniName.textContent = mb.name;
       });
-      diff("mbHp", pct(mb.hp01), () => {
-        miniFill.style.width = `${pct(mb.hp01)}%`;
+      diff("mbHp", pct2(mb.hp01), () => {
+        miniFill.style.width = `${pct2(mb.hp01)}%`;
       });
     }
     const bs = v.boss ?? null;
@@ -66998,8 +68896,8 @@ function createUI(root, hooks = {}) {
       diff("bName", bs.name, () => {
         bossName2.textContent = bs.name;
       });
-      diff("bHp", pct(bs.hp01), () => {
-        bossFill.style.width = `${pct(bs.hp01)}%`;
+      diff("bHp", pct2(bs.hp01), () => {
+        bossFill.style.width = `${pct2(bs.hp01)}%`;
       });
       diff("bPh", bs.phase, () => {
         bossPhase.textContent = `ФАЗА ${ROMAN[bs.phase] ?? bs.phase}`;
@@ -67053,11 +68951,11 @@ function createUI(root, hooks = {}) {
         const full = i < v.dashCharges;
         p2.classList.toggle("ds-full", full);
         const fill = p2.firstElementChild;
-        fill.style.width = !full && i === v.dashCharges ? `${pct(v.dashRecharge)}%` : full ? "100%" : "0%";
+        fill.style.width = !full && i === v.dashCharges ? `${pct2(v.dashRecharge)}%` : full ? "100%" : "0%";
       });
     });
-    diff("madW", pct(v.madness), () => {
-      madFill.style.width = `${pct(v.madness)}%`;
+    diff("madW", pct2(v.madness), () => {
+      madFill.style.width = `${pct2(v.madness)}%`;
     });
     const madState = v.madnessActive ? "active" : v.madness >= 1 ? "ready" : "fill";
     diff("madS", madState, () => {
@@ -67099,12 +68997,12 @@ function createUI(root, hooks = {}) {
       if (pr) setPromptText(prompt, pr);
     });
   }
-  function toast(text, kind = "info") {
+  function toast(text, kind = "info", secs = 0) {
     const colors = { info: "#cfd6e0", good: "#5fd35a", bad: "#e0203a", legendary: "#ffc23a" };
     const t2 = el("div", `ds-toast ds-${kind}`, toasts, text);
     t2.style.setProperty("--tc", colors[kind]);
     while (toasts.children.length > 5) toasts.firstElementChild?.remove();
-    const life = kind === "legendary" ? 4200 : 2800;
+    const life = secs > 0 ? secs * 1e3 : kind === "legendary" ? 4200 : 2800;
     window.setTimeout(() => {
       t2.classList.add("ds-out");
       window.setTimeout(() => t2.remove(), 360);
@@ -67204,8 +69102,8 @@ function createUI(root, hooks = {}) {
   const s3 = createStage3UI(host, { topLeft: tl, bottomLeft: bl });
   function showStart(weapons, onPick) {
     const m = openMenu("start");
-    const h2 = el("div", "ds-h1", m, "THE DESCENT");
-    el("small", void 0, h2, "НИСХОЖДЕНИЕ");
+    const h3 = el("div", "ds-h1", m, "THE DESCENT");
+    el("small", void 0, h3, "НИСХОЖДЕНИЕ");
     el("div", "ds-sub", m, "Выбери оружие. Убей короля. Прыгни в Бездну.");
     const row = el("div", "ds-cards", m);
     const cards = [];
@@ -67648,7 +69546,7 @@ class MetaSession {
   }
   /** A hero / weapon pair that exists and is open (falls back to the hero's own weapon, then the first one). */
   validChoice(hero, weapon) {
-    const H = HEROES.find((h2) => h2.id === hero && this.can("hero", h2.id)) ?? HEROES[0];
+    const H = HEROES.find((h3) => h3.id === hero && this.can("hero", h3.id)) ?? HEROES[0];
     const open = (id2) => WEAPONS.some((x) => x.id === id2) && this.can("weapon", id2);
     const wp = open(weapon) ? weapon : open(H.weapon) ? H.weapon : WEAPONS.find((x) => open(x.id))?.id ?? WEAPONS[0].id;
     return { hero: H.id, weapon: wp };
@@ -67685,25 +69583,25 @@ class MetaSession {
   /** Pays the run. Safe to call again: only what was earned since the last call is added. */
   finishRun(outcome) {
     if (!this.open) return null;
-    const T = this.tracker, P2 = this.profile, S = P2.stats, w = this.w;
-    if (this.cheated) return { outcome, lines: [], earned: 0, achievements: T.completed.slice(), wallet: P2.echo, cheated: true };
-    T.frame();
-    const facts = T.facts();
+    const T2 = this.tracker, P2 = this.profile, S = P2.stats, w = this.w;
+    if (this.cheated) return { outcome, lines: [], earned: 0, achievements: T2.completed.slice(), wallet: P2.echo, cheated: true };
+    T2.frame();
+    const facts = T2.facts();
     const lines = echoForRun(facts);
     const earned = echoTotal(lines);
     const d = this.paid;
     P2.echo += Math.max(0, earned - d.echo);
     P2.echoEarned += Math.max(0, earned - d.echo);
     S.kills += w.kills - d.kills;
-    S.gold += T.gold - d.gold;
+    S.gold += T2.gold - d.gold;
     S.time += w.time - d.time;
     if (!d.counted) S.runs++;
     if (facts.won && !d.won) S.wins++;
     S.bestFloor = Math.max(S.bestFloor, w.floor);
     S.bestTime = Math.max(S.bestTime, w.time);
-    this.paid = { echo: Math.max(d.echo, earned), kills: w.kills, gold: T.gold, time: w.time, counted: true, won: facts.won };
+    this.paid = { echo: Math.max(d.echo, earned), kills: w.kills, gold: T2.gold, time: w.time, counted: true, won: facts.won };
     this.save();
-    return { outcome, lines, earned, achievements: T.completed.slice(), wallet: P2.echo };
+    return { outcome, lines, earned, achievements: T2.completed.slice(), wallet: P2.echo };
   }
   /** The run is over for good (results shown): nothing more is tracked or paid. */
   closeRun() {
@@ -68457,7 +70355,7 @@ for (const hd of RELIC_HEROES) if (!WEAPONS.some((x) => x.id === hd.weapon.id)) 
 for (const wd of WEAPONS) walk(wd, reg({ id: `weapon:${wd.id}`, group: "weapon", name: wd.name }));
 for (const a of ABILITIES) walk(a, reg({ id: `ability:${a.id}`, group: "ability", name: a.name }));
 for (const it of ITEMS) walk(it, reg({ id: `item:${it.id}`, group: "item", name: it.name }));
-for (const h2 of HERO_SOURCES) walk(h2, reg({ id: h2.id, group: "other", name: h2.name }));
+for (const h3 of HERO_SOURCES) walk(h3, reg({ id: h3.id, group: "other", name: h3.name }));
 for (const s of SOULS) for (const p2 of s.powers) walk(p2, reg({ id: `soul:${p2.id}`, group: "soul", name: p2.name }));
 for (const t2 of [...S3_SOURCE_TAGS, ...S3_SOURCE_TAGS$2, ...S3_SOURCE_TAGS$1, ...POWER_SOURCE_TAGS]) {
   const g = t2.id.slice(0, t2.id.indexOf(":"));
@@ -68491,6 +70389,7 @@ function classifySource(tags, sourceKind, weaponId) {
   if (!u2) u2 = UNKNOWN[key] = reg({ id: `other:${sourceKind}:${[...tags].sort().join("+")}`, group: "other", name: key });
   return u2;
 }
+const newWatch = (takenAt = 0) => ({ result: "left", maxHp: 0, damage: 0, left01: 1, phase: 1, damageTaken: 0, seconds: 0, slot: -1, uid: 0, hp: 0, takenAt });
 class RunStats {
   constructor(w) {
     __publicField(this, "bySource", /* @__PURE__ */ new Map());
@@ -68499,6 +70398,7 @@ class RunStats {
     __publicField(this, "damageTaken", 0);
     __publicField(this, "cache", /* @__PURE__ */ new Map());
     __publicField(this, "open", { miniboss: null, boss: null });
+    __publicField(this, "watch", { miniboss: newWatch(), boss: newWatch() });
     __publicField(this, "lastFloor", 1);
     __publicField(this, "off");
     /** Called when a fight ends or a floor is reached (browser analytics hooks in here). */
@@ -68554,7 +70454,10 @@ class RunStats {
       const cur = this.open[kind];
       if (hud && !cur) {
         this.open[kind] = { kind, floor: w.floor, name: hud.name, start: w.time, end: -1, seconds: 0, hpStart01: hp01, hpEnd01: hp01, won: false };
-      } else if (!hud && cur) this.closeFight(kind, p2.alive);
+        this.watch[kind] = newWatch(this.damageTaken);
+        this.watchBoss(kind);
+      } else if (!hud && cur) this.closeFight(kind, p2.alive, "left");
+      else if (cur) this.watchBoss(kind);
     }
     if (w.floor !== this.lastFloor) {
       this.lastFloor = w.floor;
@@ -68564,12 +70467,39 @@ class RunStats {
       }
     }
   }
-  /** Close open fights (call on death / run end). */
-  finish() {
-    if (this.open.miniboss) this.closeFight("miniboss", false);
-    if (this.open.boss) this.closeFight("boss", false);
+  /** Follows the health of the boss. Read from his body, not from the hits: the heart of the Mother shares its health with her,
+   *  and overkill is no damage. The body is found once, when the fight starts. */
+  watchBoss(kind) {
+    const w = this.w, E2 = w.enemies, f2 = this.open[kind], b = this.watch[kind], hud = w[kind];
+    if (!hud || b.result === "boss_dead") return;
+    if (b.slot < 0) {
+      for (let k = 0; k < E2.count; k++) {
+        const e = E2.active[k];
+        if (E2.types[E2.type[e]]?.ai === kind && (b.slot < 0 || E2.maxHp[e] > E2.maxHp[b.slot])) b.slot = e;
+      }
+      if (b.slot < 0) return;
+      b.uid = E2.uid[b.slot];
+      b.hp = b.maxHp = E2.maxHp[b.slot];
+    }
+    b.phase = hud.phase;
+    const alive = E2.isAlive(b.slot) && E2.uid[b.slot] === b.uid;
+    if (!alive && hud.hp01 > 0) return;
+    const hp = alive ? Math.max(0, E2.hp[b.slot]) : 0;
+    if (hp < b.hp) b.damage += b.hp - hp;
+    b.hp = hp;
+    b.left01 = b.maxHp > 0 ? hp / b.maxHp : 0;
+    b.damageTaken = this.damageTaken - b.takenAt;
+    b.seconds = w.time - f2.start;
+    if (!alive) b.result = "boss_dead";
   }
-  closeFight(kind, won) {
+  /** Close open fights (call on death / run end). `home` = the hero left through the portal. */
+  finish(home = false) {
+    for (const kind of ["miniboss", "boss"]) if (this.open[kind]) {
+      this.watchBoss(kind);
+      this.closeFight(kind, false, home ? "left" : this.w.player.alive ? "run_ended" : "hero_dead");
+    }
+  }
+  closeFight(kind, won, how) {
     const f2 = this.open[kind];
     if (!f2) return;
     const w = this.w, p2 = w.player;
@@ -68577,9 +70507,11 @@ class RunStats {
     f2.seconds = +(f2.end - f2.start).toFixed(2);
     f2.hpEnd01 = p2.stats.maxHp > 0 ? Math.max(0, p2.hp) / p2.stats.maxHp : 0;
     f2.won = won && p2.alive;
+    const b = this.watch[kind];
+    if (b.result !== "boss_dead") b.result = how;
     this.fights.push(f2);
     this.open[kind] = null;
-    this.onFight?.(f2);
+    this.onFight?.(f2, b);
   }
   totalDamage() {
     let s = 0;
@@ -68592,12 +70524,99 @@ class RunStats {
     return [...this.bySource.entries()].map(([id2, t2]) => ({ id: id2, damage: t2.damage, share: t2.damage / total, dps: t2.damage / Math.max(1, now - t2.firstAt), hits: t2.hits, kills: t2.kills })).sort((a, b) => b.damage - a.damage);
   }
 }
+const MINUTE = 60;
+const r1$1 = (v) => Math.round(v * 10) / 10, pct = (v) => Math.round(v * 1e3) / 10;
+function weaponBlow(w) {
+  const def = currentWeapon(w), p2 = w.player;
+  let tags = 0;
+  for (const t2 of def.tags) tags += p2.tagBonus[t2] ?? 0;
+  return def.damage * Math.max(0, 1 + tags) * p2.stats.damage * w.fx.dmgMul;
+}
+class MinuteStats {
+  constructor(w, stats) {
+    __publicField(this, "n", 1);
+    __publicField(this, "from", 0);
+    __publicField(this, "seen", 0);
+    __publicField(this, "boss", 0);
+    __publicField(this, "dealt", 0);
+    __publicField(this, "taken", 0);
+    __publicField(this, "kills", 0);
+    __publicField(this, "wDamage", 0);
+    __publicField(this, "wHits", 0);
+    this.w = w;
+    this.stats = stats;
+  }
+  reset() {
+    this.n = 1;
+    this.from = this.seen = this.w.time;
+    this.boss = 0;
+    this.dealt = this.taken = 0;
+    this.kills = this.w.kills;
+    this.wDamage = this.wHits = 0;
+  }
+  /** Call after every step of the world: the properties of the minute that has just ended, or null. */
+  update() {
+    const w = this.w, dt = w.time - this.seen;
+    if (!(dt > 0)) return null;
+    this.seen = w.time;
+    if (w.boss && w.boss.hp01 > 0 || w.miniboss && w.miniboss.hp01 > 0) this.boss += dt;
+    return w.time - this.from >= MINUTE - 1e-6 ? this.take(false) : null;
+  }
+  /** The unfinished minute at the end of the run, null when it is shorter than a second. */
+  last() {
+    return this.seen - this.from >= 1 ? this.take(true) : null;
+  }
+  take(partial) {
+    const w = this.w, S = w.relics, st2 = w.player.stats, dealt = this.stats.totalDamage(), taken = this.stats.damageTaken;
+    const s = this.seen - this.from, damage = dealt - this.dealt;
+    const arm = this.stats.bySource.get(`weapon:${w.build.weaponId}`), wd = (arm?.damage ?? 0) - this.wDamage, wh = (arm?.hits ?? 0) - this.wHits;
+    let ranks = 0, fusions = 0, cards = 0;
+    for (const h3 of S.owned) {
+      ranks += h3.rank;
+      if (h3.def.slot === "fusion") fusions++;
+    }
+    for (const l2 of S.log) if (l2.kind === "stat") cards++;
+    const out = {
+      minute: this.n,
+      seconds: r1$1(s),
+      partial,
+      run_time: r1$1(this.seen),
+      floor: w.floor,
+      level: w.player.level,
+      damage: Math.round(damage),
+      dps: r1$1(damage / s),
+      damage_taken: Math.round(taken - this.taken),
+      kills: w.kills - this.kills,
+      weapon_hit: r1$1(weaponBlow(w)),
+      weapon_hits: wh,
+      weapon_hit_avg: wh > 0 ? r1$1(wd / wh) : null,
+      crit_chance: pct(st2.critChance),
+      crit_damage: Math.round(st2.critDamage * 100) / 100,
+      relic_count: S.owned.length,
+      rank_sum: ranks,
+      stat_card_count: cards,
+      form_count: S.forms.length,
+      fusion_count: fusions,
+      boss_time_share: pct(this.boss / s)
+    };
+    this.n++;
+    this.from = this.seen;
+    this.boss = 0;
+    this.dealt = dealt;
+    this.taken = taken;
+    this.kills = w.kills;
+    this.wDamage += wd;
+    this.wHits += wh;
+    return out;
+  }
+}
 const r1 = (v) => Math.round(v * 10) / 10;
 const offerId = (c) => c.type === "ability" ? `ability:${c.def.id}:${c.level}` : c.type === "evolution" ? `evolution:${c.def.id}` : `upgrade:${c.def.id}`;
 class GameAnalytics {
   constructor(w) {
     __publicField(this, "amp", new Amplitude());
     __publicField(this, "stats");
+    __publicField(this, "minutes");
     __publicField(this, "running", false);
     __publicField(this, "items", /* @__PURE__ */ new Map());
     __publicField(this, "abil", /* @__PURE__ */ new Map());
@@ -68615,21 +70634,36 @@ class GameAnalytics {
     // ---- relics mode
     __publicField(this, "logged", 0);
     __publicField(this, "cards", []);
+    /** How each fight of the run ended for the boss, in the order of stats.fights. */
+    __publicField(this, "results", []);
     __publicField(this, "used", {});
     this.w = w;
     this.stats = new RunStats(w);
-    this.stats.onFight = (f2) => {
+    this.minutes = new MinuteStats(w, this.stats);
+    this.stats.onFight = (f2, b) => {
       if (!this.running) return;
+      this.results.push(b.result);
       this.track("fight_end", {
         kind: f2.kind,
         floor: f2.floor,
         boss: f2.name,
         seconds: f2.seconds,
-        won: f2.won,
+        won: w.relics.on ? f2.won && b.result === "boss_dead" : f2.won,
         hp_start: r1(f2.hpStart01 * 100),
         hp_end: r1(f2.hpEnd01 * 100),
         level: w.player.level,
-        run_time: r1(w.time)
+        run_time: r1(w.time),
+        ...w.relics.on ? {
+          result: b.result,
+          boss_max_hp: Math.round(b.maxHp),
+          boss_hp_left: r1(b.left01 * 100),
+          boss_phase: b.phase,
+          boss_damage: Math.round(b.damage),
+          boss_dps: r1(b.damage / Math.max(1, b.seconds)),
+          boss_seconds: r1(b.seconds),
+          damage_taken: Math.round(b.damageTaken),
+          cheats: this.cheated
+        } : {}
       });
     };
     this.stats.onFloor = (floor, t2) => {
@@ -68639,7 +70673,7 @@ class GameAnalytics {
   }
   track(name, props) {
     const S = this.w.relics;
-    this.amp.track(name, S.on ? { ...props, mode: "relics", hero: S.hero.id, groups: [...S.groups] } : props);
+    this.amp.track(name, S.on ? { ...props, mode: "relics", hero: S.hero.id, groups: [...S.groups] } : { ...props, mode: "classic" });
   }
   /** One line on the start screen about the anonymous statistics. */
   mountNotice(root) {
@@ -68656,6 +70690,7 @@ class GameAnalytics {
   runStart(weaponId, props = {}) {
     if (this.running) this.runEnd("restart");
     this.stats.reset();
+    this.minutes.reset();
     this.items.clear();
     this.abil.clear();
     this.evo.clear();
@@ -68665,6 +70700,7 @@ class GameAnalytics {
     this.offered = [];
     this.logged = 0;
     this.cards.length = 0;
+    this.results.length = 0;
     for (const k of Object.keys(this.used)) delete this.used[k];
     this.amp.newSession();
     this.running = true;
@@ -68710,6 +70746,9 @@ class GameAnalytics {
     }
     this.track("levelup_choice", { action, picked: id2, picked_type: id2 === null ? null : id2.startsWith("st:") ? "stat" : "relic", offered: this.offered, level: this.offeredLevel, floor: this.w.floor, run_time: r1(this.w.time) });
   }
+  minute(p2) {
+    if (p2) this.track("run_minute", { ...p2, cheats: this.cheated });
+  }
   /** Finds, curses and transformations written down by the simulation. */
   relicLog() {
     const S = this.w.relics;
@@ -68724,11 +70763,11 @@ class GameAnalytics {
   relicSummary() {
     const S = this.w.relics;
     if (!S.on) return {};
-    const ranks = (l2) => l2.map((h2) => `${h2.def.id}:${h2.rank}`);
+    const ranks = (l2) => l2.map((h3) => `${h3.def.id}:${h3.rank}`);
     return {
       relics: ranks(S.owned),
       artifact: S.artifact?.def.id ?? null,
-      curses: S.curses.map((h2) => h2.def.id),
+      curses: S.curses.map((h3) => h3.def.id),
       transformations: ranks(S.forms),
       group_counts: S.groups.map((g) => `${g}:${S.countOf(g)}`),
       stat_cards: [...S.statCards].map(([id2, n]) => `${id2}:${Math.round(n * 100) / 100}`),
@@ -68746,6 +70785,7 @@ class GameAnalytics {
     this.stats.update();
     this.altarsCharged();
     this.relicLog();
+    if (w.relics.on) this.minute(this.minutes.update());
     for (const [id2, n] of w.build.items) {
       const prev = this.items.get(id2) ?? 0;
       if (n > prev) {
@@ -68780,11 +70820,15 @@ class GameAnalytics {
   }
   runEnd(outcome) {
     if (!this.running) return;
-    this.running = false;
     const w = this.w;
-    this.stats.finish();
+    this.stats.finish(outcome === "win");
     this.altarsCharged();
     this.relicLog();
+    if (w.relics.on) {
+      this.minute(this.minutes.update());
+      this.minute(this.minutes.last());
+    }
+    this.running = false;
     const ranked = this.stats.ranked(w.time);
     const dmg = {}, dps = {}, share = {};
     for (const r of ranked.slice(0, 20)) {
@@ -68828,7 +70872,7 @@ class GameAnalytics {
       jars_gold: Math.round(w.jars.gold),
       jars_xp: Math.round(w.jars.xp),
       ...this.relicSummary(),
-      fights: this.stats.fights.map((f2) => `${f2.kind}@${f2.floor}:${f2.seconds}s:${f2.won ? "won" : "lost"}`)
+      fights: this.stats.fights.map((f2, k) => `${f2.kind}@${f2.floor}:${f2.seconds}s:${(w.relics.on ? this.results[k] === "boss_dead" && f2.won : f2.won) ? "won" : "lost"}`)
     });
     this.amp.flush();
   }
@@ -69455,9 +71499,11 @@ function boot(Relics) {
     const evs = world.ui.drain();
     for (const [i, e] of evs.entries()) {
       switch (e.kind) {
-        case "toast":
-          ui.toast(rx ? rx.words(e.text) : e.text, e.tone ?? "info");
+        case "toast": {
+          const text = rx ? rx.words(e.text) : e.text;
+          ui.toast(text, e.tone ?? "info", rx?.readTime(text));
           break;
+        }
         case "itemPickup": {
           const def = ITEM_BY_ID[e.itemId];
           if (def) {
@@ -69849,7 +71895,7 @@ function start() {
     boot(null);
     return;
   }
-  __vitePreload(() => import("./app-CqENfF--.js").then((n) => n.W), true ? [] : void 0, import.meta.url).then((m) => boot(m.RelicsApp)).catch((e) => {
+  __vitePreload(() => import("./app-SlbYMktt.js").then((n) => n.W), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then((m) => boot(m.RelicsApp)).catch((e) => {
     console.error("[descent] the game did not load", e);
     const d = document.getElementById("ui");
     if (d) d.textContent = "Игра не загрузилась. Обновите страницу.";
@@ -69866,7 +71912,7 @@ export {
   EXTRA_WEAPONS as E,
   Float32BufferAttribute as F,
   Group as G,
-  roman as H,
+  countOf as H,
   InstancedMesh as I,
   relicOffers as J,
   cardId as K,
@@ -69952,7 +71998,7 @@ export {
   FileLoader as ay,
   MeshPhysicalMaterial as az,
   Matrix4 as b,
-  GRAB_T as b$,
+  STAMP_EVERY as b$,
   Points as b0,
   PerspectiveCamera as b1,
   MathUtils as b2,
@@ -69963,33 +72009,33 @@ export {
   InterpolateDiscrete as b7,
   InterpolateLinear as b8,
   InterleavedBufferAttribute as b9,
-  HU_TRAPS as bA,
-  HU_BURST as bB,
-  BURST_N as bC,
-  HU_BOLT as bD,
-  BOLT_WIND as bE,
-  TX_STAMP as bF,
-  TX_COINS as bG,
-  FAN_WIND as bH,
-  TX_SEIZE as bI,
-  CHAIN_TIME as bJ,
-  TX_LEAP as bK,
-  LEAP_TIME as bL,
-  TX_STUMBLE as bM,
-  LASER_WARM as bN,
-  THROW_T as bO,
-  KING_WAVE_GAP as bP,
-  DUAL_T1 as bQ,
-  BURROW_UNDER as bR,
-  MB_DAZE as bS,
-  MB_SUMMON as bT,
-  MB_ECHO as bU,
-  MB_DROP as bV,
-  MB_SLAM as bW,
-  MB_TOCSIN as bX,
-  MB_RING as bY,
-  STAMP_DELAY as bZ,
-  STAMP_EVERY as b_,
+  MARK_WIND as bA,
+  HU_TRAPS as bB,
+  HU_BURST as bC,
+  BURST_N as bD,
+  HU_BOLT as bE,
+  BOLT_WIND as bF,
+  TX_STAMP as bG,
+  TX_COINS as bH,
+  FAN_WIND as bI,
+  TX_SEIZE as bJ,
+  CHAIN_TIME as bK,
+  TX_LEAP as bL,
+  LEAP_TIME as bM,
+  TX_STUMBLE as bN,
+  LASER_WARM as bO,
+  THROW_T as bP,
+  KING_WAVE_GAP as bQ,
+  DUAL_T1 as bR,
+  BURROW_UNDER as bS,
+  MB_DAZE as bT,
+  MB_SUMMON as bU,
+  MB_ECHO as bV,
+  MB_DROP as bW,
+  MB_SLAM as bX,
+  MB_TOCSIN as bY,
+  MB_RING as bZ,
+  STAMP_DELAY as b_,
   Texture as ba,
   VectorKeyframeTrack as bb,
   NumberKeyframeTrack as bc,
@@ -70010,27 +72056,38 @@ export {
   RGBADepthPacking as br,
   Vector4 as bs,
   boss3 as bt,
-  SKINS as bu,
-  BACK_Y as bv,
-  HU_RELOAD as bw,
-  HU_LEAP as bx,
-  HU_MARK as by,
-  MARK_WIND as bz,
+  RAMP_ID as bu,
+  SKINS as bv,
+  BACK_Y as bw,
+  HU_RELOAD as bx,
+  HU_LEAP as by,
+  HU_MARK as bz,
   DynamicDrawUsage as c,
-  BASH_T as c0,
-  LUNGE_T as c1,
-  SPLIT_T as c2,
-  DUAL_T2 as c3,
-  SWEEP_T as c4,
-  TOCSIN_GAP_ENRAGED as c5,
-  TOCSIN_GAP as c6,
-  RING_GAP_ENRAGED as c7,
-  RING_GAP as c8,
-  ENEMY_CAPACITY as c9,
-  Frustum as ca,
-  PLAYER_RADIUS as cb,
-  angleDiff as cc,
-  biomeForFloor as cd,
+  GRAB_T as c0,
+  BASH_T as c1,
+  LUNGE_T as c2,
+  SPLIT_T as c3,
+  DUAL_T2 as c4,
+  SWEEP_T as c5,
+  TOCSIN_GAP_ENRAGED as c6,
+  TOCSIN_GAP as c7,
+  RING_GAP_ENRAGED as c8,
+  RING_GAP as c9,
+  ENEMY_CAPACITY as ca,
+  Frustum as cb,
+  PLAYER_RADIUS as cc,
+  angleDiff as cd,
+  TREASURY as ce,
+  Euler as cf,
+  ringShape as cg,
+  RING_SEGMENTS as ch,
+  ringSampleBase as ci,
+  merge as cj,
+  part as ck,
+  hashRand as cl,
+  NO_GROUND as cm,
+  RAMP_T as cn,
+  biomeForFloor as co,
   InstancedBufferAttribute as d,
   Shape as e,
   Vector2 as f,
@@ -70053,5 +72110,5 @@ export {
   TorusGeometry as w,
   spaced as x,
   h as y,
-  countOf as z
+  roman as z
 };
