@@ -8637,7 +8637,7 @@ const ATTACK_RELICS = [
   {
     id: "splinter",
     no: 79,
-    name: "Битая бутылка",
+    name: "Разбитая бутылка",
     short: "Попадание бросает осколки",
     slot: "attack",
     tier: "simple",
@@ -9433,7 +9433,7 @@ const FUSIONS = [
 ];
 const RELIC_GROUPS = [
   { id: "fall", name: "Падение", form: "Крылья бездны", play: "Чем выше прыгнул, тем больше воронка. Воздух ваш дом.", color: 9419007, glyph: "▼" },
-  { id: "rush", name: "Разгон", form: "Комета", play: "Остановился и проиграл. Каждый метр и каждый рывок бьют.", color: 6285528, glyph: "»" },
+  { id: "rush", name: "Разгон", form: "Гепард", play: "Остановился и проиграл. Каждый метр и каждый рывок бьют.", color: 6285528, glyph: "»" },
   { id: "blood", name: "Кровь", form: "Вурдалак", play: "Раненый враг теряет здоровье, пока бежит. Орда бежит всегда. Любая вещь Крови даёт атакам 10% шанс ранить.", color: 14698602, glyph: "♦" },
   { id: "thorns", name: "Шипы", form: "Дикобраз", play: "Вас бьют, и это ваша атака. Броня становится уроном.", color: 12111968, glyph: "✶" }
 ];
@@ -9471,7 +9471,7 @@ const RELIC_FORMS = [
   {
     id: "form:rush",
     no: 0,
-    name: "Комета",
+    name: "Гепард",
     short: "Держите Shift: рывок длиннее",
     shortFull: "Разгон больше не сбрасывается",
     slot: "form",
@@ -9787,14 +9787,14 @@ const SUPPORT_RELICS = [
   {
     id: "ragBag",
     no: 211,
-    name: "Мешок старьёвщика",
+    name: "Старый чемодан",
     short: "Простые вещи прибавляют урон",
     slot: "support",
     tier: "simple",
     glyph: "♠",
     color: 11573880,
     tags: ["physical"],
-    text: "Каждая простая вещь у вас прибавляет урон. Мешок тоже считается.",
+    text: "Каждая простая вещь у вас прибавляет урон. Чемодан тоже считается.",
     ranks: ["+1,5% урона за вещь", "+2% урона за вещь", "+2,5% урона за вещь"],
     v: { perSimple: [0.015, 0.02, 0.025] }
   },
@@ -9859,7 +9859,7 @@ const THORNS_RELICS = [
   {
     id: "chainMail",
     no: 19,
-    name: "Щит",
+    name: "Рыцарский щит",
     short: "Броня, и она усиливает оружие",
     slot: "group",
     group: "thorns",
@@ -64008,7 +64008,7 @@ class AbilityView {
     this.sunAura.visible = false;
   }
 }
-var define_BUILD_default = { version: "0.7.0", commit: "1bc1d15", channel: "release", mode: "relics" };
+var define_BUILD_default = { version: "0.7.1", commit: "3bf0ba7", channel: "release", mode: "relics" };
 const BUILD = typeof define_BUILD_default !== "undefined" ? define_BUILD_default : { version: "0.0.0", commit: "local", channel: "dev" };
 function buildLabel(b = BUILD) {
   return `${b.version}${b.channel === "release" ? "" : "-dev"}+${b.commit}`;
@@ -64135,7 +64135,7 @@ class GameRenderer {
     this.applyBiome(world.terrain.biome);
     this.content = new WorldContentView(world, this.staticMat);
     this.scene.add(this.content.group);
-    if (world.mode === "relics") __vitePreload(() => import("./chars-TZIGXEvz.js"), true ? [] : void 0, import.meta.url).then((m) => {
+    if (world.mode === "relics") __vitePreload(() => import("./chars-B7n7BOKl.js"), true ? [] : void 0, import.meta.url).then((m) => {
       this.chars = new m.CharacterModels(this.scene, this.rig.camera);
     }).catch((e) => console.warn("[descent] character models not loaded", e));
     this.rig = new CameraRig(1);
@@ -69849,7 +69849,7 @@ function start() {
     boot(null);
     return;
   }
-  __vitePreload(() => import("./app-M4GHXzse.js").then((n) => n.W), true ? [] : void 0, import.meta.url).then((m) => boot(m.RelicsApp)).catch((e) => {
+  __vitePreload(() => import("./app-CqENfF--.js").then((n) => n.W), true ? [] : void 0, import.meta.url).then((m) => boot(m.RelicsApp)).catch((e) => {
     console.error("[descent] the game did not load", e);
     const d = document.getElementById("ui");
     if (d) d.textContent = "Игра не загрузилась. Обновите страницу.";
