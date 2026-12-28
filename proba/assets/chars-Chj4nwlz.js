@@ -1,7 +1,7 @@
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-import { at as TrianglesDrawMode, au as TriangleFanDrawMode, av as TriangleStripDrawMode, aw as Loader, ax as LoaderUtils, ay as FileLoader, az as MeshPhysicalMaterial, f as Vector2, C as Color, aA as LinearSRGBColorSpace, aB as SRGBColorSpace, aC as SpotLight, aD as PointLight, aE as DirectionalLight, b as Matrix4, V as Vector3, I as InstancedMesh, Q as Quaternion, d as InstancedBufferAttribute, aF as Object3D, aG as TextureLoader, aH as ImageBitmapLoader, aI as BufferAttribute, aJ as InterleavedBuffer, aK as LinearMipmapLinearFilter, aL as NearestMipmapLinearFilter, aM as LinearMipmapNearestFilter, aN as NearestMipmapNearestFilter, aO as LinearFilter, aP as NearestFilter, aQ as RepeatWrapping, aR as MirroredRepeatWrapping, aS as ClampToEdgeWrapping, aT as PointsMaterial, aU as Material, aV as LineBasicMaterial, aW as MeshStandardMaterial, D as DoubleSide, M as MeshBasicMaterial, aX as PropertyBinding, u as BufferGeometry, aY as SkinnedMesh, n as Mesh, aZ as LineSegments, a_ as Line, a$ as LineLoop, b0 as Points, G as Group, b1 as PerspectiveCamera, b2 as MathUtils, b3 as OrthographicCamera, b4 as Skeleton, b5 as AnimationClip, b6 as Bone, b7 as InterpolateDiscrete, b8 as InterpolateLinear, b9 as InterleavedBufferAttribute, ba as Texture, bb as VectorKeyframeTrack, bc as NumberKeyframeTrack, bd as QuaternionKeyframeTrack, be as ColorManagement, bf as FrontSide, bg as Interpolant, bh as Box3, bi as Sphere, bj as BIRD, bk as BOMB, bl as AnimationMixer, bm as DataTexture, bn as RGBAFormat, bo as HalfFloatType, bp as DataUtils, j as MeshLambertMaterial, bq as MeshDepthMaterial, br as RGBADepthPacking, bs as Vector4, bt as boss3, bu as RAMP_ID, bv as SKINS$1, bw as BACK_Y, bx as HU_RELOAD, by as HU_LEAP, bz as HU_MARK, bA as MARK_WIND, bB as HU_TRAPS, bC as HU_BURST, bD as BURST_N, bE as HU_BOLT, bF as BOLT_WIND, bG as TX_STAMP, bH as TX_COINS, bI as FAN_WIND, bJ as TX_SEIZE, bK as CHAIN_TIME, bL as TX_LEAP, bM as LEAP_TIME, bN as TX_STUMBLE, bO as LASER_WARM, bP as THROW_T, bQ as KING_WAVE_GAP, bR as DUAL_T1, bS as BURROW_UNDER, bT as MB_DAZE, bU as MB_SUMMON, bV as MB_ECHO, bW as MB_DROP, bX as MB_SLAM, bY as MB_TOCSIN, bZ as MB_RING, b_ as STAMP_DELAY, b$ as STAMP_EVERY, c0 as GRAB_T, c1 as BASH_T, c2 as LUNGE_T, c3 as SPLIT_T, c4 as DUAL_T2, c5 as SWEEP_T, c6 as TOCSIN_GAP_ENRAGED, c7 as TOCSIN_GAP, c8 as RING_GAP_ENRAGED, c9 as RING_GAP, ca as ENEMY_CAPACITY, cb as Frustum, R as RingGeometry, A as AdditiveBlending, r as SIM_DT, cc as PLAYER_RADIUS, c as DynamicDrawUsage, cd as angleDiff, ce as TREASURY, t as tiltToGround, cf as Euler, cg as ringShape, ch as RING_SEGMENTS, ci as ringSampleBase, cj as merge, ck as part, s as CylinderGeometry, F as Float32BufferAttribute, O as OctahedronGeometry, cl as hashRand, cm as NO_GROUND, cn as RAMP_T, co as biomeForFloor } from "./index-0ZwC79HQ.js";
+import { au as TrianglesDrawMode, av as TriangleFanDrawMode, aw as TriangleStripDrawMode, ax as Loader, ay as LoaderUtils, az as FileLoader, aA as MeshPhysicalMaterial, f as Vector2, C as Color, aB as LinearSRGBColorSpace, aC as SRGBColorSpace, aD as SpotLight, aE as PointLight, aF as DirectionalLight, b as Matrix4, V as Vector3, I as InstancedMesh, Q as Quaternion, d as InstancedBufferAttribute, aG as Object3D, aH as TextureLoader, aI as ImageBitmapLoader, aJ as BufferAttribute, aK as InterleavedBuffer, aL as LinearMipmapLinearFilter, aM as NearestMipmapLinearFilter, aN as LinearMipmapNearestFilter, aO as NearestMipmapNearestFilter, aP as LinearFilter, aQ as NearestFilter, aR as RepeatWrapping, aS as MirroredRepeatWrapping, aT as ClampToEdgeWrapping, aU as PointsMaterial, aV as Material, aW as LineBasicMaterial, aX as MeshStandardMaterial, D as DoubleSide, M as MeshBasicMaterial, aY as PropertyBinding, aZ as BufferGeometry, a_ as SkinnedMesh, o as Mesh, a$ as LineSegments, b0 as Line, b1 as LineLoop, b2 as Points, G as Group, b3 as PerspectiveCamera, b4 as MathUtils, b5 as OrthographicCamera, b6 as Skeleton, b7 as AnimationClip, b8 as Bone, b9 as InterpolateDiscrete, ba as InterpolateLinear, bb as InterleavedBufferAttribute, bc as Texture, bd as VectorKeyframeTrack, be as NumberKeyframeTrack, bf as QuaternionKeyframeTrack, bg as ColorManagement, bh as FrontSide, bi as Interpolant, bj as Box3, bk as Sphere, bl as BIRD, bm as BOMB, bn as AnimationMixer, bo as DataTexture, bp as RGBAFormat, bq as HalfFloatType, br as DataUtils, k as MeshLambertMaterial, bs as MeshDepthMaterial, bt as RGBADepthPacking, bu as Vector4, bv as boss3, bw as RAMP_ID, bx as SKINS$1, by as BACK_Y, R as RingGeometry, bz as TREASURY, t as tiltToGround, bA as Euler, bB as WHEEL, bC as ringShape, bD as RING_SEGMENTS, bE as ringSampleBase, c as DynamicDrawUsage, bF as merge, bG as part, v as CylinderGeometry, bH as Float32BufferAttribute, O as OctahedronGeometry, B as BoxGeometry, bI as hashRand, bJ as NO_GROUND, bK as RAMP_T, bL as HU_RELOAD, bM as HU_LEAP, bN as HU_MARK, bO as MARK_WIND, bP as HU_TRAPS, bQ as HU_BURST, bR as BURST_N, bS as HU_BOLT, bT as BOLT_WIND, bU as TX_STAMP, bV as TX_COINS, bW as FAN_WIND, bX as TX_SEIZE, bY as CHAIN_TIME, bZ as TX_LEAP, b_ as LEAP_TIME, b$ as TX_STUMBLE, c0 as rainTotal, c1 as LASER_WARM, c2 as THROW_T, c3 as KING_WAVE_GAP, c4 as DUAL_T1, c5 as BURROW_UNDER, c6 as MB_DAZE, c7 as MB_SUMMON, c8 as MB_ECHO, c9 as MB_DROP, ca as MB_SLAM, cb as MB_TOCSIN, cc as MB_RING, cd as STAMP_DELAY, ce as STAMP_EVERY, cf as GRAB_T, cg as BASH_T, ch as SPLIT_T, ci as DUAL_T2, cj as SWEEP_T, ck as TOCSIN_GAP_ENRAGED, cl as TOCSIN_GAP, cm as RING_GAP_ENRAGED, cn as RING_GAP, co as LUNGE_T, A as AdditiveBlending, n as IcosahedronGeometry, u as SIM_DT, cp as AI_HERALD, cq as ENEMY_CAPACITY, cr as Frustum, cs as PLAYER_RADIUS, ct as angleDiff, cu as biomeForFloor } from "./index-Cs5CETDl.js";
 import { c as calmFx } from "./calm-Cp1Ibsqv.js";
 function toTrianglesDrawMode(geometry, drawMode) {
   if (drawMode === TrianglesDrawMode) {
@@ -2556,6 +2556,13 @@ const CHARS = {
   matreshka: { h: 2.45, walk: { clip: "walk", speed: 2.61 } },
   matreshka_m: { h: 1.58, walk: { clip: "walk", speed: 2.65 } },
   matreshka_s: { h: 0.91, walk: { clip: "walk", speed: 2.53 } },
+  // the end of the world
+  /** Gallops, crouches 0.35, leaps 0.417, lands 0.5: the three follow each other without a crossfade. */
+  chasy: { h: 2.13, walk: { clip: "run", speed: 10.5 } },
+  /** Cast: three balls leave the palm at 0.60. Block: the door is up at 0.25 of 0.8. */
+  pech: { h: 3.39, walk: { clip: "walk", speed: 3.6 } },
+  /** Flies, body at 2.4 m, 5.1 m across; the drop leaves the urn at 0.50. `speed` = the beat of heavy wings in the game's size, nothing touches the ground. */
+  grif: { h: 3.79, walk: { clip: "run", speed: 11 } },
   // elites
   kobra: { h: 3.8, walk: { clip: "walk", speed: 1.8 }, maxRate: 4 },
   begemot: { h: 3.59, walk: { clip: "walk", speed: 1.06 }, run: { clip: "run", speed: 1.69 } },
@@ -2625,9 +2632,17 @@ const MOBS = {
   matreshka_m: { char: "matreshka_m", height: 1.55, state: { 1: { clip: "attack", hit: 0.65, time: 0.65 } }, birth: "spawn", end: { clip: "split", rate: 1 } },
   matreshka_s: { char: "matreshka_s", height: 0.9, state: { 1: { clip: "attack", hit: 0.65, time: 0.65 } }, birth: "spawn" },
   // ---- «Конец времён»
-  clockEater: null,
-  ashKnight: null,
-  doomHerald: null
+  /** The clip follows the hunter AI: 0.35 s crouch towards the hero, 0.42 s in the air at 26 m/s, half a second to get up. */
+  clockEater: {
+    char: "chasy",
+    height: 2,
+    turn: { rate: 14, aim: 1 },
+    state: { 1: { clip: "aim", hit: 0.349, time: 0.35 }, 2: { clip: "pounce", hit: 0.416, time: 0.42, cut: true }, 3: { clip: "land", hit: 0.499, time: 0.5, cut: true } }
+  },
+  /** The oven door is only its answer to a blow: the game gives it no shield. */
+  ashKnight: { char: "pech", height: 3.39 * 0.9, guard: "block", state: { 1: { clip: "cast", hit: 0.6, time: 0.6 } } },
+  /** Looks along its way also while it drops the urn's contents. */
+  doomHerald: { char: "grif", height: 3.79 * 0.66, air: { body: 2.4, bank: 0.45, aim: -1, lands: 0.5 }, state: { 1: { clip: "cast", hit: 0.5, time: 0.5, after: 0.8 } } }
 };
 const BOSSES = {
   bellRinger: { char: "begemot", scale: 1.2 },
@@ -2674,6 +2689,10 @@ function charsFor(biome) {
   const bosses = biome === "forest" ? ["stalker", "taxCollector"] : ["bellRinger", "taxCollector", "lastKing"];
   return [...new Set([...mobs.map((m) => MOBS[m]?.char), ...bosses.map((b) => BOSSES[b]?.char)].filter((c) => !!c))];
 }
+const LATE_FROM = 75;
+const LATE_CHARS = ["chasy", "pech", "grif"];
+const MUZZLE = { pech: [1.07, 1.82, -2.27], grif: [0, 1.34, -0.15] };
+const FALLER = { char: "grif", scale: 0.72 };
 const BAKE_FPS = 30;
 async function parseChar(id, raw) {
   let buf = raw;
@@ -3081,7 +3100,626 @@ const veilRoom = () => room;
 function setWay(m, x, y, z, r, h) {
   wayOf(m).value.set(Math.max(0, (sightOf(x, y, z, r, h) - 0.2) / 0.8), Math.max(VEIL.nearMin, Math.min(VEIL.nearMax, h * VEIL.near)));
 }
+const GOLD = {
+  /** Loose coins at once, and how long one lies (s). */
+  cap: 300,
+  lieMin: 5,
+  lieMax: 8,
+  melt: 0.9,
+  /** Coins from blows: a second on average, saved up for one big blow, and per share of his health. */
+  hitRate: 30,
+  hitSave: 24,
+  perShare: 420,
+  hitMost: 16,
+  /** Coins off his feet: moment of the step (share of the loop), to his left and forward (m), at least so many. Without the model one per `step` metres. */
+  feet: [[0.035, 1.88, -0.53, 2], [0.05, -3.9, 5.1, 1], [0.535, -1.95, -0.53, 2], [0.55, 5.25, 4.2, 1]],
+  step: 0.45,
+  /** Coins shaken out while he staggers (count, seconds). */
+  spill: [40, 0.7],
+  /** Coins poured out of the vault (count, seconds): phase change, death; the slope appears / runs out. */
+  phase: [90, 1.4],
+  death: [170, 1.8],
+  rampIn: 30,
+  rampOut: 60,
+  calm: 0.35
+};
+const VAULT = [0.5, 5, 3.4];
+const LEAKS = [[1.05, 6, 1.95], [7.5, 4.2, 2.1]], THROW_FROM = [4.3, 7, 6.4], GUSH_FROM = [5.4, 12.5, 2.4];
+const SKY_H = 30;
+const WHIRL = { n: 56, r: 0.36, top: 2.24, low: 0.38 };
+const WHEELS = [[0, 1, 0, 0.72], [0.48, 0.84, 0.22, 0.6], [-0.48, 0.84, 0.22, 0.6], [0.888, 0.66, 0.46, 0.49], [-0.888, 0.66, 0.46, 0.49]];
+const kingPose = { steps: -1, coin: false, hand: new Matrix4() };
+const P = new Vector3(), Q = new Quaternion(), Q2 = new Quaternion(), S = new Vector3(), E = new Euler(), M = new Matrix4();
+let seed = 1;
+const rnd = () => {
+  seed = seed * 16807 % 2147483647;
+  return (seed - 1) / 2147483646;
+};
 const clamp01$2 = (u) => u < 0 ? 0 : u > 1 ? 1 : u;
+function coinGeo(seg, light, dark) {
+  const X = Math.PI / 2;
+  return merge([part(new CylinderGeometry(1, 1, 0.2, seg), dark, { rot: [X, 0, 0] }), part(new CylinderGeometry(0.76, 0.76, 0.26, seg), light, { rot: [X, 0, 0] })]);
+}
+function gemCoinGeo(seg) {
+  return merge([coinGeo(seg, 16764757, 13208102), part(new OctahedronGeometry(1).scale(0.42, 0.72, 0.3), 14704703)]);
+}
+function wheelGeo() {
+  const Z = Math.PI / 2, C2 = (r, t, c, seed2) => part(new CylinderGeometry(r, r, t, 12), c, { rot: [0, 0, Z], jitter: 0.12, seed: seed2 }), out = [part(new CylinderGeometry(1, 1, 0.38, 12, 1, true), 14854460, { rot: [0, 0, Z], jitter: 0.16, seed: 61 }), C2(0.82, 0.2, 12880432, 63)];
+  for (const s of [1, -1]) out.push(part(new RingGeometry(0.8, 1, 12, 1), 16171342, { rot: [0, s * Z, 0], pos: [s * 0.19, 0, 0], jitter: 0.12, seed: 65 }), part(new CylinderGeometry(0.8, 0.8, 0.06, 12, 1, true).scale(-1, 1, 1), 10249768, { rot: [0, 0, Z], pos: [s * 0.16, 0, 0] }));
+  out.push(part(new OctahedronGeometry(1).scale(0.19, 0.92, 0.5), 16742992), part(new BoxGeometry(0.24, 1.56, 0.06), 16751206, { rot: [0.3, 0, 0] }), part(new BoxGeometry(0.24, 0.06, 1.4), 16751206, { rot: [0.5, 0, 0] }));
+  return merge(out);
+}
+function ingotGeo() {
+  const bar = (x, y, z, ry, c) => part(new CylinderGeometry(0.42, 0.62, 0.5, 4, 1).rotateY(Math.PI / 4).scale(1, 1, 2.2), c, { pos: [x, y, z], rot: [0, ry, 0], jitter: 0.08, seed: 71 + ry * 10 });
+  return merge([bar(-0.5, -0.25, 0, 0.1, 14260780), bar(0.5, -0.25, 0.05, -0.08, 14722614), bar(0, 0.25, 0, 0.7, 15777610)]);
+}
+function gobletGeo() {
+  const C2 = (t, b, h, y, c) => part(new CylinderGeometry(t, b, h, 9), c, { pos: [0, y, 0], jitter: 0.07, seed: 81 });
+  return merge([
+    C2(0.25, 0.75, 0.25, -1.1, 14260780),
+    C2(0.17, 0.22, 0.7, -0.65, 12945960),
+    C2(0.95, 0.4, 1.05, 0.2, 15381828),
+    C2(1, 0.97, 0.16, 0.78, 16766826),
+    ...[0, 1, 2, 3, 4].map((k) => part(new OctahedronGeometry(0.17), 14172206, { pos: [Math.cos(k * 1.257) * 0.78, 0.3, Math.sin(k * 1.257) * 0.78] }))
+  ]);
+}
+function heapGeo() {
+  const N = 32, rows = [[1, 0], [0.84, 0.4], [0.55, 0.72], [0.24, 0.95]], pos = [];
+  const at = (r, k) => {
+    const [d, y] = rows[r], j = r ? hashRand(r * 97 + k % N) - 0.5 : 0, a = (k + r % 2 * 0.5) / N * Math.PI * 2;
+    return [Math.cos(a) * (d + j * 0.1), y + j * 0.24, Math.sin(a) * (d + j * 0.1)];
+  };
+  for (let r = 0; r < rows.length - 1; r++) for (let k = 0; k < N; k++) pos.push(...at(r, k), ...at(r + 1, k), ...at(r, k + 1), ...at(r, k + 1), ...at(r + 1, k), ...at(r + 1, k + 1));
+  for (let k = 0; k < N; k++) pos.push(...at(3, k), 0, 1, 0, ...at(3, k + 1));
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+  return part(g, 14722614, { jitter: 0.28, bottomShade: 0.35, seed: 91 });
+}
+const lambert = (emissive) => new MeshLambertMaterial({ vertexColors: true, emissive });
+class Pool {
+  constructor(name, geo, mat, cap, shadow = false) {
+    __publicField(this, "mesh");
+    __publicField(this, "n", 0);
+    this.cap = cap;
+    this.mesh = new InstancedMesh(geo, mat, cap);
+    this.mesh.name = name;
+    this.mesh.instanceMatrix.setUsage(DynamicDrawUsage);
+    this.mesh.count = 0;
+    this.mesh.visible = false;
+    this.mesh.frustumCulled = false;
+    this.mesh.castShadow = shadow;
+  }
+  add(x, y, z, q, sx, sy, sz) {
+    if (this.n < this.cap) M.compose(P.set(x, y, z), q, S.set(sx, sy, sz)).toArray(this.mesh.instanceMatrix.array, 16 * this.n++);
+  }
+  flush() {
+    const I = this.mesh.instanceMatrix;
+    this.mesh.count = this.n;
+    this.mesh.visible = this.n > 0;
+    if (this.n > 0) {
+      I.clearUpdateRanges();
+      I.addUpdateRange(0, this.n * 16);
+      I.needsUpdate = true;
+    }
+    this.n = 0;
+  }
+}
+class LooseCoins {
+  constructor(mat) {
+    __publicField(this, "pool");
+    __publicField(this, "count", 0);
+    __publicField(this, "d", new Float32Array(GOLD.cap * 11));
+    // x y z  vx vy vz  life  size  turn  bounces  spin
+    __publicField(this, "oldest", 0);
+    this.pool = new Pool("king-loose-coins", coinGeo(7, 13605950, 9859114), mat, GOLD.cap);
+  }
+  clear() {
+    this.count = 0;
+    this.oldest = 0;
+    this.pool.flush();
+  }
+  /** Lets every coin melt within `t` seconds. */
+  hurry(t) {
+    const d = this.d;
+    for (let k = 0; k < this.count; k++) d[k * 11 + 6] = Math.min(d[k * 11 + 6], t);
+  }
+  add(x, y, z, vx, vy, vz, life = 0) {
+    const i = this.count < GOLD.cap ? this.count++ : this.oldest = (this.oldest + 1) % GOLD.cap, d = this.d, o = i * 11;
+    d[o] = x;
+    d[o + 1] = y;
+    d[o + 2] = z;
+    d[o + 3] = vx;
+    d[o + 4] = vy;
+    d[o + 5] = vz;
+    d[o + 6] = life || GOLD.lieMin + rnd() * (GOLD.lieMax - GOLD.lieMin);
+    d[o + 7] = 0.17 + rnd() * 0.11;
+    d[o + 8] = rnd() * 6.28;
+    d[o + 9] = 0;
+    d[o + 10] = 6 + rnd() * 9;
+  }
+  update(w, dt) {
+    const d = this.d, T2 = w.terrain;
+    for (let i = 0; i < this.count; i++) {
+      const o = i * 11;
+      d[o + 6] -= dt;
+      if (d[o + 6] <= 0 || d[o + 1] < -40) {
+        this.count--;
+        if (i < this.count) d.copyWithin(o, this.count * 11, this.count * 11 + 11);
+        i--;
+        continue;
+      }
+      if (d[o + 9] < 2) {
+        d[o + 4] -= 22 * dt;
+        d[o] += d[o + 3] * dt;
+        d[o + 1] += d[o + 4] * dt;
+        d[o + 2] += d[o + 5] * dt;
+        d[o + 8] += d[o + 10] * dt;
+        const g = T2.rawHeight(d[o], d[o + 2]);
+        if (d[o + 4] < 0 && d[o + 1] < g + 0.05 && d[o + 1] > g - 3 && T2.isOnIsland(d[o], d[o + 2])) {
+          d[o + 1] = g + 0.05;
+          d[o + 9]++;
+          d[o + 4] *= -0.32;
+          d[o + 3] *= 0.45;
+          d[o + 5] *= 0.45;
+        }
+      }
+      const lies = d[o + 9] >= 2, s = d[o + 7] * Math.min(1, d[o + 6] / GOLD.melt);
+      Q.setFromEuler(lies ? E.set(Math.PI / 2, 0, d[o + 8]) : E.set(d[o + 8], d[o + 8] * 0.6, 0));
+      this.pool.add(d[o], d[o + 1], d[o + 2], Q, s, s, s);
+    }
+    if (this.oldest >= this.count) this.oldest = 0;
+    this.pool.flush();
+  }
+}
+const _GoldSlope = class _GoldSlope {
+  constructor() {
+    __publicField(this, "mesh");
+    __publicField(this, "coins");
+    __publicField(this, "whole", lambert(0));
+    __publicField(this, "thin", lambert(0));
+    __publicField(this, "wholeCoins", lambert(0));
+    __publicField(this, "thinCoins", lambert(0));
+    __publicField(this, "pos");
+    __publicField(this, "nor");
+    __publicField(this, "key", [NaN, NaN, NaN, NaN]);
+    __publicField(this, "n", 0);
+    __publicField(this, "a", new Vector3());
+    __publicField(this, "b", new Vector3());
+    __publicField(this, "c", new Vector3());
+    __publicField(this, "ring", [0, 1].map(() => Array.from({ length: 8 }, () => new Vector3())));
+    const seg = _GoldSlope.STEPS + _GoldSlope.FLAT, verts = (seg * 16 + 12) * 3, geo = new BufferGeometry(), col = new Float32Array(verts * 3), c = new Color();
+    this.pos = new BufferAttribute(new Float32Array(verts * 3), 3);
+    this.nor = new BufferAttribute(new Float32Array(verts * 3), 3);
+    for (let t = 0; t < verts / 3; t++) {
+      const top = t < seg * 16 && t % 16 < 2;
+      c.setHex(top ? 16764757 : 11960104).multiplyScalar(1 + (hashRand(t * 7 + 5) - 0.5) * (top ? 0.14 : 0.6));
+      for (let k = 0; k < 3; k++) c.toArray(col, (t * 3 + k) * 3);
+    }
+    geo.setAttribute("position", this.pos);
+    geo.setAttribute("normal", this.nor);
+    geo.setAttribute("color", new BufferAttribute(col, 3));
+    this.mesh = new Mesh(geo, this.whole);
+    this.mesh.name = "king-gold-slope";
+    this.mesh.castShadow = true;
+    this.mesh.frustumCulled = false;
+    this.mesh.visible = false;
+    veil(this.thin);
+    veil(this.thinCoins);
+    this.whole.side = this.thin.side = DoubleSide;
+    this.coins = new InstancedMesh(coinGeo(8, 16768896, 13143854), this.wholeCoins, 110);
+    this.coins.name = "king-slope-coins";
+    this.coins.frustumCulled = false;
+    this.coins.visible = false;
+  }
+  tri(a, b, c) {
+    const nx = this.a.subVectors(b, a).cross(this.b.subVectors(c, a)).normalize();
+    for (const v of [a, b, c]) {
+      this.pos.setXYZ(this.n, v.x, v.y, v.z);
+      this.nor.setXYZ(this.n, nx.x, nx.y, nx.z);
+      this.n++;
+    }
+  }
+  /** Built once each time a slope appears. */
+  build(w) {
+    const T2 = w.terrain, R = T2.ramp, dx = R.x1 - R.x0, dz = R.z1 - R.z0, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, N = _GoldSlope.STEPS, all = N + _GoldSlope.FLAT;
+    this.n = 0;
+    const cut = (out, k) => {
+      const along = k <= N ? k / N * L : L + (k - N) / _GoldSlope.FLAT * R.topLen, u = Math.min(1, along / L), top = R.y0 + (R.y1 - R.y0) * u, x = R.x0 + ux * along, z = R.z0 + uz * along;
+      const ground = T2.rawHeight(x, z) - 0.3, hang = clamp01$2((u - 0.5) / 0.5), foot = k > N ? top - 1.4 : ground + (R.y1 - 6.6 - ground) * hang ** 1.5, high = Math.max(0, top - foot);
+      const set = (v, side, y) => v.set(x - uz * side, y, z + ux * side);
+      set(out[0], -R.halfW, top);
+      set(out[1], R.halfW, top);
+      for (const s of [1, -1]) {
+        const j = hashRand(k * 13 + s * 5 + 40), q = hashRand(k * 29 + s * 7 + 11), wide = Math.min(4.2, high * 0.42) * (0.7 + 0.6 * j) * (k > N ? 0.3 : 1), o = s > 0 ? [2, 3, 4] : [7, 6, 5];
+        set(out[o[0]], s * (R.halfW + Math.min(0.55, high * 0.4) * (0.5 + 0.7 * q)), top - Math.min(high * 0.3, 0.3 + 0.35 * j));
+        set(out[o[1]], s * (R.halfW + wide * (0.35 + 0.35 * q)), top - high * (0.42 + 0.22 * (j - 0.5)));
+        set(out[o[2]], s * (R.halfW + wide + 0.1), Math.min(foot, top - 0.02));
+      }
+    };
+    const A = this.ring[0], B = this.ring[1];
+    for (let k = 0; k < all; k++) {
+      cut(A, k);
+      cut(B, k + 1);
+      for (let f2 = 0; f2 < 8; f2++) {
+        const g = (f2 + 1) % 8;
+        this.tri(A[f2], B[f2], A[g]);
+        this.tri(A[g], B[f2], B[g]);
+      }
+    }
+    for (let k = 1; k < 7; k++) this.tri(B[0], B[k + 1], B[k]);
+    cut(A, 0);
+    for (let k = 1; k < 7; k++) this.tri(A[0], A[k], A[k + 1]);
+    this.mesh.geometry.setDrawRange(0, this.n);
+    this.pos.needsUpdate = this.nor.needsUpdate = true;
+    const slope = Math.atan2(R.y1 - R.y0, L), yaw = Math.atan2(ux, uz);
+    for (let k = 0; k < this.coins.count; k++) {
+      const u = hashRand(k * 3 + 1), side = (hashRand(k * 3 + 2) - 0.5) * 2, onTop = k % 5 < 2, r = 0.2 + 0.16 * hashRand(k * 3 + 3);
+      if (onTop) {
+        Q.setFromEuler(E.set(-slope + Math.PI / 2, yaw, 0, "YXZ"));
+        this.at(k, R, L, ux, uz, u, side * (R.halfW - r), 0, r, 0.06);
+      } else {
+        Q.setFromEuler(E.set(hashRand(k + 50) * 3, hashRand(k + 90) * 6, 0, "XYZ"));
+        this.at(k, R, L, ux, uz, u, Math.sign(side) * (R.halfW + 0.1 + Math.abs(side) * 0.25), -0.35 - Math.abs(side) * 0.5, r * 1.3, r * 1.3);
+      }
+    }
+    E.order = "XYZ";
+    this.coins.instanceMatrix.needsUpdate = true;
+  }
+  at(k, R, L, ux, uz, u, side, up, r, thick) {
+    this.coins.setMatrixAt(k, M.compose(P.set(R.x0 + ux * L * u - uz * side, R.y0 + (R.y1 - R.y0) * u + up, R.z0 + uz * L * u + ux * side), Q, S.set(r, r, thick)));
+  }
+  /** Does the slope stand between the camera and the hero (or the ground beside him)? */
+  covers(w, cam) {
+    const p = w.player, T2 = w.terrain, h = p.pos;
+    if (p.groundBox === RAMP_ID || h.y > T2.rawHeight(h.x, h.z) + 2.5) return false;
+    const dx = h.x - cam.x, dz = h.z - cam.z, l = Math.hypot(dx, dz) || 1;
+    for (const s of [0, -3, 3]) {
+      const x1 = h.x - dz / l * s, z1 = h.z + dx / l * s, y1 = h.y + (s ? 0.1 : 1.2);
+      for (let k = 1; k < 14; k++) {
+        const t = k / 14, y = cam.y + (y1 - cam.y) * t, g = T2.rampHeight(cam.x + (x1 - cam.x) * t, cam.z + (z1 - cam.z) * t, 2);
+        if (g !== NO_GROUND && g > y) return true;
+      }
+    }
+    return false;
+  }
+  update(w, on, time, cam) {
+    this.mesh.visible = this.coins.visible = on;
+    const R = w.terrain.ramp, K = this.key;
+    if (!on) {
+      K[0] = NaN;
+      return;
+    }
+    if (K[0] !== R.x0 || K[1] !== R.z0 || K[2] !== R.x1 || K[3] !== R.z1) {
+      K[0] = R.x0;
+      K[1] = R.z0;
+      K[2] = R.x1;
+      K[3] = R.z1;
+      this.build(w);
+    }
+    const left = w.bosses.king.rampT, blink = left < 0.8 && Math.sin(time * 40) < 0 ? 0.1 : 1, glow2 = (0.16 + 0.1 * Math.sin(time * 6)) * blink + 0.25 * clamp01$2((left - RAMP_T + 0.4) / 0.4);
+    const hides = this.covers(w, cam), m = hides ? this.thin : this.whole, c = hides ? this.thinCoins : this.wholeCoins;
+    m.emissive.setRGB(glow2 * 1.4, glow2 * 0.95, glow2 * 0.2);
+    c.emissive.copy(m.emissive);
+    this.mesh.material = m;
+    this.coins.material = c;
+    for (const t of [this.thin, this.thinCoins]) setWay(t, (R.x0 + R.x1) / 2, R.y0, (R.z0 + R.z1) / 2, 3, R.y1 - R.y0);
+  }
+};
+__publicField(_GoldSlope, "STEPS", 16);
+__publicField(_GoldSlope, "FLAT", 3);
+let GoldSlope = _GoldSlope;
+class KingGold {
+  constructor(camera) {
+    __publicField(this, "group", new Group());
+    __publicField(this, "loose");
+    __publicField(this, "slope", new GoldSlope());
+    __publicField(this, "whirl");
+    __publicField(this, "wheel");
+    __publicField(this, "ringCoins");
+    __publicField(this, "heaps");
+    __publicField(this, "fall");
+    __publicField(this, "mark");
+    __publicField(this, "whirlMat", lambert(3810822));
+    __publicField(this, "wheelMat", lambert(3810822));
+    __publicField(this, "world", null);
+    __publicField(this, "king", null);
+    __publicField(this, "floor", -1);
+    __publicField(this, "time", 0);
+    __publicField(this, "phase", 1);
+    __publicField(this, "dying", false);
+    __publicField(this, "slopeOn", false);
+    __publicField(this, "x", NaN);
+    __publicField(this, "z", NaN);
+    __publicField(this, "walked", 0);
+    __publicField(this, "flown", 0);
+    __publicField(this, "step", -1);
+    __publicField(this, "rolling", false);
+    __publicField(this, "rx", 0);
+    __publicField(this, "rz", 0);
+    __publicField(this, "rolled", 0);
+    __publicField(this, "rained", 0);
+    __publicField(this, "ranTo", 0);
+    __publicField(this, "staggered", false);
+    __publicField(this, "leaks", false);
+    __publicField(this, "purse", 0);
+    __publicField(this, "owed", 0);
+    __publicField(this, "hx", 0);
+    __publicField(this, "hy", 0);
+    __publicField(this, "hz", 0);
+    /** Pours still running: coins left, coins a second. */
+    __publicField(this, "pour", 0);
+    __publicField(this, "pourRate", 0);
+    __publicField(this, "pourAcc", 0);
+    this.camera = camera;
+    this.group.name = "king-gold";
+    const dull = lambert(3810823), bright = lambert(4862472), falling = lambert(3810822);
+    veil(dull);
+    veil(falling);
+    veil(this.whirlMat);
+    veil(this.wheelMat);
+    this.loose = new LooseCoins(dull);
+    this.ringCoins = new Pool("king-ring-coins", coinGeo(9, 16764757, 13669422), bright, 480);
+    this.heaps = new Pool("king-heaps", heapGeo(), bright, 72);
+    this.fall = [new Pool("king-fall-coin", gemCoinGeo(12), falling, 40, true), new Pool("king-fall-ingot", ingotGeo(), falling, 40, true), new Pool("king-fall-goblet", gobletGeo(), falling, 40, true)];
+    this.mark = new Mesh(new RingGeometry(0.88, 1, 40).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: 16730650, transparent: true, opacity: 0.9, depthWrite: false, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+    this.mark.name = "king-whirl-mark";
+    this.mark.visible = false;
+    this.mark.renderOrder = 3;
+    this.whirl = new Pool("king-whirl", gemCoinGeo(8), this.whirlMat, WHIRL.n, true);
+    this.wheel = new Pool("king-wheel", wheelGeo(), this.wheelMat, WHEELS.length * 2, true);
+    this.group.add(this.loose.pool.mesh, this.slope.mesh, this.slope.coins, this.ringCoins.mesh, this.heaps.mesh, ...this.fall.map((p) => p.mesh), this.whirl.mesh, this.wheel.mesh, this.mark);
+  }
+  /** A new floor or a new run: nothing of the last fight stays. */
+  clear() {
+    this.loose.clear();
+    for (const p of [this.ringCoins, this.heaps, this.whirl, this.wheel, ...this.fall]) {
+      p.n = 0;
+      p.flush();
+    }
+    this.mark.visible = this.slope.mesh.visible = this.slope.coins.visible = false;
+    this.pour = this.pourAcc = this.owed = this.purse = this.walked = this.flown = 0;
+    this.phase = 1;
+    this.step = -1;
+    this.dying = this.slopeOn = this.rolling = this.staggered = this.leaks = false;
+    this.x = this.z = NaN;
+  }
+  listen(w) {
+    this.world = w;
+    w.events.on((_w, ev, c) => {
+      if (ev !== "hit" || !_w.bosses.kingActive || c.target !== _w.bosses.king.slot) return;
+      const E2 = _w.enemies, p = _w.player.pos, i = c.target, dot = c.tags.includes("dot");
+      this.owed += (dot ? 0 : 0.7) + Math.min(GOLD.hitMost, c.amount / Math.max(1, E2.maxHp[i]) * GOLD.perShare);
+      let dx = -c.dirX, dz = -c.dirZ, l = Math.hypot(dx, dz);
+      if (l < 0.1 || dot) {
+        dx = p.x - E2.x[i];
+        dz = p.z - E2.z[i];
+        l = Math.hypot(dx, dz) || 1;
+      }
+      this.hx = dx / l;
+      this.hz = dz / l;
+      this.hy = Math.max(1.5, Math.min(9, p.y + 1.6 - E2.y[i]));
+    });
+  }
+  /** `n` loose coins from a point: thrown along (dx, dz) with `out` m/s and up with `up`. */
+  burst(n, x, y, z, dx, dz, out, up, wide) {
+    const calm = calmFx() ? 0.5 : 1;
+    for (let k = 0; k < n; k++) {
+      const a = rnd() * 6.283, s = rnd() * wide;
+      this.loose.add(x + (rnd() - 0.5) * 1.8, y + (rnd() - 0.5) * 1.4, z + (rnd() - 0.5) * 1.8, (dx * out * (0.5 + rnd()) + Math.cos(a) * s) * calm, up * (0.4 + rnd() * 0.8) * calm, (dz * out * (0.5 + rnd()) + Math.sin(a) * s) * calm);
+    }
+  }
+  update(w, dt) {
+    if (w.mode !== "relics" || !w.bosses) {
+      this.group.visible = false;
+      return;
+    }
+    this.group.visible = true;
+    this.time += dt;
+    const K = w.bosses.king, En = w.enemies;
+    if (this.world !== w) this.listen(w);
+    if (this.king !== K || this.floor !== w.terrainVersion || w.terrain.voidAll) {
+      this.king = K;
+      this.floor = w.terrainVersion;
+      this.clear();
+      if (w.terrain.voidAll) return;
+    }
+    const share = SKINS$1.particles * (calmFx() ? GOLD.calm : 1), i = K.slot, alive = i >= 0 && w.bosses.kingActive && En.isAlive(i);
+    if (K.mode !== "none" && dt > 0) this.shed(w, dt, share, alive);
+    this.blows(w, dt, share);
+    const on = w.terrain.ramp.active && K.rampT > 0;
+    if (on !== this.slopeOn) {
+      this.slopeOn = on;
+      this.alongSlope(w, Math.round((on ? GOLD.rampIn : GOLD.rampOut) * share));
+    }
+    this.slope.update(w, on, this.time, this.camera.position);
+    this.loose.update(w, dt);
+  }
+  /** What falls off him: blows, steps, the change of phase, death. */
+  shed(w, dt, share, alive) {
+    const K = w.bosses.king, En = w.enemies, i = K.slot;
+    const x = alive ? En.x[i] : K.deathX, y = (alive ? En.y[i] : K.deathY) + K.alt, z = alive ? En.z[i] : K.deathZ, fx = -Math.sin(K.yaw), fz = -Math.cos(K.yaw), under = alive && K.burrow.depth01 > 0.3;
+    this.purse = Math.min(GOLD.hitSave, this.purse + GOLD.hitRate * dt);
+    if (this.owed >= 1) {
+      const n = Math.floor(Math.min(this.owed * share, this.purse));
+      this.owed = this.owed > 40 ? 0 : Math.max(0, this.owed - Math.max(1, n / Math.max(0.05, share)));
+      if (n > 0 && !under) {
+        this.purse -= n;
+        this.burst(n, x + this.hx * 4, y + this.hy, z + this.hz * 4, this.hx, this.hz, 4, 8, 3.5);
+      }
+    }
+    const reel = alive && K.mode === "stagger";
+    if (K.phase > this.phase && alive) {
+      this.start(GOLD.phase, share);
+      this.phase = K.phase;
+    } else if (reel && !this.staggered) {
+      this.start(GOLD.spill, share);
+      this.leaks = true;
+    }
+    this.staggered = reel;
+    if (K.mode === "dying" && !this.dying) {
+      this.dying = true;
+      this.start(GOLD.death, share);
+    }
+    if (K.mode === "gone") {
+      this.pour = 0;
+      this.loose.hurry(1.2);
+    }
+    if (this.pour > 0) {
+      this.pourAcc += Math.min(this.pour, this.pourRate * dt);
+      const n = Math.floor(this.pourAcc);
+      this.pourAcc -= n;
+      this.pour -= this.pourRate * dt;
+      if (this.leaks && !this.dying) for (let q = 0; q < n; q++) {
+        const L = LEAKS[q & 1];
+        this.burst(1, x + fz * L[0] + fx * L[2], y + L[1], z - fx * L[0] + fz * L[2], fx, fz, 3, 6, 4);
+      }
+      else this.burst(n, x - fz * VAULT[0] + fx * VAULT[2], y + VAULT[1], z + fx * VAULT[0] + fz * VAULT[2], fx, fz, 6, 9, this.dying ? 7 : 5);
+    }
+    if (alive && !under && K.alt < 0.5 && K.mode === "fight") {
+      const l = Math.hypot(x - this.x, z - this.z), now = kingPose.steps;
+      if (now >= 0 && SKINS$1.bosses.lastKing) {
+        const was = this.step < 0 ? now : this.step, d = (now - was + 1) % 1;
+        if (d < 0.5 && l > 0) {
+          for (const [at, left, ahead, n] of GOLD.feet) if ((at - was + 1) % 1 < d) this.burst(rnd() < share ? n + (rnd() < 0.5 ? 1 : 0) : 0, x + fz * left + fx * ahead, y + 0.3, z - fx * left + fz * ahead, -fx, -fz, 1.4, 2.6, 1.4);
+        }
+      } else {
+        if (l > 0 && l < 2) this.walked += l * share;
+        for (; this.walked > GOLD.step; this.walked -= GOLD.step) {
+          const s = (rnd() - 0.5) * 7;
+          this.burst(1, x - fz * s - fx * 1.6, y + 1.5 + rnd() * 2.5, z + fx * s - fz * 1.6, -fx, -fz, 1.6, 1.5, 0.8);
+        }
+      }
+      this.step = now;
+    } else this.step = -1;
+    this.x = x;
+    this.z = z;
+  }
+  start(p, share) {
+    this.leaks = false;
+    this.pour = p[0] * share;
+    this.pourRate = this.pour / p[1];
+    this.pourAcc = 0;
+  }
+  alongSlope(w, n) {
+    const R = w.terrain.ramp;
+    for (let k = 0; k < n; k++) {
+      const u = rnd(), s = (rnd() - 0.5) * 2.4, dx = R.x0 - R.x1, dz = R.z0 - R.z1, l = Math.hypot(dx, dz) || 1;
+      this.burst(1, R.x1 + dx * u - dz / l * s, R.y1 + (R.y0 - R.y1) * u + 0.3, R.z1 + dz * u + dx / l * s, dx / l, dz / l, 2.5, 2, 2);
+    }
+  }
+  /** The blows that are made of gold. */
+  blows(w, dt, share) {
+    const ran = Math.min(0.1, Math.max(0, w.time - this.ranTo));
+    this.ranTo = w.time;
+    const T2 = w.terrain, K = w.bosses.king;
+    let thrown = null, wheel = null, k = 0;
+    for (const h of w.hazards.items) {
+      k++;
+      if (!h.active) continue;
+      if (h.kind === "sword") {
+        if (K.slot === h.owner) thrown = h;
+        continue;
+      }
+      if (h.kind === "arc") {
+        if (h.stage === 1 && h.struck && h.cause === TREASURY.lunge) {
+          wheel = h;
+          this.roll(w, h);
+        }
+        continue;
+      }
+      if (h.kind === "ring") {
+        if (h.cause === TREASURY.ring || h.cause === TREASURY.leap || h.cause === TREASURY.landing) this.wave(w, h);
+        continue;
+      }
+      if (h.kind !== "circle") continue;
+      const rain = h.cause === TREASURY.rain;
+      if (!rain && h.cause !== TREASURY.grab && h.cause !== TREASURY.split) continue;
+      if (h.struck) {
+        const a = h.t - h.dur, up = tiltToGround(w, h.x, h.z, h.gy, h.r, Q2), tall = (rain ? 0.7 : h.cause === TREASURY.split ? 1 : 1.3) * Math.min(1, 0.6 + a / 0.1) * (1 - clamp01$2((a - 0.12) / 0.18));
+        this.heaps.add(h.x, h.gy + 0.05 + up, h.z, Q2, h.r, Math.max(0.02, tall), h.r);
+        if (a < ran && h.cause !== TREASURY.grab) this.burst(Math.round((rain ? 5 : 3) * share), h.x, h.gy + 0.6, h.z, 0, 0, 0, 5, 3);
+      } else if (rain) {
+        const kind = k % 5 < 3 ? 0 : k % 5 - 2, u = h.t / Math.max(0.01, h.dur), y = SKY_H * (1 - u * u), s = kind === 0 ? 1.25 : 1.05, grow = clamp01$2(h.t / 0.15);
+        Q.setFromEuler(kind === 0 ? E.set(Math.PI / 2 + (1 - u) * 5, k, (1 - u) * 3) : E.set((1 - u) * 4, k, (1 - u) * 2.5));
+        this.fall[kind].add(h.x, h.gy + y + (kind === 0 ? 0.2 : 0.8), h.z, Q, s * grow, s * grow, s * grow);
+      }
+    }
+    const marks = K.atk === "rain" ? K.rainCount : 0;
+    if (marks > this.rained && K.atkT > 0.4) this.gush(w, Math.round(3 * share) * (marks - this.rained));
+    this.rained = marks;
+    if (!wheel && kingPose.coin && K.atk === "lunge") {
+      M.copy(kingPose.hand).decompose(P, Q, S);
+      setWay(this.wheelMat, P.x, P.y - WHEEL.r, P.z, WHEEL.r, WHEEL.r * 2);
+      this.wheel.add(P.x, P.y, P.z, Q, S.x * (WHEELS[0][3] / 0.38 / WHEEL.r), S.y, S.z);
+    }
+    this.ringCoins.flush();
+    this.heaps.flush();
+    this.wheel.flush();
+    for (const p of this.fall) p.flush();
+    if (this.rolling && !wheel) this.burst(Math.round(18 * share), this.rx, T2.rawHeight(this.rx, this.rz) + 1.2, this.rz, 0, 0, 0, 6, 5);
+    this.rolling = !!wheel;
+    if (!wheel) this.rolled = 0;
+    this.mark.visible = !!thrown;
+    if (thrown) this.swirl(w, thrown, dt, share);
+    else this.flown = 0;
+    this.whirl.flush();
+  }
+  gush(w, n) {
+    const K = w.bosses.king, En = w.enemies, i = K.slot, fx = -Math.sin(K.yaw), fz = -Math.cos(K.yaw), [l, u, f2] = GUSH_FROM;
+    if (i < 0) return;
+    for (let k = 0; k < n; k++) this.loose.add(En.x[i] + fz * l + fx * f2, En.y[i] + u + rnd(), En.z[i] - fx * l + fz * f2, (rnd() - 0.5) * 7, 24 + rnd() * 9, (rnd() - 0.5) * 7, 0.8 + rnd() * 0.3);
+  }
+  /** The handful: a whirl of coins that reaches exactly as far and as high as the blow. */
+  swirl(w, h, dt, share) {
+    const gy = w.terrain.rawHeight(h.x, h.z), T2 = this.time;
+    if (this.flown === 0) {
+      const K = w.bosses.king, En = w.enemies, i = K.slot, fx = -Math.sin(K.yaw), fz = -Math.cos(K.yaw), [l, u, f2] = THROW_FROM, x = En.x[i] + fz * l + fx * f2, y = En.y[i] + u, z = En.z[i] - fx * l + fz * f2;
+      for (let k = Math.round(22 * share); k > 0; k--) {
+        const q = 0.35 + rnd() * 0.35;
+        this.loose.add(x + rnd() - 0.5, y + rnd() - 0.5, z + rnd() - 0.5, (h.x - x) / q + h.vx * 0.4, (gy + 1.5 - y) / q + 11 * q, (h.z - z) / q + h.vz * 0.4);
+      }
+      this.flown = 1e-6;
+    }
+    for (let k = 0; k < WHIRL.n; k++) {
+      const ring = k % 8 < 4 ? 0 : k % 8 < 7 ? 1 : 2, far = (h.r - WHIRL.r - 0.01) * (ring === 0 ? 1 : ring === 1 ? 0.62 : 0.2), a = k * 2.4 + T2 * (ring === 0 ? 9 : ring === 1 ? 12 : 16), rise = (k * 0.7549 + T2 * 0.35) % 1;
+      Q.setFromEuler(E.set(T2 * 7 + k, k * 1.7 - a, T2 * 5 + k * 2));
+      this.whirl.add(h.x + Math.cos(a) * far, gy + WHIRL.low + (WHIRL.top - WHIRL.low) * rise, h.z + Math.sin(a) * far, Q, WHIRL.r, WHIRL.r, WHIRL.r);
+    }
+    setWay(this.whirlMat, h.x, gy, h.z, h.r, 2.6);
+    this.mark.position.set(h.x, gy + 0.09 + tiltToGround(w, h.x, h.z, gy, h.r, this.mark.quaternion), h.z);
+    this.mark.scale.set(h.r, 1, h.r);
+    for (this.flown += Math.hypot(h.vx, h.vz) * dt * share; this.flown > 1.2; this.flown -= 1.2) this.burst(1, h.x, h.y, h.z, 0, 0, 0, 2, 1.2);
+  }
+  /** The wheel: a row of rolling coins across the strip, the biggest in the middle; none reaches out of the strip or over the height that hurts. */
+  roll(w, h) {
+    const c = Math.cos(h.angle), s = Math.sin(h.angle), yaw = Math.atan2(c, s), T2 = w.terrain;
+    this.rx = h.x + c * h.vy;
+    this.rz = h.z + s * h.vy;
+    for (let k = 0; k < WHEELS.length; k++) {
+      const [side, size2, back, thick] = WHEELS[k], r = WHEEL.r * size2, at = h.vy - back, across = side * h.speed, x = h.x + c * at - s * across, z = h.z + s * at + c * across;
+      Q.setFromEuler(E.set(this.time * 20 / size2 + k, yaw, 0, "YXZ"));
+      E.order = "XYZ";
+      this.wheel.add(x, T2.rawHeight(x, z) + r, z, Q, thick / 0.38, r, r);
+    }
+    setWay(this.wheelMat, this.rx, T2.rawHeight(this.rx, this.rz), this.rz, h.speed, WHEEL.r * 2);
+    for (; this.rolled < h.vy - WHEEL.near; this.rolled += 0.7) {
+      const q = WHEEL.near + this.rolled, a = (rnd() - 0.5) * 3.4, x = h.x + c * q - s * a, z = h.z + s * q + c * a;
+      if (rnd() < SKINS$1.particles) this.burst(1, x, T2.rawHeight(x, z) + 0.8, z, c, s, 3, 4, 1.5);
+    }
+  }
+  /** Coins side by side inside the band of a ring; every coin stands on a sample of the band's own ground line. */
+  wave(w, h) {
+    const s = ringShape(h.variant), low = h.variant !== 1, room2 = Math.PI * 2 * h.r / RING_SEGMENTS, step = room2 > 0.8 ? 1 : room2 > 0.4 ? 2 : room2 > 0.2 ? 4 : 8;
+    const r = low ? s.top * 0.49 : (s.top - s.bottom) * 0.47, mid = low ? r : (s.top + s.bottom) / 2;
+    for (let k = 0; k < RING_SEGMENTS; k += step) {
+      const a = k * Math.PI * 2 / RING_SEGMENTS;
+      Q.setFromEuler(E.set(0, Math.PI / 2 - a, this.time * (k % 2 ? 9 : -9) + k, "YXZ"));
+      E.order = "XYZ";
+      this.ringCoins.add(h.x + Math.cos(a) * h.r, ringSampleBase(w.terrain, h.x, h.z, h.r, k) + mid, h.z + Math.sin(a) * h.r, Q, r, r, r);
+    }
+  }
+}
+const clamp01$1 = (u) => u < 0 ? 0 : u > 1 ? 1 : u;
 const easeOut = (u) => 1 - (1 - u) * (1 - u);
 class Skin {
   constructor(asset, look, scene) {
@@ -3179,6 +3817,9 @@ class BellSkin extends Skin {
     A.apply(dt);
   }
 }
+const ROLL_GO = 1.267, ROLL_AT = [3.68, 7.94];
+const ROLL_TURN = Math.atan2(ROLL_AT[0], ROLL_AT[1]);
+const POS = new Vector3(), TURN$1 = new Quaternion(), SIZE = new Vector3();
 class KingSkin extends Skin {
   constructor() {
     super(...arguments);
@@ -3188,21 +3829,23 @@ class KingSkin extends Skin {
     const K = w.bosses.king, own = this.a.bone("crown");
     const mine = root.visible && !K.crownDetached && K.crownFallT < 0;
     if (crown && (mine || !root.visible && !K.crownDetached && K.crownFallT < 0)) crown.visible = false;
+    kingPose.steps = -1;
+    kingPose.coin = false;
     if (!this.take(root, mat)) return;
     this.time += dt;
     const A = this.a, E2 = w.enemies, i = K.slot, s = this.look.scale, alive = E2.isAlive(i), t = K.atkT, tel = K.enraged ? 0.82 : 1;
-    const at = A.dur("attack"), bt = A.dur("bite"), av = A.dur("avalanche");
+    const at = A.dur("attack"), bt = A.dur("bite"), av = A.dur("avalanche"), th = A.dur("throw"), fo = A.dur("fountain"), ro = A.dur("roll"), strike = LUNGE_T * tel;
     const dig = alive ? K.burrow.depth01 : 0;
     A.root.scale.setScalar(s);
     A.root.position.set(alive ? E2.x[i] : K.deathX, (alive ? E2.y[i] : K.deathY) + K.alt - dig * dig * 13, alive ? E2.z[i] : K.deathZ);
     let twist = 0;
-    const turn = (strike, amp) => {
-      twist = t < strike ? amp * easeOut(clamp01$2(t / strike)) : amp * (1 - 2 * clamp01$2((t - strike) / 0.18)) * (1 - clamp01$2((t - strike - 0.3) / 0.3));
+    const turn = (strike2, amp) => {
+      twist = t < strike2 ? amp * easeOut(clamp01$1(t / strike2)) : amp * (1 - 2 * clamp01$1((t - strike2) / 0.18)) * (1 - clamp01$1((t - strike2 - 0.3) / 0.3));
     };
     if (K.mode === "intro") {
-      if (K.t < 2.2) A.set("attack", 0.55 + 0.2 * clamp01$2(K.t / 2.2), 0.1);
+      if (K.t < 2.2) A.set("attack", 0.55 + 0.2 * clamp01$1(K.t / 2.2), 0.1);
       else A.set("attack", swingTime(K.t - 2.2, 1e-3, 0.93, at));
-    } else if (K.mode === "stagger") this.sway("hit", 0.22, 0.06, 6);
+    } else if (K.mode === "stagger") A.set("spill", K.t * 0.85 % A.dur("spill"));
     else if (K.mode === "dying" || K.mode === "gone") A.set("death", K.mode === "gone" ? A.dur("death") : Math.min(A.dur("death"), K.t), 0.15);
     else switch (K.atk) {
       case "sweep":
@@ -3219,23 +3862,24 @@ class KingSkin extends Skin {
         A.set("attack", repeatTime(t, 0.85, KING_WAVE_GAP, K.rampT > 0 ? 1 : (K.phase >= 3 ? 3 : K.phase >= 2 ? 2 : 1) + (K.enraged && K.phase >= 2 ? 1 : 0), 0.93, at, 0.5));
         break;
       case "split":
-        A.set("attack", swingTime(t, SPLIT_T * tel, 0.93, at, 0.3));
+        A.set("avalanche", swingTime(t, SPLIT_T * tel, 0.95, av, 0.3));
         break;
-      // the chest leaves his arm and he holds the arm out until it is back (kingGold.ts draws it on its way)
+      // the coins fly out of the chest; it stays open on his stretched arm until they are back (kingGold.ts draws them on their way)
       case "throw":
-        if (K.swordOut) this.sway("bite", 0.8, 0.02, 5);
-        else if (t < THROW_T + 0.6) A.set("bite", swingTime(t, THROW_T, 0.8, bt));
+        if (t < THROW_T + (K.swordOut ? 0.35 : th - 0.867)) A.set("throw", swingTime(t, THROW_T, 0.867, th, 0.2));
+        else if (K.swordOut) this.sway("throw", 1.22, 0.03, 5, 0.3);
         else this.walk(0, s, dt);
         break;
       case "lunge":
-        A.set("bite", swingTime(t, LUNGE_T * tel, 0.93, bt));
+        A.set("roll", swingTime(t, strike, ROLL_GO, ro, 0.3));
+        twist = ROLL_TURN * (t < strike ? easeOut(clamp01$1(t / strike * 1.5)) : 1 - clamp01$1((t - strike - 0.3) / 0.45));
         break;
       case "bash":
         A.set("bite", swingTime(t, BASH_T * tel, 0.99, bt, 0.2));
         turn(BASH_T * tel, -0.4);
         break;
       case "grab":
-        A.set("avalanche", swingTime(t, GRAB_T * tel, 0.95, av));
+        A.set("bite", swingTime(t, GRAB_T * tel, 0.99, bt));
         break;
       case "laser":
         A.set("avalanche", t < LASER_WARM ? t : 1.1 + Math.sin(this.time * 9) * 0.08);
@@ -3246,9 +3890,11 @@ class KingSkin extends Skin {
       case "leap":
         A.set("attack", t < 1.15 ? swingTime(t, 1.15, 0.9, at, 0.3) : swingTime(t - 1.15, 1e-3, 0.93, at));
         break;
-      case "rain":
-        A.set("avalanche", swingTime(t, 0.9, 0.95, av, 0, 0.6));
+      case "rain": {
+        const end = 0.35 + rainTotal(K) * 0.06;
+        A.set("fountain", t < end ? swingTime(t, 0.4, 1.1, 1.8, 0.45, 0.7 / (end - 0.4)) : Math.min(fo, 1.8 + t - end));
         break;
+      }
       // the vault stands open: the gold of the slope came out of it
       case "planted":
         this.sway("avalanche", 1.05, 0.05, 3, 0.35);
@@ -3260,8 +3906,19 @@ class KingSkin extends Skin {
     A.root.rotation.set(0, K.yaw + this.twist, 0);
     A.apply(dt);
     if (own) own.scale.setScalar(mine ? 1 : 1e-3);
-    const fist = A.bone("box");
-    if (fist) fist.scale.setScalar(alive && K.swordOut ? 1e-3 : 1);
+    const coin = A.bone("bigcoin"), c = A.time();
+    kingPose.coin = false;
+    if (coin) {
+      if (alive && A.clip() === "roll" && c > 0.43 && c < ROLL_GO) {
+        coin.updateWorldMatrix(true, false);
+        coin.matrixWorld.decompose(POS, TURN$1, SIZE);
+        POS.y -= (2.25 - WHEEL.r) * clamp01$1((c - 0.9) / 0.3);
+        kingPose.hand.compose(POS, TURN$1, SIZE.setScalar(WHEEL.r * clamp01$1((c - 0.43) / 0.3)));
+        kingPose.coin = true;
+      }
+      coin.scale.setScalar(1e-3);
+    }
+    kingPose.steps = alive && (A.clip() === "walk" || A.clip() === "run") ? this.gait : -1;
   }
 }
 const REELS = [[0, 0.15], [0.2 + STAMP_DELAY, 1.25], [0.2 + STAMP_DELAY + STAMP_EVERY, 1.58], [0.2 + STAMP_DELAY + 2 * STAMP_EVERY, 1.9], [0.2 + STAMP_DELAY + 3 * STAMP_EVERY, 2.2]];
@@ -3349,6 +4006,241 @@ function bossSkin(id, asset, scene) {
   const look = BOSSES[id];
   return look ? new KINDS[id](asset, look, scene) : null;
 }
+const RHINO = 10502399;
+const BALLS = 128, POOLS = 64, HIT_R = 0.55;
+const JOIN = 0.18;
+const FADE$1 = 0.6;
+const SHELL = [11108607, 9067760, 13215999, 7620316, 10120447], CORE = [1708080, 2758728, 1182242], SHARD = [5913256, 3810416, 8018128];
+const RIM = 14073087, DEEP = [3808376, 4859286, 2889056, 5910704, 4136836], VEIN = 10120447;
+class Paint {
+  constructor() {
+    __publicField(this, "P", []);
+    __publicField(this, "C", []);
+    __publicField(this, "c", new Color());
+  }
+  tri(a, b, d, hex, k = 1) {
+    this.P.push(...a, ...b, ...d);
+    this.c.setHex(hex).multiplyScalar(k);
+    for (let i = 0; i < 3; i++) this.C.push(this.c.r, this.c.g, this.c.b);
+  }
+  /** A crystal: a thin four-sided spike from `at` along `dir`. */
+  spike(at, dir, len, w, pal) {
+    const u = new Vector3(Math.abs(dir.y) > 0.9 ? 1 : 0, Math.abs(dir.y) > 0.9 ? 0 : 1, 0).cross(dir).normalize(), v = new Vector3().crossVectors(dir, u), tip = at.clone().addScaledVector(dir, len), belt = at.clone().addScaledVector(dir, len * 0.55);
+    const ring = (o, r) => [0, 1, 2, 3].map((k) => o.clone().addScaledVector(u, Math.cos(k * Math.PI / 2) * r).addScaledVector(v, Math.sin(k * Math.PI / 2) * r).toArray());
+    const A = ring(at, w * 0.7), B = ring(belt, w);
+    for (let k = 0; k < 4; k++) {
+      const n = k + 1 & 3, h = pal[k % pal.length];
+      this.tri(A[k], A[n], B[n], h, 0.85);
+      this.tri(A[k], B[n], B[k], h, 0.85);
+      this.tri(B[k], B[n], tip.toArray(), h, 1.15);
+    }
+  }
+  geometry() {
+    const g = new BufferGeometry();
+    g.setAttribute("position", new Float32BufferAttribute(this.P, 3));
+    g.setAttribute("color", new Float32BufferAttribute(this.C, 3));
+    return g;
+  }
+}
+const noise = (k) => {
+  const s = Math.sin(k * 127.1 + 311.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+function ballGeometry() {
+  const P2 = new Paint(), shell = new IcosahedronGeometry(0.8, 1).attributes.position, core = new IcosahedronGeometry(0.66, 0).attributes.position, at = (a, i) => new Vector3().fromBufferAttribute(a, i);
+  for (let i = 0; i < core.count; i += 3) P2.tri(at(core, i).toArray(), at(core, i + 1).toArray(), at(core, i + 2).toArray(), CORE[i / 3 % 3]);
+  for (let i = 0; i < shell.count; i += 3) {
+    const n = i / 3;
+    if (noise(n) < 0.24) continue;
+    const v = [0, 1, 2].map((k) => at(shell, i + k)), m = v[0].clone().add(v[1]).add(v[2]).multiplyScalar(1 / 3);
+    for (const q of v) q.lerp(m, 0.07);
+    P2.tri(v[0].toArray(), v[1].toArray(), v[2].toArray(), SHELL[Math.floor(noise(n + 50) * SHELL.length)], 0.8 + 0.35 * (m.y + 0.5));
+  }
+  const dirs = [[1, 0.35, 0.2], [-0.8, 0.7, 0.3], [0.1, -0.9, 0.6], [-0.4, -0.3, -1], [0.45, 0.8, -0.65], [-0.75, -0.45, 0.75]];
+  for (const d of dirs) {
+    const v = new Vector3(d[0], d[1], d[2]).normalize();
+    P2.spike(v.clone().multiplyScalar(0.62), v, 0.38, 0.13, SHARD);
+  }
+  return P2.geometry();
+}
+function puddleGeometry() {
+  const P2 = new Paint(), N = 40, rings = [0.3, 0.62, 0.93];
+  const pt = (r, k, j) => {
+    const n = (k % N + N) % N, a = (n + (j ? (noise(n * 7 + j) - 0.5) * 0.7 : 0)) / N * Math.PI * 2, q = r + (j ? (noise(n * 3 + j * 11) - 0.5) * 0.12 : 0);
+    return [Math.cos(a) * q, 0, -Math.sin(a) * q];
+  };
+  const step = [4, 2, 1];
+  for (let k = 0; k < N; k += step[0]) P2.tri([0, 0, 0], pt(rings[0], k, 1), pt(rings[0], k + step[0], 1), DEEP[k / 4 % DEEP.length], 1.25);
+  for (let l = 0; l < 2; l++) for (let k = 0; k < N; k += step[l]) {
+    const a = pt(rings[l], k, l + 1), b = pt(rings[l], k + step[l], l + 1), h = step[l] / 2, j = l === 1 ? 0 : 2, q = l === 1 ? rings[2] : rings[1], c = pt(q, k, j), d = pt(q, k + h, j), e = pt(q, k + step[l], j), t = Math.floor(noise(k + l * 60) * DEEP.length);
+    P2.tri(a, c, d, DEEP[t]);
+    P2.tri(a, d, b, DEEP[(t + 1) % 5], 1.12);
+    P2.tri(b, d, e, DEEP[(t + 2) % 5], 0.92);
+  }
+  for (let k = 0; k < N; k++) {
+    const a = pt(0.93, k, 0), b = pt(0.93, k + 1, 0), c = pt(1, k, 0), d = pt(1, k + 1, 0);
+    P2.tri(a, c, d, RIM);
+    P2.tri(a, d, b, RIM, 0.92);
+  }
+  for (let v = 0; v < 5; v++) {
+    let a = v * 1.257 + 0.3, x = Math.cos(a) * 0.12, z = Math.sin(a) * 0.12;
+    for (let s = 0; s < 4; s++) {
+      a += (noise(v * 9 + s) - 0.5) * 1.1;
+      const nx = x + Math.cos(a) * 0.17, nz = z + Math.sin(a) * 0.17, w = 0.018 * (1 - s * 0.18), ox = -Math.sin(a) * w, oz = Math.cos(a) * w;
+      if (Math.hypot(nx, nz) > 0.9) break;
+      P2.tri([x - ox, 4e-3, z - oz], [x + ox, 4e-3, z + oz], [nx + ox, 4e-3, nz + oz], VEIN);
+      P2.tri([x - ox, 4e-3, z - oz], [nx + ox, 4e-3, nz + oz], [nx - ox, 4e-3, nz - oz], VEIN);
+      x = nx;
+      z = nz;
+    }
+  }
+  return P2.geometry();
+}
+function clumpGeometry(radius) {
+  const P2 = new Paint(), up = new Vector3();
+  for (let k = 0; k < 7; k++) {
+    const a = k * 0.898 + noise(k) * 0.5, r = (0.66 + 0.2 * noise(k + 20)) * radius;
+    for (let q = 0; q < 2; q++) {
+      const b = a + q * 0.09;
+      up.set(Math.cos(b) * 0.35 * (q ? 1 : 0.4), 1, -Math.sin(b) * 0.35 * (q ? 1 : 0.4)).normalize();
+      P2.spike(new Vector3(Math.cos(b) * r, -0.05, -Math.sin(b) * r), up, (q ? 0.3 : 0.5) * (0.8 + 0.5 * noise(k + q * 5)), q ? 0.06 : 0.09, [9067760, 5913256, 13215999]);
+    }
+  }
+  return P2.geometry();
+}
+const CLUMP_R = 3.2;
+function batch(g, m, cap, name) {
+  const b = new InstancedMesh(g, m, cap);
+  b.name = name;
+  b.count = 0;
+  b.frustumCulled = false;
+  b.instanceMatrix.setUsage(DynamicDrawUsage);
+  return b;
+}
+class Abyss {
+  constructor() {
+    __publicField(this, "group", new Group());
+    __publicField(this, "balls");
+    __publicField(this, "glow");
+    __publicField(this, "pools");
+    __publicField(this, "clumps");
+    __publicField(this, "life", new InstancedBufferAttribute(new Float32Array(POOLS).fill(1), 1).setUsage(DynamicDrawUsage));
+    __publicField(this, "shown", /* @__PURE__ */ new Set());
+    /** Where the drop of a puddle fell from, per place in the pool of hazards, and its age when last seen. */
+    __publicField(this, "drops", /* @__PURE__ */ new Map());
+    __publicField(this, "m", new Matrix4());
+    __publicField(this, "q", new Quaternion());
+    __publicField(this, "q2", new Quaternion());
+    __publicField(this, "p", new Vector3());
+    __publicField(this, "s", new Vector3());
+    __publicField(this, "v", new Vector3());
+    __publicField(this, "up", new Vector3(0, 1, 0));
+    __publicField(this, "axis", new Vector3(0.48, 0.8, 0.36).normalize());
+    this.group.name = "abyss";
+    this.balls = batch(ballGeometry(), new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }), BALLS, "abyss-ball");
+    this.glow = batch(new IcosahedronGeometry(1, 1), new MeshBasicMaterial({ color: 8011007, transparent: true, opacity: 0.2, blending: AdditiveBlending, depthWrite: false }), BALLS, "abyss-glow");
+    this.glow.renderOrder = 4;
+    const flat = new MeshBasicMaterial({ vertexColors: true, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    flat.onBeforeCompile = (s) => {
+      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float aLife;\nvarying float vLife;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvLife = aLife;");
+      s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
+varying float vLife;
+${DOTS}`).replace("#include <color_fragment>", "#include <color_fragment>\ncharDots(vLife);");
+    };
+    const g = puddleGeometry();
+    g.setAttribute("aLife", this.life);
+    this.pools = batch(g, flat, POOLS, "abyss-pool");
+    this.pools.renderOrder = 2;
+    this.clumps = batch(clumpGeometry(CLUMP_R), new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }), POOLS, "abyss-clump");
+    this.group.add(this.pools, this.clumps, this.balls, this.glow);
+  }
+  takes(h) {
+    return this.shown.has(h);
+  }
+  /** Every frame, before the hazards are drawn. `alpha`: 0..1 between two ticks. */
+  update(w, alpha) {
+    this.shown.clear();
+    let balls = 0, pools = 0;
+    const time = (w.tickCount - 1 + alpha) * SIM_DT, late = (1 - alpha) * SIM_DT, E2 = w.enemies;
+    if (!w.terrain.voidAll && w.hazards) for (const h of w.hazards.items) {
+      if (!h.active) continue;
+      if (h.kind === "bolt" && h.variant === 0 && h.color === RHINO) {
+        if (balls >= BALLS) continue;
+        this.shown.add(h);
+        const t = Math.max(0, h.t - late);
+        this.p.set(h.x - h.vx * late, h.y - h.vy * late, h.z - h.vz * late);
+        const look = MOBS.ashKnight;
+        if (t < JOIN && look && h.owner >= 0 && E2.uid[h.owner] === h.by) {
+          const i = h.owner, s = look.height / CHARS[look.char].h * (E2.scale[i] || 1), k = (1 - t / JOIN) ** 2, sn = Math.sin(E2.yaw[i]), cs = Math.cos(E2.yaw[i]), [x, y, z] = MUZZLE.pech;
+          this.p.x += (x * cs + z * sn) * s * k;
+          this.p.y += (y * s - 2) * k;
+          this.p.z += (z * cs - x * sn) * s * k;
+        }
+        this.ball(balls++, HIT_R * Math.min(1, 0.6 + t * 4), time * 6 + h.by % 7 + h.angle, 1);
+      } else if (h.kind === "pool") {
+        const seen = this.drops.get(h), t = Math.max(0, h.t - late);
+        if (h.t < h.dur) {
+          let d = seen;
+          if (!d || h.t < d.t) {
+            d = { ...this.urn(w, h), t: 0 };
+            this.drops.set(h, d);
+          }
+          d.t = h.t;
+          if (balls < BALLS) {
+            const u = Math.min(1, t / Math.max(0.01, h.dur));
+            this.p.set(d.x + (h.x - d.x) * u, d.y + (h.gy - d.y) * u + 4 * 1.4 * u * (1 - u), d.z + (h.z - d.z) * u);
+            this.ball(balls++, 0.42, time * 5 + h.x, 1);
+          }
+          continue;
+        }
+        if (seen) seen.t = h.t;
+        if (pools >= POOLS) continue;
+        this.shown.add(h);
+        const lift = tiltToGround(w, h.x, h.z, h.gy, h.r, this.q), left = h.dur + h.r2 - t, grow = Math.min(1, (t - h.dur) / 0.25), end = Math.min(1, Math.max(0, left / FADE$1));
+        this.p.set(h.x, h.gy + 0.08 + lift, h.z);
+        this.s.set(h.r, grow * (0.25 + 0.75 * end), h.r);
+        this.s.x = this.s.z = h.r / CLUMP_R;
+        this.clumps.setMatrixAt(pools, this.m.compose(this.p, this.q, this.s));
+        this.q.multiply(this.q2.setFromAxisAngle(this.up, time * 0.25 + h.x));
+        this.s.set(h.r, 1, h.r);
+        this.pools.setMatrixAt(pools, this.m.compose(this.p, this.q, this.s));
+        this.life.setX(pools, end >= 1 ? 1 : 0.4 + 0.55 * end);
+        pools++;
+      }
+    }
+    this.balls.count = this.glow.count = balls;
+    this.pools.count = this.clumps.count = pools;
+    for (const b of [this.balls, this.glow, this.pools, this.clumps]) {
+      b.visible = b.count > 0;
+      if (b.count) b.instanceMatrix.needsUpdate = true;
+    }
+    if (pools) this.life.needsUpdate = true;
+  }
+  ball(n, r, turn, halo) {
+    this.q.setFromAxisAngle(this.axis, turn);
+    this.s.setScalar(r);
+    this.balls.setMatrixAt(n, this.m.compose(this.p, this.q, this.s));
+    this.s.setScalar(r * (1.7 + 0.15 * Math.sin(turn * 3)) * halo);
+    this.glow.setMatrixAt(n, this.m.compose(this.p, this.q, this.s));
+  }
+  /** The urn of the vulture that has just dropped this: the game does not note who it was, so it is the one whose blow ended in the same tick. */
+  urn(w, h) {
+    const E2 = w.enemies, look = MOBS.doomHerald;
+    let best = -1, bd = 1e9;
+    for (let k = 0; k < E2.count; k++) {
+      const i = E2.active[k];
+      if (E2.ai[i] !== AI_HERALD || E2.st[i] !== 0 || Math.abs(E2.stT[i] - h.t) > 0.05) continue;
+      const d = (E2.x[i] - h.x) ** 2 + (E2.z[i] - h.z) ** 2;
+      if (d < bd) {
+        bd = d;
+        best = i;
+      }
+    }
+    if (best < 0 || !look?.air) return this.v.set(h.x, h.gy + 6, h.z).clone();
+    const s = look.height / CHARS[look.char].h * (E2.scale[best] || 1);
+    return { x: E2.x[best], y: E2.y[best] + E2.alt[best] - (look.air.body - MUZZLE.grif[1]) * s, z: E2.z[best] };
+  }
+}
 const lerp = (a, b, t) => a + (b - a) * t;
 const SKINS = {
   /** «Грозовая птица»: the woodpecker without helmet, lamp and beam. Plum feathers, pale belly, a yellow crest. No hero wears these. */
@@ -3408,7 +4300,7 @@ const LOD_R = [11, 23];
 const SHADOW_R = 36;
 const CORPSES = 48, HIT_GAP = 0.9, FADE = 0.12, TRAILS = 40;
 const DEATH_RATE = 1.35, DEATH_HOLD = 0.35, DEATH_SINK = 0.35;
-const clamp01$1 = (u) => u < 0 ? 0 : u > 1 ? 1 : u;
+const clamp01 = (u) => u < 0 ? 0 : u > 1 ? 1 : u;
 class Level {
   constructor(geo, mat, cap) {
     __publicField(this, "mesh");
@@ -3494,6 +4386,7 @@ class Model {
 function clipsOf(look) {
   const d = CHARS[look.char], out = ["idle", d.walk.clip, "hit", look.end?.clip ?? "death"];
   if (look.birth) out.push(look.birth);
+  if (look.guard) out.push(look.guard);
   for (const k in look.beat) out.push(look.beat[k]);
   if (d.run) out.push(d.run.clip);
   if (look.contact) out.push(look.contact.clip);
@@ -3518,6 +4411,7 @@ class Crowd {
     __publicField(this, "t", new Float32Array(ENEMY_CAPACITY));
     __publicField(this, "from", new Float32Array(ENEMY_CAPACITY));
     __publicField(this, "fade", new Float32Array(ENEMY_CAPACITY));
+    __publicField(this, "fadeT", new Float32Array(ENEMY_CAPACITY).fill(FADE));
     /** 0 = moving, 1 = wind-up driven by the game, 2 = the swing runs out by itself, 3 = hit reaction. */
     __publicField(this, "mode", new Uint8Array(ENEMY_CAPACITY));
     __publicField(this, "hitCd", new Float32Array(ENEMY_CAPACITY));
@@ -3551,6 +4445,7 @@ class Crowd {
     __publicField(this, "s", new Vector3());
     __publicField(this, "up", new Vector3(0, 1, 0));
     __publicField(this, "ahead", new Vector3(0, 0, 1));
+    __publicField(this, "side", new Vector3(1, 0, 0));
     __publicField(this, "q2", new Quaternion());
     __publicField(this, "v", new Vector3());
     __publicField(this, "trail");
@@ -3617,8 +4512,9 @@ class Crowd {
   play(i, c, t, fade = FADE) {
     const old = this.clip[i];
     if (old && old !== c) {
-      this.from[i] = old.row + Math.round(clamp01$1(this.t[i] / old.dur) * (old.n - 1));
+      this.from[i] = old.row + Math.round(clamp01(this.t[i] / old.dur) * (old.n - 1));
       this.fade[i] = fade;
+      this.fadeT[i] = Math.max(fade, 1e-3);
     }
     this.clip[i] = c;
     this.t[i] = t;
@@ -3641,7 +4537,7 @@ class Crowd {
     }
     this.stamp[i] = this.frame;
     this.live[this.nLive++] = i;
-    const st = E2.st[i], sT = E2.stT[i], s = scale * (E2.scale[i] || 1), air = look.air, yaw = air ? this.steer(w, i, air, x, z) : E2.yaw[i];
+    const st = E2.st[i], sT = E2.stT[i], s = scale * (E2.scale[i] || 1), air = look.air, yaw = air ? this.steer(w, i, air, x, z) : look.turn ? this.turn(w, i, look.turn, x, z) : E2.yaw[i];
     const vx = E2.vx[i], vz = E2.vz[i], v = Math.sqrt(vx * vx + vz * vz);
     if (this.fade[i] > 0) this.fade[i] -= dt;
     if (this.hitCd[i] > 0) this.hitCd[i] -= dt;
@@ -3653,7 +4549,7 @@ class Crowd {
       this.t[i] = E2.spawnT[i];
       this.mode[i] = 0;
     } else if (sw) {
-      const a2 = sw.from ?? 0, c2 = C2.get(sw.clip), u = clamp01$1(sT / sw.time), t = a2 + (sw.hit - a2) * u;
+      const a2 = sw.from ?? 0, c2 = C2.get(sw.clip), u = clamp01(sT / sw.time), t = a2 + (sw.hit - a2) * u;
       if (this.clip[i] !== c2 || this.mode[i] !== 1) {
         this.play(i, c2, t, sw.cut ? 0 : 0.08);
         this.mode[i] = 1;
@@ -3692,7 +4588,15 @@ class Crowd {
     }
     if (!done) {
       const c2 = this.clip[i];
-      if (this.mode[i] === 1) this.mode[i] = 2;
+      if (this.mode[i] === 1) {
+        this.mode[i] = 2;
+        const on = look.state?.[this.lst[i]]?.after;
+        if (on && c2) {
+          this.from[i] = c2.row + Math.round(clamp01(this.t[i] / c2.dur) * (c2.n - 1));
+          this.fade[i] = this.fadeT[i] = FADE;
+          this.t[i] = on;
+        }
+      }
       if (this.mode[i] >= 2 && c2) {
         this.t[i] += dt * (this.mode[i] === 3 ? 1.5 : 1.35);
         if (this.t[i] >= c2.dur * (v > 1.2 ? 0.8 : 1)) this.mode[i] = 0;
@@ -3700,7 +4604,7 @@ class Crowd {
       }
       if (this.mode[i] === 0 && E2.flash[i] > 0.1 && this.hitCd[i] <= 0) {
         this.hitCd[i] = HIT_GAP;
-        this.play(i, C2.get("hit"), 0.04, 0.05);
+        this.play(i, C2.get(look.guard && (w.player.pos.x - x) * -Math.sin(yaw) + (w.player.pos.z - z) * -Math.cos(yaw) > 0 ? look.guard : "hit"), 0.04, 0.05);
         this.mode[i] = 3;
         done = true;
       }
@@ -3713,12 +4617,12 @@ class Crowd {
       y -= this.dig[i] * look.height * (E2.scale[i] || 1);
     }
     if (look.lunge && st === look.lunge.st) {
-      const k = Math.sin(clamp01$1(sT / look.lunge.time) * Math.PI) * look.lunge.m * (E2.scale[i] || 1);
+      const k = Math.sin(clamp01(sT / look.lunge.time) * Math.PI) * look.lunge.m * (E2.scale[i] || 1);
       dx = -Math.sin(yaw) * k;
       dz = -Math.cos(yaw) * k;
     }
     if (look.burst && st === look.burst.st) {
-      const u = clamp01$1(sT / look.burst.at);
+      const u = clamp01(sT / look.burst.at);
       inflate *= 1 + (look.burst.grow - 1) * (u < 0.8 ? u * 0.4 : 0.32 + (u - 0.8) * 3.4);
     }
     if (air) inflate *= 0.35 + 0.65 * emerge;
@@ -3741,9 +4645,9 @@ class Crowd {
       this.ly[i] = y - air.body * s;
     }
     this.m.compose(this.p, this.q, this.s);
-    const f2 = clamp01$1(this.t[i] / c.dur) * (c.n - 1), a = Math.floor(f2);
+    const f2 = clamp01(this.t[i] / c.dur) * (c.n - 1), a = Math.floor(f2);
     this.seen = d2 < 150 ? sightOf(x + dx, air ? y - 0.8 * s : y, z + dz, E2.radius[i], s * (air ? 1.6 : D.h)) : 1;
-    if (this.fade[i] > 0) this.draw(model, d2, this.from[i], c.row + Math.round(f2), 1 - this.fade[i] / FADE, kr, kg, kb);
+    if (this.fade[i] > 0) this.draw(model, d2, this.from[i], c.row + Math.round(f2), 1 - this.fade[i] / this.fadeT[i], kr, kg, kb);
     else this.draw(model, d2, c.row + a, c.row + Math.min(c.n - 1, a + 1), f2 - a, kr, kg, kb);
     const tr = look.trail;
     if (tr && this.mode[i] >= 1 && this.mode[i] <= 2 && this.t[i] > tr.from && this.t[i] < tr.to && d2 < 900 && this.nTrail < TRAILS && c === C2.get(look.contact.clip)) {
@@ -3764,6 +4668,29 @@ class Crowd {
     const lean = E2.st[i] === 0 && dt > 0 ? Math.max(-air.bank, Math.min(air.bank, step / dt * 0.55)) : 0;
     this.bank[i] += (lean - this.bank[i]) * Math.min(1, dt * 5);
     return this.lyaw[i] + step;
+  }
+  /** Where a fast walker looks: it swings round instead of flipping, and follows its mark while it crouches. */
+  turn(w, i, k, x, z) {
+    const E2 = w.enemies, tx = E2.tx[i] - x, tz = E2.tz[i] - z, goal = E2.st[i] === k.aim && tx * tx + tz * tz > 0.25 ? Math.atan2(-tx, -tz) : E2.yaw[i];
+    return this.lyaw[i] + Math.max(-k.rate * this.dt, Math.min(k.rate * this.dt, wrap(goal - this.lyaw[i])));
+  }
+  /** The beasts of the fall between floors: the vulture hangs in the shaft, beats its wings and looks up at the hero. */
+  get fallers() {
+    return this.models.has(FALLER.char);
+  }
+  drawFallers(w) {
+    const M2 = this.models.get(FALLER.char), D = w.descent;
+    if (!M2 || !D || D.phase !== "falling") return;
+    const c = M2.baked.clips.get("idle"), p = w.player.pos;
+    for (const f2 of D.flyers) {
+      const dx = f2.x - p.x, dy = f2.y - p.y, dz = f2.z - p.z;
+      if (f2.state !== 0 || dy < -40 || dy > 300) continue;
+      const s = FALLER.scale, u = (this.simT * 1.4 + f2.depth) % c.dur / c.dur * (c.n - 1), a = Math.floor(u);
+      this.q.setFromAxisAngle(this.up, Math.atan2(dx, dz)).multiply(this.q2.setFromAxisAngle(this.side, 0.55));
+      this.p.set(f2.x, f2.y + Math.sin(this.simT * 3 + f2.depth) * 0.3, f2.z).sub(this.v.set(0, 2.4 * s, 0).applyQuaternion(this.q));
+      this.s.setScalar(s);
+      this.draw(M2, dx * dx + dy * dy + dz * dz, c.row + a, c.row + Math.min(c.n - 1, a + 1), u - a, 1.1, 1.1, 1.1, 0, this.m.compose(this.p, this.q, this.s));
+    }
   }
   /** Idle, walk or run with feet that match the ground speed. */
   walk(i, C2, D, s, v, ahead, dt) {
@@ -3786,7 +4713,7 @@ class Crowd {
     const rate = Math.min(D.maxRate ?? 3.4, v / (g.speed * s)) * (ahead < -0.4 * v ? -1 : 1);
     this.t[i] = ((this.t[i] + dt * rate) % c.dur + c.dur) % c.dur;
   }
-  draw(M2, d2, a, b, mix, r, g, bl, lod = 0) {
+  draw(M2, d2, a, b, mix, r, g, bl, lod = 0, m = this.m) {
     const size2 = this.s.y * M2.def.h;
     this.ball.center.copy(this.p);
     this.ball.center.y += size2 * 0.5;
@@ -3795,7 +4722,7 @@ class Crowd {
     if (l < lod) l = lod;
     while (l < 2 && M2.levels[l].n >= CAP[l]) l++;
     if (l === 2 && M2.levels[2].n >= CAP[2]) return;
-    M2.put(l, this.m, a, b, mix, r, g, bl, d2 < SHADOW_R * SHADOW_R, this.seen);
+    M2.put(l, m, a, b, mix, r, g, bl, d2 < SHADOW_R * SHADOW_R, this.seen);
     if (l === 0) this.stats.near++;
     else if (l === 1) this.stats.mid++;
     else if (l === 2) this.stats.far++;
@@ -3860,6 +4787,7 @@ class Crowd {
       this.draw(c.model, near2(c.x, c.z), d.row + a, d.row + Math.min(d.n - 1, a + 1), f2 - a, 0.85, 0.85, 0.85, 1);
       this.stats.corpses++;
     }
+    this.drawFallers(w);
     for (const M2 of this.models.values()) M2.end();
     this.trail.count = this.nTrail;
     this.trail.visible = this.nTrail > 0;
@@ -4100,596 +5028,10 @@ class HeroActor {
     return this.backwards;
   }
 }
-const GOLD = {
-  /** Loose coins at once, and how long one lies (s). */
-  cap: 300,
-  lieMin: 5,
-  lieMax: 8,
-  melt: 0.9,
-  /** Coins from blows: a second on average, saved up for one big blow, and per share of his health. */
-  hitRate: 30,
-  hitSave: 24,
-  perShare: 420,
-  hitMost: 16,
-  /** One coin per this many metres he walks. */
-  step: 0.45,
-  /** Coins poured out of the vault (count, seconds): phase change, death; the slope appears / runs out. */
-  phase: [90, 1.4],
-  death: [170, 1.8],
-  rampIn: 30,
-  rampOut: 60,
-  calm: 0.35
-};
-const VAULT = [0.5, 5, 3.4];
-const SKY_H = 30;
-const P = new Vector3(), Q = new Quaternion(), Q2 = new Quaternion(), S = new Vector3(), E = new Euler(), M = new Matrix4();
-let seed = 1;
-const rnd = () => {
-  seed = seed * 16807 % 2147483647;
-  return (seed - 1) / 2147483646;
-};
-const clamp01 = (u) => u < 0 ? 0 : u > 1 ? 1 : u;
-function coinGeo(seg, light, dark) {
-  const X = Math.PI / 2;
-  return merge([part(new CylinderGeometry(1, 1, 0.2, seg), dark, { rot: [X, 0, 0] }), part(new CylinderGeometry(0.76, 0.76, 0.26, seg), light, { rot: [X, 0, 0] })]);
-}
-function ingotGeo() {
-  const bar = (x, y, z, ry, c) => part(new CylinderGeometry(0.42, 0.62, 0.5, 4, 1).rotateY(Math.PI / 4).scale(1, 1, 2.2), c, { pos: [x, y, z], rot: [0, ry, 0], jitter: 0.08, seed: 71 + ry * 10 });
-  return merge([bar(-0.5, -0.25, 0, 0.1, 14260780), bar(0.5, -0.25, 0.05, -0.08, 14722614), bar(0, 0.25, 0, 0.7, 15777610)]);
-}
-function gobletGeo() {
-  const C2 = (t, b, h, y, c) => part(new CylinderGeometry(t, b, h, 9), c, { pos: [0, y, 0], jitter: 0.07, seed: 81 });
-  return merge([
-    C2(0.25, 0.75, 0.25, -1.1, 14260780),
-    C2(0.17, 0.22, 0.7, -0.65, 12945960),
-    C2(0.95, 0.4, 1.05, 0.2, 15381828),
-    C2(1, 0.97, 0.16, 0.78, 16766826),
-    ...[0, 1, 2, 3, 4].map((k) => part(new OctahedronGeometry(0.17), 14172206, { pos: [Math.cos(k * 1.257) * 0.78, 0.3, Math.sin(k * 1.257) * 0.78] }))
-  ]);
-}
-function heapGeo() {
-  const N = 32, rows = [[1, 0], [0.84, 0.4], [0.55, 0.72], [0.24, 0.95]], pos = [];
-  const at = (r, k) => {
-    const [d, y] = rows[r], j = r ? hashRand(r * 97 + k % N) - 0.5 : 0, a = (k + r % 2 * 0.5) / N * Math.PI * 2;
-    return [Math.cos(a) * (d + j * 0.1), y + j * 0.24, Math.sin(a) * (d + j * 0.1)];
-  };
-  for (let r = 0; r < rows.length - 1; r++) for (let k = 0; k < N; k++) pos.push(...at(r, k), ...at(r + 1, k), ...at(r, k + 1), ...at(r, k + 1), ...at(r + 1, k), ...at(r + 1, k + 1));
-  for (let k = 0; k < N; k++) pos.push(...at(3, k), 0, 1, 0, ...at(3, k + 1));
-  const g = new BufferGeometry();
-  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
-  return part(g, 14722614, { jitter: 0.28, bottomShade: 0.35, seed: 91 });
-}
-const lambert = (emissive) => new MeshLambertMaterial({ vertexColors: true, emissive });
-class Pool {
-  constructor(name, geo, mat, cap, shadow = false) {
-    __publicField(this, "mesh");
-    __publicField(this, "n", 0);
-    this.cap = cap;
-    this.mesh = new InstancedMesh(geo, mat, cap);
-    this.mesh.name = name;
-    this.mesh.instanceMatrix.setUsage(DynamicDrawUsage);
-    this.mesh.count = 0;
-    this.mesh.visible = false;
-    this.mesh.frustumCulled = false;
-    this.mesh.castShadow = shadow;
-  }
-  add(x, y, z, q, sx, sy, sz) {
-    if (this.n < this.cap) M.compose(P.set(x, y, z), q, S.set(sx, sy, sz)).toArray(this.mesh.instanceMatrix.array, 16 * this.n++);
-  }
-  flush() {
-    const I = this.mesh.instanceMatrix;
-    this.mesh.count = this.n;
-    this.mesh.visible = this.n > 0;
-    if (this.n > 0) {
-      I.clearUpdateRanges();
-      I.addUpdateRange(0, this.n * 16);
-      I.needsUpdate = true;
-    }
-    this.n = 0;
-  }
-}
-class LooseCoins {
-  constructor(mat) {
-    __publicField(this, "pool");
-    __publicField(this, "count", 0);
-    __publicField(this, "d", new Float32Array(GOLD.cap * 11));
-    // x y z  vx vy vz  life  size  turn  bounces  spin
-    __publicField(this, "oldest", 0);
-    this.pool = new Pool("king-loose-coins", coinGeo(7, 13605950, 9859114), mat, GOLD.cap);
-  }
-  clear() {
-    this.count = 0;
-    this.oldest = 0;
-    this.pool.flush();
-  }
-  /** Lets every coin melt within `t` seconds. */
-  hurry(t) {
-    const d = this.d;
-    for (let k = 0; k < this.count; k++) d[k * 11 + 6] = Math.min(d[k * 11 + 6], t);
-  }
-  add(x, y, z, vx, vy, vz) {
-    const i = this.count < GOLD.cap ? this.count++ : this.oldest = (this.oldest + 1) % GOLD.cap, d = this.d, o = i * 11;
-    d[o] = x;
-    d[o + 1] = y;
-    d[o + 2] = z;
-    d[o + 3] = vx;
-    d[o + 4] = vy;
-    d[o + 5] = vz;
-    d[o + 6] = GOLD.lieMin + rnd() * (GOLD.lieMax - GOLD.lieMin);
-    d[o + 7] = 0.17 + rnd() * 0.11;
-    d[o + 8] = rnd() * 6.28;
-    d[o + 9] = 0;
-    d[o + 10] = 6 + rnd() * 9;
-  }
-  update(w, dt) {
-    const d = this.d, T2 = w.terrain;
-    for (let i = 0; i < this.count; i++) {
-      const o = i * 11;
-      d[o + 6] -= dt;
-      if (d[o + 6] <= 0 || d[o + 1] < -40) {
-        this.count--;
-        if (i < this.count) d.copyWithin(o, this.count * 11, this.count * 11 + 11);
-        i--;
-        continue;
-      }
-      if (d[o + 9] < 2) {
-        d[o + 4] -= 22 * dt;
-        d[o] += d[o + 3] * dt;
-        d[o + 1] += d[o + 4] * dt;
-        d[o + 2] += d[o + 5] * dt;
-        d[o + 8] += d[o + 10] * dt;
-        const g = T2.rawHeight(d[o], d[o + 2]);
-        if (d[o + 4] < 0 && d[o + 1] < g + 0.05 && d[o + 1] > g - 3 && T2.isOnIsland(d[o], d[o + 2])) {
-          d[o + 1] = g + 0.05;
-          d[o + 9]++;
-          d[o + 4] *= -0.32;
-          d[o + 3] *= 0.45;
-          d[o + 5] *= 0.45;
-        }
-      }
-      const lies = d[o + 9] >= 2, s = d[o + 7] * Math.min(1, d[o + 6] / GOLD.melt);
-      Q.setFromEuler(lies ? E.set(Math.PI / 2, 0, d[o + 8]) : E.set(d[o + 8], d[o + 8] * 0.6, 0));
-      this.pool.add(d[o], d[o + 1], d[o + 2], Q, s, s, s);
-    }
-    if (this.oldest >= this.count) this.oldest = 0;
-    this.pool.flush();
-  }
-}
-const _GoldSlope = class _GoldSlope {
-  constructor() {
-    __publicField(this, "mesh");
-    __publicField(this, "coins");
-    __publicField(this, "whole", lambert(0));
-    __publicField(this, "thin", lambert(0));
-    __publicField(this, "wholeCoins", lambert(0));
-    __publicField(this, "thinCoins", lambert(0));
-    __publicField(this, "pos");
-    __publicField(this, "nor");
-    __publicField(this, "key", [NaN, NaN, NaN, NaN]);
-    __publicField(this, "n", 0);
-    __publicField(this, "a", new Vector3());
-    __publicField(this, "b", new Vector3());
-    __publicField(this, "c", new Vector3());
-    __publicField(this, "ring", [0, 1].map(() => Array.from({ length: 8 }, () => new Vector3())));
-    const seg = _GoldSlope.STEPS + _GoldSlope.FLAT, verts = (seg * 16 + 12) * 3, geo = new BufferGeometry(), col = new Float32Array(verts * 3), c = new Color();
-    this.pos = new BufferAttribute(new Float32Array(verts * 3), 3);
-    this.nor = new BufferAttribute(new Float32Array(verts * 3), 3);
-    for (let t = 0; t < verts / 3; t++) {
-      const top = t < seg * 16 && t % 16 < 2;
-      c.setHex(top ? 16764757 : 11960104).multiplyScalar(1 + (hashRand(t * 7 + 5) - 0.5) * (top ? 0.14 : 0.6));
-      for (let k = 0; k < 3; k++) c.toArray(col, (t * 3 + k) * 3);
-    }
-    geo.setAttribute("position", this.pos);
-    geo.setAttribute("normal", this.nor);
-    geo.setAttribute("color", new BufferAttribute(col, 3));
-    this.mesh = new Mesh(geo, this.whole);
-    this.mesh.name = "king-gold-slope";
-    this.mesh.castShadow = true;
-    this.mesh.frustumCulled = false;
-    this.mesh.visible = false;
-    veil(this.thin);
-    veil(this.thinCoins);
-    this.whole.side = this.thin.side = DoubleSide;
-    this.coins = new InstancedMesh(coinGeo(8, 16768896, 13143854), this.wholeCoins, 110);
-    this.coins.name = "king-slope-coins";
-    this.coins.frustumCulled = false;
-    this.coins.visible = false;
-  }
-  tri(a, b, c) {
-    const nx = this.a.subVectors(b, a).cross(this.b.subVectors(c, a)).normalize();
-    for (const v of [a, b, c]) {
-      this.pos.setXYZ(this.n, v.x, v.y, v.z);
-      this.nor.setXYZ(this.n, nx.x, nx.y, nx.z);
-      this.n++;
-    }
-  }
-  /** Built once each time a slope appears. */
-  build(w) {
-    const T2 = w.terrain, R = T2.ramp, dx = R.x1 - R.x0, dz = R.z1 - R.z0, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, N = _GoldSlope.STEPS, all = N + _GoldSlope.FLAT;
-    this.n = 0;
-    const cut = (out, k) => {
-      const along = k <= N ? k / N * L : L + (k - N) / _GoldSlope.FLAT * R.topLen, u = Math.min(1, along / L), top = R.y0 + (R.y1 - R.y0) * u, x = R.x0 + ux * along, z = R.z0 + uz * along;
-      const ground = T2.rawHeight(x, z) - 0.3, hang = clamp01((u - 0.5) / 0.5), foot = k > N ? top - 1.4 : ground + (R.y1 - 6.6 - ground) * hang ** 1.5, high = Math.max(0, top - foot);
-      const set = (v, side, y) => v.set(x - uz * side, y, z + ux * side);
-      set(out[0], -R.halfW, top);
-      set(out[1], R.halfW, top);
-      for (const s of [1, -1]) {
-        const j = hashRand(k * 13 + s * 5 + 40), q = hashRand(k * 29 + s * 7 + 11), wide = Math.min(4.2, high * 0.42) * (0.7 + 0.6 * j) * (k > N ? 0.3 : 1), o = s > 0 ? [2, 3, 4] : [7, 6, 5];
-        set(out[o[0]], s * (R.halfW + Math.min(0.55, high * 0.4) * (0.5 + 0.7 * q)), top - Math.min(high * 0.3, 0.3 + 0.35 * j));
-        set(out[o[1]], s * (R.halfW + wide * (0.35 + 0.35 * q)), top - high * (0.42 + 0.22 * (j - 0.5)));
-        set(out[o[2]], s * (R.halfW + wide + 0.1), Math.min(foot, top - 0.02));
-      }
-    };
-    const A = this.ring[0], B = this.ring[1];
-    for (let k = 0; k < all; k++) {
-      cut(A, k);
-      cut(B, k + 1);
-      for (let f2 = 0; f2 < 8; f2++) {
-        const g = (f2 + 1) % 8;
-        this.tri(A[f2], B[f2], A[g]);
-        this.tri(A[g], B[f2], B[g]);
-      }
-    }
-    for (let k = 1; k < 7; k++) this.tri(B[0], B[k + 1], B[k]);
-    cut(A, 0);
-    for (let k = 1; k < 7; k++) this.tri(A[0], A[k], A[k + 1]);
-    this.mesh.geometry.setDrawRange(0, this.n);
-    this.pos.needsUpdate = this.nor.needsUpdate = true;
-    const slope = Math.atan2(R.y1 - R.y0, L), yaw = Math.atan2(ux, uz);
-    for (let k = 0; k < this.coins.count; k++) {
-      const u = hashRand(k * 3 + 1), side = (hashRand(k * 3 + 2) - 0.5) * 2, onTop = k % 5 < 2, r = 0.2 + 0.16 * hashRand(k * 3 + 3);
-      if (onTop) {
-        Q.setFromEuler(E.set(-slope + Math.PI / 2, yaw, 0, "YXZ"));
-        this.at(k, R, L, ux, uz, u, side * (R.halfW - r), 0, r, 0.06);
-      } else {
-        Q.setFromEuler(E.set(hashRand(k + 50) * 3, hashRand(k + 90) * 6, 0, "XYZ"));
-        this.at(k, R, L, ux, uz, u, Math.sign(side) * (R.halfW + 0.1 + Math.abs(side) * 0.25), -0.35 - Math.abs(side) * 0.5, r * 1.3, r * 1.3);
-      }
-    }
-    E.order = "XYZ";
-    this.coins.instanceMatrix.needsUpdate = true;
-  }
-  at(k, R, L, ux, uz, u, side, up, r, thick) {
-    this.coins.setMatrixAt(k, M.compose(P.set(R.x0 + ux * L * u - uz * side, R.y0 + (R.y1 - R.y0) * u + up, R.z0 + uz * L * u + ux * side), Q, S.set(r, r, thick)));
-  }
-  /** Does the slope stand between the camera and the hero (or the ground beside him)? */
-  covers(w, cam) {
-    const p = w.player, T2 = w.terrain, h = p.pos;
-    if (p.groundBox === RAMP_ID || h.y > T2.rawHeight(h.x, h.z) + 2.5) return false;
-    const dx = h.x - cam.x, dz = h.z - cam.z, l = Math.hypot(dx, dz) || 1;
-    for (const s of [0, -3, 3]) {
-      const x1 = h.x - dz / l * s, z1 = h.z + dx / l * s, y1 = h.y + (s ? 0.1 : 1.2);
-      for (let k = 1; k < 14; k++) {
-        const t = k / 14, y = cam.y + (y1 - cam.y) * t, g = T2.rampHeight(cam.x + (x1 - cam.x) * t, cam.z + (z1 - cam.z) * t, 2);
-        if (g !== NO_GROUND && g > y) return true;
-      }
-    }
-    return false;
-  }
-  update(w, on, time, cam) {
-    this.mesh.visible = this.coins.visible = on;
-    const R = w.terrain.ramp, K = this.key;
-    if (!on) {
-      K[0] = NaN;
-      return;
-    }
-    if (K[0] !== R.x0 || K[1] !== R.z0 || K[2] !== R.x1 || K[3] !== R.z1) {
-      K[0] = R.x0;
-      K[1] = R.z0;
-      K[2] = R.x1;
-      K[3] = R.z1;
-      this.build(w);
-    }
-    const left = w.bosses.king.rampT, blink = left < 0.8 && Math.sin(time * 40) < 0 ? 0.1 : 1, glow2 = (0.16 + 0.1 * Math.sin(time * 6)) * blink + 0.25 * clamp01((left - RAMP_T + 0.4) / 0.4);
-    const hides = this.covers(w, cam), m = hides ? this.thin : this.whole, c = hides ? this.thinCoins : this.wholeCoins;
-    m.emissive.setRGB(glow2 * 1.4, glow2 * 0.95, glow2 * 0.2);
-    c.emissive.copy(m.emissive);
-    this.mesh.material = m;
-    this.coins.material = c;
-    for (const t of [this.thin, this.thinCoins]) setWay(t, (R.x0 + R.x1) / 2, R.y0, (R.z0 + R.z1) / 2, 3, R.y1 - R.y0);
-  }
-};
-__publicField(_GoldSlope, "STEPS", 16);
-__publicField(_GoldSlope, "FLAT", 3);
-let GoldSlope = _GoldSlope;
-const THROW_H = 2.6, THROW_R = 1.8;
-function chestParts(a) {
-  let sk = null;
-  a.scene.traverse((o) => {
-    if (o.name === "lod0" && o.isSkinnedMesh) sk = o;
-  });
-  const m = sk, lidBone = a.scene.getObjectByName("lid"), box = a.scene.getObjectByName("box");
-  if (!m || !lidBone || !box) return null;
-  a.scene.updateMatrixWorld(true);
-  const G = m.geometry, C2 = G.attributes._color, B = G.attributes.skinIndex, I = G.index, back = new Matrix4().copy(box.matrixWorld).invert(), v = new Vector3();
-  const of = (i) => m.skeleton.bones[B.getX(i)].name, sides = { body: ["box", "t1", "t2"], lid: ["lid"] };
-  const cut = (names) => {
-    const pos = [], col = [];
-    for (let t = 0; t < I.count; t += 3) {
-      const q = [I.getX(t), I.getX(t + 1), I.getX(t + 2)];
-      if (!q.every((i) => names.includes(of(i)))) continue;
-      for (const i of q) {
-        m.applyBoneTransform(i, v.fromBufferAttribute(G.attributes.position, i));
-        v.applyMatrix4(m.matrixWorld).applyMatrix4(back);
-        pos.push(v.x, v.y, v.z);
-        col.push(C2.getX(i), C2.getY(i), C2.getZ(i), C2.getW(i));
-      }
-    }
-    const g = new BufferGeometry();
-    g.setAttribute("position", new Float32BufferAttribute(pos, 3));
-    g.setAttribute("_color", new Float32BufferAttribute(col, 4));
-    return g;
-  };
-  const body = cut(sides.body), lid = cut(sides.lid), hinge = new Vector3().setFromMatrixPosition(lidBone.matrixWorld).applyMatrix4(back);
-  const bb = new Box3();
-  for (const g of [body, lid]) {
-    g.computeBoundingBox();
-    bb.union(g.boundingBox);
-  }
-  const mid = bb.getCenter(new Vector3());
-  let r = 0;
-  for (const g of [body, lid]) {
-    const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) r = Math.max(r, Math.hypot(p.getX(i) - mid.x, p.getZ(i) - mid.z));
-  }
-  mid.y = bb.min.y;
-  const k = 0.96 / r, up = Math.min(k, THROW_H / THROW_R / (bb.max.y - bb.min.y));
-  body.translate(-mid.x, -mid.y, -mid.z).scale(k, up, k);
-  hinge.sub(mid).multiply(new Vector3(k, up, k));
-  lid.translate(-mid.x, -mid.y, -mid.z).scale(k, up, k).translate(-hinge.x, -hinge.y, -hinge.z);
-  for (const g of [body, lid]) g.computeVertexNormals();
-  return { body, lid, hinge };
-}
-class KingGold {
-  constructor(camera) {
-    __publicField(this, "group", new Group());
-    __publicField(this, "loose");
-    __publicField(this, "slope", new GoldSlope());
-    __publicField(this, "chest", new Group());
-    __publicField(this, "lid", new Group());
-    __publicField(this, "ringCoins");
-    __publicField(this, "heaps");
-    __publicField(this, "fall");
-    __publicField(this, "mark");
-    __publicField(this, "chestMat", actorMaterial());
-    __publicField(this, "world", null);
-    __publicField(this, "king", null);
-    __publicField(this, "floor", -1);
-    __publicField(this, "time", 0);
-    __publicField(this, "phase", 1);
-    __publicField(this, "dying", false);
-    __publicField(this, "slopeOn", false);
-    __publicField(this, "x", NaN);
-    __publicField(this, "z", NaN);
-    __publicField(this, "walked", 0);
-    __publicField(this, "flown", 0);
-    __publicField(this, "purse", 0);
-    __publicField(this, "owed", 0);
-    __publicField(this, "hx", 0);
-    __publicField(this, "hy", 0);
-    __publicField(this, "hz", 0);
-    /** Pours still running: coins left, coins a second. */
-    __publicField(this, "pour", 0);
-    __publicField(this, "pourRate", 0);
-    __publicField(this, "pourAcc", 0);
-    this.camera = camera;
-    this.group.name = "king-gold";
-    const dull = lambert(3810823), bright = lambert(4862472), falling = lambert(3810822);
-    veil(dull);
-    veil(falling);
-    veil(this.chestMat);
-    this.loose = new LooseCoins(dull);
-    this.ringCoins = new Pool("king-ring-coins", coinGeo(9, 16764757, 13669422), bright, 480);
-    this.heaps = new Pool("king-heaps", heapGeo(), bright, 40);
-    this.fall = [new Pool("king-fall-coin", coinGeo(16, 16764757, 13669422), falling, 40, true), new Pool("king-fall-ingot", ingotGeo(), falling, 40, true), new Pool("king-fall-goblet", gobletGeo(), falling, 40, true)];
-    this.mark = new Mesh(new RingGeometry(0.88, 1, 40).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: 16730650, transparent: true, opacity: 0.9, depthWrite: false, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-    this.mark.name = "king-chest-mark";
-    this.mark.visible = false;
-    this.mark.renderOrder = 3;
-    this.chest.name = "king-chest";
-    this.chest.visible = false;
-    this.chest.add(new Mesh(coinGeo(16, 16764757, 13669422).rotateX(Math.PI / 2).translate(0, 0.7, 0), falling));
-    this.group.add(this.loose.pool.mesh, this.slope.mesh, this.slope.coins, this.ringCoins.mesh, this.heaps.mesh, ...this.fall.map((p) => p.mesh), this.chest, this.mark);
-  }
-  /** The model has come: its chest is what he throws. */
-  wear(a) {
-    const c = chestParts(a);
-    if (!c) return;
-    const mesh = (g) => {
-      const m = new Mesh(g, this.chestMat);
-      m.castShadow = true;
-      m.frustumCulled = false;
-      return m;
-    };
-    this.chest.clear();
-    this.lid.clear();
-    this.lid.position.copy(c.hinge);
-    this.lid.add(mesh(c.lid));
-    this.chest.add(mesh(c.body), this.lid);
-  }
-  /** A new floor or a new run: nothing of the last fight stays. */
-  clear() {
-    this.loose.clear();
-    this.ringCoins.n = this.heaps.n = 0;
-    this.ringCoins.flush();
-    this.heaps.flush();
-    for (const p of this.fall) {
-      p.n = 0;
-      p.flush();
-    }
-    this.chest.visible = this.mark.visible = this.slope.mesh.visible = this.slope.coins.visible = false;
-    this.pour = this.pourAcc = this.owed = this.purse = this.walked = this.flown = 0;
-    this.phase = 1;
-    this.dying = this.slopeOn = false;
-    this.x = this.z = NaN;
-  }
-  listen(w) {
-    this.world = w;
-    w.events.on((_w, ev, c) => {
-      if (ev !== "hit" || !_w.bosses.kingActive || c.target !== _w.bosses.king.slot) return;
-      const E2 = _w.enemies, p = _w.player.pos, i = c.target, dot = c.tags.includes("dot");
-      this.owed += (dot ? 0 : 0.7) + Math.min(GOLD.hitMost, c.amount / Math.max(1, E2.maxHp[i]) * GOLD.perShare);
-      let dx = -c.dirX, dz = -c.dirZ, l = Math.hypot(dx, dz);
-      if (l < 0.1 || dot) {
-        dx = p.x - E2.x[i];
-        dz = p.z - E2.z[i];
-        l = Math.hypot(dx, dz) || 1;
-      }
-      this.hx = dx / l;
-      this.hz = dz / l;
-      this.hy = Math.max(1.5, Math.min(9, p.y + 1.6 - E2.y[i]));
-    });
-  }
-  /** `n` loose coins from a point: thrown along (dx, dz) with `out` m/s and up with `up`. */
-  burst(n, x, y, z, dx, dz, out, up, wide) {
-    const calm = calmFx() ? 0.5 : 1;
-    for (let k = 0; k < n; k++) {
-      const a = rnd() * 6.283, s = rnd() * wide;
-      this.loose.add(x + (rnd() - 0.5) * 1.8, y + (rnd() - 0.5) * 1.4, z + (rnd() - 0.5) * 1.8, (dx * out * (0.5 + rnd()) + Math.cos(a) * s) * calm, up * (0.4 + rnd() * 0.8) * calm, (dz * out * (0.5 + rnd()) + Math.sin(a) * s) * calm);
-    }
-  }
-  update(w, dt) {
-    if (w.mode !== "relics" || !w.bosses) {
-      this.group.visible = false;
-      return;
-    }
-    this.group.visible = true;
-    this.time += dt;
-    const K = w.bosses.king, En = w.enemies;
-    if (this.world !== w) this.listen(w);
-    if (this.king !== K || this.floor !== w.terrainVersion || w.terrain.voidAll) {
-      this.king = K;
-      this.floor = w.terrainVersion;
-      this.clear();
-      if (w.terrain.voidAll) return;
-    }
-    const share = SKINS$1.particles * (calmFx() ? GOLD.calm : 1), i = K.slot, alive = i >= 0 && w.bosses.kingActive && En.isAlive(i);
-    if (K.mode !== "none" && dt > 0) this.shed(w, dt, share, alive);
-    this.blows(w, dt, share);
-    const on = w.terrain.ramp.active && K.rampT > 0;
-    if (on !== this.slopeOn) {
-      this.slopeOn = on;
-      this.alongSlope(w, Math.round((on ? GOLD.rampIn : GOLD.rampOut) * share));
-    }
-    this.slope.update(w, on, this.time, this.camera.position);
-    this.loose.update(w, dt);
-  }
-  /** What falls off him: blows, steps, the change of phase, death. */
-  shed(w, dt, share, alive) {
-    const K = w.bosses.king, En = w.enemies, i = K.slot;
-    const x = alive ? En.x[i] : K.deathX, y = (alive ? En.y[i] : K.deathY) + K.alt, z = alive ? En.z[i] : K.deathZ, fx = -Math.sin(K.yaw), fz = -Math.cos(K.yaw), under = alive && K.burrow.depth01 > 0.3;
-    this.purse = Math.min(GOLD.hitSave, this.purse + GOLD.hitRate * dt);
-    if (this.owed >= 1) {
-      const n = Math.floor(Math.min(this.owed * share, this.purse));
-      this.owed = this.owed > 40 ? 0 : Math.max(0, this.owed - Math.max(1, n / Math.max(0.05, share)));
-      if (n > 0 && !under) {
-        this.purse -= n;
-        this.burst(n, x + this.hx * 4, y + this.hy, z + this.hz * 4, this.hx, this.hz, 4, 8, 3.5);
-      }
-    }
-    if (K.phase > this.phase && alive) {
-      this.start(GOLD.phase, share);
-      this.phase = K.phase;
-    }
-    if (K.mode === "dying" && !this.dying) {
-      this.dying = true;
-      this.start(GOLD.death, share);
-    }
-    if (K.mode === "gone") {
-      this.pour = 0;
-      this.loose.hurry(1.2);
-    }
-    if (this.pour > 0) {
-      this.pourAcc += Math.min(this.pour, this.pourRate * dt);
-      const n = Math.floor(this.pourAcc);
-      this.pourAcc -= n;
-      this.pour -= this.pourRate * dt;
-      this.burst(n, x - fz * VAULT[0] + fx * VAULT[2], y + VAULT[1], z + fx * VAULT[0] + fz * VAULT[2], fx, fz, 6, 9, this.dying ? 7 : 5);
-    }
-    if (alive && !under && K.alt < 0.5 && K.mode === "fight") {
-      const l = Math.hypot(x - this.x, z - this.z);
-      if (l > 0 && l < 2) this.walked += l * share;
-      for (; this.walked > GOLD.step; this.walked -= GOLD.step) {
-        const s = (rnd() - 0.5) * 7;
-        this.burst(1, x - fz * s - fx * 1.6, y + 1.5 + rnd() * 2.5, z + fx * s - fz * 1.6, -fx, -fz, 1.6, 1.5, 0.8);
-      }
-    }
-    this.x = x;
-    this.z = z;
-  }
-  start(p, share) {
-    this.pour = p[0] * share;
-    this.pourRate = this.pour / p[1];
-    this.pourAcc = 0;
-  }
-  alongSlope(w, n) {
-    const R = w.terrain.ramp;
-    for (let k = 0; k < n; k++) {
-      const u = rnd(), s = (rnd() - 0.5) * 2.4, dx = R.x0 - R.x1, dz = R.z0 - R.z1, l = Math.hypot(dx, dz) || 1;
-      this.burst(1, R.x1 + dx * u - dz / l * s, R.y1 + (R.y0 - R.y1) * u + 0.3, R.z1 + dz * u + dx / l * s, dx / l, dz / l, 2.5, 2, 2);
-    }
-  }
-  /** The blows that are made of gold. */
-  blows(w, dt, share) {
-    const T2 = w.terrain;
-    let thrown = null, k = 0;
-    for (const h2 of w.hazards.items) {
-      k++;
-      if (!h2.active) continue;
-      if (h2.kind === "sword") {
-        if (w.bosses.king.slot === h2.owner) thrown = h2;
-        continue;
-      }
-      if (h2.kind === "ring") {
-        if (h2.cause === TREASURY.ring || h2.cause === TREASURY.leap || h2.cause === TREASURY.landing) this.wave(w, h2);
-        continue;
-      }
-      if (h2.kind !== "circle") continue;
-      const rain = h2.cause === TREASURY.rain;
-      if (!rain && h2.cause !== TREASURY.grab) continue;
-      if (h2.struck) {
-        const a = h2.t - h2.dur, up = tiltToGround(w, h2.x, h2.z, h2.gy, h2.r, Q2), tall = (rain ? 0.7 : 1.3) * Math.min(1, 0.6 + a / 0.1) * (1 - clamp01((a - 0.12) / 0.18));
-        this.heaps.add(h2.x, h2.gy + 0.05 + up, h2.z, Q2, h2.r, Math.max(0.02, tall), h2.r);
-        if (rain && a <= dt * 1.01) this.burst(Math.round(5 * share), h2.x, h2.gy + 0.6, h2.z, 0, 0, 0, 5, 3);
-      } else if (rain) {
-        const kind = k % 5 < 3 ? 0 : k % 5 - 2, u = h2.t / Math.max(0.01, h2.dur), y = SKY_H * (1 - u * u), s = kind === 0 ? 1.25 : 1.05, grow = clamp01(h2.t / 0.15);
-        Q.setFromEuler(kind === 0 ? E.set(Math.PI / 2 + (1 - u) * 5, k, (1 - u) * 3) : E.set((1 - u) * 4, k, (1 - u) * 2.5));
-        this.fall[kind].add(h2.x, h2.gy + y + (kind === 0 ? 0.2 : 0.8), h2.z, Q, s * grow, s * grow, s * grow);
-      }
-    }
-    this.ringCoins.flush();
-    this.heaps.flush();
-    for (const p of this.fall) p.flush();
-    this.chest.visible = this.mark.visible = !!thrown;
-    if (!thrown) {
-      this.flown = 0;
-      return;
-    }
-    const h = thrown, C2 = this.chest;
-    C2.position.set(h.x, h.y - 1.4, h.z);
-    C2.rotation.set(0, Math.atan2(h.vx, h.vz), Math.sin(this.time * 11) * 0.04);
-    C2.scale.setScalar(h.r);
-    this.lid.rotation.x = 0.32 - 0.32 * Math.cos(this.time * 24);
-    setWay(this.chestMat, h.x, h.y - 1.2, h.z, h.r, 2.6);
-    this.mark.position.set(h.x, T2.rawHeight(h.x, h.z) + 0.09 + tiltToGround(w, h.x, h.z, T2.rawHeight(h.x, h.z), h.r, this.mark.quaternion), h.z);
-    this.mark.scale.set(h.r, 1, h.r);
-    for (this.flown += Math.hypot(h.vx, h.vz) * dt * share; this.flown > 1.6; this.flown -= 1.6) this.burst(1, h.x, h.y, h.z, 0, 0, 0, 2, 1.2);
-  }
-  /** Coins side by side inside the band of a ring; every coin stands on a sample of the band's own ground line. */
-  wave(w, h) {
-    const s = ringShape(h.variant), low = h.variant !== 1, room2 = Math.PI * 2 * h.r / RING_SEGMENTS, step = room2 > 0.8 ? 1 : room2 > 0.4 ? 2 : room2 > 0.2 ? 4 : 8;
-    const r = low ? s.top * 0.49 : (s.top - s.bottom) * 0.47, mid = low ? r : (s.top + s.bottom) / 2;
-    for (let k = 0; k < RING_SEGMENTS; k += step) {
-      const a = k * Math.PI * 2 / RING_SEGMENTS;
-      Q.setFromEuler(E.set(0, Math.PI / 2 - a, this.time * (k % 2 ? 9 : -9) + k, "YXZ"));
-      E.order = "XYZ";
-      this.ringCoins.add(h.x + Math.cos(a) * h.r, ringSampleBase(w.terrain, h.x, h.z, h.r, k) + mid, h.z + Math.sin(a) * h.r, Q, r, r, r);
-    }
-  }
-}
 class CharacterModels {
   constructor(scene, camera) {
     __publicField(this, "crowd", new Crowd());
+    __publicField(this, "abyss", new Abyss());
     __publicField(this, "state", /* @__PURE__ */ new Map());
     __publicField(this, "queue", []);
     __publicField(this, "floor", 0);
@@ -4701,7 +5043,8 @@ class CharacterModels {
     this.crowd.camera = camera;
     SKINS$1.crowd = this.crowd;
     SKINS$1.gold = this.gold = new KingGold(camera);
-    scene.add(this.crowd.group, this.gold.group);
+    SKINS$1.abyss = this.abyss;
+    scene.add(this.crowd.group, this.gold.group, this.abyss.group);
     SKINS$1.veiled.forEach(veil);
   }
   /** Metres the camera steps back from a boss close by. */
@@ -4712,6 +5055,7 @@ class CharacterModels {
   frame(w, alpha) {
     this.crowd.alpha = alpha;
     veilFrame(w, this.camera.position);
+    this.abyss.update(w, alpha);
     const hero2 = w.relics.hero.id;
     if (hero2 !== this.hero) {
       this.hero = hero2;
@@ -4726,6 +5070,7 @@ class CharacterModels {
       for (const c of charsFor(w.terrain.biome)) this.want(c);
     }
     if (w.bosses?.kingActive) for (const c of charsFor(biomeForFloor(w.floor + 1))) this.want(c);
+    if (w.time > LATE_FROM || w.bosses?.kingActive) for (const c of LATE_CHARS) this.want(c);
     this.pump();
   }
   want(c, first = false) {
@@ -4750,7 +5095,6 @@ class CharacterModels {
   }
   ready(a) {
     this.assets.set(a.id, a);
-    if (a.id === BOSSES.lastKing?.char) this.gold.wear(a);
     if (Object.values(MOBS).some((m) => m?.char === a.id)) this.crowd.add(a);
     for (const b of BOSS_IDS) if (BOSSES[b]?.char === a.id && !SKINS$1.bosses[b]) SKINS$1.bosses[b] = bossSkin(b, a, this.scene) ?? void 0;
     this.wear();

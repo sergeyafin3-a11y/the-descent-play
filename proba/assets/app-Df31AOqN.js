@@ -1,8 +1,8 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./moments-BNmiCJ4m.js","./index-0ZwC79HQ.js","./calm-Cp1Ibsqv.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./moments-jWVi9Q1O.js","./index-Cs5CETDl.js","./calm-Cp1Ibsqv.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-import { G as Group, M as MeshBasicMaterial, D as DoubleSide, A as AdditiveBlending, R as RingGeometry, a as AI_SNAIL, S as SNAIL, b as Matrix4, V as Vector3, Q as Quaternion, C as Color, t as tiltToGround, I as InstancedMesh, c as DynamicDrawUsage, d as InstancedBufferAttribute, e as Shape, f as Vector2, g as ShapeGeometry, B as BoxGeometry, h as CircleGeometry, i as ConeGeometry, j as MeshLambertMaterial, k as SphereGeometry, l as DodecahedronGeometry, m as IcosahedronGeometry, n as Mesh, o as CapsuleGeometry, E as EXTRA_WEAPONS, p as blood, q as ENEMY_TINT, r as SIM_DT, s as CylinderGeometry, T as TetrahedronGeometry, O as OctahedronGeometry, u as BufferGeometry, F as Float32BufferAttribute, v as BackSide, w as TorusGeometry, x as spaced, y as h, z as roman, H as countOf, J as relicOffers, K as cardId, L as hudCard, N as canRisk, P as rankRows, U as relicRisk, W as relicReroll, X as relicPick, Y as toggleStar, Z as relicBlock, _ as fusionAsk, $ as relicFound, a0 as fuse, a1 as leaveFusions, a2 as chooseRelic, a3 as relicsHud, a4 as runStats, a5 as moveFocus, a6 as clock, a7 as big, a8 as hudStatCards, a9 as TEST_MODE, aa as RELIC_HEROES, ab as runContent, ac as RELIC_GROUP_BY_ID, ad as __vitePreload, ae as FUSIONS, af as fightView, ag as calm, ah as mapView, ai as mapIsland, aj as formOf, ak as inGroup, al as offerFusions, am as rankUp, an as gainCurse, ao as gainRelic, ap as RELIC_HERO_BY_ID, aq as selectRelicHero, ar as shelter, as as FUSION_RULES } from "./index-0ZwC79HQ.js";
+import { G as Group, M as MeshBasicMaterial, D as DoubleSide, A as AdditiveBlending, R as RingGeometry, a as AI_SNAIL, S as SNAIL, b as Matrix4, V as Vector3, Q as Quaternion, C as Color, t as tiltToGround, I as InstancedMesh, c as DynamicDrawUsage, d as InstancedBufferAttribute, e as Shape, f as Vector2, g as ShapeGeometry, B as BoxGeometry, h as clearCrescent, i as CircleGeometry, j as ConeGeometry, k as MeshLambertMaterial, l as SphereGeometry, m as DodecahedronGeometry, n as IcosahedronGeometry, o as Mesh, p as CapsuleGeometry, E as EXTRA_WEAPONS, q as blood, F as FILL, r as CLEAR, s as ENEMY_TINT, u as SIM_DT, v as CylinderGeometry, T as TetrahedronGeometry, O as OctahedronGeometry, w as BackSide, x as TorusGeometry, y as spaced, z as h, H as roman, J as countOf, K as relicOffers, L as cardId, N as hudCard, P as canRisk, U as rankRows, W as relicRisk, X as relicReroll, Y as relicPick, Z as toggleStar, _ as relicBlock, $ as fusionAsk, a0 as relicFound, a1 as fuse, a2 as leaveFusions, a3 as chooseRelic, a4 as relicsHud, a5 as runStats, a6 as moveFocus, a7 as clock, a8 as big, a9 as hudStatCards, aa as TEST_MODE, ab as RELIC_HEROES, ac as runContent, ad as RELIC_GROUP_BY_ID, ae as __vitePreload, af as FUSIONS, ag as fightView, ah as calm, ai as mapView, aj as mapIsland, ak as formOf, al as inGroup, am as offerFusions, an as rankUp, ao as gainCurse, ap as gainRelic, aq as RELIC_HERO_BY_ID, ar as selectRelicHero, as as shelter, at as FUSION_RULES } from "./index-Cs5CETDl.js";
 import { c as calmFx, s as setCalmFx } from "./calm-Cp1Ibsqv.js";
 const TRACKS = 6, WAVES = 3, NOTES = 96, FADE = 2.2, LIFT = 0.14;
 const COLOR = new Color(14262527);
@@ -136,22 +136,6 @@ class Pool {
     this.n = 0;
   }
 }
-function crescent() {
-  const pos = [], idx = [], n2 = 16, half = 1.25;
-  for (let i = 0; i <= n2; i++) {
-    const a = -half + 2 * half * i / n2, k = Math.cos(a / half * (Math.PI / 2)), x = Math.sin(a), z = 0.55 - Math.cos(a);
-    pos.push(x, -0.55 * k, z, x * 1.05, 0.05 * k, z - 0.22 * k, x * 0.96, 0.7 * k, z + 0.05 * k);
-    if (i < n2) for (const o of [0, 1]) {
-      const q = i * 3 + o;
-      idx.push(q, q + 1, q + 3, q + 1, q + 4, q + 3);
-    }
-  }
-  const g = new BufferGeometry();
-  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  return g;
-}
 function arrowGeo() {
   const g = new ConeGeometry(0.07, 1.5, 5);
   g.rotateX(-Math.PI / 2);
@@ -168,7 +152,7 @@ const SHOTS = {
   arrow: { geo: arrowGeo, mat: () => basic(), size: (s) => 0.7 + s.radius * 0.9, trail: 0.06, width: 0.07, spin: 0 },
   orb: { geo: () => new IcosahedronGeometry(0.28, 1), mat: () => new MeshLambertMaterial({ emissive: 6965904, flatShading: true }), size: (s) => 0.6 + s.radius, trail: 0.09, width: 0.2, spin: 5 },
   bigOrb: { geo: () => new IcosahedronGeometry(1, 1), mat: () => new MeshLambertMaterial({ emissive: 4862064, flatShading: true }), size: (s) => s.radius, trail: 0, width: 0, spin: 4 },
-  arc: { geo: crescent, mat: () => glass(0.72), size: (s) => Math.max(0.8, s.radius * 1.2), trail: 0, width: 0, spin: 0 },
+  arc: { geo: () => clearCrescent(true), mat: () => glass(0.9), size: (s) => Math.max(0.8, s.radius * 1.2), trail: 0, width: 0, spin: 0 },
   kunai: { geo: kunaiGeo, mat: () => basic(), size: () => 1, trail: 0.05, width: 0.1, spin: 0 },
   splinter: { geo: () => {
     const g = new TetrahedronGeometry(0.24);
@@ -189,6 +173,9 @@ class RelicsView {
     __publicField(this, "shots", {});
     __publicField(this, "trails", new Pool(new BoxGeometry(1, 1, 1), glass(0.4), 700, 3));
     __publicField(this, "rings");
+    /** The faint wall behind the bright ridge of the blade's wave (clearStrikes.ts). */
+    __publicField(this, "wallMat", basic({ transparent: true, blending: AdditiveBlending, depthWrite: false, side: DoubleSide }));
+    __publicField(this, "walls", new Pool(clearCrescent(false), this.wallMat, 200, 2));
     __publicField(this, "discs", new Pool(new CircleGeometry(1, 28).rotateX(-Math.PI / 2), glass(0.42), 200, 1));
     __publicField(this, "spikes", new Pool(new ConeGeometry(0.1, 0.8, 4).translate(0, 0.3, 0), new MeshLambertMaterial(), 900));
     __publicField(this, "domes", new Pool(new SphereGeometry(1, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), glass(0.2), 24, 4));
@@ -208,7 +195,7 @@ class RelicsView {
     this.shell = new Mesh(new CapsuleGeometry(0.8, 0.7, 4, 14).translate(0, 1, 0), this.shellMat);
     this.shell.visible = false;
     this.shell.renderOrder = 5;
-    this.group.add(this.trails.mesh, this.rings.mesh, this.discs.mesh, this.spikes.mesh, this.domes.mesh, this.shell);
+    this.group.add(this.trails.mesh, this.walls.mesh, this.rings.mesh, this.discs.mesh, this.spikes.mesh, this.domes.mesh, this.shell);
     Object.assign(EXTRA_WEAPONS, { archerBow: bowModel, mageStaff: staffModel, ninjaKatana: katanaModel });
     const wounds = Reflect.get(blood, "woundsOf");
     if (wounds) ENEMY_TINT.red = (w, e) => {
@@ -222,7 +209,7 @@ class RelicsView {
     this.shell.visible = false;
   }
   pools() {
-    return [...KINDS.map((k) => this.shots[k]), this.trails, this.rings, this.discs, this.spikes, this.domes];
+    return [...KINDS.map((k) => this.shots[k]), this.trails, this.walls, this.rings, this.discs, this.spikes, this.domes];
   }
   update(w, pos, alpha, dt) {
     this.time += dt;
@@ -233,8 +220,10 @@ class RelicsView {
       this.zones(w);
       this.aim(w);
     }
+    if (this.walls.n) this.wallMat.opacity = FILL.ask(CLEAR.fill.arc, this.walls.n);
     for (const k of KINDS) this.shots[k].flush();
     this.trails.flush();
+    this.walls.flush();
     this.rings.flush();
     this.discs.flush();
     this.spikes.flush();
@@ -268,6 +257,7 @@ class RelicsView {
       }
       if (D.spin > 0) Q.multiply(Q2.setFromAxisAngle(SIDE, -this.time * D.spin * (s.kind === "bigOrb" ? s.speed / 6 : 1)));
       this.shots[s.kind].add(x, s.y, z, Q, k, k, k, s.kind === "coin" ? 16765514 : s.color, s.kind === "arrow" ? 1.15 : 1);
+      if (s.kind === "arc") this.walls.add(x, s.y, z, Q, k, k, k, s.color);
       if (s.lob > 0) this.ring(w, s.x + s.dx * s.speed * s.life, s.z + s.dz * s.speed * s.life, Math.max(0.6, s.blast), s.color);
       if (s.roll > 0) {
         this.ring(w, x, z, s.roll, s.color);
@@ -1313,6 +1303,16 @@ function islandSvg(I, F2) {
 const mark = (file) => image(file, -18, -18, 36, 36);
 const MARK = { chest: mark("m-chest"), exit: mark("m-exit"), hero: mark("m-hero"), boss: mark("m-boss") };
 const healthKey = (v) => `${Math.ceil(v.hp)}|${Math.round(v.maxHp)}|${Math.round(v.shield)}|${Math.round(v.hp / Math.max(1, v.maxHp) * 340)}`;
+const FREE_COLOR = "#a5ec6c";
+const LID = "M-9.5 -4.5L-7.6 -11.2H7.6L9.5 -4.5Z", BOX = "M-9.5 -1H9.5V8.6H-9.5Z", RING = 17.2;
+const FREE_MARK = `<circle r="${RING}" fill="${INK}" fill-opacity=".72" stroke="${INK}" stroke-width="6.4"/><circle r="${RING}" fill="none" stroke="${FREE_COLOR}" stroke-width="2.6"/><path d="${LID}${BOX}" fill="${FREE_COLOR}" stroke="${FREE_COLOR}" stroke-width="1.4" stroke-linejoin="round"/><path d="M-2.4 -1V3.4H2.4V-1Z" fill="${INK}"/>`;
+const freeChests = (w) => w.objects.list.filter((o) => o.kind === "chest" && o.free && o.uses > 0 && o.goneT < 0);
+const isFree = (free, p) => free.some((q) => q.x === p.x && q.z === p.z);
+const FREE_CSS = `
+.rx-free > i { position: absolute; left: 4px; top: 4px; width: 40px; height: 40px; box-sizing: border-box; border: 2.5px solid ${FREE_COLOR}; border-radius: 50%; opacity: 0; animation: rx-free 1.8s ease-out infinite; }
+@keyframes rx-free { 0% { transform: scale(.85); opacity: .9; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+.rx-calm .rx-free > i { animation: none; }
+`;
 const READ = {
   /** s */
   least: 4.5,
@@ -1339,6 +1339,7 @@ class FightHud {
     __publicField(this, "map");
     __publicField(this, "marks");
     __publicField(this, "hero");
+    __publicField(this, "bossMark", null);
     __publicField(this, "fit", { k: 1, x: 0, y: 0 });
     __publicField(this, "island", null);
     __publicField(this, "items");
@@ -1506,8 +1507,8 @@ class FightHud {
     c.ready = ready;
     c.art.innerHTML = svg(74, 94, cell(pic, key, color, ready ? 0 : cd01, left, again), "-8 -8 74 94");
   }
-  /** The map: `island` changes with the floor, the marks a few times a second. */
-  showMap(v, island, floorKey) {
+  /** The map: `island` changes with the floor, the marks a few times a second. `free` = chests that cost nothing, they get a mark of their own (freeMark.ts). */
+  showMap(v, island, floorKey, free = []) {
     this.map.classList.toggle("rx-off", !v);
     if (!v) return;
     this.once("island", floorKey, () => {
@@ -1519,16 +1520,26 @@ class FightHud {
     const put2 = (e, x2, y2, turn = "") => {
       e.style.transform = `translate(${x2.toFixed(1)}px, ${y2.toFixed(1)}px)${turn}`;
     };
-    const list = [...v.exit ? [{ m: MARK.exit, p: v.exit }] : [], ...v.chests.map((p) => ({ m: MARK.chest, p })), ...v.boss ? [{ m: MARK.boss, p: v.boss }] : []].map((q) => ({ m: q.m, at: onMap(this.fit, q.p) }));
-    this.once("marks", list.map((q) => `${q.m.length}:${q.at.map((x2) => x2.toFixed(0)).join()}`).join(";") + small, () => {
+    const list = [...v.exit ? [{ m: MARK.exit, p: v.exit }] : [], ...v.chests.filter((p) => !isFree(free, p)).map((p) => ({ m: MARK.chest, p })), ...v.chests.filter((p) => isFree(free, p)).map((p) => ({ m: FREE_MARK, p })), ...v.boss ? [{ m: MARK.boss, p: v.boss }] : []].map((q) => ({ m: q.m, at: onMap(this.fit, q.p) }));
+    this.once("marks", list.map((q) => `${q.m.length}:${q.m === MARK.boss ? "" : q.at.map((x2) => x2.toFixed(0)).join()}`).join(";") + small, () => {
       this.marks.textContent = "";
       for (const q of list) {
         const e = h("div", "rx-mark", this.marks);
-        e.dataset.k = q.m === MARK.exit ? "exit" : q.m === MARK.chest ? "chest" : "boss";
+        e.dataset.k = q.m === MARK.exit ? "exit" : q.m === MARK.chest ? "chest" : q.m === FREE_MARK ? "free" : "boss";
         e.innerHTML = svg(48, 48, q.m, "-24 -24 48 48");
-        put2(e, q.at[0], q.at[1], q.m === MARK.chest ? small : "");
+        if (q.m === MARK.boss) this.bossMark = e;
+        if (q.m === FREE_MARK) {
+          e.classList.add("rx-free");
+          h("i", "", e);
+        }
+        put2(e, q.at[0], q.at[1], q.m === MARK.chest ? small : q.m === FREE_MARK ? " scale(.86)" : "");
       }
     });
+    if (v.boss && this.bossMark) {
+      const [bx, by] = onMap(this.fit, v.boss);
+      put2(this.bossMark, bx, by);
+    }
+    this.map.classList.toggle("rx-calm", calmFx());
     const [x, y] = onMap(this.fit, v.hero);
     put2(this.hero, x, y, ` rotate(${Math.round(v.hero.angle * 180 / Math.PI)}deg)`);
   }
@@ -3469,7 +3480,7 @@ function injectRelicsStyles() {
   done = true;
   const s = document.createElement("style");
   s.id = "ds-relics-styles";
-  s.textContent = RELICS_CSS + FX_CSS + FUSION_CSS;
+  s.textContent = RELICS_CSS + FX_CSS + FUSION_CSS + FREE_CSS;
   document.head.append(s);
 }
 function lastHero() {
@@ -3565,7 +3576,7 @@ class RelicsApp {
   /** The moments are not part of the first load. No code (yet, or the net is gone): the game goes on without them, the next run asks again. */
   async loadMoments() {
     if (!this.show) try {
-      this.show = await __vitePreload(() => import("./moments-BNmiCJ4m.js"), true ? __vite__mapDeps([0,1,2]) : void 0, import.meta.url);
+      this.show = await __vitePreload(() => import("./moments-jWVi9Q1O.js"), true ? __vite__mapDeps([0,1,2]) : void 0, import.meta.url);
     } catch (e) {
       console.warn("[descent] no moments", e);
     }
@@ -3672,7 +3683,7 @@ class RelicsApp {
     this.forms.update(w.time, calm(w));
     if (this.mapT-- <= 0) {
       this.mapT = 3;
-      this.hud.showMap(mapView(w), () => mapIsland(w), `${w.seed}|${w.floor}|${w.terrain.biome}`);
+      this.hud.showMap(mapView(w), () => mapIsland(w), `${w.seed}|${w.floor}|${w.terrain.biome}`, freeChests(w));
     }
   }
   /** Finds and transformations from the simulation. True = something great happened (sound). */
