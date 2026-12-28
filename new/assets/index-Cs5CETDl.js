@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./chars-DUX9Wltx.js","./calm-Cp1Ibsqv.js","./app-SlbYMktt.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./chars-Chj4nwlz.js","./calm-Cp1Ibsqv.js","./app-Df31AOqN.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
@@ -231,7 +231,7 @@ function yawForwardZ(yaw) {
   return -Math.cos(yaw);
 }
 const TAU$1 = Math.PI * 2;
-const CLEAR = 3.1;
+const CLEAR$1 = 3.1;
 const JUMP_STEP = 1.65;
 const TERRACE_H = 3.2;
 const TERRACE_W = 0.36;
@@ -301,7 +301,7 @@ class Builder {
     const v = this.rng.next();
     const g = this.t.heightRange(x - r, z - r, x + r, z + r);
     const thick = kind === "giant" ? 0.9 : 0.6;
-    const solid2 = top - thick - g.max < CLEAR;
+    const solid2 = top - thick - g.max < CLEAR$1;
     const stem = kind === "giant" ? r * 0.2 : r * 0.38;
     if (solid2) this.box(x, z, r * 0.8, r * 0.8, g.min - 1.5, top, "mushroom", v);
     else {
@@ -312,12 +312,12 @@ class Builder {
     }
     this.layout.mushrooms.push({ x, z, ground: this.t.rawHeight(x, z), top, r, stem, kind, solid: solid2, variant: v });
   }
-  pad(x, z, r, reach) {
+  pad(x, z, r, reach2) {
     const g = this.t.heightRange(x - r, z - r, x + r, z + r);
     const h3 = r * 0.62;
     const top = g.max + h3;
     this.box(x, z, r * 0.84, r * 0.84, g.min - 1.5, top, "mushroom", 0.5);
-    const power2 = clamp$1(Math.sqrt(60 * (Math.max(1, reach - h3) + 1.1)), 14, 20);
+    const power2 = clamp$1(Math.sqrt(60 * (Math.max(1, reach2 - h3) + 1.1)), 14, 20);
     this.t.pads.push({ x, y: g.max, z, r, top, power: power2 });
     this.occ.push({ x, z, r: r + 1.2 });
   }
@@ -341,7 +341,7 @@ class Builder {
       if (!this.t.isOnIsland(c.x, c.z, 9)) return null;
       const g = range(k);
       if (h3 <= g.min + 0.05) return out;
-      const open = h3 - thick - g.max >= CLEAR;
+      const open = h3 - thick - g.max >= CLEAR$1;
       out.push({ x: c.x, z: c.z, top: h3, bottom: open ? h3 - thick : g.min - 1.5, alongX: dx !== 0, len: RUN, width: halfW * 2, open, variant: this.rng.next() });
       if (h3 - range(k + 1).min <= RISE + 0.03) return out;
       h3 -= RISE;
@@ -409,7 +409,7 @@ class Builder {
     if (!this.free(px2, pz2, pr + 1)) return false;
     const g = t2.heightRange(c.x - R, c.z - R, c.x + R, c.z + R);
     if (g.max - g.min > 3) return false;
-    const top = Math.max(g.max + 0.9 + CLEAR + 0.1, t2.rawHeight(px2, pz2) + rng.range(4.6, 6.4));
+    const top = Math.max(g.max + 0.9 + CLEAR$1 + 0.1, t2.rawHeight(px2, pz2) + rng.range(4.6, 6.4));
     if (top - t2.rawHeight(px2, pz2) > 7) return false;
     this.mushroom(c.x, c.z, R, top, "giant");
     this.occ.push({ x: c.x, z: c.z, r: R + 1 });
@@ -425,7 +425,7 @@ class Builder {
     const half = span * len / 2;
     if (!this.free(c.x, c.z, 5)) return false;
     const g = t2.heightRange(c.x - (alongX ? half : halfW), c.z - (alongX ? halfW : half), c.x + (alongX ? half : halfW), c.z + (alongX ? halfW : half));
-    const top = g.max + CLEAR + thick + rng.range(0.2, 1.3);
+    const top = g.max + CLEAR$1 + thick + rng.range(0.2, 1.3);
     const curve = rng.range(0.5, 1.1) * rng.sign();
     const A2 = this.descend(c.x + dx * half, c.z + dz * half, dx, dz, halfW, top, thick, curve, 26);
     const B2 = A2 && this.descend(c.x - dx * half, c.z - dz * half, -dx, -dz, halfW, top, thick, -curve, 26);
@@ -2637,7 +2637,8 @@ function updateHazards(w, dt) {
       }
       case "arc": {
         if (h3.variant === 1) {
-          updateStrip(w, h3, px2, pz2, feet, pr);
+          if (h3.stage === 1) updateWheel(w, h3, dt, px2, pz2, feet, pr);
+          else updateStrip(w, h3, px2, pz2, feet, pr);
           break;
         }
         if (!h3.struck && h3.t >= h3.dur) {
@@ -2760,6 +2761,36 @@ function spawnStrip(w, x, z, angle, length, halfW, delay, dmg, color = 16722474)
   h3.color = color;
   h3.knock = 16;
   return h3;
+}
+const WHEEL = { near: 8.75, r: 1.35, top: 2.6 };
+function spawnWheel(w, x, z, angle, length, halfW, delay, speed, dmg) {
+  const h3 = spawnStrip(w, x, z, angle, length, halfW, delay, dmg);
+  if (h3) {
+    h3.stage = 1;
+    h3.vx = speed;
+    h3.vy = WHEEL.near;
+  }
+  return h3;
+}
+function updateWheel(w, h3, dt, px2, pz2, feet, pr) {
+  if (h3.t < h3.dur) return;
+  const T2 = w.terrain, c = Math.cos(h3.angle), s = Math.sin(h3.angle), end2 = h3.r - WHEEL.r;
+  let from = 0;
+  if (h3.struck) {
+    if (h3.vy >= end2 || !T2.isOnIsland(h3.x + c * h3.vy, h3.z + s * h3.vy)) {
+      h3.active = false;
+      return;
+    }
+    from = h3.vy - WHEEL.r;
+    h3.vy = Math.min(end2, h3.vy + h3.vx * dt);
+  }
+  h3.struck = true;
+  if (h3.hit) return;
+  const rx = px2 - h3.x, rz = pz2 - h3.z, along2 = rx * c + rz * s, perp = -rx * s + rz * c;
+  if (along2 > from - pr && along2 < h3.vy + WHEEL.r + pr && Math.abs(perp) < h3.speed + pr - 0.05 && feet < (T2.isOnIsland(px2, pz2) ? T2.rawHeight(px2, pz2) : h3.gy) + WHEEL.top) {
+    h3.hit = true;
+    hurt$1(w, h3, h3.x + c * Math.max(0, along2 - 3), h3.z + s * Math.max(0, along2 - 3));
+  }
 }
 function spawnOrb(w, x, y, z, speed, dmg, life = 6, color = 12611839) {
   const p2 = w.player;
@@ -3514,11 +3545,11 @@ function hitPods(w, x, y, z, r) {
 }
 function meleeSwing(w, x, y, z, dirX, dirZ) {
   const F = w.forest, P2 = w.terrain.pods, wd = w.weapons[0];
-  const reach = (wd ? wd.def.range : 3) * w.player.stats.area;
+  const reach2 = (wd ? wd.def.range : 3) * w.player.stats.area;
   for (let k = 0; k < P2.length && k < POD_CAP; k++) {
     if (F.podState[k] !== POD_READY) continue;
     const o2 = P2[k], dx = o2.x - x, dz = o2.z - z, d = Math.sqrt(dx * dx + dz * dz);
-    if (d < reach + o2.r && Math.abs(o2.y - y) < 3 && !w.terrain.isCrumbleGone(o2.x, o2.z) && (d < 1.5 || dx * dirX + dz * dirZ > d * 0.35)) triggerPod(w, k);
+    if (d < reach2 + o2.r && Math.abs(o2.y - y) < 3 && !w.terrain.isCrumbleGone(o2.x, o2.z) && (d < 1.5 || dx * dirX + dz * dirZ > d * 0.35)) triggerPod(w, k);
   }
 }
 function forestBlast(w, x, y, z, r, tags) {
@@ -4074,11 +4105,11 @@ function leaper(w, i, dt, dx, dz, dist, ready2, cdMul, out) {
     if (E2.stT[i] < LEAP_CROUCH) return;
     predict$1(w, i, 0.25, 2.5);
     let lx = AIM$1.x - E2.x[i], lz = AIM$1.z - E2.z[i];
-    const l2 = Math.sqrt(lx * lx + lz * lz) || 1, reach = Math.min(7, l2 + 0.6);
+    const l2 = Math.sqrt(lx * lx + lz * lz) || 1, reach2 = Math.min(7, l2 + 0.6);
     lx /= l2;
     lz /= l2;
-    E2.tx[i] = lx * reach;
-    E2.tz[i] = lz * reach;
+    E2.tx[i] = lx * reach2;
+    E2.tz[i] = lz * reach2;
     w.forest.ext[i] = Math.max(0, Math.min(LEAP_UP_MAX, p2.pos.y - E2.y[i]));
     E2.st[i] = 2;
     E2.stT[i] = 0;
@@ -4893,7 +4924,7 @@ function snailDollKilled(w, type, x, z) {
 }
 const at$1 = (a, floor) => a[Math.min(a.length, floor) - 1];
 const SPOT$1 = { x: 0, z: 0 };
-function place(w, min, max, wide) {
+function place$1(w, min, max, wide) {
   const p2 = w.player, T2 = w.terrain, r = w.rng, front = p2.speedH > 2 ? Math.atan2(p2.vel.z, p2.vel.x) : r.range(0, Math.PI * 2);
   for (let k = 0; k < 14; k++) {
     const a = k < 8 ? front + r.range(-wide, wide) : r.range(0, Math.PI * 2), d = r.range(min, max), x = p2.pos.x + Math.cos(a) * d, z = p2.pos.z + Math.sin(a) * d;
@@ -4911,7 +4942,7 @@ function come(w, id2, x, z) {
 }
 function sendShoes(w, n, withSnail = true) {
   const W2 = SNAIL_DOLL_WAVES, p2 = w.player.pos, r = w.rng;
-  if (!place(w, W2.snailAt[0], W2.snailAt[1], 0.9)) return 0;
+  if (!place$1(w, W2.snailAt[0], W2.snailAt[1], 0.9)) return 0;
   const sx = SPOT$1.x, sz = SPOT$1.z, away = Math.atan2(sz - p2.z, sx - p2.x);
   if (withSnail) come(w, "ulitka", sx, sz);
   let came = 0;
@@ -4944,7 +4975,7 @@ function snailDollWaves(w) {
   if (t2 >= S.nextDolls) {
     S.nextDolls = t2 + at$1(W2.dolls.every, f2);
     const n = Math.min(W2.dolls.group[S.dollWave++ % W2.dolls.group.length], at$1(W2.dolls.most, f2) - S.families);
-    for (let k = 0; k < n; k++) if (place(w, W2.dollAt[0], W2.dollAt[1], 1.6)) come(w, "matreshka", SPOT$1.x, SPOT$1.z);
+    for (let k = 0; k < n; k++) if (place$1(w, W2.dollAt[0], W2.dollAt[1], 1.6)) come(w, "matreshka", SPOT$1.x, SPOT$1.z);
   }
 }
 const BURROW_NONE = 0, BURROW_SINK = 1, BURROW_UNDER = 2, BURROW_RISE = 3;
@@ -10339,13 +10370,13 @@ function listen(w) {
     if (!wi || !J || c.sourceKind !== "weapon" || J.terrain !== world.terrain || world.terrain.voidAll) return;
     const p2 = world.player, def = wi.def;
     if (def.pattern === "meleeArc" || def.pattern === "heavyChop") {
-      const reach = def.range * p2.stats.area * Math.sqrt(p2.sizeScale);
+      const reach2 = def.range * p2.stats.area * Math.sqrt(p2.sizeScale);
       const cosHalf = Math.cos((def.arcDeg ?? 120) * Math.PI / 360);
-      const n = J.grid.query(c.x, c.z, reach + MAX_R, near$1);
+      const n = J.grid.query(c.x, c.z, reach2 + MAX_R, near$1);
       for (let q = 0; q < n; q++) {
         const j = J.list[near$1[q]];
         const dx = j.x - c.x, dz = j.z - c.z, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
-        if (!j.alive || j.goneT >= 0 || d > reach + JARS[j.kind].radius || Math.abs(j.y - c.y) > 2.5 * p2.sizeScale) continue;
+        if (!j.alive || j.goneT >= 0 || d > reach2 + JARS[j.kind].radius || Math.abs(j.y - c.y) > 2.5 * p2.sizeScale) continue;
         if (d > 1.3 && (dx * c.dirX + dz * c.dirZ) / d < cosHalf) continue;
         breakJar(world, near$1[q], dx / d * 6, dz / d * 6);
       }
@@ -11854,14 +11885,14 @@ function wave$2(w, a) {
 }
 const bladeKit = {
   id: "wandererBlade",
-  seek: (w, reach) => reachOf$1(w, reach) + 1.5,
+  seek: (w, reach2) => reachOf$1(w, reach2) + 1.5,
   strike(w, a) {
-    const def = a.def, p2 = w.player, reach = reachOf$1(w, a.reach * a.size, def.range);
+    const def = a.def, p2 = w.player, reach2 = reachOf$1(w, a.reach * a.size, def.range);
     const half = a.round ? Math.PI : Math.min(Math.PI, (def.arcDeg ?? 120) * a.arc * Math.PI / 360), cosHalf = Math.cos(half);
     let hits = 0;
     struck.length = 0;
-    if (!a.r) breakJarsAt(w, a.x + a.dirX * reach * 0.5, a.y, a.z + a.dirZ * reach * 0.5, reach * 0.6, 2.5);
-    enemiesIn(w, a.x, a.y, a.z, reach, 3 * p2.sizeScale, (ids2, n) => {
+    if (!a.r) breakJarsAt(w, a.x + a.dirX * reach2 * 0.5, a.y, a.z + a.dirZ * reach2 * 0.5, reach2 * 0.6, 2.5);
+    enemiesIn(w, a.x, a.y, a.z, reach2, 3 * p2.sizeScale, (ids2, n) => {
       const E2 = w.enemies;
       for (let k = 0; k < n; k++) {
         const e = ids2[k];
@@ -11873,14 +11904,14 @@ const bladeKit = {
         hits++;
       }
     });
-    w.vfx.push("slash", a.x, a.y + p2.sizeScale, a.z, reach, half * 2, a.dirX, a.dirZ, a.r ? a.r.def.color : def.color, w.weapons[0].attackCount);
+    w.vfx.push("slash", a.x, a.y + p2.sizeScale, a.z, reach2, half * 2, a.dirX, a.dirZ, a.r ? a.r.def.color : def.color, w.weapons[0].attackCount);
     if (!a.r) {
       if (hits > 0) w.vfx.push("shake", a.x, a.y, a.z, 0.05 + Math.min(0.1, hits * 0.01));
       w.fx.sfxSwing++;
       wave$2(w, a);
-      impact(w, a.x + a.dirX * reach * 0.6, a.y, a.z + a.dirZ * reach * 0.6, hits, reach * 0.6, a.dirX, a.dirZ);
+      impact(w, a.x + a.dirX * reach2 * 0.6, a.y, a.z + a.dirZ * reach2 * 0.6, hits, reach2 * 0.6, a.dirX, a.dirZ);
     }
-    if (a.back > 0) w.relics.st.attack.comeBack(w, a, reach, struck);
+    if (a.back > 0) w.relics.st.attack.comeBack(w, a, reach2, struck);
     return hits;
   },
   special(w, wi) {
@@ -11981,7 +12012,7 @@ function arrow(w, a, ang) {
 const bowKit = {
   id: "archerBow",
   aim: aimBow,
-  seek: (w, reach) => w.weapons[0].def.range * reach,
+  seek: (w, reach2) => w.weapons[0].def.range * reach2,
   strike(w, a) {
     const n = a.single ? 1 : Math.max(1, a.count + (a.r ? 0 : w.player.stats.projectileCount));
     if (a.round) {
@@ -12063,7 +12094,7 @@ function throwOrb(w, a, x, z, size = 1) {
 }
 const staffKit = {
   id: "mageStaff",
-  seek: (w, reach) => w.weapons[0].def.range * reach + 3,
+  seek: (w, reach2) => w.weapons[0].def.range * reach2 + 3,
   aim(w, seek) {
     if (!aim(w, seek)) return false;
     const p2 = w.player.pos, A2 = w.relics.aim;
@@ -12373,7 +12404,7 @@ function landCuts(w, dt) {
 }
 const katanaKit = {
   id: "ninjaKatana",
-  seek: (w, reach) => lengthOf(w, reach) + 0.3,
+  seek: (w, reach2) => lengthOf(w, reach2) + 0.3,
   aim,
   strike(w, a) {
     const def = a.def, len = lengthOf(w, a.reach, def.range), width = KATANA.width * a.size;
@@ -15635,7 +15666,7 @@ function updateAllies$1(w, dt) {
     if (t2 < 0 || (w.tickCount + k * 5) % 20 === 0) t2 = nearestEnemy(w, x, A2.y[k], z, SEEK, 7, true);
     if (hd > LEASH) t2 = -1;
     A2.target[k] = t2;
-    const reach = reachOf(kind, sc, wd, st2.area);
+    const reach2 = reachOf(kind, sc, wd, st2.area);
     let wx = 0, wz = 0;
     let dist = 1e9, tx = 0, tz = 0;
     if (t2 >= 0) {
@@ -15645,7 +15676,7 @@ function updateAllies$1(w, dt) {
       dist = d - E2.radius[t2];
       tx /= d;
       tz /= d;
-      if (dist > reach * 0.8) {
+      if (dist > reach2 * 0.8) {
         wx = tx * A2.speed[k];
         wz = tz * A2.speed[k];
       }
@@ -15692,13 +15723,13 @@ function updateAllies$1(w, dt) {
     const gy = kind === ALLY_CLONE && t2 >= 0 && E2.y[t2] > g + 1 ? Math.min(E2.y[t2], g + 8) : g;
     A2.y[k] += (gy - A2.y[k]) * Math.min(1, 12 * dt);
     A2.cd[k] -= dt * (kind === ALLY_CLONE ? rate : 1);
-    if (A2.cd[k] > 0 || t2 < 0 || dist > reach) continue;
+    if (A2.cd[k] > 0 || t2 < 0 || dist > reach2) continue;
     A2.swing[k] = 0;
     A2.hits++;
     const base2 = wd.damage * A2.dmg[k];
     if (kind === ALLY_CLONE) {
       A2.cd[k] = wd.cooldown;
-      cloneAttack(w, k, t2, tx, tz, base2, wd, reach);
+      cloneAttack(w, k, t2, tx, tz, base2, wd, reach2);
     } else if (kind === ALLY_BEETLE) {
       A2.cd[k] = 0.5;
       A2.vx[k] = tx * 9;
@@ -15706,9 +15737,9 @@ function updateAllies$1(w, dt) {
       hitEnemy(w, t2, base2, BEETLE_TAGS, "proc", tx, tz, 2, 1, true, true);
     } else {
       A2.cd[k] = 0.85;
-      const ex = A2.x[k] + tx * reach * 0.6, ez = A2.z[k] + tz * reach * 0.6;
+      const ex = A2.x[k] + tx * reach2 * 0.6, ez = A2.z[k] + tz * reach2 * 0.6;
       areaDamage(w, ex, A2.y[k], ez, 1.7, base2, RISEN_TAGS, "proc", 5, 3, 1, true, true);
-      w.vfx.push("slash", A2.x[k], A2.y[k] + 0.9, A2.z[k], reach + 0.8, 2, tx, tz, 8057040, w.tickCount);
+      w.vfx.push("slash", A2.x[k], A2.y[k] + 0.9, A2.z[k], reach2 + 0.8, 2, tx, tz, 8057040, w.tickCount);
     }
   }
 }
@@ -15726,7 +15757,7 @@ function reachOf(kind, sc, wd, area2) {
   }
 }
 const arcIds$1 = new Int32Array(1500);
-function cloneAttack(w, k, t2, dx, dz, base2, wd, reach) {
+function cloneAttack(w, k, t2, dx, dz, base2, wd, reach2) {
   const A2 = w.allies, E2 = w.enemies, st2 = w.player.stats;
   const x = A2.x[k], y = A2.y[k], z = A2.z[k], tags = CLONE_TAGS[wd.id] ?? CLONE_ANY, big2 = A2.elite[k] === 1;
   switch (wd.pattern) {
@@ -15783,16 +15814,16 @@ function cloneAttack(w, k, t2, dx, dz, base2, wd, reach) {
       return;
     default: {
       const half = (wd.arcDeg ?? (wd.pattern === "heavyChop" ? 70 : 120)) * Math.PI / 360, cos = Math.cos(half);
-      const n = E2.grid.query(x, z, reach + 1, arcIds$1);
+      const n = E2.grid.query(x, z, reach2 + 1, arcIds$1);
       for (let m = 0; m < n; m++) {
         const e = arcIds$1[m];
         if (!E2.isAlive(e)) continue;
         const ex = E2.x[e] - x, ez = E2.z[e] - z, d = Math.sqrt(ex * ex + ez * ez) || 1e-3;
-        if (d > reach + E2.radius[e] || Math.abs(E2.y[e] - y) > 3 + E2.radius[e]) continue;
+        if (d > reach2 + E2.radius[e] || Math.abs(E2.y[e] - y) > 3 + E2.radius[e]) continue;
         if (d > 1.3 && e !== t2 && (ex * dx + ez * dz) / d < cos) continue;
         hitEnemy(w, e, base2, tags, "ability", ex / d, ez / d, 4, 1, true, true);
       }
-      w.vfx.push("slash", x, y + A2.scale[k], z, reach, half * 2, dx, dz, ELEMENT_COLOR.arcane, w.tickCount + k);
+      w.vfx.push("slash", x, y + A2.scale[k], z, reach2, half * 2, dx, dz, ELEMENT_COLOR.arcane, w.tickCount + k);
     }
   }
 }
@@ -16208,11 +16239,11 @@ const TREASURY = {
   slam: "Последний король – удар кулаком о землю",
   ring: "Последний король – волна монет",
   leap: "Последний король – прыжок",
-  sword: "Последний король – брошенный сундук",
+  sword: "Последний король – пригоршня монет",
   rain: "Последний король – золотой дождь",
-  lunge: "Последний король – рывок с сундуком",
-  split: "Последний король – раскол земли",
-  grab: "Последний король – золотая лавина",
+  lunge: "Последний король – монета-колесо",
+  split: "Последний король – золотая лавина",
+  grab: "Последний король – пасть сундука",
   bash: "Последний король – укус сундука",
   phase2: "Король распахивает сокровищницу!",
   ramp: "Из сокровищницы хлынуло золото – взбегите по нему к голове короля!"
@@ -16221,7 +16252,7 @@ const TREASURY_SOUND = {
   sweep: ["slide", 1.8, 0.55],
   dual1: ["slide", 1.6, 0.65],
   dual2: ["jarBreak", 1.3, 0.55],
-  lunge: ["dash", 1.6, 0.5],
+  lunge: ["slide", 1.8, 0.75],
   throw: ["chestOpen", 1.4, 0.7],
   rain: ["chestOpen", 1.4, 0.85],
   rampEnd: ["slide", 1.5, 0.8]
@@ -16253,7 +16284,7 @@ const C_AURA = "Последний король — королевская ау�
 const IDLE_MAX = 1.3;
 const THROW_T = 0.7, THROW_SPEED = 30, THROW_LEAD = 12;
 const LUNGE_T = 0.75, LUNGE_HW = 2.2, LUNGE_MIN = 12, LUNGE_MAX = 26;
-const LUNGE_DMG = 1;
+const LUNGE_DMG = 1, LUNGE_DASH = 0.3;
 const SPLIT_T = 0.6, SPLIT_N = 10, SPLIT_STEP = 2.5, SPLIT_R = 2.3;
 const SPLIT_DMG = 0.8;
 const GRAB_CAMP_T = 1.8, GRAB_NEAR = 1.6, GRAB_R = 4.5, GRAB_T = 0.8;
@@ -16693,6 +16724,9 @@ function plantBlade(w) {
 let staggerDur = 1.5;
 function enterStagger(w, dur) {
   const K = w.bosses.king;
+  if (w.mode === "relics" && K.atk === "lunge") {
+    for (const h3 of w.hazards.items) if (h3.active && h3.stage === 1 && h3.kind === "arc" && !h3.struck && h3.cause === words(w).lunge) h3.active = false;
+  }
   K.mode = "stagger";
   K.t = 0;
   K.atk = "none";
@@ -16901,7 +16935,8 @@ function startAttack$2(w, a) {
       }
       K.toX = ex;
       K.toZ = ez;
-      withCause(spawnStrip(w, x, z, fa, len, LUNGE_HW, LUNGE_T * tel, K.dmg * LUNGE_DMG), words(w).lunge);
+      if (w.mode === "relics") withCause(spawnWheel(w, x, z, fa, len, LUNGE_HW, LUNGE_T * tel, (len - 5) / LUNGE_DASH, K.dmg * LUNGE_DMG), words(w).lunge);
+      else withCause(spawnStrip(w, x, z, fa, len, LUNGE_HW, LUNGE_T * tel, K.dmg * LUNGE_DMG), words(w).lunge);
       w.ui.push({ kind: "sfx", name: "bossRoar", volume: 0.5, pitch: 1.25 });
       break;
     }
@@ -16962,6 +16997,9 @@ function startAttack$2(w, a) {
       break;
   }
 }
+function rainTotal(K) {
+  return Math.round((K.phase >= 3 ? RAIN_P3 : RAIN_P2) * (K.enraged ? ENRAGE.rain : 1));
+}
 function runAttack$2(w, i, dt, dist) {
   const B2 = w.bosses, K = B2.king, E2 = w.enemies, p2 = w.player, T2 = w.terrain;
   const x = E2.x[i], z = E2.z[i], gy = E2.y[i];
@@ -17001,8 +17039,8 @@ function runAttack$2(w, i, dt, dist) {
       break;
     case "lunge": {
       const strike2 = LUNGE_T * tel;
-      if (t2 >= strike2 && t2 < strike2 + 0.3) {
-        const u2 = Math.min(1, (t2 - strike2) / 0.3);
+      if (t2 >= strike2 && t2 < strike2 + LUNGE_DASH) {
+        const u2 = Math.min(1, (t2 - strike2) / LUNGE_DASH);
         E2.x[i] = K.fromX + (K.toX - K.fromX) * u2;
         E2.z[i] = K.fromZ + (K.toZ - K.fromZ) * u2;
       }
@@ -17146,7 +17184,7 @@ function runAttack$2(w, i, dt, dist) {
       break;
     }
     case "rain": {
-      const total = Math.round((K.phase >= 3 ? RAIN_P3 : RAIN_P2) * (K.enraged ? ENRAGE.rain : 1));
+      const total = rainTotal(K);
       while (K.rainCount < total && t2 >= 0.25 + K.rainCount * 0.06) {
         if (K.rainCount === 0) predictPlayer(w, 1, 7);
         const a = w.rng.range(0, Math.PI * 2), r = K.rainCount === 0 ? 0 : w.rng.range(1.5, 13);
@@ -19618,13 +19656,13 @@ const mirrorTick = (way) => (w, r, dt) => {
   });
 };
 const knock = (w, r, h3, way) => hitBack(w, r, h3, worth(w, h3) * r.v("damage") * r.v("back"), r.v("back") > 0 ? way : "destroy");
-function swingAt(w, r, reach, cos, width, dirX, dirZ) {
+function swingAt(w, r, reach2, cos, width, dirX, dirZ) {
   const A2 = stOf(w).swing, p2 = w.player.pos;
   A2.t = r.v("window");
   A2.x = p2.x;
   A2.y = p2.y;
   A2.z = p2.z;
-  A2.reach = reach;
+  A2.reach = reach2;
   A2.cos = cos;
   A2.width = width;
   A2.dirX = dirX;
@@ -20030,7 +20068,7 @@ function rangeOf(r, id2) {
   const v = r.def.weapon?.[id2]?.v?.range ?? r.def.v.range;
   return v[Math.min(v.length - 1, r.rank - 1)];
 }
-const crown = {
+const crown$1 = {
   reach: (_w, r) => r.v("range"),
   shape(w, r, a) {
     a.round = true;
@@ -20087,9 +20125,9 @@ const returnTooth = { shape(_w, r, a) {
   a.back = Math.max(a.back, r.v("damage"));
   a.backR = r;
 } };
-function nextFor(w, x, y, z, reach, not, self2) {
+function nextFor(w, x, y, z, reach2, not, self2) {
   let best = -1, near2 = 1e9;
-  enemiesIn(w, x, y, z, reach, 4, (ids2, n) => {
+  enemiesIn(w, x, y, z, reach2, 4, (ids2, n) => {
     const E2 = w.enemies;
     for (let k = 0; k < n; k++) {
       const e = ids2[k], u2 = E2.uid[e];
@@ -20413,7 +20451,7 @@ const otherHand = {
   }
 };
 const ATTACK_CODE = {
-  crown,
+  crown: crown$1,
   fork,
   returnTooth,
   chip,
@@ -22278,8 +22316,8 @@ function updateWeapon3(w, wi, dt) {
 function startChop(w, wi) {
   const S = w.hero.w3, p2 = w.player, st2 = p2.stats;
   if (S.leaping) return false;
-  const reach = wi.def.range * st2.area * Math.sqrt(p2.sizeScale);
-  if (!aim(w, reach + WEAPON3_TUNING.chop.seekExtra)) return false;
+  const reach2 = wi.def.range * st2.area * Math.sqrt(p2.sizeScale);
+  if (!aim(w, reach2 + WEAPON3_TUNING.chop.seekExtra)) return false;
   if (S.chopT > 0) landChop(w, wi);
   beginAttack(w, wi);
   S.chopT = WEAPON3_TUNING.chop.windup;
@@ -22294,12 +22332,12 @@ function landChop(w, wi) {
   S.chopT = 0;
   if (def.pattern !== "heavyChop") return;
   const size = Math.sqrt(p2.sizeScale);
-  const reach = def.range * st2.area * size;
+  const reach2 = def.range * st2.area * size;
   const px2 = p2.pos.x, py2 = p2.pos.y, pz2 = p2.pos.z;
   const t2 = S.chopTarget;
   if (!w.input.manualAim && t2 >= 0 && E2.isAlive(t2)) {
     const dx = E2.x[t2] - px2, dz = E2.z[t2] - pz2, d = Math.sqrt(dx * dx + dz * dz);
-    if (d > 0.05 && d < reach + 6) {
+    if (d > 0.05 && d < reach2 + 6) {
       S.chopDirX = dx / d;
       S.chopDirZ = dz / d;
     }
@@ -22321,8 +22359,8 @@ function landChop(w, wi) {
         pz2,
         dirX * c - dirZ * s,
         dirX * s + dirZ * c,
-        reach * 0.5,
-        reach + C2.crackLength * st2.area,
+        reach2 * 0.5,
+        reach2 + C2.crackLength * st2.area,
         C2.crackWidth * st2.area * size,
         def.damage * C2.crackDamage,
         def.tags
@@ -22332,13 +22370,13 @@ function landChop(w, wi) {
     }
   }
   const cosHalf = Math.cos((def.arcDeg ?? 70) * Math.PI / 360);
-  const n = E2.grid.query(px2, pz2, reach + 1.2, ids$3);
+  const n = E2.grid.query(px2, pz2, reach2 + 1.2, ids$3);
   let hits = 0;
   for (let m = 0; m < n; m++) {
     const e = ids$3[m];
     if (!E2.isAlive(e)) continue;
     const dx = E2.x[e] - px2, dz = E2.z[e] - pz2, d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
-    if (d - E2.radius[e] > reach || enemyDy(E2, e, py2) > 3 * p2.sizeScale + (E2.radius[e] > 2 ? E2.radius[e] : 0)) continue;
+    if (d - E2.radius[e] > reach2 || enemyDy(E2, e, py2) > 3 * p2.sizeScale + (E2.radius[e] > 2 ? E2.radius[e] : 0)) continue;
     const dot2 = (dx * dirX + dz * dirZ) / d;
     if (d > E2.radius[e] + 0.9 && dot2 < cosHalf && Math.acos(Math.max(-1, Math.min(1, dot2))) - Math.asin(Math.min(1, E2.radius[e] / d)) > Math.acos(cosHalf)) continue;
     for (let k = 0; k < S.newCracks; k++) S.stampCrack(S.newCrack[k], e);
@@ -22346,9 +22384,9 @@ function landChop(w, wi) {
     hits++;
   }
   S.chops++;
-  S.chopReach = reach;
-  S.chopX = px2 + dirX * reach * 0.7;
-  S.chopZ = pz2 + dirZ * reach * 0.7;
+  S.chopReach = reach2;
+  S.chopX = px2 + dirX * reach2 * 0.7;
+  S.chopZ = pz2 + dirZ * reach2 * 0.7;
   S.chopY = S.newCracks > 0 ? w.terrain.rawHeight(S.chopX, S.chopZ) : py2;
   w.vfx.push("shockwave", S.chopX, S.chopY, S.chopZ, 2 * st2.area * size, 0, 0, 0, def.color);
   w.vfx.push("shake", S.chopX, S.chopY, S.chopZ, hits > 0 ? 0.2 : 0.1);
@@ -22786,23 +22824,23 @@ const arcHits = new Int32Array(512);
 const arcIds = new Int32Array(1500);
 function fireMeleeArc(w, wi) {
   const p2 = w.player, def = wi.def, st2 = p2.stats;
-  const reach = def.range * st2.area * Math.sqrt(p2.sizeScale);
+  const reach2 = def.range * st2.area * Math.sqrt(p2.sizeScale);
   const px2 = p2.pos.x, py2 = p2.pos.y, pz2 = p2.pos.z;
   const waveNext = isProcDue(def, wi.attackCount + 1);
-  if (!aim(w, waveNext ? AUTO_SEEK : reach + 1.5)) return false;
+  if (!aim(w, waveNext ? AUTO_SEEK : reach2 + 1.5)) return false;
   beginAttack(w, wi);
   const dirX = AIM.x, dirZ = AIM.z;
   const halfArc = (def.arcDeg ?? 120) * Math.PI / 360;
   const cosHalf = Math.cos(halfArc);
   const E2 = w.enemies;
-  const n = E2.grid.query(px2, pz2, reach + 1, arcIds);
+  const n = E2.grid.query(px2, pz2, reach2 + 1, arcIds);
   let hn = 0;
   for (let k = 0; k < n; k++) {
     const e = arcIds[k];
     if (!E2.isAlive(e)) continue;
     const dx = E2.x[e] - px2, dz = E2.z[e] - pz2;
     const d2 = dx * dx + dz * dz;
-    const rr = reach + E2.radius[e];
+    const rr = reach2 + E2.radius[e];
     if (d2 > rr * rr || enemyDy(E2, e, py2) > 2.5 * p2.sizeScale) continue;
     const d = Math.sqrt(d2) || 1e-3;
     if (d > 1.3 && (dx * dirX + dz * dirZ) / d < cosHalf) continue;
@@ -22815,7 +22853,7 @@ function fireMeleeArc(w, wi) {
     const d = Math.sqrt(dx * dx + dz * dz) || 1e-3;
     hitEnemy(w, e, def.damage, def.tags, "weapon", dx / d, dz / d, 7, 0, true, true);
   }
-  w.vfx.push("slash", px2, py2 + 1 * p2.sizeScale, pz2, reach, halfArc * 2, dirX, dirZ, def.color, wi.attackCount);
+  w.vfx.push("slash", px2, py2 + 1 * p2.sizeScale, pz2, reach2, halfArc * 2, dirX, dirZ, def.color, wi.attackCount);
   if (hn > 0) w.vfx.push("shake", px2, py2, pz2, 0.05 + Math.min(0.1, hn * 0.01));
   w.fx.sfxSwing++;
   emitAttack(w, wi, hn);
@@ -24173,9 +24211,9 @@ function updateObjects(w, dt) {
   if (w.director.floorT >= RR.firstAt && (!end2 || end2.mode !== "collapse")) {
     O.respawnT += dt;
     if (O.respawnT >= RR.every) {
-      let standing = 0;
-      for (const o22 of O.list) if (o22.respawned && o22.uses > 0) standing++;
-      if (standing < RR.cap) {
+      let standing2 = 0;
+      for (const o22 of O.list) if (o22.respawned && o22.uses > 0) standing2++;
+      if (standing2 < RR.cap) {
         if (respawnChest(w)) O.respawnT = 0;
         else O.respawnT = RR.every - 3;
       } else O.respawnT = RR.every - 5;
@@ -25470,6 +25508,8 @@ function insideBox(w, x, z, pad = 0.8) {
   }
   return false;
 }
+const END_FOE_NAMES = { clockEater: "Гончая-часы", ashKnight: "Носорог-печь", doomHerald: "Гриф-могильщик" };
+const END_FOE_BLOWS = { bolt: "шар Бездны", pool: "лужа Бездны" };
 const S3I = { dvx: 0, dvz: 0, direct: false, contact: true, contactMul: 1, contactKnock: 0, rooted: false, attack: "", yaw: 1e9 };
 const SEP_RADIUS = 1.6;
 const SEP_STRENGTH = 7;
@@ -25493,7 +25533,7 @@ const CROWN_DEF = {
 };
 const C2_ENEMY_TYPES = [...ENEMIES, CROWN_DEF, ...STAGE3_ENEMIES];
 const RELIC_ENEMY_TYPES = [
-  ...C2_ENEMY_TYPES,
+  ...C2_ENEMY_TYPES.map((t2) => END_FOE_NAMES[t2.id] ? { ...t2, name: END_FOE_NAMES[t2.id] } : t2),
   ...BOMB_BIRD,
   ...SNAIL_DOLL_FOES
 ];
@@ -26022,7 +26062,7 @@ function updateEnemies(w, dt) {
           if (E2.stT[i] >= 0.6) {
             const spd = def.projectileSpeed ?? 15;
             const base2 = Math.atan2(dz, dx);
-            const cause = enemyCause(w, i, "болт пустоты");
+            const cause = enemyCause(w, i, w.relics.on ? END_FOE_BLOWS.bolt : "болт пустоты");
             for (let b = -1; b <= 1; b++) {
               const a = base2 + b * 0.28;
               const shot = spawnShot(w, x, E2.y[i] + 2, z, x + Math.cos(a) * dist, py2 + 0.9 * size, z + Math.sin(a) * dist, spd, E2.damage[i], 10502399, "bolt");
@@ -26065,7 +26105,7 @@ function updateEnemies(w, dt) {
               tz = pz2;
             }
             const pool = spawnPool$1(w, tx, tz, 3.2, 0.9, 4.5, E2.damage[i] * 0.6);
-            if (pool) pool.cause = enemyCause(w, i, "зона пустоты");
+            if (pool) pool.cause = enemyCause(w, i, w.relics.on ? END_FOE_BLOWS.pool : "зона пустоты");
             E2.st[i] = 0;
             E2.stT[i] = 0;
             E2.attackCd[i] = (def.attackCooldown ?? 3.2) * (0.85 + E2.phase[i] % 0.3);
@@ -26662,8 +26702,8 @@ function densest(w, range, radius, avoidX = 1e9, avoidZ = 1e9) {
     if (!E2.isAlive(e)) continue;
     const ex = E2.x[e], ez = E2.z[e];
     const px2 = ex - p2.pos.x, pz2 = ez - p2.pos.z;
-    const reach = range + E2.radius[e];
-    if (px2 * px2 + pz2 * pz2 > reach * reach || enemyDy(E2, e, p2.pos.y) > 12) continue;
+    const reach2 = range + E2.radius[e];
+    if (px2 * px2 + pz2 * pz2 > reach2 * reach2 || enemyDy(E2, e, p2.pos.y) > 12) continue;
     const m = E2.grid.query(ex, ez, radius, idsB);
     let score = 0;
     for (let q = 0; q < m; q++) {
@@ -26796,7 +26836,7 @@ function updateOrbs(w, a, prm, dt) {
   S.orbEvolved = evo;
   S.orbAngle = (S.orbAngle + dt * (evo ? 1.5 : 0.9) * w.fx.atkMul) % (Math.PI * 2);
   const every = Math.max(0.1, (ex.zapEvery ?? 0.5) * (1 - st2.cooldownReduction));
-  const reach = prm.radius * Math.sqrt(st2.area);
+  const reach2 = prm.radius * Math.sqrt(st2.area);
   const zapping = !(w.descent && w.descent.phase === "falling");
   const dash = evo && S.dischargePending && S.dischargeCd <= 0 && zapping;
   if (dash) {
@@ -26823,7 +26863,7 @@ function updateOrbs(w, a, prm, dt) {
     S.ozap[k] -= dt * w.fx.cdMul;
     if (S.ozap[k] <= 0 || dash) {
       const cnt = dash ? Math.min(16, ex.dashTargets ?? 8) : Math.min(16, prm.count);
-      const n = nearestK(w, S.ox[k], S.oy[k], S.oz[k], dash ? reach * 1.3 : reach, cnt);
+      const n = nearestK(w, S.ox[k], S.oy[k], S.oz[k], dash ? reach2 * 1.3 : reach2, cnt);
       if (!dash) S.ozap[k] = n > 0 ? Math.max(0, S.ozap[k] + every) : 0.1;
       if (n === 0) continue;
       S.oflash[k] = 0;
@@ -53229,18 +53269,18 @@ class AnimationClip {
     for (let i = 0, n = jsonTracks.length; i !== n; ++i) {
       tracks.push(parseKeyframeTrack(jsonTracks[i]).scale(frameTime));
     }
-    const clip = new this(json.name, json.duration, tracks, json.blendMode);
-    clip.uuid = json.uuid;
-    return clip;
+    const clip2 = new this(json.name, json.duration, tracks, json.blendMode);
+    clip2.uuid = json.uuid;
+    return clip2;
   }
-  static toJSON(clip) {
-    const tracks = [], clipTracks = clip.tracks;
+  static toJSON(clip2) {
+    const tracks = [], clipTracks = clip2.tracks;
     const json = {
-      "name": clip.name,
-      "duration": clip.duration,
+      "name": clip2.name,
+      "duration": clip2.duration,
       "tracks": tracks,
-      "uuid": clip.uuid,
-      "blendMode": clip.blendMode
+      "uuid": clip2.uuid,
+      "blendMode": clip2.blendMode
     };
     for (let i = 0, n = clipTracks.length; i !== n; ++i) {
       tracks.push(KeyframeTrack.toJSON(clipTracks[i]));
@@ -53384,8 +53424,8 @@ class AnimationClip {
     if (tracks.length === 0) {
       return null;
     }
-    const clip = new this(clipName, duration, tracks, blendMode);
-    return clip;
+    const clip2 = new this(clipName, duration, tracks, blendMode);
+    return clip2;
   }
   resetDuration() {
     const tracks = this.tracks;
@@ -54775,12 +54815,12 @@ PropertyBinding.prototype.SetterByBindingTypeAndVersioning = [
   ]
 ];
 class AnimationAction {
-  constructor(mixer, clip, localRoot = null, blendMode = clip.blendMode) {
+  constructor(mixer, clip2, localRoot = null, blendMode = clip2.blendMode) {
     this._mixer = mixer;
-    this._clip = clip;
+    this._clip = clip2;
     this._localRoot = localRoot;
     this.blendMode = blendMode;
-    const tracks = clip.tracks, nTracks = tracks.length, interpolants = new Array(nTracks);
+    const tracks = clip2.tracks, nTracks = tracks.length, interpolants = new Array(nTracks);
     const interpolantSettings = {
       endingStart: ZeroCurvatureEnding,
       endingEnd: ZeroCurvatureEnding
@@ -55378,10 +55418,10 @@ class AnimationMixer extends EventDispatcher {
   // return an action for a clip optionally using a custom root target
   // object (this method allocates a lot of dynamic memory in case a
   // previously unknown clip/root combination is specified)
-  clipAction(clip, optionalRoot, blendMode) {
+  clipAction(clip2, optionalRoot, blendMode) {
     const root = optionalRoot || this._root, rootUuid = root.uuid;
-    let clipObject = typeof clip === "string" ? AnimationClip.findByName(root, clip) : clip;
-    const clipUuid = clipObject !== null ? clipObject.uuid : clip;
+    let clipObject = typeof clip2 === "string" ? AnimationClip.findByName(root, clip2) : clip2;
+    const clipUuid = clipObject !== null ? clipObject.uuid : clip2;
     const actionsForClip = this._actionsByClip[clipUuid];
     let prototypeAction = null;
     if (blendMode === void 0) {
@@ -55407,8 +55447,8 @@ class AnimationMixer extends EventDispatcher {
     return newAction;
   }
   // get an existing action
-  existingAction(clip, optionalRoot) {
-    const root = optionalRoot || this._root, rootUuid = root.uuid, clipObject = typeof clip === "string" ? AnimationClip.findByName(root, clip) : clip, clipUuid = clipObject ? clipObject.uuid : clip, actionsForClip = this._actionsByClip[clipUuid];
+  existingAction(clip2, optionalRoot) {
+    const root = optionalRoot || this._root, rootUuid = root.uuid, clipObject = typeof clip2 === "string" ? AnimationClip.findByName(root, clip2) : clip2, clipUuid = clipObject ? clipObject.uuid : clip2, actionsForClip = this._actionsByClip[clipUuid];
     if (actionsForClip !== void 0) {
       return actionsForClip.actionByRoot[rootUuid] || null;
     }
@@ -55449,8 +55489,8 @@ class AnimationMixer extends EventDispatcher {
     return this._root;
   }
   // free all resources specific to a particular clip
-  uncacheClip(clip) {
-    const actions = this._actions, clipUuid = clip.uuid, actionsByClip = this._actionsByClip, actionsForClip = actionsByClip[clipUuid];
+  uncacheClip(clip2) {
+    const actions = this._actions, clipUuid = clip2.uuid, actionsByClip = this._actionsByClip, actionsForClip = actionsByClip[clipUuid];
     if (actionsForClip !== void 0) {
       const actionsToRemove = actionsForClip.knownActions;
       for (let i = 0, n = actionsToRemove.length; i !== n; ++i) {
@@ -55487,8 +55527,8 @@ class AnimationMixer extends EventDispatcher {
     }
   }
   // remove a targeted clip from the cache
-  uncacheAction(clip, optionalRoot) {
-    const action = this.existingAction(clip, optionalRoot);
+  uncacheAction(clip2, optionalRoot) {
+    const action = this.existingAction(clip2, optionalRoot);
     if (action !== null) {
       this._deactivateAction(action);
       this._removeInactiveAction(action);
@@ -56883,7 +56923,7 @@ const SHARDS_LOOK = {
   sunIntensity: 2.35,
   cloudTint: 16777215
 };
-const AMBIENT = { sky: 10997234, ground: 7101598, intensity: 1.68 };
+const AMBIENT$1 = { sky: 10997234, ground: 7101598, intensity: 1.68 };
 const WORLD = {
   grass: [6785098, 7640402, 8561243],
   grassPath: 10003819,
@@ -56917,19 +56957,21 @@ const WORLD = {
   plantShade: 5666373,
   teal: [5887686, 3123358, 10481891, 2064252],
   coralCrystal: [15759960, 14243130, 16758682, 11025194],
+  /** The pond: rim, three tones, strokes on it. */
+  water: { rim: 12447460, shallow: 6080198, middle: 4039606, deep: 3114152, stroke: 15399669 },
   cloud: 16185330,
   cloudSide: 13886442,
   /** Heads of the flowers: white, cream, violet, a few red ones. */
   flowers: [15721199, 16770744, 10323672, 15228991]
 };
-const A = new Vector3(), B$6 = new Vector3(), C$3 = new Vector3(), N$1 = new Vector3(), M$2 = new Vector3(), T = new Vector3();
-const COL$1 = new Color();
+const A = new Vector3(), B$6 = new Vector3(), C$3 = new Vector3(), N$2 = new Vector3(), M$3 = new Vector3(), T = new Vector3();
+const COL$2 = new Color();
 const linear = /* @__PURE__ */ new Map();
 function rgb(hex2) {
   let v = linear.get(hex2);
   if (!v) {
-    COL$1.setHex(hex2);
-    v = [COL$1.r, COL$1.g, COL$1.b];
+    COL$2.setHex(hex2);
+    v = [COL$2.r, COL$2.g, COL$2.b];
     linear.set(hex2, v);
   }
   return v;
@@ -56938,7 +56980,8 @@ const pick = (list, h3) => list[Math.min(list.length - 1, Math.floor(h3 * list.l
 const h2 = (a, b) => hashRand(Math.imul(Math.round(a) + 7, 374761) ^ Math.imul(Math.round(b) + 13, 668265) | 0);
 const sunOn = (n) => n.x * SUN.x + n.y * SUN.y + n.z * SUN.z;
 class Bag {
-  constructor() {
+  /** `tone`: another floor painted by the same hand answers every colour with one of its own (style.ts). */
+  constructor(tone = null) {
     __publicField(this, "pos", []);
     __publicField(this, "nor", []);
     __publicField(this, "col", []);
@@ -56946,6 +56989,7 @@ class Bag {
     __publicField(this, "crack", []);
     /** Crumble threshold of what is added now, -1 = never falls. */
     __publicField(this, "t", -1);
+    this.tone = tone;
   }
   get triangles() {
     return this.pos.length / 9;
@@ -56954,12 +56998,15 @@ class Bag {
     A.set(a[0], a[1], a[2]);
     B$6.set(b[0], b[1], b[2]);
     C$3.set(c[0], c[1], c[2]);
-    N$1.subVectors(C$3, B$6).cross(T.subVectors(A, B$6));
-    const len = N$1.length();
+    N$2.subVectors(C$3, B$6).cross(T.subVectors(A, B$6));
+    const len = N$2.length();
     if (len < 1e-9) return;
-    N$1.multiplyScalar(1 / len);
-    M$2.copy(A).add(B$6).add(C$3).multiplyScalar(1 / 3);
-    this.put(a, b, c, N$1, rgb(typeof paint === "number" ? paint : paint(N$1, M$2, face)));
+    N$2.multiplyScalar(1 / len);
+    M$3.copy(A).add(B$6).add(C$3).multiplyScalar(1 / 3);
+    this.put(a, b, c, N$2, this.rgb(typeof paint === "number" ? paint : paint(N$2, M$3, face)));
+  }
+  rgb(hex2) {
+    return rgb(this.tone ? this.tone(hex2) : hex2);
   }
   put(a, b, c, n, k, crack = 0) {
     this.pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
@@ -56978,6 +57025,7 @@ class Bag {
   /** Side wall between two rings of equal length, both counter-clockwise seen from above. */
   loft(low2, high, paint, seed = 0) {
     const n = low2.length;
+    if (high.length !== n) throw new Error(`loft: rings of ${n} and ${high.length} points leave a hole`);
     for (let i = 0; i < n; i++) {
       const j = (i + 1) % n;
       this.tri(low2[i], low2[j], high[i], paint, seed + i * 2);
@@ -57088,24 +57136,24 @@ function brushTexture() {
 }
 const f$1 = (n) => n.toFixed(4);
 const DOT = "float dotNL = saturate( dot( geometryNormal, directLight.direction ) );";
-const FILL = "reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );";
+const FILL$1 = "reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );";
 function lambert() {
   const chunk2 = ShaderChunk.lights_lambert_pars_fragment;
-  if (!chunk2.includes(DOT) || !chunk2.includes(FILL)) throw new Error("three.js changed its Lambert chunk: src/render/shards/paint.ts must follow");
+  if (!chunk2.includes(DOT) || !chunk2.includes(FILL$1)) throw new Error("three.js changed its Lambert chunk: src/render/shards/paint.ts must follow");
   const B2 = BANDS;
   return `uniform vec3 uShadeSky, uShadeGround;
 float paintBrush = 0.0;
 ` + chunk2.replace(DOT, `float dn = dot( geometryNormal, directLight.direction );
   float e0 = ${f$1(B2.low)} + paintBrush * ${f$1(B2.lowBrush)}, e1 = ${f$1(B2.high)} + paintBrush * ${f$1(B2.highBrush)};
-  float dotNL = ${f$1(B2.lowPart)} * smoothstep( e0 - 0.025, e0 + 0.025, dn ) + ${f$1(B2.highPart)} * smoothstep( e1 - 0.03, e1 + 0.03, dn );`).replace(FILL, "reflectedLight.indirectDiffuse += mix( uShadeGround, uShadeSky, 0.5 + 0.5 * dot( geometryNormal, viewMatrix[ 1 ].xyz ) ) * BRDF_Lambert( material.diffuseColor );");
+  float dotNL = ${f$1(B2.lowPart)} * smoothstep( e0 - 0.025, e0 + 0.025, dn ) + ${f$1(B2.highPart)} * smoothstep( e1 - 0.03, e1 + 0.03, dn );`).replace(FILL$1, "reflectedLight.indirectDiffuse += mix( uShadeGround, uShadeSky, 0.5 + 0.5 * dot( geometryNormal, viewMatrix[ 1 ].xyz ) ) * BRDF_Lambert( material.diffuseColor );");
 }
-function paintMaterial(base2, crumble, key = "", more) {
+function paintMaterial(base2, crumble, key = "", more, ambient = AMBIENT$1) {
   const m = base2.clone();
   if (crumble) crumbleShader(m, crumble, true);
   const before = m.onBeforeCompile;
-  const shade = (hex2) => new Color().setHex(hex2).multiplyScalar(AMBIENT.intensity);
+  const shade = (hex2) => new Color().setHex(hex2).multiplyScalar(ambient.intensity);
   const smooth2 = key === "cloud";
-  const own2 = { uBrush: { value: brushTexture() }, uShadeSky: { value: shade(AMBIENT.sky) }, uShadeGround: { value: shade(AMBIENT.ground) } };
+  const own2 = { uBrush: { value: brushTexture() }, uShadeSky: { value: shade(ambient.sky) }, uShadeGround: { value: shade(ambient.ground) } };
   m.onBeforeCompile = (s, r) => {
     before.call(m, s, r);
     Object.assign(s.uniforms, own2);
@@ -57124,212 +57172,6 @@ function paintMaterial(base2, crumble, key = "", more) {
   };
   m.customProgramCacheKey = () => `descent-paint-${crumble ? "c" : "s"}-${key}`;
   return m;
-}
-const NEAR = { flower: 37, tuft: 34, fern: 42 };
-const STEP = 4, CELL = 16;
-const PLANT_CAP = { flower: 460, tuft: 330, fern: 94 };
-const KINDS = ["flower", "tuft", "fern"];
-const SHADOW = [0.7891 / SUN.y, -0.1821 / SUN.y];
-function shadow(b, h3, w) {
-  const l2 = Math.hypot(SHADOW[0], SHADOW[1]), ux = SHADOW[0] / l2, uz = SHADOW[1] / l2, L = h3 * l2, y = 0.05;
-  const p2 = (a, s) => [ux * a - uz * s, y, uz * a + ux * s];
-  const q = [p2(-0.04, 0), p2(L * 0.45, w * 0.35), p2(L * 0.8, w), p2(L * 1.12, w * 0.2), p2(L * 0.8, -w), p2(L * 0.45, -w * 0.35)];
-  for (let i = 1; i < q.length - 1; i++) b.tri(q[0], q[i], q[i + 1], WORLD.plantShade);
-}
-function blade(b, x, z, a, lean, len, r, lit, dark, seed) {
-  const c = Math.cos(a), s = Math.sin(a), tip2 = [x + c * lean * len, len * Math.sqrt(Math.max(0.05, 1 - lean * lean)), z + s * lean * len];
-  const foot = [0, 1, 2].map((k) => {
-    const t2 = a - k * 2.094;
-    return [x + Math.cos(t2) * r, 0, z + Math.sin(t2) * r];
-  });
-  b.cap(foot, tip2, (n) => n.x * SUN.x + n.y * SUN.y + n.z * SUN.z > 0.2 ? lit : dark, true, seed);
-}
-function plantGeometry(kind) {
-  const b = new Bag();
-  let tint = [0, 0];
-  if (kind === "flower") {
-    const h3 = 0.42, r = 0.135, ring2 = (rr, y) => [0, 1, 2, 3, 4].map((k) => {
-      const a = -k * 1.2566 + 0.3;
-      return [Math.cos(a) * rr, y, Math.sin(a) * rr];
-    });
-    shadow(b, h3, 0.12);
-    b.loft([[0.024, 0, 0], [-0.012, 0, -0.02], [-0.012, 0, 0.02]], [[0.016, h3, 0], [-8e-3, h3, -0.014], [-8e-3, h3, 0.014]], WORLD.stem);
-    blade(b, 0, 0, 0.7, 0.8, 0.2, 0.035, WORLD.leaf, WORLD.stem, 0);
-    blade(b, 0, 0, 3.6, 0.75, 0.16, 0.035, WORLD.leaf, WORLD.stem, 3);
-    b.cap(ring2(0.045, h3 + 0.09).slice(0, 3), [-0.01, h3 + 0.14, 0.01], WORLD.heart);
-    tint = [b.triangles, 0];
-    const lo = ring2(0.045, h3 - 0.02), hi = ring2(r, h3 + 0.055);
-    b.loft(lo, hi, 13224393);
-    b.cap(hi, [0, h3 + 0.045, 0], 16777215);
-    tint[1] = b.triangles;
-  } else if (kind === "tuft") {
-    shadow(b, 0.34, 0.16);
-    for (let k = 0; k < 5; k++) blade(b, (k - 2) * 0.05, (k * 7 % 3 - 1) * 0.05, k * 2.4 + 0.4, 0.12 + k * 0.11, 0.5 - k * 0.04, 0.055, WORLD.tuftLit, WORLD.tuft, k * 3);
-  } else {
-    shadow(b, 0.4, 0.5);
-    for (let k = 0; k < 9; k++) blade(b, 0, 0, k * 0.7 + h2(k, 3) * 0.4, k > 6 ? 0.35 : 0.72 + h2(k, 4) * 0.16, k > 6 ? 0.8 : 1.05, 0.13, WORLD.fernLit, WORLD.fern, k * 3);
-  }
-  const g = b.build();
-  g.deleteAttribute("aThr");
-  g.deleteAttribute("aCrack");
-  if (kind === "flower") {
-    const t2 = new Float32Array(b.triangles * 3);
-    t2.fill(1, tint[0] * 3, tint[1] * 3);
-    g.setAttribute("aTint", new BufferAttribute(t2, 1));
-  }
-  return g;
-}
-const SIDE = Math.ceil(340 / CELL), cellOf = (x, z) => Math.min(SIDE - 1, Math.max(0, Math.floor((z + 170) / CELL))) * SIDE + Math.min(SIDE - 1, Math.max(0, Math.floor((x + 170) / CELL)));
-function placePlants(t2, free) {
-  const out = { flower: [], tuft: [], fern: [] }, S = t2.seed, edge = 150;
-  let i = 0;
-  const spot = (k, r0 = 0) => {
-    const a = h2(k, S + 1) * Math.PI * 2, r = Math.sqrt(r0 * r0 + h2(k, S + 2) * (edge * edge - r0 * r0));
-    return [Math.cos(a) * r, Math.sin(a) * r];
-  };
-  for (; i < 560; i++) {
-    const [cx, cz] = spot(i, 22), n = 3 + Math.floor(h2(i, S + 3) * 8), R = 0.5 + n * 0.13, main = h2(i, S + 4), a = main < 0.32 ? 0 : main < 0.62 ? 1 : main < 0.92 ? 2 : 3, second = (a + 1 + Math.floor(h2(i, S + 5) * 2)) % 3;
-    for (let k = 0; k < n; k++) {
-      const w = h2(k * 97 + i, S + 6) * 6.283, r = R * Math.sqrt(h2(k * 89 + i, S + 7)), x = cx + Math.cos(w) * r, z = cz + Math.sin(w) * r;
-      if (free(x, z, 0.25)) out.flower.push({ x, z, s: 0.95 + h2(k * 83 + i, S + 8) * 0.55, col: h2(k * 79 + i, S + 9) < 0.78 ? a : second });
-    }
-  }
-  for (let k = 0; k < 620; k++) {
-    const [x, z] = spot(5e3 + k, 26);
-    if (free(x, z, 0.3)) out.flower.push({ x, z, s: 0.85 + h2(k, S + 10) * 0.4, col: Math.floor(h2(k, S + 11) * 3.3) % 4 });
-  }
-  for (let k = 0; k < 1550; k++) {
-    const [cx, cz] = spot(2e4 + k, 12), n = 1 + Math.floor(h2(k, S + 12) * 4);
-    for (let q = 0; q < n; q++) {
-      const x = cx + (h2(q * 71 + k, S + 13) - 0.5) * 2.4, z = cz + (h2(q * 67 + k, S + 14) - 0.5) * 2.4;
-      if (free(x, z, 0.2)) out.tuft.push({ x, z, s: 0.75 + h2(q * 61 + k, S + 15) * 0.6, col: 0 });
-    }
-  }
-  t2.decorations.forEach((d, k) => {
-    if (d.kind !== "tree" && d.kind !== "pine" && d.kind !== "rock" || h2(k, S + 16) < 0.35) return;
-    for (let q = 0; q < 2; q++) {
-      const a = h2(k * 5 + q, S + 17) * 6.283, r = 1.5 + h2(k * 5 + q, S + 18) * 1.3, x = d.x + Math.cos(a) * r, z = d.z + Math.sin(a) * r;
-      if (free(x, z, 0.5)) out.fern.push({ x, z, s: 0.7 + h2(k * 5 + q, S + 19) * 0.5, col: 0 });
-    }
-  });
-  for (let k = 0; k < 170; k++) {
-    const [cx, cz] = spot(15e3 + k, 34), n = 1 + Math.floor(h2(k, S + 20) * 3);
-    for (let q = 0; q < n; q++) {
-      const x = cx + (h2(q * 59 + k, S + 21) - 0.5) * 3, z = cz + (h2(q * 53 + k, S + 22) - 0.5) * 3;
-      if (free(x, z, 0.5)) out.fern.push({ x, z, s: 0.65 + h2(q * 47 + k, S + 23) * 0.55, col: 0 });
-    }
-  }
-  return out;
-}
-const HEAD = "attribute float aLot;\nuniform vec3 uEye;\nuniform vec3 uPit;\nvec3 plantFall = vec3( 0.0 );\n";
-class Plants {
-  constructor(t2, base2, U, ground2, free) {
-    __publicField(this, "group", new Group());
-    __publicField(this, "lists", []);
-    __publicField(this, "meshes", []);
-    __publicField(this, "mats", []);
-    __publicField(this, "eyeU", { value: new Vector3() });
-    __publicField(this, "pitU", { value: new Vector3() });
-    __publicField(this, "last", new Vector3(1e6, 0, 0));
-    __publicField(this, "t");
-    this.t = t2;
-    this.group.name = "plants";
-    const raw2 = placePlants(t2, free);
-    KINDS.forEach((kind) => {
-      const list = this.sort(raw2[kind], ground2), cap2 = Math.min(PLANT_CAP[kind], Math.max(1, list.n)), g = plantGeometry(kind), tinted = kind === "flower";
-      const lot = new InstancedBufferAttribute(new Float32Array(cap2), 1).setUsage(DynamicDrawUsage);
-      g.setAttribute("aLot", lot);
-      const mat = paintMaterial(base2, null, "plant-" + kind, (s) => {
-        s.uniforms.uEye = this.eyeU;
-        s.uniforms.uPit = this.pitU;
-        s.uniforms.uCrumbleR = U.uCrumbleR;
-        s.uniforms.uSpeed = U.uSpeed;
-        s.uniforms.uTime = U.uTime;
-        s.vertexShader = HEAD + "uniform float uCrumbleR, uSpeed, uTime;\n" + (tinted ? "attribute float aTint;\n" : "") + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
-  vec2 root = instanceMatrix[ 3 ].xz;
-  float grown = 1.0 - smoothstep( ${(NEAR[kind] * 0.72).toFixed(1)}, ${NEAR[kind].toFixed(1)}, distance( root, uEye.xz ) );
-  if ( distance( root, uPit.xy ) < uPit.z ) grown = 0.0;
-  if ( aLot > 0.0 && uCrumbleR < aLot ) {
-    float ft = ( aLot - uCrumbleR ) / max( 0.01, uSpeed );
-    plantFall = vec3( normalize( root ) * ft * 2.5, - 9.0 * ft * ft - 1.5 * ft ).xzy;
-    if ( ft > 3.0 ) grown = 0.0;
-  }
-  transformed.x += sin( uTime * 1.7 + root.x + root.y ) * 0.09 * transformed.y * transformed.y;
-  transformed *= grown;`).replace("#include <project_vertex>", ShaderChunk.project_vertex.replace("mvPosition = instanceMatrix * mvPosition;", "mvPosition = instanceMatrix * mvPosition;\n	mvPosition.xyz += plantFall;"));
-        if (tinted) s.vertexShader = s.vertexShader.replace("#include <color_vertex>", ShaderChunk.color_vertex.replace("vColor.xyz *= instanceColor.xyz;", "vColor.xyz *= mix( vec3( 1.0 ), instanceColor.xyz, aTint );"));
-      });
-      const mesh2 = new InstancedMesh(g, mat, cap2);
-      mesh2.name = "plants-" + kind;
-      mesh2.instanceMatrix.setUsage(DynamicDrawUsage);
-      if (tinted) mesh2.instanceColor = new InstancedBufferAttribute(new Float32Array(cap2 * 3), 3).setUsage(DynamicDrawUsage);
-      mesh2.receiveShadow = true;
-      mesh2.frustumCulled = false;
-      mesh2.count = 0;
-      this.group.add(mesh2);
-      this.meshes.push(mesh2);
-      this.mats.push(mat);
-      this.lists.push(list);
-    });
-  }
-  /** Sorts by cell and prepares the matrices: a plant leans a little and its shadow lies along the slope. */
-  sort(raw2, ground2) {
-    const n = raw2.length, cells = raw2.map((p2) => cellOf(p2.x, p2.z)), order = raw2.map((_, i) => i).sort((a, b) => cells[a] - cells[b] || a - b);
-    const l2 = { m: new Float32Array(n * 16), tint: new Float32Array(n * 3), thr: new Float32Array(n), start: new Int32Array(SIDE * SIDE + 1), n }, c = new Color();
-    order.forEach((i, k) => {
-      const p2 = raw2[i], o2 = k * 16, s = p2.s, e = 0.35, gx = (ground2(p2.x + e, p2.z) - ground2(p2.x - e, p2.z)) / (2 * e), gz = (ground2(p2.x, p2.z + e) - ground2(p2.x, p2.z - e)) / (2 * e);
-      const lx = (h2(i, 31) - 0.5) * 0.28, lz = (h2(i, 32) - 0.5) * 0.28;
-      l2.m.set([s, s * gx, 0, 0, lx * s, s * (0.85 + h2(i, 33) * 0.35), lz * s, 0, 0, s * gz, s, 0, p2.x, ground2(p2.x, p2.z) - 0.02, p2.z, 1], o2);
-      c.setHex(WORLD.flowers[p2.col]);
-      l2.tint.set([c.r, c.g, c.b], k * 3);
-      l2.thr[k] = crumbleThreshold(p2.x, p2.z, this.t.seed);
-      l2.start[cells[i] + 1]++;
-    });
-    for (let i = 0; i < l2.start.length - 1; i++) l2.start[i + 1] += l2.start[i];
-    return l2;
-  }
-  update(eye2) {
-    this.eyeU.value.copy(eye2);
-    const P2 = this.t.pit;
-    this.pitU.value.set(P2.x, P2.z, P2.r > 0 ? P2.r + 0.4 : 0);
-    const dx = eye2.x - this.last.x, dz = eye2.z - this.last.z;
-    if (dx * dx + dz * dz < STEP * STEP) return;
-    this.last.copy(eye2);
-    this.fill(eye2.x, eye2.z);
-  }
-  fill(ex, ez) {
-    const reach = NEAR.fern + STEP, x0 = Math.max(0, Math.floor((ex - reach + 170) / CELL)), x1 = Math.min(SIDE - 1, Math.floor((ex + reach + 170) / CELL)), z0 = Math.max(0, Math.floor((ez - reach + 170) / CELL)), z1 = Math.min(SIDE - 1, Math.floor((ez + reach + 170) / CELL));
-    for (let q = 0; q < this.lists.length; q++) {
-      const l2 = this.lists[q], mesh2 = this.meshes[q], cap2 = mesh2.instanceMatrix.count, M2 = mesh2.instanceMatrix.array, C2 = mesh2.instanceColor ? mesh2.instanceColor.array : null;
-      const lot = mesh2.geometry.attributes.aLot, L = lot.array;
-      const R = NEAR[KINDS[q]] + STEP, R2 = R * R;
-      let n = 0;
-      for (let cz = z0; cz <= z1; cz++) for (let cx = x0; cx <= x1; cx++) {
-        const c = cz * SIDE + cx;
-        for (let k = l2.start[c]; k < l2.start[c + 1] && n < cap2; k++) {
-          const o2 = k * 16, px2 = l2.m[o2 + 12] - ex, pz2 = l2.m[o2 + 14] - ez;
-          if (px2 * px2 + pz2 * pz2 > R2) continue;
-          for (let j = 0; j < 16; j++) M2[n * 16 + j] = l2.m[o2 + j];
-          if (C2) {
-            C2[n * 3] = l2.tint[k * 3];
-            C2[n * 3 + 1] = l2.tint[k * 3 + 1];
-            C2[n * 3 + 2] = l2.tint[k * 3 + 2];
-          }
-          L[n++] = l2.thr[k];
-        }
-      }
-      mesh2.count = n;
-      mesh2.instanceMatrix.needsUpdate = true;
-      lot.needsUpdate = true;
-      if (mesh2.instanceColor) mesh2.instanceColor.needsUpdate = true;
-    }
-  }
-  dispose() {
-    for (const m of this.meshes) {
-      m.geometry.dispose();
-      m.dispose();
-    }
-    for (const m of this.mats) m.dispose();
-  }
 }
 const Visible = 0;
 const Deleted = 1;
@@ -57946,8 +57788,8 @@ class ConvexGeometry extends BufferGeometry {
     this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
   }
 }
-const M$1 = new Matrix4(), Q$1 = new Quaternion(), E = new Euler();
-const at = (x, y, z, ry = 0, s = 1, rx = 0, rz = 0) => M$1.compose(new Vector3(x, y, z), Q$1.setFromEuler(E.set(rx, ry, rz)), new Vector3(s, s, s));
+const M$2 = new Matrix4(), Q$2 = new Quaternion(), E$2 = new Euler();
+const at = (x, y, z, ry = 0, s = 1, rx = 0, rz = 0) => M$2.compose(new Vector3(x, y, z), Q$2.setFromEuler(E$2.set(rx, ry, rz)), new Vector3(s, s, s));
 function block(b, x0, y0, z0, x1, y1, z1, side, top = side, seed = 0) {
   const lo = [[x1, y0, z1], [x1, y0, z0], [x0, y0, z0], [x0, y0, z1]], hi = lo.map((p2) => [p2[0], y1, p2[2]]);
   for (let i = 0; i < 4; i++) {
@@ -58246,6 +58088,465 @@ function arch(b, x, y, z, rot, s, seed) {
 function column(b, x, y, z, h3, r, seed) {
   pillar(b, x - r, y - 1.2, z - r, x + r, y + h3, z + r, 0.4 + h2(seed, 1) * 0.6);
 }
+const SHARDS_STYLE = { tone: null, ambient: AMBIENT$1, cloud: { top: WORLD.cloud, side: WORLD.cloudSide, glow: 14675698 }, tree: pine };
+const NEAR = { flower: 37, tuft: 34, fern: 42 };
+const STEP = 4, CELL = 16;
+const PLANT_CAP = { flower: 460, tuft: 330, fern: 94 };
+const KINDS = ["flower", "tuft", "fern"];
+const SHADOW = [0.7891 / SUN.y, -0.1821 / SUN.y];
+function shadow(b, h3, w) {
+  const l2 = Math.hypot(SHADOW[0], SHADOW[1]), ux = SHADOW[0] / l2, uz = SHADOW[1] / l2, L = h3 * l2, y = 0.05;
+  const p2 = (a, s) => [ux * a - uz * s, y, uz * a + ux * s];
+  const q = [p2(-0.04, 0), p2(L * 0.45, w * 0.35), p2(L * 0.8, w), p2(L * 1.12, w * 0.2), p2(L * 0.8, -w), p2(L * 0.45, -w * 0.35)];
+  for (let i = 1; i < q.length - 1; i++) b.tri(q[0], q[i], q[i + 1], WORLD.plantShade);
+}
+function blade(b, x, z, a, lean, len, r, lit, dark, seed) {
+  const c = Math.cos(a), s = Math.sin(a), tip2 = [x + c * lean * len, len * Math.sqrt(Math.max(0.05, 1 - lean * lean)), z + s * lean * len];
+  const foot = [0, 1, 2].map((k) => {
+    const t2 = a - k * 2.094;
+    return [x + Math.cos(t2) * r, 0, z + Math.sin(t2) * r];
+  });
+  b.cap(foot, tip2, (n) => n.x * SUN.x + n.y * SUN.y + n.z * SUN.z > 0.2 ? lit : dark, true, seed);
+}
+function plantGeometry(kind, style = SHARDS_STYLE) {
+  const b = new Bag(style.tone);
+  let tint = [0, 0];
+  if (kind === "flower") {
+    const h3 = 0.42, r = 0.135, ring2 = (rr, y) => [0, 1, 2, 3, 4].map((k) => {
+      const a = -k * 1.2566 + 0.3;
+      return [Math.cos(a) * rr, y, Math.sin(a) * rr];
+    });
+    shadow(b, h3, 0.12);
+    b.loft([[0.024, 0, 0], [-0.012, 0, -0.02], [-0.012, 0, 0.02]], [[0.016, h3, 0], [-8e-3, h3, -0.014], [-8e-3, h3, 0.014]], WORLD.stem);
+    blade(b, 0, 0, 0.7, 0.8, 0.2, 0.035, WORLD.leaf, WORLD.stem, 0);
+    blade(b, 0, 0, 3.6, 0.75, 0.16, 0.035, WORLD.leaf, WORLD.stem, 3);
+    b.cap(ring2(0.045, h3 + 0.09).slice(0, 3), [-0.01, h3 + 0.14, 0.01], WORLD.heart);
+    tint = [b.triangles, 0];
+    const lo = ring2(0.045, h3 - 0.02), hi = ring2(r, h3 + 0.055);
+    b.loft(lo, hi, 13224393);
+    b.cap(hi, [0, h3 + 0.045, 0], 16777215);
+    tint[1] = b.triangles;
+  } else if (kind === "tuft") {
+    shadow(b, 0.34, 0.16);
+    for (let k = 0; k < 5; k++) blade(b, (k - 2) * 0.05, (k * 7 % 3 - 1) * 0.05, k * 2.4 + 0.4, 0.12 + k * 0.11, 0.5 - k * 0.04, 0.055, WORLD.tuftLit, WORLD.tuft, k * 3);
+  } else {
+    shadow(b, 0.4, 0.5);
+    for (let k = 0; k < 9; k++) blade(b, 0, 0, k * 0.7 + h2(k, 3) * 0.4, k > 6 ? 0.35 : 0.72 + h2(k, 4) * 0.16, k > 6 ? 0.8 : 1.05, 0.13, WORLD.fernLit, WORLD.fern, k * 3);
+  }
+  const g = b.build();
+  g.deleteAttribute("aThr");
+  g.deleteAttribute("aCrack");
+  if (kind === "flower") {
+    const t2 = new Float32Array(b.triangles * 3);
+    t2.fill(1, tint[0] * 3, tint[1] * 3);
+    g.setAttribute("aTint", new BufferAttribute(t2, 1));
+  }
+  return g;
+}
+const SIDE = Math.ceil(340 / CELL), cellOf = (x, z) => Math.min(SIDE - 1, Math.max(0, Math.floor((z + 170) / CELL))) * SIDE + Math.min(SIDE - 1, Math.max(0, Math.floor((x + 170) / CELL)));
+function placePlants(t2, free) {
+  const out = { flower: [], tuft: [], fern: [] }, S = t2.seed, edge = 150;
+  let i = 0;
+  const spot = (k, r0 = 0) => {
+    const a = h2(k, S + 1) * Math.PI * 2, r = Math.sqrt(r0 * r0 + h2(k, S + 2) * (edge * edge - r0 * r0));
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  };
+  for (; i < 560; i++) {
+    const [cx, cz] = spot(i, 22), n = 3 + Math.floor(h2(i, S + 3) * 8), R = 0.5 + n * 0.13, main = h2(i, S + 4), a = main < 0.32 ? 0 : main < 0.62 ? 1 : main < 0.92 ? 2 : 3, second = (a + 1 + Math.floor(h2(i, S + 5) * 2)) % 3;
+    for (let k = 0; k < n; k++) {
+      const w = h2(k * 97 + i, S + 6) * 6.283, r = R * Math.sqrt(h2(k * 89 + i, S + 7)), x = cx + Math.cos(w) * r, z = cz + Math.sin(w) * r;
+      if (free(x, z, 0.25)) out.flower.push({ x, z, s: 0.95 + h2(k * 83 + i, S + 8) * 0.55, col: h2(k * 79 + i, S + 9) < 0.78 ? a : second });
+    }
+  }
+  for (let k = 0; k < 620; k++) {
+    const [x, z] = spot(5e3 + k, 26);
+    if (free(x, z, 0.3)) out.flower.push({ x, z, s: 0.85 + h2(k, S + 10) * 0.4, col: Math.floor(h2(k, S + 11) * 3.3) % 4 });
+  }
+  for (let k = 0; k < 1550; k++) {
+    const [cx, cz] = spot(2e4 + k, 12), n = 1 + Math.floor(h2(k, S + 12) * 4);
+    for (let q = 0; q < n; q++) {
+      const x = cx + (h2(q * 71 + k, S + 13) - 0.5) * 2.4, z = cz + (h2(q * 67 + k, S + 14) - 0.5) * 2.4;
+      if (free(x, z, 0.2)) out.tuft.push({ x, z, s: 0.75 + h2(q * 61 + k, S + 15) * 0.6, col: 0 });
+    }
+  }
+  t2.decorations.forEach((d, k) => {
+    if (d.kind !== "tree" && d.kind !== "pine" && d.kind !== "rock" && d.kind !== "redTree" && d.kind !== "fern" || h2(k, S + 16) < 0.35) return;
+    for (let q = 0; q < 2; q++) {
+      const a = h2(k * 5 + q, S + 17) * 6.283, r = 1.5 + h2(k * 5 + q, S + 18) * 1.3, x = d.x + Math.cos(a) * r, z = d.z + Math.sin(a) * r;
+      if (free(x, z, 0.5)) out.fern.push({ x, z, s: 0.7 + h2(k * 5 + q, S + 19) * 0.5, col: 0 });
+    }
+  });
+  for (let k = 0; k < 170; k++) {
+    const [cx, cz] = spot(15e3 + k, 34), n = 1 + Math.floor(h2(k, S + 20) * 3);
+    for (let q = 0; q < n; q++) {
+      const x = cx + (h2(q * 59 + k, S + 21) - 0.5) * 3, z = cz + (h2(q * 53 + k, S + 22) - 0.5) * 3;
+      if (free(x, z, 0.5)) out.fern.push({ x, z, s: 0.65 + h2(q * 47 + k, S + 23) * 0.55, col: 0 });
+    }
+  }
+  return out;
+}
+const HEAD = "attribute float aLot;\nuniform vec3 uEye;\nuniform vec3 uPit;\nvec3 plantFall = vec3( 0.0 );\n";
+class Plants {
+  constructor(t2, base2, U, ground2, free, style = SHARDS_STYLE) {
+    __publicField(this, "group", new Group());
+    __publicField(this, "lists", []);
+    __publicField(this, "meshes", []);
+    __publicField(this, "mats", []);
+    __publicField(this, "eyeU", { value: new Vector3() });
+    __publicField(this, "pitU", { value: new Vector3() });
+    __publicField(this, "last", new Vector3(1e6, 0, 0));
+    __publicField(this, "t");
+    this.style = style;
+    this.t = t2;
+    this.group.name = "plants";
+    const raw2 = placePlants(t2, free);
+    KINDS.forEach((kind) => {
+      const list = this.sort(raw2[kind], ground2), cap2 = Math.min(PLANT_CAP[kind], Math.max(1, list.n)), g = plantGeometry(kind, style), tinted = kind === "flower";
+      const lot = new InstancedBufferAttribute(new Float32Array(cap2), 1).setUsage(DynamicDrawUsage);
+      g.setAttribute("aLot", lot);
+      const mat = paintMaterial(base2, null, "plant-" + kind, (s) => {
+        s.uniforms.uEye = this.eyeU;
+        s.uniforms.uPit = this.pitU;
+        s.uniforms.uCrumbleR = U.uCrumbleR;
+        s.uniforms.uSpeed = U.uSpeed;
+        s.uniforms.uTime = U.uTime;
+        s.vertexShader = HEAD + "uniform float uCrumbleR, uSpeed, uTime;\n" + (tinted ? "attribute float aTint;\n" : "") + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+  vec2 root = instanceMatrix[ 3 ].xz;
+  float grown = 1.0 - smoothstep( ${(NEAR[kind] * 0.72).toFixed(1)}, ${NEAR[kind].toFixed(1)}, distance( root, uEye.xz ) );
+  if ( distance( root, uPit.xy ) < uPit.z ) grown = 0.0;
+  if ( aLot > 0.0 && uCrumbleR < aLot ) {
+    float ft = ( aLot - uCrumbleR ) / max( 0.01, uSpeed );
+    plantFall = vec3( normalize( root ) * ft * 2.5, - 9.0 * ft * ft - 1.5 * ft ).xzy;
+    if ( ft > 3.0 ) grown = 0.0;
+  }
+  transformed.x += sin( uTime * 1.7 + root.x + root.y ) * 0.09 * transformed.y * transformed.y;
+  transformed *= grown;`).replace("#include <project_vertex>", ShaderChunk.project_vertex.replace("mvPosition = instanceMatrix * mvPosition;", "mvPosition = instanceMatrix * mvPosition;\n	mvPosition.xyz += plantFall;"));
+        if (tinted) s.vertexShader = s.vertexShader.replace("#include <color_vertex>", ShaderChunk.color_vertex.replace("vColor.xyz *= instanceColor.xyz;", "vColor.xyz *= mix( vec3( 1.0 ), instanceColor.xyz, aTint );"));
+      }, style.ambient);
+      const mesh2 = new InstancedMesh(g, mat, cap2);
+      mesh2.name = "plants-" + kind;
+      mesh2.instanceMatrix.setUsage(DynamicDrawUsage);
+      if (tinted) mesh2.instanceColor = new InstancedBufferAttribute(new Float32Array(cap2 * 3), 3).setUsage(DynamicDrawUsage);
+      mesh2.receiveShadow = true;
+      mesh2.frustumCulled = false;
+      mesh2.count = 0;
+      this.group.add(mesh2);
+      this.meshes.push(mesh2);
+      this.mats.push(mat);
+      this.lists.push(list);
+    });
+  }
+  /** Sorts by cell and prepares the matrices: a plant leans a little and its shadow lies along the slope. */
+  sort(raw2, ground2) {
+    const n = raw2.length, cells = raw2.map((p2) => cellOf(p2.x, p2.z)), order = raw2.map((_, i) => i).sort((a, b) => cells[a] - cells[b] || a - b);
+    const l2 = { m: new Float32Array(n * 16), tint: new Float32Array(n * 3), thr: new Float32Array(n), start: new Int32Array(SIDE * SIDE + 1), n }, c = new Color();
+    order.forEach((i, k) => {
+      const p2 = raw2[i], o2 = k * 16, s = p2.s, e = 0.35, gx = (ground2(p2.x + e, p2.z) - ground2(p2.x - e, p2.z)) / (2 * e), gz = (ground2(p2.x, p2.z + e) - ground2(p2.x, p2.z - e)) / (2 * e);
+      const lx = (h2(i, 31) - 0.5) * 0.28, lz = (h2(i, 32) - 0.5) * 0.28;
+      l2.m.set([s, s * gx, 0, 0, lx * s, s * (0.85 + h2(i, 33) * 0.35), lz * s, 0, 0, s * gz, s, 0, p2.x, ground2(p2.x, p2.z) - 0.02, p2.z, 1], o2);
+      c.setHex(this.style.tone ? this.style.tone(WORLD.flowers[p2.col]) : WORLD.flowers[p2.col]);
+      l2.tint.set([c.r, c.g, c.b], k * 3);
+      l2.thr[k] = crumbleThreshold(p2.x, p2.z, this.t.seed);
+      l2.start[cells[i] + 1]++;
+    });
+    for (let i = 0; i < l2.start.length - 1; i++) l2.start[i + 1] += l2.start[i];
+    return l2;
+  }
+  update(eye2) {
+    this.eyeU.value.copy(eye2);
+    const P2 = this.t.pit;
+    this.pitU.value.set(P2.x, P2.z, P2.r > 0 ? P2.r + 0.4 : 0);
+    const dx = eye2.x - this.last.x, dz = eye2.z - this.last.z;
+    if (dx * dx + dz * dz < STEP * STEP) return;
+    this.last.copy(eye2);
+    this.fill(eye2.x, eye2.z);
+  }
+  fill(ex, ez) {
+    const reach2 = NEAR.fern + STEP, x0 = Math.max(0, Math.floor((ex - reach2 + 170) / CELL)), x1 = Math.min(SIDE - 1, Math.floor((ex + reach2 + 170) / CELL)), z0 = Math.max(0, Math.floor((ez - reach2 + 170) / CELL)), z1 = Math.min(SIDE - 1, Math.floor((ez + reach2 + 170) / CELL));
+    for (let q = 0; q < this.lists.length; q++) {
+      const l2 = this.lists[q], mesh2 = this.meshes[q], cap2 = mesh2.instanceMatrix.count, M2 = mesh2.instanceMatrix.array, C2 = mesh2.instanceColor ? mesh2.instanceColor.array : null;
+      const lot = mesh2.geometry.attributes.aLot, L = lot.array;
+      const R = NEAR[KINDS[q]] + STEP, R2 = R * R;
+      let n = 0;
+      for (let cz = z0; cz <= z1; cz++) for (let cx = x0; cx <= x1; cx++) {
+        const c = cz * SIDE + cx;
+        for (let k = l2.start[c]; k < l2.start[c + 1] && n < cap2; k++) {
+          const o2 = k * 16, px2 = l2.m[o2 + 12] - ex, pz2 = l2.m[o2 + 14] - ez;
+          if (px2 * px2 + pz2 * pz2 > R2) continue;
+          for (let j = 0; j < 16; j++) M2[n * 16 + j] = l2.m[o2 + j];
+          if (C2) {
+            C2[n * 3] = l2.tint[k * 3];
+            C2[n * 3 + 1] = l2.tint[k * 3 + 1];
+            C2[n * 3 + 2] = l2.tint[k * 3 + 2];
+          }
+          L[n++] = l2.thr[k];
+        }
+      }
+      mesh2.count = n;
+      mesh2.instanceMatrix.needsUpdate = true;
+      lot.needsUpdate = true;
+      if (mesh2.instanceColor) mesh2.instanceColor.needsUpdate = true;
+    }
+  }
+  dispose() {
+    for (const m of this.meshes) {
+      m.geometry.dispose();
+      m.dispose();
+    }
+    for (const m of this.mats) m.dispose();
+  }
+}
+const POND_LIFT = { stream: 0.012, water: 0.02, stroke: 0.028 };
+const POND = { long: 7.4, wide: 4.5, sizes: [1, 0.8, 0.62], streamMax: 26 };
+const N$1 = 14;
+function standing(w) {
+  const out = [];
+  for (const o2 of w.objects.list) out.push({ x: o2.x, z: o2.z, r: 1.8 });
+  for (const a of w.charge.list) out.push({ x: a.x, z: a.z, r: 6.6 });
+  for (const j of w.jars.list) out.push({ x: j.x, z: j.z, r: 0.7 });
+  return out;
+}
+function reach(a, seed) {
+  const c = Math.cos(a), s = Math.sin(a), wide = POND.wide / POND.long * (1 - 0.34 * c), base2 = 1 / Math.sqrt(c * c + s * s / (wide * wide));
+  const f2 = (a / (Math.PI * 2) % 1 + 1) % 1 * N$1, i = Math.floor(f2), t2 = f2 - i, bump = (k) => 0.9 + (k % N$1 === 0 ? 0 : h2(k % N$1, seed + 3) * 0.2);
+  return base2 * (bump(i) * (1 - t2) + bump(i + 1) * t2);
+}
+function pondAt(p2, seed, x, z, grow = 0) {
+  const dx = x - p2.x, dz = z - p2.z, d = Math.hypot(dx, dz), L = POND.long * p2.size;
+  if (d > L * 1.12 + grow) return false;
+  return d < reach(Math.atan2(dz, dx) - p2.rot, seed) * L + grow;
+}
+function wet(p2, seed, x, z, grow = 0) {
+  if (pondAt(p2, seed, x, z, grow)) return true;
+  const S = p2.stream, r = 0.8 + grow;
+  for (let i = 0; i + 1 < S.length; i++) {
+    const [ax, az] = S[i], bx = S[i + 1][0] - ax, bz = S[i + 1][1] - az, t2 = Math.max(0, Math.min(1, ((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz || 1))), qx = x - ax - bx * t2, qz = z - az - bz * t2;
+    if (qx * qx + qz * qz < r * r) return true;
+  }
+  return false;
+}
+function findPond(t2, things, ground2) {
+  const V2 = t2.vertsPerSide, H = t2.heights, P2 = t2.pathMask, seed = t2.seed, C2 = TERRAIN_CELL;
+  const block2 = [...things];
+  for (const s of t2.objectSpots) block2.push({ x: s.x, z: s.z, r: 1.8 });
+  for (const b of t2.boxes) {
+    const w = b.maxX - b.minX, d = b.maxZ - b.minZ, r = Math.min(w, d) / 2, n = Math.max(1, Math.ceil(Math.max(w, d) / Math.max(1, r * 2)));
+    for (let k = 0; k < n; k++) {
+      const f2 = n > 1 ? k / (n - 1) : 0.5;
+      block2.push({ x: b.minX + (w > d ? r + (w - 2 * r) * f2 : w / 2), z: b.minZ + (d > w ? r + (d - 2 * r) * f2 : d / 2), r: r * 1.2 + 0.7 });
+    }
+  }
+  for (const d of t2.decorations) if (d.kind === "bush" || d.kind === "rock") block2.push({ x: d.x, z: d.z, r: d.scale * 0.8 + 0.2 });
+  const pathAt = (x, z) => {
+    const ix = Math.round((x - TERRAIN_ORIGIN) / C2), iz = Math.round((z - TERRAIN_ORIGIN) / C2);
+    return ix < 0 || iz < 0 || ix >= V2 || iz >= V2 ? 1 : P2[iz * V2 + ix];
+  };
+  const dry = (x, z, r) => {
+    for (const b of block2) {
+      const dx = b.x - x, dz = b.z - z, q = b.r + r;
+      if (dx * dx + dz * dz < q * q) return false;
+    }
+    return true;
+  };
+  const stream = (x, z, rot, L) => {
+    const none = [], out = [], tip2 = reach(0, seed) * L;
+    let a = rot, px2 = x + Math.cos(a) * (tip2 - 1.4), pz2 = z + Math.sin(a) * (tip2 - 1.4), y = ground2(px2, pz2);
+    if (t2.edgeAt(px2, pz2) - Math.hypot(px2, pz2) > POND.streamMax) return none;
+    for (let k = 0; k < 20; k++) {
+      out.push([px2, pz2]);
+      if (Math.hypot(px2, pz2) > t2.edgeAt(px2, pz2) + 0.6) return out;
+      const want = Math.atan2(pz2, px2) + (h2(k >> 1, seed + 5) - 0.5) * 0.9, turn2 = Math.atan2(Math.sin(want - a), Math.cos(want - a));
+      a += Math.max(-0.45, Math.min(0.45, turn2));
+      px2 += Math.cos(a) * 2;
+      pz2 += Math.sin(a) * 2;
+      const g = ground2(px2, pz2);
+      if (g > y + 0.08 || pathAt(px2, pz2) > 0.2 || !dry(px2, pz2, 0.9) || !dry(px2 - Math.cos(a), pz2 - Math.sin(a), 0.9)) return none;
+      y = Math.min(y, g);
+    }
+    return none;
+  };
+  for (const size of POND.sizes) {
+    const L = POND.long * size, W2 = POND.wide * size, lo = ARENA_RADIUS + 9 + L, limit = 0.62 * size + 0.12;
+    const found = [];
+    for (let iz = 2; iz < TERRAIN_N - 1; iz++) for (let ix = 2; ix < TERRAIN_N - 1; ix++) {
+      const x = TERRAIN_ORIGIN + ix * C2, z = TERRAIN_ORIGIN + iz * C2, r = Math.hypot(x, z), i = iz * V2 + ix;
+      if (r < lo || r > t2.edgeAt(x, z) - 5 - W2 || P2[i] > 0.2) continue;
+      const gx = H[i + 1] - H[i - 1], gz = H[i + V2] - H[i - V2];
+      if (gx * gx + gz * gz > 0.36 || !dry(x, z, W2 * 0.7)) continue;
+      const near2 = block2.filter((b) => Math.hypot(b.x - x, b.z - z) < L * 1.15 + b.r);
+      for (let q = 0; q < 10; q++) {
+        const rot = q / 10 * Math.PI * 2, place2 = { x, z, rot, size };
+        if (near2.some((b) => pondAt(place2, seed, b.x, b.z, b.r + 0.5))) continue;
+        let mn = H[i], mx = H[i], ok = true;
+        for (let k = 0; k < N$1 && ok; k++) for (const f22 of [0.55, 1.06]) {
+          const a = k / N$1 * Math.PI * 2, d = reach(a, seed) * L * f22, px2 = x + Math.cos(a + rot) * d, pz2 = z + Math.sin(a + rot) * d, g = ground2(px2, pz2);
+          mn = Math.min(mn, g);
+          mx = Math.max(mx, g);
+          if (mx - mn > limit || pathAt(px2, pz2) > 0.25 || Math.hypot(px2, pz2) > t2.edgeAt(px2, pz2) - 4) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) found.push({ x, z, rot, range: mx - mn, score: mx - mn + Math.max(0, r - 60) * 4e-3 });
+      }
+    }
+    if (!found.length) continue;
+    found.sort((a, b) => a.score - b.score || a.x - b.x || a.z - b.z || a.rot - b.rot);
+    for (const f22 of found.slice(0, 160)) {
+      const s = stream(f22.x, f22.z, f22.rot, L);
+      if (s.length) return { x: f22.x, z: f22.z, rot: f22.rot, size, range: f22.range, stream: s };
+    }
+    const f2 = found[0];
+    return { x: f2.x, z: f2.z, rot: f2.rot, size, range: f2.range, stream: [] };
+  }
+  return null;
+}
+class Drape {
+  constructor(t2, P2) {
+    this.t = t2;
+    this.P = P2;
+  }
+  tri(b, a, c, d, lift2, hex2) {
+    const V2 = this.t.vertsPerSide, at2 = (v) => (v - TERRAIN_ORIGIN) / TERRAIN_CELL, col = new Color().setHex(hex2), k = [col.r, col.g, col.b], up2 = { x: 0, y: 1, z: 0 };
+    const area2 = (c[1] - a[1]) * (d[0] - a[0]) - (c[0] - a[0]) * (d[1] - a[1]), piece = area2 > 0 ? [a, c, d] : [a, d, c];
+    const x0 = Math.max(0, Math.floor(at2(Math.min(a[0], c[0], d[0]))) - 1), x1 = Math.min(TERRAIN_N - 1, Math.floor(at2(Math.max(a[0], c[0], d[0]))) + 1), z0 = Math.max(0, Math.floor(at2(Math.min(a[1], c[1], d[1]))) - 1), z1 = Math.min(TERRAIN_N - 1, Math.floor(at2(Math.max(a[1], c[1], d[1]))) + 1);
+    for (let iz = z0; iz <= z1; iz++) for (let ix = x0; ix <= x1; ix++) {
+      const i = iz * V2 + ix, q = i + 1, w = i + V2, e = w + 1;
+      for (const [p2, r, s] of ix + iz & 1 ? [[i, w, q], [q, w, e]] : [[i, w, e], [i, e, q]]) {
+        const A2 = this.P[p2], B2 = this.P[r], C2 = this.P[s], poly = clip(clip(clip(piece, A2, B2), B2, C2), C2, A2);
+        if (poly.length < 3) continue;
+        const det = (B2[0] - A2[0]) * (C2[2] - A2[2]) - (C2[0] - A2[0]) * (B2[2] - A2[2]);
+        if (Math.abs(det) < 1e-6) continue;
+        const on = (v) => {
+          const u2 = ((v[0] - A2[0]) * (C2[2] - A2[2]) - (C2[0] - A2[0]) * (v[1] - A2[2])) / det, m = ((B2[0] - A2[0]) * (v[1] - A2[2]) - (v[0] - A2[0]) * (B2[2] - A2[2])) / det;
+          return [v[0], A2[1] + (B2[1] - A2[1]) * u2 + (C2[1] - A2[1]) * m + lift2, v[1]];
+        };
+        const cx = (A2[0] + B2[0] + C2[0]) / 3, cz = (A2[2] + B2[2] + C2[2]) / 3;
+        b.t = crumbleThreshold(cx, cz, this.t.seed);
+        const crack = crackAt(cx, cz, this.t.seed, b.t), o2 = on(poly[0]);
+        for (let n = 1; n + 1 < poly.length; n++) b.put(o2, on(poly[n]), on(poly[n + 1]), up2, k, crack);
+      }
+    }
+  }
+  quad(b, a, c, d, e, lift2, hex2) {
+    this.tri(b, a, c, d, lift2, hex2);
+    this.tri(b, a, d, e, lift2, hex2);
+  }
+}
+function clip(poly, A2, B2) {
+  const out = [], ex = B2[0] - A2[0], ez = B2[2] - A2[2], side = (p2) => ez * (p2[0] - A2[0]) - ex * (p2[1] - A2[2]);
+  for (let i = 0; i < poly.length; i++) {
+    const p2 = poly[i], q = poly[(i + 1) % poly.length], s = side(p2), r = side(q);
+    if (s >= 0) out.push(p2);
+    if (s > 0 && r < 0 || s < 0 && r > 0) {
+      const f2 = s / (s - r);
+      out.push([p2[0] + (q[0] - p2[0]) * f2, p2[1] + (q[1] - p2[1]) * f2]);
+    }
+  }
+  return out;
+}
+function pondWater(b, t2, p2, P2) {
+  const D = new Drape(t2, P2), S = t2.seed, L = POND.long * p2.size, W2 = WORLD.water, c = Math.cos(p2.rot), s = Math.sin(p2.rot);
+  const at2 = (u2, v) => [p2.x + c * u2 - s * v, p2.z + s * u2 + c * v];
+  const row = (f2, grow, shift, salt) => Array.from({ length: N$1 }, (_, i) => {
+    const a2 = i / N$1 * Math.PI * 2, d = reach(a2, S) * L * f2 * (1 + (h2(i, S + salt) - 0.5) * (f2 < 0.8 ? 0.16 : 0)) + grow * (0.75 + h2(i, S + salt + 1) * 0.6);
+    return at2(Math.cos(a2) * d - shift * L, Math.sin(a2) * d);
+  });
+  const rows = [row(1, 0, 0, 11), row(1, -0.55, 0, 11), row(0.66, 0, 0.1, 13), row(0.34, 0, 0.16, 15)], tone = [W2.rim, W2.shallow, W2.middle];
+  for (let r = 0; r < 3; r++) for (let i = 0; i < N$1; i++) {
+    const j = (i + 1) % N$1;
+    D.quad(b, rows[r][i], rows[r][j], rows[r + 1][j], rows[r + 1][i], POND_LIFT.water, tone[r]);
+  }
+  const mid = at2(-0.16 * L, 0);
+  for (let i = 0; i < N$1; i++) D.tri(b, mid, rows[3][i], rows[3][(i + 1) % N$1], POND_LIFT.water, W2.deep);
+  for (let k = 0; k < 4; k++) {
+    const u2 = (-0.42 + h2(k, S + 31) * 0.3) * L, v = (k - 1.5) * 0.13 * L, l2 = (0.16 + h2(k, S + 32) * 0.2) * L, w = 0.045;
+    D.quad(b, at2(u2, v), at2(u2 + l2, v - w), at2(u2 + l2 + 0.1, v), at2(u2 + l2, v + w), POND_LIFT.stroke, W2.stroke);
+  }
+  const Q2 = p2.stream, n = Q2.length;
+  if (n < 2) return;
+  const sides = Q2.map(([x, z], i) => {
+    const [ax, az] = Q2[Math.max(0, i - 1)], [bx, bz] = Q2[Math.min(n - 1, i + 1)], l2 = Math.hypot(bx - ax, bz - az) || 1, nx = -(bz - az) / l2, nz = (bx - ax) / l2, w = 0.66 + h2(i, S + 41) * 0.26 + Math.max(0, 3 - i) * 0.12, r = 0.2 + h2(i, S + 42) * 0.14;
+    return [-w - r, -w, w, w + r].map((d) => [x + nx * d, z + nz * d]);
+  });
+  for (let i = 0; i + 1 < n; i++) for (let k = 0; k < 3; k++) D.quad(b, sides[i][k], sides[i + 1][k], sides[i + 1][k + 1], sides[i][k + 1], POND_LIFT.stream, k === 1 ? W2.shallow : W2.rim);
+  const [ex, ez] = Q2[n - 1], a = Math.atan2(ez, ex), ca = Math.cos(a), sa = Math.sin(a), e = t2.edgeAt(ex, ez), y = t2.rawHeight(ca * e, sa * e);
+  b.t = crumbleThreshold(ca * (e - 0.5), sa * (e - 0.5), S);
+  const pt = (r, w, dy) => [ca * (e + r) - sa * w, y + dy, sa * (e + r) + ca * w];
+  const steps = [[-0.5, 0.02, 0.85], [0.34, 0.19, 0.8], [0.62, -0.5, 0.72], [0.95, -4, 0.62], [1.1, -8, 0.5]];
+  for (let k = 0; k < steps.length; k++) for (const [f0, f1, hex2, tail] of [[-1, -0.62, W2.rim, 3], [-0.62, 0.1, W2.shallow, 1.5], [0.1, 0.4, W2.rim, 5], [0.4, 1, W2.shallow, 2.4]]) {
+    const [r0, d0, w0] = steps[k], last = k === steps.length - 1, [r12, d1, w1] = last ? [1.2, d0 - tail, w0] : steps[k + 1], m = (f0 + f1) / 2, g = last ? 0.02 : 1;
+    const q = [pt(r0, w0 * f0, d0), pt(r0, w0 * f1, d0), pt(r12, w1 * (m + (f1 - m) * g), d1), pt(r12, w1 * (m + (f0 - m) * g), d1)];
+    b.quad(q[0], q[1], q[2], q[3], hex2);
+    b.quad(q[3], q[2], q[1], q[0], hex2);
+  }
+}
+function pondStones(b, t2, p2, ground2) {
+  const S = t2.seed, L = POND.long * p2.size, m = new Matrix4(), q = new Quaternion(), up2 = new Vector3(0, 1, 0);
+  const put = (x, z, s, k) => {
+    b.t = crumbleThreshold(x, z, S);
+    m.compose(new Vector3(x, ground2(x, z) - 0.09, z), q.setFromAxisAngle(up2, h2(k, S + 51) * 6.28), new Vector3(s, s, s));
+    b.geo(chunk(1, 0.42, 0.68, S % 9973 + k * 3, { bev: 0.3, taper: 0.4, tilt: 0.4, extra: 0 }), m, rockPaint(S % 9973 + k, { moss: 0.42, coral: 0 }));
+  };
+  for (let k = 0; k < 15; k++) {
+    if (h2(k, S + 52) < 0.2) continue;
+    const a = (k + (h2(k, S + 53) - 0.5) * 0.7) / 15 * Math.PI * 2, d = reach(a, S) * L + 0.02 + h2(k, S + 54) * 0.3;
+    if (p2.stream.length && Math.abs(Math.sin(a / 2)) < 0.16) continue;
+    const x = p2.x + Math.cos(a + p2.rot) * d, z = p2.z + Math.sin(a + p2.rot) * d, s = 0.34 + h2(k, S + 55) * 0.46;
+    put(x, z, s, k);
+    if (s > 0.5) put(x + Math.cos(a + p2.rot + 1.3) * s * 1.35, z + Math.sin(a + p2.rot + 1.3) * s * 1.35, s * 0.42, k + 40);
+  }
+  put(p2.x + Math.cos(p2.rot + 0.5) * L * 0.3, p2.z + Math.sin(p2.rot + 0.5) * L * 0.3, 0.3, 90);
+  for (let i = 1; i + 2 < p2.stream.length; i += 2) {
+    const [x, z] = p2.stream[i], [nx, nz] = p2.stream[i + 1], l2 = Math.hypot(nx - x, nz - z) || 1, side = h2(i, S + 56) < 0.5 ? -1 : 1, d = 1.05 + h2(i, S + 57) * 0.25;
+    put(x - (nz - z) / l2 * d * side, z + (nx - x) / l2 * d * side, 0.22 + h2(i, S + 58) * 0.3, 100 + i);
+  }
+}
+const _Ripples = class _Ripples {
+  constructor(p2, t2, ground2) {
+    __publicField(this, "mesh");
+    __publicField(this, "M", new Matrix4());
+    this.p = p2;
+    this.t = t2;
+    this.ground = ground2;
+    const g = new RingGeometry(0.86, 1, 14).rotateX(-Math.PI / 2);
+    this.mesh = new InstancedMesh(g, new MeshBasicMaterial({ color: WORLD.water.stroke, transparent: true, opacity: 0.5, depthWrite: false }), _Ripples.CAP);
+    this.mesh.name = "pond-ripples";
+    this.mesh.count = 0;
+    this.mesh.visible = false;
+    this.mesh.frustumCulled = false;
+    this.mesh.renderOrder = 1;
+  }
+  update(w, time) {
+    const p2 = this.p, R = POND.long * p2.size * 1.12, A2 = this.mesh.instanceMatrix.array, S = this.t.seed;
+    let n = 0;
+    const ring2 = (x, y, z, r, id2) => {
+      const dx = x - p2.x, dz = z - p2.z;
+      if (n >= _Ripples.CAP || dx * dx + dz * dz > R * R) return;
+      const g = this.ground(x, z);
+      if (y > g + 0.35 || !pondAt(p2, S, x, z, -0.5) || this.t.isCrumbleGone(x, z)) return;
+      const f2 = (time * 1.3 + id2 * 0.37) % 1, s = r * (0.7 + f2 * 1.1);
+      this.M.makeScale(s, 1, s).setPosition(x, g + 0.045, z).toArray(A2, n++ * 16);
+    };
+    const h3 = w.player.pos;
+    ring2(h3.x, h3.y, h3.z, 0.55, 0);
+    const E2 = w.enemies;
+    for (let k = 0; k < E2.count; k++) {
+      const i = E2.active[k];
+      ring2(E2.x[i], E2.y[i], E2.z[i], Math.min(1.2, E2.radius[i]), i + 1);
+    }
+    this.mesh.count = n;
+    this.mesh.visible = n > 0;
+    if (n) this.mesh.instanceMatrix.needsUpdate = true;
+  }
+  dispose() {
+    this.mesh.geometry.dispose();
+    this.mesh.material.dispose();
+    this.mesh.dispose();
+  }
+};
+__publicField(_Ripples, "CAP", 12);
+let Ripples = _Ripples;
 const SECTOR = 80;
 const FACET = 3;
 function patches(x, z, seed) {
@@ -58262,7 +58563,8 @@ function meshHeight(t2, x, z) {
   return w >= u2 ? a + (d - c) * u2 + (c - a) * w : a + (b - a) * u2 + (d - b) * w;
 }
 class ShardsView {
-  constructor(t2, base2) {
+  /** `things` = what stands on the floor (chests, altars, jars): the pond keeps away from it. */
+  constructor(t2, base2, style = SHARDS_STYLE, things = []) {
     __publicField(this, "group", new Group());
     __publicField(this, "U", { uCrumbleR: { value: 1e5 }, uSpeed: { value: 1 }, uTime: { value: 0 } });
     __publicField(this, "mat");
@@ -58272,16 +58574,32 @@ class ShardsView {
     __publicField(this, "blades", []);
     __publicField(this, "eye", new Vector3());
     __publicField(this, "time", 0);
+    /** Where the pond of this floor lies; null = no room. */
+    __publicField(this, "pond");
+    __publicField(this, "ripples", null);
     this.t = t2;
-    this.mat = paintMaterial(base2, this.U);
+    this.style = style;
+    const height = (x, z) => meshHeight(t2, x, z);
+    this.mat = paintMaterial(base2, this.U, "", void 0, style.ambient);
     this.depthMat = new MeshDepthMaterial({ depthPacking: RGBADepthPacking });
     crumbleShader(this.depthMat, this.U, false);
     this.group.name = "terrain";
-    this.ground();
+    this.pond = t2.biome === "shards" ? findPond(t2, things, height) : null;
+    const verts = this.ground();
+    if (this.pond) {
+      const b = new Bag();
+      pondWater(b, t2, this.pond, verts);
+      this.mesh(b, "pond", false).frustumCulled = false;
+      const s = new Bag();
+      pondStones(s, t2, this.pond, height);
+      this.mesh(s, "pond-stones", true);
+      this.ripples = new Ripples(this.pond, t2, height);
+      this.group.add(this.ripples.mesh);
+    }
     this.paths();
     this.underside();
     this.things();
-    this.plants = new Plants(t2, base2, this.U, (x, z) => meshHeight(t2, x, z), (x, z, r) => this.free(x, z, r));
+    this.plants = new Plants(t2, base2, this.U, height, (x, z, r) => this.free(x, z, r), style);
     this.group.add(this.plants.group);
   }
   update(dt, eye2) {
@@ -58296,8 +58614,13 @@ class ShardsView {
     }
     this.plants.update(eye2 ?? this.eye);
   }
+  /** Rings under feet in the water. */
+  step(w) {
+    this.ripples?.update(w, this.time);
+  }
   dispose() {
     this.plants.dispose();
+    this.ripples?.dispose();
     this.group.traverse((o2) => {
       if (o2.isMesh) o2.geometry.dispose();
     });
@@ -58323,6 +58646,7 @@ class ShardsView {
   free(x, z, r) {
     const t2 = this.t;
     if (Math.hypot(x, z) > t2.edgeAt(x, z) - 1.2 - r) return false;
+    if (this.pond && wet(this.pond, t2.seed, x, z, 0.35 + r)) return false;
     if (Math.hypot(x, z) > 34 ? this.pathAt(x, z) > 0.45 : Math.hypot(x, z) < 11) return false;
     for (const b of t2.boxes) if (x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r) return false;
     for (const s of t2.objectSpots) if (Math.hypot(s.x - x, s.z - z) < 1.7 + r) return false;
@@ -58331,7 +58655,7 @@ class ShardsView {
   }
   // ------------------------------------------------------------ ground: the triangles of the rules, light and colour in large facets
   ground() {
-    const t2 = this.t, v = t2.vertsPerSide, P2 = [], inside = new Uint8Array(v * v), b = new Bag(), c = new Color(), d = new Color();
+    const t2 = this.t, v = t2.vertsPerSide, P2 = [], inside = new Uint8Array(v * v), b = new Bag(this.style.tone), c = new Color(), d = new Color(), tone = this.style.tone ?? ((hex2) => hex2);
     for (let iz = 0; iz < v; iz++) for (let ix = 0; ix < v; ix++) {
       let x = TERRAIN_ORIGIN + ix * TERRAIN_CELL, z = TERRAIN_ORIGIN + iz * TERRAIN_CELL;
       const r = Math.sqrt(x * x + z * z), e = t2.edgeAt(x, z);
@@ -58369,10 +58693,10 @@ class ShardsView {
       n.set(-sx / F, 1, -sz / F).normalize();
       const third = half ? 0.67 : 0.33, mx = x0 + F * (odd ? third : 1 - third), mz = z0 + F * third, p2 = patches(mx * 0.034 + 40, mz * 0.034 + 40, t2.seed % 1e3), hh = hashRand(key);
       const steep = 1 - n.y;
-      if (steep > 0.23) c.setHex(pick(WORLD.scarp, hh));
+      if (steep > 0.23) c.setHex(tone(pick(WORLD.scarp, hh)));
       else {
-        c.setHex(WORLD.grass[p2 < 0.42 ? 0 : p2 < 0.58 ? 1 : 2]);
-        if (steep > 0.19) c.lerp(d.setHex(WORLD.moss[0]), 0.6);
+        c.setHex(tone(WORLD.grass[p2 < 0.42 ? 0 : p2 < 0.58 ? 1 : 2]));
+        if (steep > 0.19) c.lerp(d.setHex(tone(WORLD.moss[0])), 0.6);
       }
       f2 = { n: new Vector3(n.x * 0.62, n.y, n.z * 0.62).normalize(), r: c.r, g: c.g, b: c.b, steep };
       cache.set(key, f2);
@@ -58383,8 +58707,8 @@ class ShardsView {
       const cx = (P2[i0][0] + P2[i1][0] + P2[i2][0]) / 3, cz = (P2[i0][2] + P2[i1][2] + P2[i2][2]) / 3, r = Math.hypot(cx, cz), f2 = facet(cx, cz);
       c.setRGB(f2.r, f2.g, f2.b);
       const pm = (t2.pathMask[i0] + t2.pathMask[i1] + t2.pathMask[i2]) / 3;
-      if (r > 36 && pm > 0.3) c.lerp(d.setHex(WORLD.grassPath), 0.75 * Math.min(1, pm));
-      if (r > t2.edgeAt(cx, cz) - 4.5 - hashRand(id2 >> 3) * 3) c.setHex(WORLD.moss[hashRand(id2 >> 2) < 0.75 ? 0 : 1]);
+      if (r > 36 && pm > 0.3) c.lerp(d.setHex(tone(WORLD.grassPath)), 0.75 * Math.min(1, pm));
+      if (r > t2.edgeAt(cx, cz) - 4.5 - hashRand(id2 >> 3) * 3) c.setHex(tone(WORLD.moss[hashRand(id2 >> 2) < 0.75 ? 0 : 1]));
       k[0] = c.r;
       k[1] = c.g;
       k[2] = c.b;
@@ -58402,10 +58726,11 @@ class ShardsView {
       }
     }
     this.mesh(b, "ground", false).frustumCulled = false;
+    return P2;
   }
   /** Cream slabs on the paths and two rings of them in the arena. They lie 2 cm over the grass, under every ground mark. */
   paths() {
-    const t2 = this.t, b = new Bag(), G = 1.35, N2 = Math.ceil(ISLAND_RADIUS * 1.2 / G);
+    const t2 = this.t, b = new Bag(this.style.tone), G = 1.35, N2 = Math.ceil(ISLAND_RADIUS * 1.2 / G);
     for (let iz = -N2; iz <= N2; iz++) for (let ix = -N2; ix <= N2; ix++) {
       const q = iz * 1e3 + ix, x = (ix + (h2(q, 1) - 0.5) * 0.7) * G, z = (iz + (h2(q, 2) - 0.5) * 0.7) * G, r = Math.hypot(x, z);
       if (r > t2.edgeAt(x, z) - 2.5) continue;
@@ -58429,7 +58754,7 @@ class ShardsView {
   }
   // ------------------------------------------------------------ underside: ledges and teeth of navy rock, coral where the sun falls
   underside() {
-    const t2 = this.t, K = 120, b = new Bag(), paint = rockPaint(t2.seed % 997, { moss: 0.3, coral: 0.6 }), rows = [];
+    const t2 = this.t, K = 120, b = new Bag(this.style.tone), paint = rockPaint(t2.seed % 997, { moss: 0.3, coral: 0.6 }), rows = [];
     const levels = [[0.16, 1.002], [-1.3, 0.998], [-5, 0.965], [-6.2, 0.92], [-14, 0.86], [-18, 0.75], [-31, 0.58], [-50, 0.36], [-70, 0.15], [-86, 0]];
     levels.forEach(([dy, f2], l2) => {
       const row = [];
@@ -58448,17 +58773,24 @@ class ShardsView {
   }
   // ------------------------------------------------------------ everything that stands
   things() {
-    const t2 = this.t, sectors = /* @__PURE__ */ new Map();
+    const sectors = /* @__PURE__ */ new Map();
     const bag = (x, z) => {
       const key = `${Math.floor(x / SECTOR)},${Math.floor(z / SECTOR)}`;
       let b = sectors.get(key);
       if (!b) {
-        b = new Bag();
+        b = new Bag(this.style.tone);
         sectors.set(key, b);
       }
-      b.t = crumbleThreshold(x, z, t2.seed);
+      b.t = crumbleThreshold(x, z, this.t.seed);
       return b;
     };
+    this.stand(bag);
+    this.islets(bag);
+    for (const [key, b] of sectors) if (b.triangles) this.mesh(b, "things " + key, true);
+  }
+  /** What stands on the island. */
+  stand(bag) {
+    const t2 = this.t;
     for (const q of t2.boxes) {
       const put = q.kind === "platform" ? platform : q.kind === "step" ? step : q.kind === "wall" ? wall : q.kind === "pillar" ? pillar : null;
       put?.(bag((q.minX + q.maxX) / 2, (q.minZ + q.maxZ) / 2), q.minX, q.minY, q.minZ, q.maxX, q.maxY, q.maxZ, q.variant);
@@ -58495,8 +58827,6 @@ class ShardsView {
         }
       }
     }
-    this.islets(bag);
-    for (const [key, b] of sectors) if (b.triangles) this.mesh(b, "things " + key, true);
   }
   /** Tall rocks, gates, crystals and pines of the approved picture: on islets out in the air, 17 m and more from the rim. */
   islets(bag) {
@@ -58510,7 +58840,7 @@ class ShardsView {
       const trees = (k) => {
         for (let q = 0; q < k; q++) {
           const g = h2(q, sd + i) * 6.28, d = R * (0.35 + h2(q, sd + i + 7) * 0.35);
-          pine(b, x + Math.cos(g) * d, y, z + Math.sin(g) * d, g, 0.8 + h2(q, sd + i + 9) * 0.6, h2(q, sd + i + 11));
+          this.style.tree(b, x + Math.cos(g) * d, y, z + Math.sin(g) * d, g, 0.8 + h2(q, sd + i + 9) * 0.6, h2(q, sd + i + 11));
         }
       };
       if ([0, 2, 5, 7, 8, 10, 12].includes(kind)) {
@@ -58544,7 +58874,362 @@ class ShardsView {
     }
   }
 }
-var define_BUILD_default = { version: "0.8.0", commit: "c335110", channel: "release", mode: "relics" };
+const GROVE = {
+  bark: [14077908, 13222604],
+  barkShade: [9474482, 8685225],
+  barkMark: 4539498,
+  crownLit: 9656944,
+  crown: [7554666, 8146286],
+  crownShade: 5914726,
+  /** Caps: violet or cream. `top` is where one stands: the palest thing around. */
+  violet: { top: [13352928, 12760538, 13879781], lip: [8680886, 7891371], lipShade: 6971036 },
+  cream: { top: [14998478, 14406086, 15393751], lip: [13155504, 12365992], lipShade: 9078436 },
+  gill: [13024470, 11839944],
+  stem: [14472922, 13814738],
+  stemShade: [9606324, 8882603],
+  root: [4410224, 5002618],
+  rootShade: [3225433, 3554656],
+  tread: [12173005, 11515077, 12896469],
+  treadSide: 8752553,
+  plank: [14274760, 13616832, 14801361],
+  plankSide: 10656688,
+  cut: 15129803,
+  vine: 4948602,
+  pad: { top: [4644047, 3985604, 5301464], ring: 13959158, lip: [3525570, 2997430], stem: [14214876, 13229270] },
+  mark: 16736948,
+  markHot: 16765164
+};
+const M$1 = /* @__PURE__ */ new Matrix4(), Q$1 = /* @__PURE__ */ new Quaternion(), E$1 = /* @__PURE__ */ new Euler();
+const place = (x, y, z, ry, s = 1) => M$1.compose(new Vector3(x, y, z), Q$1.setFromEuler(E$1.set(0, ry, 0)), new Vector3(s, s, s));
+const twoTone = (lit, shade, seed, from = 0.2) => (n, _c, f2) => (sunOn(n) > from ? lit : shade)[h2(f2 >> 1, seed) > 0.45 ? 0 : 1];
+const OPEN$1 = [[0.92, 0.4], [0.72, 0.72], [0.4, 0.92]], SOLID = [[0.9, 0.3], [0.8, 0.8], [0.3, 0.9]], SQUARE = [[1.05, 0.5], [1, 1], [0.5, 1.05]];
+function outline(shape, x, y, z, r, out, wave2 = 0, seed = 0) {
+  const pts = [], n = shape.length;
+  for (let q = 0; q < 4; q++) for (let i = 0; i < n; i++) {
+    const [a, b] = shape[n - 1 - i], c = [[a, b], [b, -a], [-a, -b], [-b, a]][q], k = r + (out + (wave2 ? (h2(q * n + i, seed) - 0.5) * wave2 : 0)) / Math.hypot(a, b);
+    pts.push([x + c[0] * k, y + (wave2 ? (h2(q * n + i, seed + 1) - 0.5) * wave2 * 0.7 : 0), z + c[1] * k]);
+  }
+  return pts;
+}
+function cap$1(b, shape, x, y, z, r, t2, wide, under2, P2, gill, seed) {
+  const lip = (n, _c, f2) => sunOn(n) > 0 ? P2.lip[h2(f2 >> 1, seed) > 0.4 ? 0 : 1] : P2.lipShade;
+  const top = outline(shape, x, y, z, r, 0.05), roll2 = outline(shape, x, y - t2 * 0.34, z, r, 0.36 * wide, 0.14 * wide, seed);
+  const low2 = outline(shape, x, y - t2, z, r, 0.44 * wide, 0.3 * wide, seed + 2), curl = outline(shape, x, y - t2 * 1.16, z, r, 0.02, 0.1 * wide, seed + 4);
+  const mid = top.map((p2, i) => {
+    const k = 0.5 + h2(i, seed + 6) * 0.2;
+    return [x + (p2[0] - x) * k, y, z + (p2[2] - z) * k];
+  });
+  b.loft(top, mid, (_n, _c, f2) => P2.top[h2(f2 >> 2, seed + 7) > 0.5 ? 0 : 1], 0);
+  b.cap(mid, [x, y, z], (_n, _c, f2) => P2.top[h2(f2 >> 2, seed + 8) > 0.5 ? 0 : 2]);
+  b.loft(roll2, top, P2.band ?? lip, 40);
+  b.loft(low2, roll2, lip, 80);
+  b.loft(curl, low2, P2.lipShade, 120);
+  b.loft(under2, curl, (_n, _c, f2) => gill[f2 >> 1 & 1], 160);
+}
+function mushroom(b, m) {
+  const seed = Math.floor(m.variant * 1e5) % 9973, giant = m.kind === "giant", P2 = m.variant < (giant ? 0.55 : 0.35) ? GROVE.violet : GROVE.cream, t2 = giant ? 0.9 : 0.6;
+  const shape = m.solid ? SOLID : SQUARE, r = m.solid ? m.r : m.stem, paint = twoTone(GROVE.stem, GROVE.stemShade, seed), { x, z } = m, foot = m.ground - 2.2, h3 = m.top - m.ground;
+  const S = (y, out) => outline(shape, x, y, z, r, out);
+  const up2 = S(m.top - t2 * 0.75, 0.03), belly = S(m.ground + Math.min(1.1, h3 * 0.3), 0.05);
+  b.loft(S(foot, 0.24), belly, paint, 0);
+  if (h3 > 4.5) {
+    const y = Math.max(m.ground + 3.6, m.top - t2 - h3 * 0.2), a = S(y, 0.04), hem = outline(shape, x, y - 0.5, z, r, 0.55, 0.36, seed + 9);
+    b.loft(belly, a, paint, 40);
+    b.loft(a, up2, paint, 80);
+    b.loft(hem, S(y + 0.12, 0.05), P2.lip[1], 300);
+    b.loft(a, hem, P2.lipShade, 340);
+  } else b.loft(belly, up2, paint, 40);
+  cap$1(b, m.solid ? SOLID : OPEN$1, x, m.top, z, m.r, t2, giant ? 1 : 0.6, up2, P2, GROVE.gill, seed);
+}
+function padGeometry$1() {
+  const b = new Bag(), P2 = GROVE.pad, stem = outline(SOLID, 0, -0.32, 0, 1.05, 0.01);
+  b.loft(outline(SOLID, 0, -1.6, 0, 1.05, 0.02), stem, twoTone(P2.stem, [10467516, 9678260], 3), 0);
+  cap$1(b, SOLID, 0, 0, 0, 1.05, 0.34, 0.24, stem, { band: P2.ring, top: P2.top, lip: P2.lip, lipShade: 2069146 }, [9426639, 8309445], 5);
+  const o2 = ring(0, 0.012, 0, 0.66, 12), i = ring(0, 0.012, 0, 0.52, 12);
+  b.loft(o2, i, P2.ring);
+  b.cap(ring(0, 0.012, 0, 0.2, 8), [0, 0.012, 0], P2.ring);
+  return plain(b);
+}
+function plain(b) {
+  const g = b.build();
+  g.deleteAttribute("aThr");
+  g.deleteAttribute("aCrack");
+  return g;
+}
+function walkway(b, w, fall) {
+  const ps = w.pieces, n = ps.length;
+  if (n < 2) return;
+  const root = w.kind === "root", seed = Math.floor(ps[0].variant * 1e5) % 9973, alongX = ps[0].alongX, W2 = ps[0].width, D = 0.24;
+  const sec = [[-0.49, -0.2], [0.49, -0.2], [0.55, -0.5], [0.5, -0.98], [0.2, -1.12], [-0.2, -1.12], [-0.5, -0.98], [-0.55, -0.5]];
+  const side = root ? twoTone(GROVE.root, GROVE.rootShade, seed) : twoTone(GROVE.bark, GROVE.barkShade, seed);
+  const J = [];
+  for (let k = 0; k <= n; k++) {
+    if (k > 0 && k < n) {
+      const a2 = ps[k - 1], c2 = ps[k];
+      J.push([(a2.x + c2.x) / 2, (a2.top + c2.top) / 2, (a2.z + c2.z) / 2]);
+      continue;
+    }
+    const a = ps[k ? n - 1 : 0], c = ps[k ? n - 2 : 1], low2 = root && !a.open && a.top <= c.top + 0.01;
+    J.push([a.x + (alongX ? Math.sign(a.x - c.x) * a.len / 2 : 0), Math.min(a.top, a.top + (a.top - c.top) / 2) - (low2 ? 0.3 : 0), a.z + (alongX ? 0 : Math.sign(a.z - c.z) * a.len / 2)]);
+  }
+  const at2 = (j, s) => {
+    const o2 = sec[s][0] * W2;
+    return [J[j][0] + (alongX ? 0 : o2), J[j][1] + sec[s][1], J[j][2] + (alongX ? o2 : 0)];
+  };
+  const flip = alongX === (alongX ? J[n][0] > J[0][0] : J[n][2] > J[0][2]);
+  const tri = (a, c, d, p2, f2) => {
+    if (flip) b.tri(a, d, c, p2, f2);
+    else b.tri(a, c, d, p2, f2);
+  };
+  const S = sec.length;
+  for (let j = 0; j < n; j++) {
+    b.t = fall(ps[j].x, ps[j].z);
+    for (let s = 0; s < S; s++) {
+      const s2 = (s + 1) % S;
+      tri(at2(j, s), at2(j, s2), at2(j + 1, s), side, (j >> 1) * 40 + s * 2);
+      tri(at2(j, s2), at2(j + 1, s2), at2(j + 1, s), side, (j >> 1) * 40 + s * 2);
+    }
+    if (j === 0 || j === n - 1) for (let s = 1; s < S - 1; s++) {
+      const e = j ? n : 0;
+      if (j) tri(at2(e, 0), at2(e, s), at2(e, s + 1), root ? GROVE.rootShade[0] : GROVE.cut, s);
+      else tri(at2(e, 0), at2(e, s + 1), at2(e, s), root ? GROVE.rootShade[0] : GROVE.cut, s);
+    }
+    const p2 = ps[j], hx = (alongX ? p2.len : p2.width) / 2, hz = (alongX ? p2.width : p2.len) / 2, tone = h2(j, seed);
+    block(b, p2.x - hx - (alongX ? 0.01 : 0.05), p2.top - D, p2.z - hz - (alongX ? 0.05 : 0.01), p2.x + hx + (alongX ? 0.01 : 0.05), p2.top, p2.z + hz + (alongX ? 0.05 : 0.01), root ? GROVE.treadSide : GROVE.plankSide, pick(root ? GROVE.tread : GROVE.plank, tone));
+    block(b, p2.x - hx, p2.bottom, p2.z - hz, p2.x + hx, p2.top - D, p2.z + hz, root || !p2.open && p2.top - p2.bottom > 3.2 ? twoTone(GROVE.root, GROVE.rootShade, seed + (j >> 1)) : side);
+  }
+}
+function shrine(b, x0, y0, z0, x1, y1, z1, v) {
+  const seed = Math.floor(v * 1e4), p2 = creamPaint(seed), wide = (n, c, f2) => p2(n, c, f2 >> 1), foot = Math.min(y1 - 1.6, y0 + 3.1), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  block(b, x0, y0, z0, x1, y1 - 0.5, z1, wide, WORLD.hole, 0);
+  block(b, x0 - 0.14, y0, z0 - 0.14, x1 + 0.14, foot, z1 + 0.14, wide, WORLD.creamTop, 9);
+  for (const [sx, sz] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) {
+    const x = sx > 0 ? x1 : x0, z = sz > 0 ? z1 : z0;
+    block(b, Math.min(x, x - sx * 0.8) - (sx < 0 ? 0.1 : 0), y0, Math.min(z, z - sz * 0.8) - (sz < 0 ? 0.1 : 0), Math.max(x, x - sx * 0.8) + (sx > 0 ? 0.1 : 0), y1 - 0.5, Math.max(z, z - sz * 0.8) + (sz > 0 ? 0.1 : 0), wide, wide, 20 + sx * 3 + sz);
+  }
+  const r = (g, y) => [[x1 + g, y, z1 + g], [x1 + g, y, z0 - g], [x0 - g, y, z0 - g], [x0 - g, y, z1 + g]];
+  b.loft(r(0, y1 - 0.86), r(0.15, y1 - 0.5), p2, 30);
+  b.loft(r(0.15, y1 - 0.5), r(0.15, y1), p2, 40);
+  const nx = Math.max(2, Math.round((x1 - x0) / 2.2)), nz = Math.max(2, Math.round((z1 - z0) / 2.2)), gx = (i) => x0 - 0.15 + (x1 - x0 + 0.3) * i / nx, gz = (i) => z0 - 0.15 + (z1 - z0 + 0.3) * i / nz;
+  for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) {
+    const h3 = h2(i * 13 + k, seed), rim = i === 0 || k === 0 || i === nx - 1 || k === nz - 1;
+    b.quad([gx(i), y1, gz(k + 1)], [gx(i + 1), y1, gz(k + 1)], [gx(i + 1), y1, gz(k)], [gx(i), y1, gz(k)], h3 < (rim ? 0.3 : 0.12) ? WORLD.moss[0] : pick(WORLD.slab, h2(i * 7 + k, seed + 1)));
+  }
+  for (let k = 0; k < 20; k++) {
+    const e = k % 4, u2 = (h2(k, seed + 7) - 0.5) * 0.74, y = foot + 0.25 + h2(k, seed + 8) * Math.max(0, y1 - 1.7 - foot), w = 0.24 + h2(k, seed + 9) * 0.2, q = 0.08;
+    if (y > y1 - 1.25) continue;
+    const bx = e < 2 ? e ? x0 : x1 : cx + u2 * (x1 - x0), bz = e < 2 ? cz + u2 * (z1 - z0) : e === 3 ? z0 : z1;
+    block(b, bx - (e < 2 ? q : w), y, bz - (e < 2 ? w : q), bx + (e < 2 ? q : w), y + 0.3, bz + (e < 2 ? w : q), p2, p2, 60 + k * 5);
+  }
+  for (let k = 0; k < 10; k++) {
+    const e = k % 4, u2 = (h2(k, seed + 2) - 0.5) * 0.8, l2 = 0.7 + h2(k, seed + 3) * 1.3, w = 0.5 + h2(k, seed + 4) * 0.5, o2 = 0.18, c = WORLD.moss[k % 3 ? 0 : 1];
+    const [nx1, nz1] = [[1, 0], [-1, 0], [0, 1], [0, -1]][e], px2 = nx1 ? nx1 > 0 ? x1 + o2 : x0 - o2 : cx + u2 * (x1 - x0), pz2 = nz1 ? nz1 > 0 ? z1 + o2 : z0 - o2 : cz + u2 * (z1 - z0), a = [px2 + nz1 * -w, y1, pz2 + nx1 * w], q = [px2 + nz1 * w, y1, pz2 - nx1 * w], tip2 = [px2, y1 - l2, pz2];
+    b.tri(tip2, q, a, c);
+  }
+}
+function birch(b, x, y, z, rot, s, v, detail = true) {
+  const seed = Math.floor(v * 1e4), n = detail ? 6 : 4, a = h2(seed, 1) * 6.28, lx = Math.cos(a) * 0.22 * s, lz = Math.sin(a) * 0.22 * s;
+  const R = (h3, r, lean = 0) => ring(x + lx * lean, y + h3 * s, z + lz * lean, r * s, n, rot), bark = twoTone(GROVE.bark, GROVE.barkShade, seed, 0.1);
+  if (detail) {
+    b.loft(R(-0.4, 0.52), R(0.7, 0.44), bark, 0);
+    b.loft(R(0.7, 0.44), R(5, 0.38, 0.3), bark, 0);
+    b.loft(R(5, 0.38, 0.3), R(6.8, 0.2, 1), bark, 0);
+    for (let k = 0; k < 7; k++) {
+      const f2 = Math.floor(h2(k, seed + 2) * n), t2 = rot - (f2 + 0.5) / n * Math.PI * 2, h3 = 0.8 + k * 0.52 + h2(k, seed + 3) * 0.3, d2 = (0.44 - (h3 - 0.7) * 0.014) * Math.cos(Math.PI / n) * s + 0.025, w = (0.1 + h2(k, seed + 4) * 0.09) * s, q = (0.035 + h2(k, seed + 5) * 0.035) * s, li = (h3 - 0.7) / 4.3 * 0.3;
+      const nx = Math.cos(t2), nz = Math.sin(t2), P22 = (u2, up2) => [x + lx * li + nx * d2 - nz * u2, y + h3 * s + up2, z + lz * li + nz * d2 + nx * u2];
+      b.quad(P22(w, -q), P22(-w, -q), P22(-w * 0.7, q), P22(w * 0.7, q), GROVE.barkMark);
+    }
+    for (let k = 0; k < 2; k++) {
+      const t2 = rot + 1 + k * 2.6, u2 = [x + Math.cos(t2) * 1.5 * s, y + (5.7 + k * 0.3) * s, z + Math.sin(t2) * 1.5 * s], q = R(4.6 + k * 0.3, 0.13, 0.3).filter((_p, i) => i % 2 === 0);
+      b.cap(q, u2, bark, true, 60 + k * 5);
+    }
+  } else b.loft(R(-0.4, 0.42), R(6, 0.3, 0.6), bark, 0);
+  const blob = (px2, py2, pz2, r, flat2, k) => {
+    const g = detail ? new DodecahedronGeometry(r, 0) : new OctahedronGeometry(r * 1.1, 0);
+    g.scale(1.12, flat2, 1);
+    b.geo(g, place(x + px2 * s, y + py2 * s, z + pz2 * s, rot + k * 1.3, s), (nn, c2, f2) => crown(seed)(nn, c2, detail ? Math.floor(f2 / 3) : f2));
+  };
+  const c = Math.cos(rot), d = Math.sin(rot), P2 = (u2, w) => [c * u2 + d * w, c * w - d * u2];
+  const [x1, z1] = P2(1.55, 0.35), [x2, z2] = P2(-1.35, -0.7);
+  blob(lx / s, 7, lz / s, 2, 0.62, 0);
+  blob(x1, 6.05, z1, 1.45, 0.6, 1);
+  if (detail) {
+    blob(x2, 6.3, z2, 1.35, 0.6, 2);
+    const [x3, z3] = P2(0.25, -0.3);
+    blob(x3, 8.2, z3, 1.2, 0.62, 3);
+  }
+}
+const crown = (seed) => (n, _c, f2) => {
+  const l2 = sunOn(n);
+  return l2 > 0.45 ? GROVE.crownLit : l2 > -0.15 ? pick(GROVE.crown, h2(f2, seed)) : GROVE.crownShade;
+};
+function groveTree(b, x, y, z, rot, s, v, detail = true) {
+  if (v < 0.5) return birch(b, x, y, z, rot, s * 0.9, v * 2, detail);
+  if (v > 0.74) return pine(b, x, y, z, rot, s, (v - 0.74) * 3.8, detail);
+  const h3 = (5 + v * 5) * s, r = h3 * 0.38, P2 = v < 0.64 ? GROVE.violet : GROVE.cream, seed = Math.floor(v * 1e4), stem = twoTone(GROVE.stem, GROVE.stemShade, seed), lip = twoTone(P2.lip, [P2.lipShade, P2.lipShade], seed, 0);
+  b.loft(ring(x, y - 0.4, z, r * 0.3, 6, rot), ring(x, y + h3 * 0.86, z, r * 0.2, 6, rot), stem);
+  b.cap(ring(x, y + h3 * 0.8, z, r, 8, rot), [x, y + h3 * 0.9, z], P2.lipShade, false);
+  b.loft(ring(x, y + h3 * 0.8, z, r, 8, rot), ring(x, y + h3 * 0.95, z, r * 0.78, 8, rot), lip);
+  b.cap(ring(x, y + h3 * 0.95, z, r * 0.78, 8, rot), [x, y + h3, z], (_n, _c, f2) => P2.top[f2 % 3], true);
+}
+function smallMushrooms(b, x, y, z, rot, s, v) {
+  const seed = Math.floor(v * 1e4), n = 3 + Math.floor(v * 3);
+  for (let k = 0; k < n; k++) {
+    const a = rot + k * 2.4, d = (0.12 + 0.5 * h2(k, seed)) * s, h3 = (0.2 + 0.34 * h2(k, seed + 1)) * s, r = (0.17 + 0.12 * h2(k, seed + 2)) * s, px2 = x + Math.cos(a) * d, pz2 = z + Math.sin(a) * d, P2 = (k + seed) % 3 ? GROVE.cream : GROVE.violet, lo = ring(px2, y + h3, pz2, r, 6, a);
+    b.loft(ring(px2, y - 0.1, pz2, r * 0.32, 4, a), ring(px2, y + h3, pz2, r * 0.24, 4, a), GROVE.stem[k % 2]);
+    b.cap(lo, [px2, y + h3 + r * 0.75, pz2], (nn, _c, f2) => sunOn(nn) > 0.3 ? P2.lip[f2 % 2] : P2.lipShade);
+    b.cap(lo, [px2, y + h3 + r * 0.15, pz2], GROVE.gill[1], false);
+  }
+}
+function vine(b, x, y, z, rot, s, v) {
+  for (let k = 0; k < 3; k++) {
+    const a = rot + (k - 1) * 0.5, px2 = x + (k - 1) * 0.24 * Math.cos(rot) * s, pz2 = z - (k - 1) * 0.24 * Math.sin(rot) * s, l2 = (0.8 + v * 0.9) * (1 - Math.abs(k - 1) * 0.3) * s, c = Math.cos(a) * 0.08, d = Math.sin(a) * 0.08;
+    const A2 = [px2 - c, y + 0.2, pz2 + d], B2 = [px2 + c, y + 0.2, pz2 - d], T2 = [px2, y - l2, pz2];
+    b.tri(A2, T2, B2, GROVE.vine);
+    b.tri(B2, T2, A2, WORLD.fern);
+  }
+}
+function shamanMark() {
+  const b = new Bag(), n = 6;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.2832, w = 0.34, P2 = (t2, r, y) => [Math.cos(a - t2) * r, y, Math.sin(a - t2) * r], tip2 = P2(w, 1.12, 0.02), tail = P2(-w, 0.9, 0), o2 = P2(0, 1.14, 0), q = P2(0, 0.8, 0), up2 = P2(0, 0.98, 0.13), dn = P2(0, 0.98, -0.13);
+    for (const [e, f2] of [[o2, up2], [up2, q], [q, dn], [dn, o2]]) {
+      b.tri(e, tip2, f2, GROVE.mark);
+      b.tri(f2, tail, e, GROVE.mark);
+    }
+  }
+  const top = ring(0, 0.18, 0, 0.3, 4, 0.785);
+  b.cap(top, [0, 0.42, 0], GROVE.markHot);
+  b.cap(top, [0, -0.62, 0], GROVE.mark, false);
+  return plain(b);
+}
+const GROVE_LOOK = {
+  skyTop: 4864632,
+  skyHorizon: 15910316,
+  abyssMid: 7693478,
+  abyssDeep: 3091040,
+  sun: 16769208,
+  fog: 15121842,
+  fogNear: 90,
+  fogFar: 560,
+  hemiSky: 14274034,
+  hemiGround: 8088470,
+  hemiIntensity: 1.5,
+  sunColor: 16769728,
+  sunIntensity: 2.35,
+  cloudTint: 16777215
+};
+const AMBIENT = { sky: 11775718, ground: 6576284, intensity: 1.62 };
+const GROVE_WORLD = {
+  grass: [5669761, 6328203, 7052181],
+  grassPath: 9413539,
+  moss: [6658699, 8105628],
+  scarp: [5002357, 5792127, 6516107],
+  rock: [3356761, 4146534, 5002357, 5792127],
+  coral: [9403588, 11114200, 8350900],
+  slab: [13026511, 11908291, 14013146],
+  slabEdge: 5535356,
+  cream: [14472664, 13485775],
+  creamTop: 12893896,
+  creamShade: [9145776, 8093090],
+  hole: 2501194,
+  wood: 5722222,
+  cloth: 8350900,
+  clothShade: 6246544,
+  pineLit: 4947592,
+  pine: [2839910, 3367022],
+  pineShade: 2178898,
+  bushLit: 6987920,
+  bush: 4553334,
+  bushShade: 3168864,
+  fernLit: 6463630,
+  fern: 3434602,
+  tuftLit: 8828066,
+  tuft: 5078906,
+  stem: 3959400,
+  leaf: 4948602,
+  heart: 15916974,
+  plantShade: 4945270,
+  teal: [10783976, 7758016, 14076154, 5588890],
+  coralCrystal: [11114200, 8350900, 14866166, 5983376],
+  cloud: 16770255,
+  cloudSide: 11705032,
+  flowers: [15854324, 16115916, 11114210, 9680106]
+};
+function answers() {
+  const out = /* @__PURE__ */ new Map();
+  for (const k of Object.keys(GROVE_WORLD)) {
+    const from = WORLD[k], to = GROVE_WORLD[k];
+    if (typeof from === "number") out.set(from, to);
+    else from.forEach((c, i) => out.set(c, to[i]));
+  }
+  return out;
+}
+const answer = /* @__PURE__ */ answers();
+const groveTone = (hex2) => answer.get(hex2) ?? hex2;
+const GROVE_STYLE = {
+  tone: groveTone,
+  ambient: AMBIENT,
+  cloud: { top: 16770255, side: 11705032, glow: 15780032 },
+  tree: groveTree,
+  // violet comes down to a warm band on the horizon, brighter where the sun is
+  dome: (
+    /* glsl */
+    `
+    uniform vec3 uTop, uHorizon, uAbyssMid, uAbyssDeep, uSun, uSunDir;
+    varying vec3 vDir;
+    void main() {
+      vec3 d = normalize( vDir );
+      float h = d.y, side = max( 0.0, dot( normalize( d.xz + vec2( 1e-5 ) ), normalize( uSunDir.xz ) ) );
+      float up = smoothstep( 0.03, 0.42, h );      // half way it is rose, not grey
+      vec3 col = h >= 0.0 ? mix( uHorizon, uTop, up ) * mix( vec3( 1.0 ), vec3( 1.12, 0.9, 1.08 ), 4.0 * up * ( 1.0 - up ) ) : mix( mix( uHorizon, uAbyssMid, smoothstep( 0.0, 0.3, - h ) ), uAbyssDeep, smoothstep( 0.3, 1.0, - h ) );
+      col = mix( col, uSun, 0.45 * side * side * side * ( 1.0 - smoothstep( 0.0, 0.3, abs( h - 0.03 ) ) ) );
+      gl_FragColor = vec4( col, 1.0 );
+      #include <colorspace_fragment>
+    }`
+  )
+};
+class GroveView extends ShardsView {
+  constructor(t2, base2) {
+    super(t2, base2, GROVE_STYLE);
+  }
+  stand(bag) {
+    const t2 = this.t, L = forestLayout(t2);
+    for (const m of L.mushrooms) mushroom(bag(m.x, m.z), m);
+    for (const w of L.walkways) {
+      const p2 = w.pieces[w.pieces.length >> 1];
+      walkway(bag(p2.x, p2.z), w, (x, z) => crumbleThreshold(x, z, t2.seed));
+    }
+    for (const q of t2.boxes) if (q.kind === "ruin") (q.maxX - q.minX < 2.5 ? pillar : shrine)(bag((q.minX + q.maxX) / 2, (q.minZ + q.maxZ) / 2), q.minX, q.minY, q.minZ, q.maxX, q.maxY, q.maxZ, q.variant);
+    for (const d of t2.decorations) {
+      const b = bag(d.x, d.z);
+      switch (d.kind) {
+        case "redTree":
+          birch(b, d.x, d.y, d.z, d.rot, d.scale, d.variant);
+          break;
+        case "smallMushrooms":
+          smallMushrooms(b, d.x, d.y, d.z, d.rot, d.scale, d.variant);
+          break;
+        case "glowPlant":
+          crystals(b, d.x, d.y - 0.1, d.z, 0.62 * d.scale, Math.floor(d.variant * 1e4), WORLD.teal);
+          break;
+        // `teal` is violet here (groveTone)
+        case "rock":
+          stone(b, d.x, d.y, d.z, d.rot, d.scale, d.variant);
+          break;
+        case "vine":
+          vine(b, d.x, d.y, d.z, d.rot, d.scale, d.variant);
+          break;
+      }
+    }
+  }
+  /** Room for a plant: also not on a spore pod. */
+  free(x, z, r) {
+    for (const p2 of this.t.pods) if (Math.hypot(p2.x - x, p2.z - z) < p2.r + 0.6 + r) return false;
+    return super.free(x, z, r);
+  }
+}
+var define_BUILD_default = { version: "0.9.0", commit: "3d43e4e", channel: "release", mode: "relics" };
 const BUILD = typeof define_BUILD_default !== "undefined" ? define_BUILD_default : { version: "0.0.0", commit: "local", channel: "dev" };
 function buildLabel(b = BUILD) {
   return `${b.version}${b.channel === "release" ? "" : "-dev"}+${b.commit}`;
@@ -58590,8 +59275,8 @@ function pickMode(search, build = BUILD, test = TEST_MODE.on) {
   return m === "relics" || m === "classic" ? m : def;
 }
 const GAME_MODE = pickMode(typeof location !== "undefined" ? location.search : "");
-function createFloorView(t2, mat, painted = false) {
-  if (painted && t2.biome === "shards") return new ShardsView(t2, mat);
+function createFloorView(t2, mat, painted = false, w) {
+  if (painted) return t2.biome === "forest" ? new GroveView(t2, mat) : new ShardsView(t2, mat, SHARDS_STYLE, w ? standing(w) : []);
   return t2.biome === "forest" ? createForestView(t2, mat) : new TerrainView(t2, mat);
 }
 const LOOK = {
@@ -59468,7 +60153,7 @@ class SoulLook {
     }
   }
 }
-const SKINS = { crowd: null, hero: null, gold: null, particles: 1, bosses: {}, veiled: [] };
+const SKINS = { crowd: null, hero: null, gold: null, abyss: null, particles: 1, bosses: {}, veiled: [] };
 const GHOSTS = 10;
 class PlayerView {
   constructor() {
@@ -60240,6 +60925,13 @@ function rageColor(rage, t2, out) {
     out.b = (1.6 + 0.9 * u2) * fl;
   }
 }
+function ragePaint(rage, warn, t2, out) {
+  const k = Math.max(0, Math.min(1, Math.log(Math.max(1, rage)) / Math.log(16))), f2 = k * (0.85 + 0.15 * Math.sin(t2 * (8 + k * 14))), g = warn ? 1.3 : 1;
+  out.r = (1 + 0.35 * f2) * g;
+  out.g = (1 + 0.12 * f2) * g;
+  out.b = (1 + 0.6 * f2) * g;
+  return out;
+}
 function makeBatch(geo, cap2, mat, shadow2 = true) {
   const mesh2 = new InstancedMesh(geo, mat, cap2);
   mesh2.instanceMatrix.setUsage(DynamicDrawUsage);
@@ -60274,6 +60966,7 @@ class EnemyView {
     /** Endgame enemies: additive core glow (size and heat = rage). */
     __publicField(this, "rageGlow");
     __publicField(this, "rc", { r: 1, g: 1, b: 1 });
+    __publicField(this, "paint", { r: 1, g: 1, b: 1 });
     __publicField(this, "m", new Matrix4());
     __publicField(this, "q", new Quaternion());
     __publicField(this, "e", new Euler(0, 0, 0, "YXZ"));
@@ -60467,7 +61160,13 @@ class EnemyView {
         }
       }
       const fc = 1 + fl * 3.2;
-      const skinned = crowd !== null && crowd.put(w, i, S.x[i], ai === AI_FLYER ? S.y[i] + S.alt[i] + Math.sin(ph * 1.3) * 0.15 : S.y[i], S.z[i], emerge, cr2 * fc, cg * fc, cb * fc, ai === AI_BOMBER ? sx : 1);
+      const late = crowd !== null && ai >= AI_HUNTER && ai <= AI_HERALD ? ragePaint(E2.rage[i], st2 === 1, this.time + i * 0.37, this.paint) : null;
+      if (late && tint > 0) {
+        late.r *= 1 + 0.7 * tint;
+        late.g *= 1 - 0.5 * tint;
+        late.b *= 1 - 0.45 * tint;
+      }
+      const skinned = crowd !== null && crowd.put(w, i, S.x[i], ai === AI_FLYER ? S.y[i] + S.alt[i] + Math.sin(ph * 1.3) * 0.15 : ai === AI_HERALD ? S.y[i] + S.alt[i] + Math.sin(ph * 0.9) * 0.3 : S.y[i], S.z[i], emerge, late ? late.r * fc : cr2 * fc, late ? late.g * fc : cg * fc, late ? late.b * fc : cb * fc, ai === AI_BOMBER ? sx : 1);
       if (!skinned) {
         this.p.set(S.x[i], y + (S.y[i] - E2.y[i]) + (S.alt[i] - E2.alt[i]), S.z[i]);
         this.e.set(pitch, E2.yaw[i], roll2);
@@ -60495,7 +61194,7 @@ class EnemyView {
       }
       if (ai >= AI_HUNTER && ai <= AI_HERALD) {
         const k2 = Math.max(0, Math.min(1, Math.log(Math.max(1, E2.rage[i])) / Math.log(16)));
-        if (this.rageGlow.n < 96) {
+        if (!skinned && this.rageGlow.n < 96) {
           const gr = (h3 * 0.32 + 0.2) * sc * (0.75 + 0.6 * k2) * (1 + 0.08 * Math.sin(this.time * 11 + i));
           this.p.set(E2.x[i], y + h3 * (ai === AI_HERALD ? 0.45 : 0.55), E2.z[i]);
           this.q.identity();
@@ -60765,6 +61464,8 @@ class ParticleSystem {
     __publicField(this, "tmpC2", new Color());
     /** 0..1 user setting: scales emitted counts. */
     __publicField(this, "density", 1);
+    /** Share of the asked opacity (relics mode: dust hides less). */
+    __publicField(this, "thin", 1);
     this.cap = cap2;
     const f2 = () => new Float32Array(cap2);
     this.px = f2();
@@ -60849,7 +61550,7 @@ class ParticleSystem {
       this.cr[i] = this.tmpC.r + (this.tmpC2.r - this.tmpC.r) * m;
       this.cg[i] = this.tmpC.g + (this.tmpC2.g - this.tmpC.g) * m;
       this.cb[i] = this.tmpC.b + (this.tmpC2.b - this.tmpC.b) * m;
-      this.a0[i] = o2.alpha ?? 1;
+      this.a0[i] = (o2.alpha ?? 1) * this.thin;
       this.grav[i] = o2.gravity ?? 0;
       this.drag[i] = o2.drag ?? 0;
     }
@@ -61059,6 +61760,223 @@ function hash(x) {
   const s = Math.sin(x * 12.9898) * 43758.5453;
   return s - Math.floor(s);
 }
+const CLEAR = {
+  /** Light of the inside (additive share of the strike's colour) and the most that all insides on the screen may add together. */
+  fill: { slash: 0.18, ring: 0.13, flash: 0.15, arc: 0.12 },
+  cap: 0.4,
+  /** Width of the bright edge, m: a share of the radius between two limits. */
+  edge: { share: 0.05, min: 0.09, max: 0.26 },
+  /** Glow just behind the edge (three edges wide): what makes a strike feel heavy without a filled area. */
+  glow: 0.3,
+  /** The inside of a straight cut, which is a narrow streak. */
+  cut: 0.42,
+  /** How far inwards the inside of a ring goes, m: a share of the radius up to a limit. */
+  inside: { share: 0.2, max: 1.1 },
+  /** The outline of a slash before the bright front of the swing comes by. */
+  outline: 0.3,
+  /** Flash in the middle of a blast: small, bright, short. */
+  core: { share: 0.4, max: 1, life: 0.12 },
+  /** Clouds of dust and smoke: share of their usual density. */
+  dust: 0.45
+};
+const edgeWidth = (r) => Math.min(r * 0.4, Math.max(CLEAR.edge.min, Math.min(CLEAR.edge.max, r * CLEAR.edge.share)));
+class Fill {
+  constructor() {
+    __publicField(this, "sum", 0);
+    __publicField(this, "want", 0);
+    __publicField(this, "share", 1);
+  }
+  /** When the last frame asked for more than there is, everybody gets the same share of his wish. */
+  begin() {
+    this.share = this.want > CLEAR.cap ? CLEAR.cap / this.want : 1;
+    this.sum = 0;
+    this.want = 0;
+  }
+  /** Light an inside may use now. All together never pass the cap, not even in the frame where many strikes begin. */
+  ask(want, n = 1) {
+    this.want += want * n;
+    const got = Math.max(0, Math.min(want * n * this.share, CLEAR.cap - this.sum));
+    this.sum += got;
+    return got / n;
+  }
+  get used() {
+    return this.sum;
+  }
+}
+const FILL = new Fill();
+const RINGS$1 = 40, SLASHES = 12, RING_SEG = 48, SLASH_SEG = 24, ROWS = 5;
+const VERTS = RINGS$1 * (RING_SEG + 1) * ROWS + SLASHES * (SLASH_SEG + 1) * ROWS;
+const COL$1 = new Color(), E = new Euler(), COS = new Float32Array(RING_SEG + 1), SIN = new Float32Array(RING_SEG + 1);
+for (let i = 0; i <= RING_SEG; i++) {
+  COS[i] = Math.cos(i / RING_SEG * Math.PI * 2);
+  SIN[i] = Math.sin(i / RING_SEG * Math.PI * 2);
+}
+const SLASH_LIFE = 0.18;
+class ClearStrikes {
+  constructor() {
+    __publicField(this, "mesh");
+    __publicField(this, "rings", []);
+    __publicField(this, "slashes", []);
+    __publicField(this, "pos", new BufferAttribute(new Float32Array(VERTS * 3), 3).setUsage(DynamicDrawUsage));
+    __publicField(this, "col", new BufferAttribute(new Float32Array(VERTS * 4), 4).setUsage(DynamicDrawUsage));
+    __publicField(this, "index");
+    __publicField(this, "v", 0);
+    __publicField(this, "n", 0);
+    this.index = new BufferAttribute(new Uint16Array((RINGS$1 * RING_SEG + SLASHES * SLASH_SEG) * (ROWS - 1) * 6), 1).setUsage(DynamicDrawUsage);
+    const g = new BufferGeometry();
+    g.setAttribute("position", this.pos);
+    g.setAttribute("color", this.col);
+    g.setIndex(this.index);
+    g.setDrawRange(0, 0);
+    this.mesh = new Mesh(g, new MeshBasicMaterial({ vertexColors: true, transparent: true, blending: AdditiveBlending, depthWrite: false, side: DoubleSide, fog: false }));
+    this.mesh.name = "clear-strikes";
+    this.mesh.frustumCulled = false;
+    this.mesh.visible = false;
+    this.mesh.renderOrder = 16;
+    for (let i = 0; i < RINGS$1; i++) this.rings.push({ on: false, t: 0, life: 1, x: 0, y: 0, z: 0, r0: 0, r1: 1, a: 1, r: 1, g: 1, b: 1 });
+    for (let i = 0; i < SLASHES; i++) this.slashes.push({ on: false, t: 0, x: 0, y: 0, z: 0, reach: 1, wide: 1, arc: 2, side: 1, m: new Matrix4(), r: 1, g: 1, b: 1 });
+  }
+  clear() {
+    for (const r of this.rings) r.on = false;
+    for (const s of this.slashes) s.on = false;
+    this.mesh.visible = false;
+  }
+  /** The first free slot, else the one closest to its end. */
+  slot(list) {
+    let best = list[0];
+    for (const q of list) {
+      if (!q.on) return q;
+      if (q.t > best.t) best = q;
+    }
+    return best;
+  }
+  ring(x, y, z, r0, r12, life, color, a = 1) {
+    const q = this.slot(this.rings);
+    COL$1.setHex(color);
+    q.on = true;
+    q.t = 0;
+    q.life = life;
+    q.x = x;
+    q.y = y;
+    q.z = z;
+    q.r0 = r0;
+    q.r1 = r12;
+    q.a = a;
+    q.r = COL$1.r;
+    q.g = COL$1.g;
+    q.b = COL$1.b;
+  }
+  /** `arc` = the whole angle that hits, rad; `wide` under 1 squeezes a straight cut into a streak. */
+  slash(x, y, z, reach2, arc, wide, yaw, side, color) {
+    const q = this.slot(this.slashes);
+    COL$1.setHex(color);
+    q.on = true;
+    q.t = 0;
+    q.x = x;
+    q.y = y;
+    q.z = z;
+    q.reach = reach2;
+    q.wide = wide;
+    q.arc = Math.min(Math.PI * 2, arc);
+    q.side = side;
+    q.r = COL$1.r;
+    q.g = COL$1.g;
+    q.b = COL$1.b;
+    q.m.makeRotationFromEuler(E.set(side * 0.18, yaw, side * 0.25, "YXZ"));
+  }
+  update(dt) {
+    this.v = 0;
+    this.n = 0;
+    for (const q of this.slashes) if (q.on) {
+      q.t += dt;
+      if (q.t >= SLASH_LIFE) q.on = false;
+      else this.drawSlash(q);
+    }
+    for (const q of this.rings) if (q.on) {
+      q.t += dt;
+      if (q.t >= q.life) q.on = false;
+      else this.drawRing(q);
+    }
+    this.mesh.visible = this.n > 0;
+    if (!this.n) return;
+    this.mesh.geometry.setDrawRange(0, this.n);
+    this.pos.clearUpdateRanges();
+    this.col.clearUpdateRanges();
+    this.index.clearUpdateRanges();
+    this.pos.addUpdateRange(0, this.v * 3);
+    this.col.addUpdateRange(0, this.v * 4);
+    this.index.addUpdateRange(0, this.n);
+    this.pos.needsUpdate = this.col.needsUpdate = this.index.needsUpdate = true;
+  }
+  put(x, y, z, r, g, b, light) {
+    const P2 = this.pos.array, C2 = this.col.array, i = this.v * 3, c = this.v++ * 4;
+    P2[i] = x;
+    P2[i + 1] = y;
+    P2[i + 2] = z;
+    C2[c] = r;
+    C2[c + 1] = g;
+    C2[c + 2] = b;
+    C2[c + 3] = light;
+  }
+  /** Joins two neighbouring columns of ROWS points; the last one was just written. */
+  join() {
+    const I = this.index.array, b = this.v - ROWS, a = b - ROWS;
+    for (let k = 0; k < ROWS - 1; k++) {
+      I[this.n++] = a + k;
+      I[this.n++] = a + k + 1;
+      I[this.n++] = b + k + 1;
+      I[this.n++] = a + k;
+      I[this.n++] = b + k + 1;
+      I[this.n++] = b + k;
+    }
+  }
+  drawRing(q) {
+    const t2 = q.t / q.life, e = 1 - (1 - t2) ** 3, R = q.r0 + (q.r1 - q.r0) * e, w = edgeWidth(R), light = q.a * (1 - t2 * t2), fill = FILL.ask(CLEAR.fill.ring * q.a * (1 - t2)), inn = Math.max(0, R - w * 2.2 - Math.min(CLEAR.inside.max, R * CLEAR.inside.share));
+    for (let i = 0; i <= RING_SEG; i++) {
+      const c = COS[i], s = SIN[i];
+      this.put(q.x + c * inn, q.y, q.z + s * inn, q.r, q.g, q.b, 0);
+      this.put(q.x + c * (R - w * 2.2), q.y, q.z + s * (R - w * 2.2), q.r, q.g, q.b, fill);
+      this.put(q.x + c * (R - w), q.y, q.z + s * (R - w), q.r, q.g, q.b, fill + light * CLEAR.glow * 0.7);
+      this.put(q.x + c * (R - w * 0.6), q.y, q.z + s * (R - w * 0.6), q.r, q.g, q.b, light);
+      this.put(q.x + c * R, q.y, q.z + s * R, q.r, q.g, q.b, light);
+      if (i > 0) this.join();
+    }
+  }
+  /** The sector that is hit: a thin outline of its arc at once, a bright front runs along it with the swing and fades behind. */
+  drawSlash(q) {
+    const t2 = q.t / SLASH_LIFE, m = q.m.elements, w = edgeWidth(q.reach) * 1.5 / q.reach, front = t2 * 1.7 * 1.15, gone = 1 - t2 * t2, cut = q.wide < 1, fill = FILL.ask((cut ? CLEAR.cut : CLEAR.fill.slash) * gone);
+    const at2 = (a, d, light) => {
+      const lx = -Math.sin(a) * d * q.reach * q.wide, lz = -Math.cos(a) * d * q.reach;
+      this.put(q.x + m[0] * lx + m[8] * lz, q.y + m[1] * lx + m[9] * lz, q.z + m[2] * lx + m[10] * lz, q.r, q.g, q.b, light);
+    };
+    for (let i = 0; i <= SLASH_SEG; i++) {
+      const u2 = i / SLASH_SEG, a = q.side * (0.5 - u2) * q.arc, lag = front - u2, hot = lag < 0 ? 0 : Math.exp(-lag * 1.1), light = gone * Math.max(CLEAR.outline, hot);
+      at2(a, 0.35, 0);
+      at2(a, 1 - w * 3, fill * (lag < 0 ? 0.25 : 1));
+      at2(a, 1 - w, fill * (lag < 0 ? 0.25 : 1) + light * CLEAR.glow);
+      at2(a, 1 - w * 0.6, light);
+      at2(a, 1, light);
+      if (i > 0) this.join();
+    }
+  }
+}
+function clearCrescent(edge) {
+  const pos = [], idx2 = [], n = 16, half = 1.25;
+  const rows = edge ? [[1.03, -0.05, -0.17], [1.05, 0.05, -0.23], [1.03, 0.15, -0.17]] : [[1, -0.55, 0], [1.05, 0.05, -0.22], [0.96, 0.7, 0.05]];
+  for (let i = 0; i <= n; i++) {
+    const a = -half + 2 * half * i / n, k = Math.cos(a / half * (Math.PI / 2)), x = Math.sin(a), z = 0.55 - Math.cos(a);
+    for (const [sx, y, dz] of rows) pos.push(x * sx, y * k, z + dz * k);
+    if (i < n) for (const o2 of [0, 1]) {
+      const q = i * 3 + o2;
+      idx2.push(q, q + 1, q + 3, q + 1, q + 4, q + 3);
+    }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+  g.setIndex(idx2);
+  g.computeVertexNormals();
+  return g;
+}
 const O_HIT = { count: 5, speed: 7, dirX: 0, dirY: 0.3, dirZ: 0, spread: 0.8, life: 0.25, size: 0.22, color: 16777215, color2: 16773808, gravity: 10, drag: 3 };
 const O_CRIT = { count: 14, speed: 11, dirX: 0, dirY: 0.4, dirZ: 0, spread: 0.9, life: 0.35, size: 0.32, color: 16765503, color2: 16777215, gravity: 8, drag: 2.5 };
 const O_CHUNKS = { count: 9, speed: 5, up: 3, life: 0.7, size: 0.35, sizeEnd: 0.12, color: 7311194, color2: 3820080, gravity: 18, drag: 1, radius: 0.3 };
@@ -61082,8 +62000,9 @@ class VfxView {
     __publicField(this, "flashes", []);
     __publicField(this, "bolts", new BoltView());
     __publicField(this, "cb");
-    /** Relics mode: the arc of a slash is drawn, a narrow one is a straight cut. */
+    /** Relics mode: strikes are drawn see-through (clearStrikes.ts), a slash with its own arc, a narrow one as a straight cut. */
     __publicField(this, "cuts", false);
+    __publicField(this, "clearOnes", null);
     this.cb = cb;
     this.sparks = new ParticleSystem(1500, true);
     this.dust = new ParticleSystem(500, false);
@@ -61096,7 +62015,7 @@ class VfxView {
       mesh2.renderOrder = 18;
       mesh2.frustumCulled = false;
       this.group.add(mesh2);
-      this.flashes.push({ mesh: mesh2, t: 0, life: 0.3, alive: false, mat, r: 1 });
+      this.flashes.push({ mesh: mesh2, t: 0, life: 0.3, alive: false, mat, r: 1, soft: false });
     }
     const ringGeo = new RingGeometry(0.82, 1, 48, 1);
     ringGeo.rotateX(-Math.PI / 2);
@@ -61152,20 +62071,27 @@ class VfxView {
       f2.mesh.visible = false;
     }
     this.bolts.clear();
+    this.clearOnes?.clear();
   }
-  flash(x, y, z, r, life, color) {
+  flash(x, y, z, r, life, color, soft2 = this.cuts) {
     let f2 = this.flashes.find((q) => !q.alive);
     if (!f2) f2 = this.flashes.reduce((a, b) => a.t / a.life > b.t / b.life ? a : b);
     f2.alive = true;
     f2.t = 0;
     f2.life = life;
     f2.r = r;
+    f2.soft = soft2;
     f2.mat.color.setHex(color);
     f2.mesh.position.set(x, y, z);
     f2.mesh.scale.setScalar(r * 0.3);
     f2.mesh.visible = true;
+    if (soft2) this.flash(x, y, z, Math.min(CLEAR.core.max, r * CLEAR.core.share), CLEAR.core.life, color, false);
   }
-  ring(x, y, z, r0, r12, life, color, alpha = 1) {
+  ring(x, y, z, r0, r12, life, color, alpha = 1, own2 = this.cuts) {
+    if (this.clearOnes && own2) {
+      this.clearOnes.ring(x, y + 0.15, z, r0, r12, life, color, alpha);
+      return;
+    }
     let r = this.rings.find((q) => !q.alive);
     if (!r) r = this.rings.reduce((a, b) => a.t / a.life > b.t / b.life ? a : b);
     r.alive = true;
@@ -61191,7 +62117,13 @@ class VfxView {
   /** Drains the world's VFX queue. */
   consume(w) {
     const q = w.vfx;
+    FILL.begin();
     this.cuts = w.relics.on;
+    if (this.cuts && !this.clearOnes) {
+      this.clearOnes = new ClearStrikes();
+      this.group.add(this.clearOnes.mesh);
+    }
+    this.dust.thin = this.cuts ? CLEAR.dust : 1;
     for (let k = 0; k < q.count; k++) this.handle(q.items[k], w);
     q.clear();
   }
@@ -61242,7 +62174,7 @@ class VfxView {
         const col = e.color === 16777215 ? 16765514 : e.color;
         const big2 = e.b >= 1;
         this.flash(e.x, e.y, e.z, r, big2 ? 0.45 : 0.28, col);
-        this.ring(e.x, e.y - 0.3, e.z, 0.4, r * 1.2, big2 ? 0.5 : 0.32, col, 0.9);
+        this.ring(e.x, e.y - 0.3, e.z, 0.4, this.cuts ? r : r * 1.2, big2 ? 0.5 : 0.32, col, 0.9);
         S.emit(e.x, e.y, e.z, { count: Math.min(40, 10 + r * 4), speed: 5 + r * 2.5, life: 0.45, size: 0.45, sizeEnd: 0.1, color: col, color2: 16777215, gravity: 3, drag: 3, radius: r * 0.2 });
         D.emit(e.x, e.y, e.z, { count: Math.min(14, 4 + r * 1.5), speed: 2 + r, up: 1.5, life: 0.9, size: 0.9 + r * 0.2, sizeEnd: 2 + r * 0.3, color: 3814448, color2: 6969930, alpha: 0.45, gravity: -1.2, drag: 2.5, radius: r * 0.3 });
         this.cb.shake(Math.min(0.3, 0.04 + r * 0.025) * (big2 ? 1.6 : 1));
@@ -61276,7 +62208,7 @@ class VfxView {
         S.emit(e.x, e.y + 0.3, e.z, { count: 6, speed: 2, life: 0.4, size: 0.4, color: e.color, drag: 3, radius: e.a * 0.5 });
         break;
       case "enemyTelegraph":
-        this.ring(e.x, e.y, e.z, Math.max(0.5, e.a * 0.2), Math.max(1, e.a), Math.max(0.2, e.b || 0.6), e.color === 16777215 ? 16728096 : e.color, 0.9);
+        this.ring(e.x, e.y, e.z, Math.max(0.5, e.a * 0.2), Math.max(1, e.a), Math.max(0.2, e.b || 0.6), e.color === 16777215 ? 16728096 : e.color, 0.9, false);
         break;
       case "fireZone":
       case "poisonZone":
@@ -61285,7 +62217,7 @@ class VfxView {
       // zones are drawn continuously from sim state
       case "slam": {
         const r = e.a;
-        this.ring(e.x, e.y, e.z, 0.6, r * 1.15, 0.45, e.color === 16777215 ? 16773312 : e.color, 1);
+        this.ring(e.x, e.y, e.z, 0.6, this.cuts ? r : r * 1.15, 0.45, e.color === 16777215 ? 16773312 : e.color, 1);
         this.ring(e.x, e.y, e.z, 0.3, r * 0.7, 0.3, 16777215, 0.8);
         D.emit(e.x, e.y + 0.3, e.z, { count: 26 + Math.min(30, e.b * 2), speed: 9 + r, dirX: 0, dirY: 0.25, dirZ: 0, spread: 1, life: 0.8, size: 1, sizeEnd: 2.2, color: 13482904, color2: 10127984, gravity: 2, drag: 3.5, alpha: 0.6, radius: 0.5 });
         D.emit(e.x, e.y + 0.2, e.z, { count: 14, speed: 8, up: 7, life: 0.9, size: 0.3, sizeEnd: 0.2, color: 8350284, color2: 6126142, gravity: 25, radius: r * 0.3 });
@@ -61348,6 +62280,12 @@ class VfxView {
     }
   }
   slash(e) {
+    if (this.clearOnes && this.cuts) {
+      const cut = e.b > 0 && e.b < 1;
+      this.clearOnes.slash(e.x, e.y, e.z, e.a, cut ? 2.6 : e.b || 2.6, cut ? Math.max(0.55, e.a * e.b * 0.4) / e.a : 1, Math.atan2(-e.dirX, -e.dirZ), e.i & 1 ? 1 : -1, e.color);
+      this.edgeSparks(e);
+      return;
+    }
     let s = this.slashes.find((q) => !q.alive);
     if (!s) s = this.slashes.reduce((a, b) => a.t > b.t ? a : b);
     s.alive = true;
@@ -61357,11 +62295,14 @@ class VfxView {
     s.baseYaw = Math.atan2(-e.dirX, -e.dirZ);
     s.mat.color.setHex(e.color);
     s.mesh.position.set(e.x, e.y, e.z);
-    const narrow = this.cuts && e.b > 0 && e.b < 1;
-    s.sweep = narrow ? 0.12 : 0.6;
-    s.mesh.scale.set(narrow ? Math.max(0.55, e.a * e.b * 0.4) : e.a, 1, e.a);
+    s.sweep = 0.6;
+    s.mesh.scale.set(e.a, 1, e.a);
     s.mesh.rotation.set(s.side * 0.18, s.baseYaw, s.side * 0.25);
     s.mesh.visible = true;
+    this.edgeSparks(e);
+  }
+  /** A few sparks along the edge. */
+  edgeSparks(e) {
     O_SLASH.dirX = e.dirX;
     O_SLASH.dirZ = e.dirZ;
     O_SLASH.color = e.color;
@@ -61371,6 +62312,7 @@ class VfxView {
     this.sparks.update(dt);
     this.dust.update(dt);
     if (camera) this.bolts.update(dt, camera);
+    this.clearOnes?.update(dt);
     for (const f2 of this.flashes) {
       if (!f2.alive) continue;
       f2.t += dt;
@@ -61382,7 +62324,7 @@ class VfxView {
       }
       const e = 1 - (1 - t2) * (1 - t2);
       f2.mesh.scale.setScalar(f2.r * (0.35 + 0.75 * e));
-      f2.mat.opacity = 0.85 * (1 - t2) * (1 - t2);
+      f2.mat.opacity = f2.soft ? FILL.ask(CLEAR.fill.flash * (1 - t2)) : 0.85 * (1 - t2) * (1 - t2);
     }
     for (const r of this.rings) {
       if (!r.alive) continue;
@@ -62598,7 +63540,7 @@ class BossHazardView {
     const H = w.hazards ? w.hazards.items : [];
     for (let k = 0; k < H.length && !hidden; k++) {
       const h3 = H[k];
-      if (!h3.active) continue;
+      if (!h3.active || SKINS.abyss?.takes(h3)) continue;
       switch (h3.kind) {
         case "shot":
         case "bolt": {
@@ -62672,7 +63614,17 @@ class BossHazardView {
             S.fill.rotation.set(0, -h3.angle, 0);
             const em2 = S.edge.material, fm2 = S.fill.material;
             const tele = h3.dmg <= 0;
-            if (h3.struck) {
+            if (h3.struck && h3.stage === 1) {
+              const f2 = 1 - Math.min(1, (h3.t - h3.dur) / 0.4), c = Math.cos(h3.angle), s = Math.sin(h3.angle);
+              S.edge.position.x += c * h3.vy;
+              S.edge.position.z += s * h3.vy;
+              S.edge.scale.x = Math.max(0.01, h3.r - h3.vy);
+              em2.color.setHex(h3.color);
+              em2.opacity = 0.45;
+              S.fill.scale.set(h3.vy, 1, hw * 2);
+              fm2.color.setHex(16777215);
+              fm2.opacity = 0.6 * f2;
+            } else if (h3.struck) {
               const f2 = 1 - Math.min(1, (h3.t - h3.dur) / 0.3);
               S.fill.scale.set(h3.r, 1, hw * 2);
               fm2.color.setHex(16777215);
@@ -63744,7 +64696,8 @@ class DescentView {
       this.flyerGlow.setMatrixAt(fn, this.m);
       fn++;
     }
-    this.flyerMesh.count = this.flyerGlow.count = fn;
+    this.flyerGlow.count = fn;
+    this.flyerMesh.count = SKINS.crowd?.fallers ? 0 : fn;
     this.flyerMesh.instanceMatrix.needsUpdate = true;
     this.flyerGlow.instanceMatrix.needsUpdate = true;
     let an = 0;
@@ -65168,7 +66121,8 @@ function thornGeometry() {
   return merge(g);
 }
 class ForestFxView {
-  constructor() {
+  /** `painted`: the relics mode: bounce caps that cover their square body, and a turning mark over a shaman instead of a beam. */
+  constructor(painted = false) {
     __publicField(this, "group", new Group());
     __publicField(this, "pads");
     __publicField(this, "pods");
@@ -65195,6 +66149,8 @@ class ForestFxView {
     __publicField(this, "c", new Color());
     __publicField(this, "c2", new Color());
     __publicField(this, "time", 0);
+    __publicField(this, "painted");
+    this.painted = painted;
     this.group.name = "forest-fx";
     const lit = new MeshLambertMaterial({ vertexColors: true });
     const glow2 = new MeshLambertMaterial({ vertexColors: true, emissive: 3160624 });
@@ -65209,7 +66165,7 @@ class ForestFxView {
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2
     });
-    this.pads = inst(padGeometry(), glow2, PAD_CAP, 0, true);
+    this.pads = inst(painted ? padGeometry$1() : padGeometry(), glow2, PAD_CAP, 0, true);
     this.pods = inst(podGeometry(), glow2, POD_CAP, 0, true);
     this.thorns = inst(thornGeometry(), lit, ZONE_CAP$2 * THORNS);
     const disc = new CircleGeometry(1, 28);
@@ -65222,7 +66178,7 @@ class ForestFxView {
     this.lobs = inst(new IcosahedronGeometry(1, 0), new MeshBasicMaterial({ color: 16777215 }), LOB_CAP * 3, 3);
     const beam = new CylinderGeometry(0.16, 0.5, 9, 7, 1, true);
     beam.translate(0, 4.5 + 2.6, 0);
-    this.beacon = inst(beam, flat2(0.32, true), BEACONS, 5);
+    this.beacon = painted ? inst(shamanMark(), new MeshBasicMaterial({ vertexColors: true }), BEACONS) : inst(beam, flat2(0.32, true), BEACONS, 5);
     this.carpetPos = new Float32Array(ZONE_CAP$2 * CARPET_V * 3);
     this.carpetCol = new Float32Array(ZONE_CAP$2 * CARPET_V * 4);
     const idx2 = [];
@@ -65286,8 +66242,9 @@ class ForestFxView {
       const wob = t2 < 1.2 ? Math.cos(t2 * 22) * Math.exp(-t2 * 4) * 0.42 : Math.sin(this.time * 2 + k) * 0.02;
       const h3 = o2.top - T2.rawHeight(o2.x, o2.z) + 0.25;
       this.p.set(o2.x, o2.top - 0.02 - Math.max(0, wob) * h3 * 0.4, o2.z);
-      this.e.set(0, k * 1.7, 0);
+      this.e.set(0, this.painted ? 0 : k * 1.7, 0);
       this.q.setFromEuler(this.e);
+      if (this.painted) this.p.y = o2.top - Math.max(0, wob) * h3 * 0.4;
       this.s.set(o2.r * (1 + wob * 0.25), o2.r * (1 - wob * 0.6), o2.r * (1 + wob * 0.25));
       this.put(this.pads, 16777215, t2 < 0.4 ? 1.6 : 1 + 0.12 * Math.sin(this.time * 3 + k));
     }
@@ -65430,7 +66387,7 @@ class ForestFxView {
     }
     flush(this.lobs);
   }
-  /** «Корневик» is the priority target: a warm pillar of light marks him over the horde. */
+  /** «Корневик» is the priority target: a warm pillar of light marks him over the horde (relics mode: a turning mark, a beam means a chest there). */
   drawBeacons(w) {
     const E2 = w.enemies;
     this.beacon.n = 0;
@@ -65439,6 +66396,16 @@ class ForestFxView {
       const i = E2.active[k];
       if (E2.ai[i] !== AI_SUPPORT || E2.spawnT[i] < 0.3) continue;
       const cast2 = E2.st[i] === 1 ? 1 + E2.stT[i] * 1.6 : 1, sc = E2.scale[i];
+      if (this.painted) {
+        const slow = this.time * (E2.st[i] === 1 ? 7 : 1.6) + i, k2 = Math.min(1.7, cast2);
+        this.p.set(E2.x[i], E2.y[i] + sc * (4.35 + 0.12 * Math.sin(this.time * 3 + i)), E2.z[i]);
+        this.s.set(0.8 * k2 * sc, 0.95 * sc, 0.8 * k2 * sc);
+        this.e.set(0, slow, 0);
+        this.q.setFromEuler(this.e);
+        this.put(this.beacon, 16777215, E2.st[i] === 1 ? 1.25 : 1);
+        if (this.beacon.n >= BEACONS) break;
+        continue;
+      }
       this.p.set(E2.x[i], E2.y[i], E2.z[i]);
       this.s.set(cast2 * sc, sc, cast2 * sc);
       this.put(this.beacon, FOREST_PAL.glow, 0.8 + 0.2 * Math.sin(this.time * 4 + i));
@@ -65574,9 +66541,10 @@ class WorldContentView {
     __publicField(this, "ability3", new Ability3View());
     __publicField(this, "allies", new AllyView());
     __publicField(this, "portal", new PortalView());
-    __publicField(this, "forestFx", new ForestFxView());
+    __publicField(this, "forestFx");
     __publicField(this, "powers", new PowersView());
     __publicField(this, "errorLogged", false);
+    this.forestFx = new ForestFxView(world.mode === "relics");
     this.group.name = "world-content";
     this.group.add(this.bosses.group, this.hazards.group, this.objects.group, this.jars.group, this.charge.group, this.descent.group, this.powers.group);
     this.group.add(this.bosses3.group, this.ability3.group, this.allies.group, this.portal.group, this.forestFx.group);
@@ -65868,8 +66836,8 @@ class AbilityView {
     this.sunAura.visible = false;
   }
 }
-function cloud(pos, nor, col, x, y, z, w, rng) {
-  const side = new Color().setHex(WORLD.cloudSide), top = new Color().setHex(WORLD.cloud), k = new Color(), ry = rng.range(0, 6.28), c = Math.cos(ry), s = Math.sin(ry), n = rng.int(4, 6);
+function cloud(pos, nor, col, x, y, z, w, rng, style) {
+  const side = new Color().setHex(style.cloud.side), top = new Color().setHex(style.cloud.top), k = new Color(), ry = rng.range(0, 6.28), c = Math.cos(ry), s = Math.sin(ry), n = rng.int(4, 6);
   for (let i = 0; i < n; i++) {
     const u2 = n > 1 ? i / (n - 1) - 0.5 : 0, r = w * rng.range(0.24, 0.37) * (1 - Math.abs(u2) * 0.7), px2 = u2 * w * 1.3 + rng.range(-0.06, 0.06) * w, pz2 = rng.range(-0.2, 0.2) * w, py2 = i % 2 ? w * 0.05 : 0;
     const g = new SphereGeometry(r, 9, 6), p2 = g.attributes.position, idx2 = g.index;
@@ -65886,31 +66854,31 @@ function cloud(pos, nor, col, x, y, z, w, rng) {
     g.dispose();
   }
 }
-function cloudMesh(list, rng, mat) {
+function cloudMesh(list, rng, mat, style) {
   const pos = [], nor = [], col = [], g = new BufferGeometry();
-  for (const [x, y, z, w] of list) cloud(pos, nor, col, x, y, z, w, rng);
+  for (const [x, y, z, w] of list) cloud(pos, nor, col, x, y, z, w, rng, style);
   g.setAttribute("position", new Float32BufferAttribute(pos, 3));
   g.setAttribute("normal", new Float32BufferAttribute(nor, 3));
   g.setAttribute("color", new Float32BufferAttribute(col, 3));
   return new Mesh(g, mat);
 }
-function shardsScenery(seed, base2) {
+function shardsScenery(seed, base2, style = SHARDS_STYLE) {
   const rng = new Rng(seed * 13 + 7), at2 = (a, r, y, w) => [Math.cos(a) * r, y, Math.sin(a) * r, w];
   const soft2 = base2.clone();
-  soft2.emissive.setHex(14675698);
+  soft2.emissive.setHex(style.cloud.glow);
   soft2.emissiveIntensity = 0.42;
-  const cloudMat = paintMaterial(soft2, null, "cloud");
+  const cloudMat = paintMaterial(soft2, null, "cloud", void 0, style.ambient);
   soft2.dispose();
   const high = [0, 1, 2, 3, 4, 5, 6].map((i) => at2(i / 7 * 6.283 + rng.range(-0.3, 0.3), rng.range(420, 620), rng.range(14, 60), rng.range(60, 120)));
   const low2 = Array.from({ length: 15 }, (_, i) => at2(i / 15 * 6.283 * 3 + rng.range(-0.2, 0.2), 175 + i % 5 * 85 + rng.range(-25, 25), rng.range(-120, -48) - i % 5 * 8, rng.range(55, 115)));
-  const b = new Bag();
+  const b = new Bag(style.tone);
   for (let i = 0; i < 13; i++) {
     const a = i / 13 * Math.PI * 2 + rng.range(-0.16, 0.16), near2 = i % 4 === 1, r = near2 ? rng.range(235, 275) : rng.range(300, 540), R = near2 ? rng.range(15, 22) : rng.range(18, 40), x = Math.cos(a) * r, z = Math.sin(a) * r, y = rng.range(-62, 22) + (near2 ? 8 : 0);
     islet(b, x, y, z, R, R * rng.range(1.7, 2.3), 13, seed + i * 7);
     const n = 3 + i % 3, big2 = R / 17;
     for (let k = 0; k < n; k++) {
       const g2 = rng.range(0, 6.28), d = R * rng.range(0.3, 0.72);
-      pine(b, x + Math.cos(g2) * d, y, z + Math.sin(g2) * d, g2, big2 * rng.range(0.9, 1.5), rng.next(), false);
+      style.tree(b, x + Math.cos(g2) * d, y, z + Math.sin(g2) * d, g2, big2 * rng.range(0.9, 1.5), rng.next(), false);
     }
     if (i % 4 === 1) tower(b, x + R * 0.15, y, z, 0, 0.5, big2 * rng.range(26, 36), big2 * 3.1, false);
     else if (i % 2 === 0) spire(b, x, y, z, R * 0.42, R * rng.range(0.8, 1.5), seed + i);
@@ -65919,13 +66887,12 @@ function shardsScenery(seed, base2) {
   g.deleteAttribute("aThr");
   g.deleteAttribute("aCrack");
   return {
-    high: cloudMesh(high, rng, cloudMat),
-    low: cloudMesh(low2, rng, cloudMat),
-    islands: new Mesh(g, paintMaterial(base2, null, "far")),
+    high: cloudMesh(high, rng, cloudMat, style),
+    low: cloudMesh(low2, rng, cloudMat, style),
+    islands: new Mesh(g, paintMaterial(base2, null, "far", void 0, style.ambient)),
     // clear blue comes down close to the horizon, a pale band lies on it; no disc of the sun
-    dome: (
-      /* glsl */
-      `
+    dome: style.dome ?? /* glsl */
+    `
         uniform vec3 uTop, uHorizon, uAbyssMid, uAbyssDeep;
         varying vec3 vDir;
         void main() {
@@ -65934,7 +66901,6 @@ function shardsScenery(seed, base2) {
           gl_FragColor = vec4( col, 1.0 );
           #include <colorspace_fragment>
         }`
-    )
   };
 }
 class GameRenderer {
@@ -65949,10 +66915,12 @@ class GameRenderer {
     __publicField(this, "terrainView");
     __publicField(this, "terrainVersion");
     __publicField(this, "sky");
-    /** Relics mode: the approved look of floor 1 (render/shards). The forest keeps the old sky. */
+    /** Relics mode: the approved look of floor 1 (render/shards) and its evening on floor 2 (forest/groveLook.ts), whose sky is made on the first visit. */
     __publicField(this, "painted");
     __publicField(this, "plainSky");
     __publicField(this, "paintedSky", null);
+    __publicField(this, "groveSky", null);
+    __publicField(this, "skySeed");
     __publicField(this, "playerView", new PlayerView());
     __publicField(this, "enemyView", new EnemyView());
     __publicField(this, "gemView", new GemView());
@@ -66005,13 +66973,14 @@ class GameRenderer {
     this.scene.add(this.sun, this.sun.target);
     this.staticMat = new MeshLambertMaterial({ vertexColors: true });
     this.painted = world.mode === "relics";
+    this.skySeed = world.seed;
     this.sky = this.plainSky = new SkyView(world.seed, this.staticMat, this.sunOffset);
     this.scene.add(this.sky.group);
     if (this.painted) {
       this.paintedSky = new SkyView(world.seed, this.staticMat, this.sunOffset, shardsScenery(world.seed, this.staticMat));
       this.scene.add(this.paintedSky.group);
     }
-    this.terrainView = createFloorView(world.terrain, this.staticMat, this.painted);
+    this.terrainView = createFloorView(world.terrain, this.staticMat, this.painted, world);
     this.terrainVersion = world.terrainVersion;
     this.scene.add(this.terrainView.group);
     this.scene.add(this.playerView.root);
@@ -66027,7 +66996,7 @@ class GameRenderer {
     this.applyBiome(world.terrain.biome);
     this.content = new WorldContentView(world, this.staticMat);
     this.scene.add(this.content.group);
-    if (world.mode === "relics") __vitePreload(() => import("./chars-DUX9Wltx.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m) => {
+    if (world.mode === "relics") __vitePreload(() => import("./chars-Chj4nwlz.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m) => {
       this.chars = new m.CharacterModels(this.scene, this.rig.camera);
     }).catch((e) => console.warn("[descent] character models not loaded", e));
     this.rig = new CameraRig(1);
@@ -66036,7 +67005,11 @@ class GameRenderer {
   }
   /** S3: sky, fog and lights of a biome (values in theme.ts). */
   applyBiome(id2) {
-    const P2 = id2 === "shards" ? this.paintedSky : null, L = P2 ? SHARDS_LOOK : BIOME_LOOK[id2];
+    if (this.painted && id2 === "forest" && !this.groveSky) {
+      this.groveSky = new SkyView(this.skySeed + 31, this.staticMat, this.sunOffset.set(SUN.x, SUN.y, SUN.z), shardsScenery(this.skySeed + 31, this.staticMat, GROVE_STYLE));
+      this.scene.add(this.groveSky.group);
+    }
+    const P2 = id2 === "shards" ? this.paintedSky : this.groveSky, L = !P2 ? BIOME_LOOK[id2] : id2 === "forest" ? GROVE_LOOK : SHARDS_LOOK;
     this.sky.group.visible = false;
     this.sky = P2 ?? this.plainSky;
     this.sky.group.visible = true;
@@ -66067,7 +67040,7 @@ class GameRenderer {
   onWorldReset(w) {
     if (w.terrainVersion !== this.terrainVersion) {
       this.terrainView.dispose();
-      this.terrainView = createFloorView(w.terrain, this.staticMat, this.painted);
+      this.terrainView = createFloorView(w.terrain, this.staticMat, this.painted, w);
       this.terrainVersion = w.terrainVersion;
       this.scene.add(this.terrainView.group);
       this.applyBiome(w.terrain.biome);
@@ -66140,6 +67113,7 @@ class GameRenderer {
     }
     this.vfx.update(dt, this.rig.camera);
     this.terrainView.update(dt, this.rig.camera.position);
+    this.terrainView.step?.(w);
     this.content.update(w, dt, this.rig.camera, this.interp);
     this.rig.room = this.chars?.room ?? 0;
     this.rig.update(w, this.interp, dt, this.titleMode);
@@ -70215,6 +71189,9 @@ function createSfx() {
 const ENDPOINT = "https://api2.amplitude.com/2/httpapi";
 const DEVICE_KEY = "descent.anon.v1";
 const OFF_KEY = "descent.noanalytics";
+const PENDING_KEY = "descent.pending.v1";
+const PENDING_MAX = 400;
+const PENDING_DAYS = 6;
 const FALLBACK_CONFIG = "https://sergeyafin3-a11y.github.io/the-descent-play/analytics-config.json";
 const BUILD_VERSION = buildLabel();
 function randomId() {
@@ -70238,6 +71215,11 @@ class Amplitude {
     /** For the in-game check: how many events were accepted by Amplitude. */
     __publicField(this, "sent", 0);
     __publicField(this, "lastError", "");
+    /** How the last send ended, for the line on the results screen. */
+    __publicField(this, "delivery", "idle");
+    __publicField(this, "onDelivery", null);
+    /** Sent or queued, not yet confirmed by Amplitude, by insert_id (oldest first). */
+    __publicField(this, "waiting", /* @__PURE__ */ new Map());
     this.local = !telemetryAllowed(TEST_MODE, BUILD);
     let off = this.local;
     try {
@@ -70276,12 +71258,22 @@ class Amplitude {
       }
     }
     if (!this.key) return;
+    const old = this.loadPending();
+    for (const e of old) this.waiting.set(e.insert_id, e);
+    this.queue.unshift(...old);
     this.timer = setInterval(() => this.flush(), 15e3);
-    window.addEventListener("pagehide", () => this.flush(true));
+    window.addEventListener("pagehide", () => {
+      this.flush(true);
+      this.savePending();
+    });
     this.flush();
   }
   get active() {
     return !this.disabled && this.key !== null;
+  }
+  /** Events of this page and earlier visits that Amplitude has not confirmed yet. */
+  get unconfirmed() {
+    return this.waiting.size;
   }
   newSession() {
     this.sessionId = Date.now();
@@ -70290,7 +71282,7 @@ class Amplitude {
     if (this.local && recordedEvents.length < 5e3) recordedEvents.push({ name, props });
     if (this.disabled) return;
     if (this.queue.length > 400) this.queue.shift();
-    this.queue.push({
+    const e = {
       device_id: this.deviceId,
       event_type: name,
       time: Date.now(),
@@ -70299,7 +71291,10 @@ class Amplitude {
       event_properties: props,
       app_version: BUILD_VERSION,
       platform: "Web"
-    });
+    };
+    this.queue.push(e);
+    this.waiting.set(e.insert_id, e);
+    if (this.waiting.size > PENDING_MAX) this.waiting.delete(this.waiting.keys().next().value);
     if (this.key && this.queue.length >= 30) this.flush();
   }
   flush(beacon = false) {
@@ -70315,16 +71310,41 @@ class Amplitude {
       } catch {
       }
     }
+    const done2 = (ok, drop) => {
+      if (ok || drop) for (const e of events) this.waiting.delete(e.insert_id);
+      else this.queue.unshift(...events);
+      this.delivery = ok ? "ok" : "failed";
+      this.savePending();
+      this.onDelivery?.();
+    };
     fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "*/*" }, body, keepalive: body.length < 6e4 }).then((r) => {
-      if (r.ok) this.sent += events.length;
-      else {
+      if (r.ok) {
+        this.sent += events.length;
+        done2(true, false);
+      } else {
         this.lastError = `HTTP ${r.status}`;
-        if (r.status >= 500 || r.status === 429) this.queue.unshift(...events);
+        done2(false, r.status < 500 && r.status !== 429);
       }
     }).catch((e) => {
       this.lastError = String(e);
-      this.queue.unshift(...events);
+      done2(false, false);
     });
+  }
+  loadPending() {
+    try {
+      const v = JSON.parse(localStorage.getItem(PENDING_KEY) ?? "[]");
+      const after = Date.now() - PENDING_DAYS * 864e5;
+      return Array.isArray(v) ? v.filter((e) => e && typeof e.insert_id === "string" && e.device_id === this.deviceId && e.time > after).slice(-PENDING_MAX) : [];
+    } catch {
+      return [];
+    }
+  }
+  savePending() {
+    try {
+      if (this.waiting.size === 0) localStorage.removeItem(PENDING_KEY);
+      else localStorage.setItem(PENDING_KEY, JSON.stringify([...this.waiting.values()]));
+    } catch {
+    }
   }
 }
 const byRef = /* @__PURE__ */ new Map();
@@ -70610,6 +71630,136 @@ class MinuteStats {
     return out;
   }
 }
+const KEY = "descent.runlog.v1";
+const MAX_RUNS = 5;
+const MAX_EVENTS = 4e3;
+const MAX_CHARS = 15e5;
+function store() {
+  try {
+    return typeof localStorage === "undefined" ? null : localStorage;
+  } catch {
+    return null;
+  }
+}
+class RunLog {
+  constructor(on) {
+    __publicField(this, "run", null);
+    __publicField(this, "t0", 0);
+    this.on = on;
+  }
+  begin(build, mode) {
+    if (!this.on) return;
+    this.run = { id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`, build, mode, started: (/* @__PURE__ */ new Date()).toISOString(), events: [] };
+    this.t0 = Date.now();
+  }
+  add(e, p2) {
+    const r = this.run;
+    if (!r || r.events.length >= MAX_EVENTS) return;
+    r.events.push({ e, t: Date.now() - this.t0, p: p2 });
+    if (e === "run_minute" || e === "fight_end") this.save();
+  }
+  end() {
+    if (!this.run) return;
+    this.run.ended = (/* @__PURE__ */ new Date()).toISOString();
+    this.save();
+    this.run = null;
+  }
+  /** Saved runs, newest first. */
+  runs() {
+    try {
+      const v = JSON.parse(store()?.getItem(KEY) ?? "[]");
+      return Array.isArray(v) ? v : [];
+    } catch {
+      return [];
+    }
+  }
+  save() {
+    const s = store(), r = this.run;
+    if (!s || !r) return;
+    const list = [r, ...this.runs().filter((x) => x.id !== r.id)].slice(0, MAX_RUNS);
+    for (; ; ) {
+      const text = JSON.stringify(list);
+      if (text.length <= MAX_CHARS || list.length === 1) {
+        try {
+          s.setItem(KEY, text);
+          return;
+        } catch {
+          if (list.length === 1) return;
+        }
+      }
+      list.pop();
+    }
+  }
+}
+function deliveryText(amp) {
+  if (amp.disabled) return "Статистика выключена в этом браузере, лог забега сохранён.";
+  if (!amp.active) return "Статистика не отправлена: не загрузились настройки.";
+  if (amp.delivery === "failed") return amp.lastError.startsWith("HTTP") ? `Статистика не дошла (${amp.lastError}), лог забега сохранён.` : "Статистика не дошла: нет сети или её режет блокировщик рекламы. Лог забега сохранён.";
+  if (amp.unconfirmed === 0) return "Статистика забега отправлена.";
+  return "Отправляю статистику забега…";
+}
+function logFileName(build, at2) {
+  const p2 = (n) => String(n).padStart(2, "0");
+  return `the-descent-${build.replace(/[^\w.-]+/g, "_")}-${at2.getFullYear()}${p2(at2.getMonth() + 1)}${p2(at2.getDate())}-${p2(at2.getHours())}${p2(at2.getMinutes())}.json`;
+}
+class RunLogBar {
+  constructor(root, amp, log, build) {
+    __publicField(this, "el");
+    __publicField(this, "text");
+    __publicField(this, "timer", null);
+    this.amp = amp;
+    this.log = log;
+    this.build = build;
+    this.el = document.createElement("div");
+    this.el.style.cssText = "position:fixed;left:12px;bottom:12px;max-width:min(560px,calc(100% - 24px));display:none;align-items:center;gap:10px;flex-wrap:wrap;font:12px/1.4 system-ui,sans-serif;color:rgba(255,255,255,.75);background:rgba(0,0,0,.5);padding:6px 10px;border-radius:6px;z-index:50;pointer-events:auto";
+    this.text = document.createElement("span");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Скачать лог забегов";
+    b.tabIndex = -1;
+    b.style.cssText = "font:inherit;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:2px 8px;cursor:pointer";
+    b.addEventListener("mousedown", (e) => e.preventDefault());
+    b.addEventListener("click", () => {
+      b.blur();
+      this.download();
+    });
+    this.el.appendChild(this.text);
+    this.el.appendChild(b);
+    root.appendChild(this.el);
+    amp.onDelivery = () => this.update();
+  }
+  /** After the run: shown once the results screen is up. */
+  show() {
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      this.timer = null;
+      this.update();
+      this.el.style.display = "flex";
+    }, 1200);
+  }
+  hide() {
+    if (this.timer) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+    this.el.style.display = "none";
+  }
+  update() {
+    this.text.textContent = deliveryText(this.amp);
+  }
+  download() {
+    const runs = this.log.runs();
+    if (runs.length === 0) return;
+    const blob = new Blob([JSON.stringify({ game: "The Descent", saved: (/* @__PURE__ */ new Date()).toISOString(), runs }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = logFileName(this.build, /* @__PURE__ */ new Date());
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5e3);
+  }
+}
 const r1 = (v) => Math.round(v * 10) / 10;
 const offerId = (c) => c.type === "ability" ? `ability:${c.def.id}:${c.level}` : c.type === "evolution" ? `evolution:${c.def.id}` : `upgrade:${c.def.id}`;
 class GameAnalytics {
@@ -70631,6 +71781,9 @@ class GameAnalytics {
     // S3
     __publicField(this, "altars", 0);
     __publicField(this, "notice", null);
+    /** Every run is also kept in this browser (runLog.ts), to download when the statistics did not arrive. */
+    __publicField(this, "log", new RunLog(!TEST_MODE.on));
+    __publicField(this, "bar", null);
     // ---- relics mode
     __publicField(this, "logged", 0);
     __publicField(this, "cards", []);
@@ -70673,10 +71826,13 @@ class GameAnalytics {
   }
   track(name, props) {
     const S = this.w.relics;
-    this.amp.track(name, S.on ? { ...props, mode: "relics", hero: S.hero.id, groups: [...S.groups] } : { ...props, mode: "classic" });
+    const p2 = S.on ? { ...props, mode: "relics", hero: S.hero.id, groups: [...S.groups] } : { ...props, mode: "classic" };
+    this.amp.track(name, p2);
+    this.log.add(name, p2);
   }
   /** One line on the start screen about the anonymous statistics. */
   mountNotice(root) {
+    if (!TEST_MODE.on) this.bar = new RunLogBar(root, this.amp, this.log, BUILD_VERSION);
     if (this.amp.disabled) return;
     const d = document.createElement("div");
     d.textContent = "Игра отправляет анонимную статистику забегов для настройки баланса: без IP-адреса и личных данных.";
@@ -70685,6 +71841,7 @@ class GameAnalytics {
     this.notice = d;
   }
   showNotice(on) {
+    if (on) this.bar?.hide();
     if (this.notice) this.notice.style.display = on ? "" : "none";
   }
   runStart(weaponId, props = {}) {
@@ -70703,6 +71860,8 @@ class GameAnalytics {
     this.results.length = 0;
     for (const k of Object.keys(this.used)) delete this.used[k];
     this.amp.newSession();
+    this.bar?.hide();
+    this.log.begin(BUILD_VERSION, this.w.relics.on ? "relics" : "classic");
     this.running = true;
     this.track("run_start", { weapon: weaponId, hero: this.w.loadout.hero, build: BUILD_VERSION, ...props });
     this.cheated = false;
@@ -70874,7 +72033,9 @@ class GameAnalytics {
       ...this.relicSummary(),
       fights: this.stats.fights.map((f2, k) => `${f2.kind}@${f2.floor}:${f2.seconds}s:${(w.relics.on ? this.results[k] === "boss_dead" && f2.won : f2.won) ? "won" : "lost"}`)
     });
+    this.log.end();
     this.amp.flush();
+    if (outcome !== "restart") this.bar?.show();
   }
   /** Page closed mid-run. */
   pageHide() {
@@ -71895,7 +73056,7 @@ function start() {
     boot(null);
     return;
   }
-  __vitePreload(() => import("./app-SlbYMktt.js").then((n) => n.W), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then((m) => boot(m.RelicsApp)).catch((e) => {
+  __vitePreload(() => import("./app-Df31AOqN.js").then((n) => n.W), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then((m) => boot(m.RelicsApp)).catch((e) => {
     console.error("[descent] the game did not load", e);
     const d = document.getElementById("ui");
     if (d) d.textContent = "Игра не загрузилась. Обновите страницу.";
@@ -71904,211 +73065,217 @@ function start() {
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
 else start();
 export {
-  relicFound as $,
+  fusionAsk as $,
   AdditiveBlending as A,
   BoxGeometry as B,
   Color as C,
   DoubleSide as D,
   EXTRA_WEAPONS as E,
-  Float32BufferAttribute as F,
+  FILL as F,
   Group as G,
-  countOf as H,
+  roman as H,
   InstancedMesh as I,
-  relicOffers as J,
-  cardId as K,
-  hudCard as L,
+  countOf as J,
+  relicOffers as K,
+  cardId as L,
   MeshBasicMaterial as M,
-  canRisk as N,
+  hudCard as N,
   OctahedronGeometry as O,
-  rankRows as P,
+  canRisk as P,
   Quaternion as Q,
   RingGeometry as R,
   SNAIL as S,
   TetrahedronGeometry as T,
-  relicRisk as U,
+  rankRows as U,
   Vector3 as V,
-  relicReroll as W,
-  relicPick as X,
-  toggleStar as Y,
-  relicBlock as Z,
-  fusionAsk as _,
+  relicRisk as W,
+  relicReroll as X,
+  relicPick as Y,
+  toggleStar as Z,
+  relicBlock as _,
   AI_SNAIL as a,
-  LineLoop as a$,
-  fuse as a0,
-  leaveFusions as a1,
-  chooseRelic as a2,
-  relicsHud as a3,
-  runStats as a4,
-  moveFocus as a5,
-  clock as a6,
-  big as a7,
-  hudStatCards as a8,
-  TEST_MODE as a9,
-  LinearSRGBColorSpace as aA,
-  SRGBColorSpace as aB,
-  SpotLight as aC,
-  PointLight as aD,
-  DirectionalLight as aE,
-  Object3D as aF,
-  TextureLoader as aG,
-  ImageBitmapLoader as aH,
-  BufferAttribute as aI,
-  InterleavedBuffer as aJ,
-  LinearMipmapLinearFilter as aK,
-  NearestMipmapLinearFilter as aL,
-  LinearMipmapNearestFilter as aM,
-  NearestMipmapNearestFilter as aN,
-  LinearFilter as aO,
-  NearestFilter as aP,
-  RepeatWrapping as aQ,
-  MirroredRepeatWrapping as aR,
-  ClampToEdgeWrapping as aS,
-  PointsMaterial as aT,
-  Material as aU,
-  LineBasicMaterial as aV,
-  MeshStandardMaterial as aW,
-  PropertyBinding as aX,
-  SkinnedMesh as aY,
-  LineSegments as aZ,
-  Line as a_,
-  RELIC_HEROES as aa,
-  runContent as ab,
-  RELIC_GROUP_BY_ID as ac,
-  __vitePreload as ad,
-  FUSIONS as ae,
-  fightView as af,
-  calm as ag,
-  mapView as ah,
-  mapIsland as ai,
-  formOf as aj,
-  inGroup as ak,
-  offerFusions as al,
-  rankUp as am,
-  gainCurse as an,
-  gainRelic as ao,
-  RELIC_HERO_BY_ID as ap,
-  selectRelicHero as aq,
-  shelter as ar,
-  FUSION_RULES as as,
-  TrianglesDrawMode as at,
-  TriangleFanDrawMode as au,
-  TriangleStripDrawMode as av,
-  Loader as aw,
-  LoaderUtils as ax,
-  FileLoader as ay,
-  MeshPhysicalMaterial as az,
+  LineSegments as a$,
+  relicFound as a0,
+  fuse as a1,
+  leaveFusions as a2,
+  chooseRelic as a3,
+  relicsHud as a4,
+  runStats as a5,
+  moveFocus as a6,
+  clock as a7,
+  big as a8,
+  hudStatCards as a9,
+  MeshPhysicalMaterial as aA,
+  LinearSRGBColorSpace as aB,
+  SRGBColorSpace as aC,
+  SpotLight as aD,
+  PointLight as aE,
+  DirectionalLight as aF,
+  Object3D as aG,
+  TextureLoader as aH,
+  ImageBitmapLoader as aI,
+  BufferAttribute as aJ,
+  InterleavedBuffer as aK,
+  LinearMipmapLinearFilter as aL,
+  NearestMipmapLinearFilter as aM,
+  LinearMipmapNearestFilter as aN,
+  NearestMipmapNearestFilter as aO,
+  LinearFilter as aP,
+  NearestFilter as aQ,
+  RepeatWrapping as aR,
+  MirroredRepeatWrapping as aS,
+  ClampToEdgeWrapping as aT,
+  PointsMaterial as aU,
+  Material as aV,
+  LineBasicMaterial as aW,
+  MeshStandardMaterial as aX,
+  PropertyBinding as aY,
+  BufferGeometry as aZ,
+  SkinnedMesh as a_,
+  TEST_MODE as aa,
+  RELIC_HEROES as ab,
+  runContent as ac,
+  RELIC_GROUP_BY_ID as ad,
+  __vitePreload as ae,
+  FUSIONS as af,
+  fightView as ag,
+  calm as ah,
+  mapView as ai,
+  mapIsland as aj,
+  formOf as ak,
+  inGroup as al,
+  offerFusions as am,
+  rankUp as an,
+  gainCurse as ao,
+  gainRelic as ap,
+  RELIC_HERO_BY_ID as aq,
+  selectRelicHero as ar,
+  shelter as as,
+  FUSION_RULES as at,
+  TrianglesDrawMode as au,
+  TriangleFanDrawMode as av,
+  TriangleStripDrawMode as aw,
+  Loader as ax,
+  LoaderUtils as ay,
+  FileLoader as az,
   Matrix4 as b,
-  STAMP_EVERY as b$,
-  Points as b0,
-  PerspectiveCamera as b1,
-  MathUtils as b2,
-  OrthographicCamera as b3,
-  Skeleton as b4,
-  AnimationClip as b5,
-  Bone as b6,
-  InterpolateDiscrete as b7,
-  InterpolateLinear as b8,
-  InterleavedBufferAttribute as b9,
-  MARK_WIND as bA,
-  HU_TRAPS as bB,
-  HU_BURST as bC,
-  BURST_N as bD,
-  HU_BOLT as bE,
-  BOLT_WIND as bF,
-  TX_STAMP as bG,
-  TX_COINS as bH,
-  FAN_WIND as bI,
-  TX_SEIZE as bJ,
-  CHAIN_TIME as bK,
-  TX_LEAP as bL,
-  LEAP_TIME as bM,
-  TX_STUMBLE as bN,
-  LASER_WARM as bO,
-  THROW_T as bP,
-  KING_WAVE_GAP as bQ,
-  DUAL_T1 as bR,
-  BURROW_UNDER as bS,
-  MB_DAZE as bT,
-  MB_SUMMON as bU,
-  MB_ECHO as bV,
-  MB_DROP as bW,
-  MB_SLAM as bX,
-  MB_TOCSIN as bY,
-  MB_RING as bZ,
-  STAMP_DELAY as b_,
-  Texture as ba,
-  VectorKeyframeTrack as bb,
-  NumberKeyframeTrack as bc,
-  QuaternionKeyframeTrack as bd,
-  ColorManagement as be,
-  FrontSide as bf,
-  Interpolant as bg,
-  Box3 as bh,
-  Sphere as bi,
-  BIRD as bj,
-  BOMB as bk,
-  AnimationMixer as bl,
-  DataTexture as bm,
-  RGBAFormat as bn,
-  HalfFloatType as bo,
-  DataUtils as bp,
-  MeshDepthMaterial as bq,
-  RGBADepthPacking as br,
-  Vector4 as bs,
-  boss3 as bt,
-  RAMP_ID as bu,
-  SKINS as bv,
-  BACK_Y as bw,
-  HU_RELOAD as bx,
-  HU_LEAP as by,
-  HU_MARK as bz,
+  TX_STUMBLE as b$,
+  Line as b0,
+  LineLoop as b1,
+  Points as b2,
+  PerspectiveCamera as b3,
+  MathUtils as b4,
+  OrthographicCamera as b5,
+  Skeleton as b6,
+  AnimationClip as b7,
+  Bone as b8,
+  InterpolateDiscrete as b9,
+  Euler as bA,
+  WHEEL as bB,
+  ringShape as bC,
+  RING_SEGMENTS as bD,
+  ringSampleBase as bE,
+  merge as bF,
+  part as bG,
+  Float32BufferAttribute as bH,
+  hashRand as bI,
+  NO_GROUND as bJ,
+  RAMP_T as bK,
+  HU_RELOAD as bL,
+  HU_LEAP as bM,
+  HU_MARK as bN,
+  MARK_WIND as bO,
+  HU_TRAPS as bP,
+  HU_BURST as bQ,
+  BURST_N as bR,
+  HU_BOLT as bS,
+  BOLT_WIND as bT,
+  TX_STAMP as bU,
+  TX_COINS as bV,
+  FAN_WIND as bW,
+  TX_SEIZE as bX,
+  CHAIN_TIME as bY,
+  TX_LEAP as bZ,
+  LEAP_TIME as b_,
+  InterpolateLinear as ba,
+  InterleavedBufferAttribute as bb,
+  Texture as bc,
+  VectorKeyframeTrack as bd,
+  NumberKeyframeTrack as be,
+  QuaternionKeyframeTrack as bf,
+  ColorManagement as bg,
+  FrontSide as bh,
+  Interpolant as bi,
+  Box3 as bj,
+  Sphere as bk,
+  BIRD as bl,
+  BOMB as bm,
+  AnimationMixer as bn,
+  DataTexture as bo,
+  RGBAFormat as bp,
+  HalfFloatType as bq,
+  DataUtils as br,
+  MeshDepthMaterial as bs,
+  RGBADepthPacking as bt,
+  Vector4 as bu,
+  boss3 as bv,
+  RAMP_ID as bw,
+  SKINS as bx,
+  BACK_Y as by,
+  TREASURY as bz,
   DynamicDrawUsage as c,
-  GRAB_T as c0,
-  BASH_T as c1,
-  LUNGE_T as c2,
-  SPLIT_T as c3,
-  DUAL_T2 as c4,
-  SWEEP_T as c5,
-  TOCSIN_GAP_ENRAGED as c6,
-  TOCSIN_GAP as c7,
-  RING_GAP_ENRAGED as c8,
-  RING_GAP as c9,
-  ENEMY_CAPACITY as ca,
-  Frustum as cb,
-  PLAYER_RADIUS as cc,
-  angleDiff as cd,
-  TREASURY as ce,
-  Euler as cf,
-  ringShape as cg,
-  RING_SEGMENTS as ch,
-  ringSampleBase as ci,
-  merge as cj,
-  part as ck,
-  hashRand as cl,
-  NO_GROUND as cm,
-  RAMP_T as cn,
-  biomeForFloor as co,
+  rainTotal as c0,
+  LASER_WARM as c1,
+  THROW_T as c2,
+  KING_WAVE_GAP as c3,
+  DUAL_T1 as c4,
+  BURROW_UNDER as c5,
+  MB_DAZE as c6,
+  MB_SUMMON as c7,
+  MB_ECHO as c8,
+  MB_DROP as c9,
+  MB_SLAM as ca,
+  MB_TOCSIN as cb,
+  MB_RING as cc,
+  STAMP_DELAY as cd,
+  STAMP_EVERY as ce,
+  GRAB_T as cf,
+  BASH_T as cg,
+  SPLIT_T as ch,
+  DUAL_T2 as ci,
+  SWEEP_T as cj,
+  TOCSIN_GAP_ENRAGED as ck,
+  TOCSIN_GAP as cl,
+  RING_GAP_ENRAGED as cm,
+  RING_GAP as cn,
+  LUNGE_T as co,
+  AI_HERALD as cp,
+  ENEMY_CAPACITY as cq,
+  Frustum as cr,
+  PLAYER_RADIUS as cs,
+  angleDiff as ct,
+  biomeForFloor as cu,
   InstancedBufferAttribute as d,
   Shape as e,
   Vector2 as f,
   ShapeGeometry as g,
-  CircleGeometry as h,
-  ConeGeometry as i,
-  MeshLambertMaterial as j,
-  SphereGeometry as k,
-  DodecahedronGeometry as l,
-  IcosahedronGeometry as m,
-  Mesh as n,
-  CapsuleGeometry as o,
-  blood$1 as p,
-  ENEMY_TINT as q,
-  SIM_DT as r,
-  CylinderGeometry as s,
+  clearCrescent as h,
+  CircleGeometry as i,
+  ConeGeometry as j,
+  MeshLambertMaterial as k,
+  SphereGeometry as l,
+  DodecahedronGeometry as m,
+  IcosahedronGeometry as n,
+  Mesh as o,
+  CapsuleGeometry as p,
+  blood$1 as q,
+  CLEAR as r,
+  ENEMY_TINT as s,
   tiltToGround as t,
-  BufferGeometry as u,
-  BackSide as v,
-  TorusGeometry as w,
-  spaced as x,
-  h as y,
-  roman as z
+  SIM_DT as u,
+  CylinderGeometry as v,
+  BackSide as w,
+  TorusGeometry as x,
+  spaced as y,
+  h as z
 };
